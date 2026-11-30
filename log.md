@@ -924,6 +924,16 @@ note: lower back hurt a bit from doing rdl
      x 8, 8, 8, his answer to the proposal: takes slot 4, run 1 of 4, 3 x 6-8; leg curl to swaps.
      Upper B deadlift rebuild gets a 40kg fallback for the back. Upper C 11-28 loads unchanged. -->
 
+## 2026-11-30 · Mon · Upper A
+note: worked out with friends today, so did some extras here and there
+- Incline Bench Press (Barbell) — 40kg × 10, 70kg × 7, 7, 6, 40kg × 12
+- Pull Up — +10kg × 8, 7, 5
+- Chest Fly — 67.5kg × 12, 10, 10
+- Reverse Fly (Machine) — 47.5kg × 8, 8, 8
+- Lateral Raise (Dumbbell) — 8kg × 15, 15, 15
+- One Handed Triceps Pull — 12.5kg × 8, 10, 8
+- Hollow Body Hold — 1:00, 1:00
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0

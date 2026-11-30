@@ -1,42 +1,60 @@
 {
-  "_generated": "2026-11-27T03:57:20",
+  "_generated": "2026-11-30T11:59:44",
   "_by": "drain.py",
   "last_session": {
-    "date": "2026-11-27",
-    "type": "lower",
-    "name": "Lower",
-    "exercise_count": 4,
+    "date": "2026-11-30",
+    "type": "upper_a",
+    "name": "Upper A",
+    "exercise_count": 7,
     "top_sets": [
       {
-        "name": "Squat (Barbell)",
+        "name": "Incline Bench Press (Barbell)",
         "weight": 40,
-        "best_reps": 8,
-        "set_count": 4
+        "best_reps": 12,
+        "set_count": 5
       },
       {
-        "name": "Romanian Deadlift (Barbell)",
-        "weight": 40,
+        "name": "Pull Up",
+        "weight": "BW+10",
         "best_reps": 8,
-        "set_count": 4
+        "set_count": 3
       },
       {
-        "name": "Leg Extension (Machine)",
-        "weight": 10,
+        "name": "Chest Fly",
+        "weight": 67.5,
+        "best_reps": 12,
+        "set_count": 3
+      },
+      {
+        "name": "Reverse Fly (Machine)",
+        "weight": 47.5,
+        "best_reps": 8,
+        "set_count": 3
+      },
+      {
+        "name": "Lateral Raise (Dumbbell)",
+        "weight": 8,
+        "best_reps": 15,
+        "set_count": 3
+      },
+      {
+        "name": "One Handed Triceps Pull",
+        "weight": 12.5,
         "best_reps": 10,
         "set_count": 3
       },
       {
-        "name": "Nordic Curl",
+        "name": "Hollow Body Hold",
         "weight": "BW",
-        "best_reps": 8,
-        "set_count": 3
+        "best_reps": 0,
+        "set_count": 2
       }
     ]
   },
   "next_session": {
-    "type": "upper_c",
-    "name": "Upper C",
-    "expected_date": "2026-11-28"
+    "type": "upper_b",
+    "name": "Upper B",
+    "expected_date": "2026-12-03"
   },
   "slots": {
     "upper_a": [
@@ -316,21 +334,23 @@
   },
   "rx_asof": "2026-11-28",
   "rx_after": "2026-11-27 Lower",
-  "flags": [],
+  "flags": [
+    "Pull-up: top set 8, total 20"
+  ],
   "last_done": {
-    "upper_a": "2026-11-23",
+    "upper_a": "2026-11-30",
     "upper_b": "2026-11-26",
     "upper_c": "2026-11-21",
     "lower": "2026-11-27"
   },
   "review": {
     "upper_a": [
-      {"slot":1,"name":"Incline Bench Press (Barbell)","logged_as":"Incline Bench Press (Barbell)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-23","text":"70kg × 6, 6, 6"},"last":["11-23 70kg × 6, 6, 6","11-16 70kg × 5, 5, 5","11-12 67.5kg × 7, 7, 7","10-26 65kg × 8, 8"],"readings":7,"line":"New best last time: 70kg × 6, 6, 6 (11-23)."},
-      {"slot":2,"name":"Pull Up","logged_as":"Pull Up","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-23","text":"+10kg × 8, 7"},"last":["11-23 +10kg × 8, 7","11-16 +10kg × 7, 7","11-12 +5kg × 8, 8, 8","10-19 BW × 8, 8, 8 (re-entry)"],"readings":5,"line":"New best last time: +10kg × 8, 7 (11-23)."},
-      {"slot":3,"name":"Chest Fly","logged_as":"Chest Fly","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-23","text":"67.5kg × 12, 10, 10"},"last":["11-23 67.5kg × 12, 10, 10","11-16 65kg × 10, 10, 10","11-12 65kg × 10, 10, 6","10-26 65kg × 10, 10, 4"],"readings":7,"alts":[{"name":"Cable Crossover","logged_as":"Cable Crossover","date":"2026-11-26","text":"12.5kg × 12, 12, 12"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"New best last time: 67.5kg × 12, 10, 10 (11-23)."},
-      {"slot":4,"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-23","text":"47.5kg × 10, 10, 10"},"last":["11-23 47.5kg × 10, 10, 10","11-16 47.5kg × 10, 10","11-12 42.5kg × 10, 8","10-26 42.5kg × 10, 10, 10"],"readings":6,"alts":[{"name":"Face Pull","logged_as":"Face Pull (Cable)","date":"2026-11-21","text":"21kg × 12, 12, 12"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"New best last time: 47.5kg × 10, 10, 10 (11-23)."},
-      {"slot":5,"name":"Lateral Raise","logged_as":"Lateral Raise (Dumbbell)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-23","text":"8kg × 17, 17, 15"},"last":["11-23 8kg × 17, 17, 15","11-16 8kg × 15, 15, 15","11-12 7kg × 15, 15, 15","10-26 8kg × 15, 15"],"readings":6,"line":"New best last time: 8kg × 17, 17, 15 (11-23)."},
-      {"slot":6,"name":"One Handed Triceps Pull","logged_as":"One Handed Triceps Pull","type":"rotate","status":"holding","since_best":1,"top_streak":2,"best":{"date":"2026-11-16","text":"10kg × 12, 12, 12"},"last":["11-23 10kg × 12, 12, 12","11-16 10kg × 12, 12, 12","11-12 10kg × 10, 10, 10","10-26 10kg × 10, 10, 10"],"readings":6,"alts":[{"name":"Triceps Extension","date":null,"text":"never logged"},{"name":"Skullcrusher","date":null,"text":"never logged"}],"line":"1 session since the best, 10kg × 12, 12, 12 (11-16). Top of the band on every set, 2 sessions running."}
+      {"slot":1,"name":"Incline Bench Press (Barbell)","logged_as":"Incline Bench Press (Barbell)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-30","text":"70kg × 7, 7, 6"},"last":["11-30 70kg × 7, 7, 6","11-23 70kg × 6, 6, 6","11-16 70kg × 5, 5, 5","11-12 67.5kg × 7, 7, 7"],"readings":8,"line":"New best last time: 70kg × 7, 7, 6 (11-30)."},
+      {"slot":2,"name":"Pull Up","logged_as":"Pull Up","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-30","text":"+10kg × 8, 7, 5"},"last":["11-30 +10kg × 8, 7, 5","11-23 +10kg × 8, 7","11-16 +10kg × 7, 7","11-12 +5kg × 8, 8, 8"],"readings":6,"line":"New best last time: +10kg × 8, 7, 5 (11-30)."},
+      {"slot":3,"name":"Chest Fly","logged_as":"Chest Fly","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-23","text":"67.5kg × 12, 10, 10"},"last":["11-30 67.5kg × 12, 10, 10","11-23 67.5kg × 12, 10, 10","11-16 65kg × 10, 10, 10","11-12 65kg × 10, 10, 6"],"readings":8,"alts":[{"name":"Cable Crossover","logged_as":"Cable Crossover","date":"2026-11-26","text":"12.5kg × 12, 12, 12"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"1 session since the best, 67.5kg × 12, 10, 10 (11-23)."},
+      {"slot":4,"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-23","text":"47.5kg × 10, 10, 10"},"last":["11-30 47.5kg × 8, 8, 8","11-23 47.5kg × 10, 10, 10","11-16 47.5kg × 10, 10","11-12 42.5kg × 10, 8"],"readings":7,"alts":[{"name":"Face Pull","logged_as":"Face Pull (Cable)","date":"2026-11-21","text":"21kg × 12, 12, 12"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"1 session since the best, 47.5kg × 10, 10, 10 (11-23)."},
+      {"slot":5,"name":"Lateral Raise","logged_as":"Lateral Raise (Dumbbell)","type":"anchor","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-23","text":"8kg × 17, 17, 15"},"last":["11-30 8kg × 15, 15, 15","11-23 8kg × 17, 17, 15","11-16 8kg × 15, 15, 15","11-12 7kg × 15, 15, 15"],"readings":7,"line":"1 session since the best, 8kg × 17, 17, 15 (11-23)."},
+      {"slot":6,"name":"One Handed Triceps Pull","logged_as":"One Handed Triceps Pull","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-30","text":"12.5kg × 8, 10, 8"},"last":["11-30 12.5kg × 8, 10, 8","11-23 10kg × 12, 12, 12","11-16 10kg × 12, 12, 12","11-12 10kg × 10, 10, 10"],"readings":7,"alts":[{"name":"Triceps Extension","date":null,"text":"never logged"},{"name":"Skullcrusher","date":null,"text":"never logged"}],"line":"New best last time: 12.5kg × 8, 10, 8 (11-30)."}
     ],
     "upper_b": [
       {"slot":1,"name":"Deadlift (Barbell)","logged_as":"Deadlift (Barbell)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-26","text":"85kg × 5, 3"},"last":["11-26 85kg × 5, 3","11-19 80kg × 5, 5, 5","11-05 80kg × 5, 5, 5","10-29 80kg × 6, 6"],"readings":6,"line":"New best last time: 85kg × 5, 3 (11-26)."},
@@ -338,16 +358,16 @@
       {"slot":3,"name":"Iso-Lateral Row (Machine)","logged_as":"Iso-Lateral Row (Machine)","type":"anchor","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-14","text":"40kg × 10, 10, 10"},"last":["11-26 42.5kg × 8, 8, 8","11-14 40kg × 10, 10, 10","11-05 40kg × 8, 8, 8","10-29 40kg × 8, 8, 8"],"readings":4,"line":"1 session since the best, 40kg × 10, 10, 10 (11-14)."},
       {"slot":4,"name":"Straight Arm Pulldown","logged_as":"Straight Arm Pulldown","type":"rotate","status":"holding","since_best":2,"top_streak":0,"best":{"date":"2026-11-14","text":"21kg × 8, 8"},"last":["11-26 17.5kg × 10, 10, 10","11-19 17.5kg × 10, 10, 10","11-14 21kg × 8, 8","11-05 17.5kg × 12, 12, 9"],"readings":7,"alts":[{"name":"Lat Pulldown","logged_as":"Lat Pulldown (Cable)","date":"2026-09-17","text":"67kg × 8, 10, 7"},{"name":"Single-Arm Lat Pulldown","date":null,"text":"never logged"},{"name":"Underhand Pulldown","date":null,"text":"never logged"}],"line":"2 sessions since the best, 21kg × 8, 8 (11-14)."},
       {"slot":5,"name":"Triceps Dip","logged_as":"Triceps Dip","type":"rotate","status":"moving","since_best":0,"top_streak":1,"best":{"date":"2026-11-26","text":"BW × 15, 15, 12"},"last":["11-26 BW × 15, 15, 12","11-19 +10kg × 10, 10, 9","11-14 +10kg × 8, 10","11-05 BW × 12, 12, 12"],"readings":9,"alts":[{"name":"Weighted Dips","date":null,"text":"never logged"}],"line":"New best last time: BW × 15, 15, 12 (11-26). Top of the band on every set, 1 session running."},
-      {"slot":6,"name":"Cable Crossover","logged_as":"Cable Crossover","type":"rotate","status":"holding","since_best":1,"top_streak":2,"best":{"date":"2026-11-19","text":"12.5kg × 12, 12, 12"},"last":["11-26 12.5kg × 12, 12, 12","11-19 12.5kg × 12, 12, 12","11-14 12.5kg × 10, 10","11-05 13.75kg × 8, 8, 8"],"readings":5,"alts":[{"name":"Single Arm Cable Chest Fly","logged_as":"Single Arm Cable Chest Fly","date":"2026-10-01","text":"6.25kg × 10, 10"},{"name":"Decline Chest Press","logged_as":"Decline Chest Press","date":"2026-09-24","text":"70kg × 10, 8"},{"name":"Chest Fly","logged_as":"Chest Fly","date":"2026-11-23","text":"67.5kg × 12, 10, 10"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"1 session since the best, 12.5kg × 12, 12, 12 (11-19). Top of the band on every set, 2 sessions running."},
+      {"slot":6,"name":"Cable Crossover","logged_as":"Cable Crossover","type":"rotate","status":"holding","since_best":1,"top_streak":2,"best":{"date":"2026-11-19","text":"12.5kg × 12, 12, 12"},"last":["11-26 12.5kg × 12, 12, 12","11-19 12.5kg × 12, 12, 12","11-14 12.5kg × 10, 10","11-05 13.75kg × 8, 8, 8"],"readings":5,"alts":[{"name":"Single Arm Cable Chest Fly","logged_as":"Single Arm Cable Chest Fly","date":"2026-10-01","text":"6.25kg × 10, 10"},{"name":"Decline Chest Press","logged_as":"Decline Chest Press","date":"2026-09-24","text":"70kg × 10, 8"},{"name":"Chest Fly","logged_as":"Chest Fly","date":"2026-11-30","text":"67.5kg × 12, 10, 10"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"1 session since the best, 12.5kg × 12, 12, 12 (11-19). Top of the band on every set, 2 sessions running."},
       {"slot":7,"name":"Bicep Curl (Cable)","logged_as":"Bicep Curl (Cable)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-26","text":"11.25kg × 10, 10"},"last":["11-26 11.25kg × 10, 10","11-19 10kg × 10, 10, 10","09-24 10kg × 10, 10, 10"],"readings":3,"alts":[{"name":"Bicep Curl (Barbell)","logged_as":"Bicep Curl (Barbell)","date":"2026-11-14","text":"30kg × 8, 8, 7"},{"name":"Preacher Curl","logged_as":"Preacher Curl (Barbell)","date":"2026-09-10","text":"30kg × 8, 7"},{"name":"Hammer Curl","logged_as":"Hammer Curl (Dumbbell)","date":"2026-11-21","text":"16kg × 10, 10, 10"},{"name":"Incline Curl","date":null,"text":"never logged"}],"line":"New best last time: 11.25kg × 10, 10 (11-26)."}
     ],
     "upper_c": [
       {"slot":1,"name":"Bench Press (Dumbbell)","logged_as":"Bench Press (Dumbbell)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-21","text":"30kg × 10, 10, 8"},"last":["11-21 30kg × 10, 10, 8","11-07 30kg × 8, 8, 8","10-31 28kg × 8, 10, 10","10-04 28kg × 8, 8, 8"],"readings":5,"line":"New best last time: 30kg × 10, 10, 8 (11-21)."},
       {"slot":2,"name":"Chest Supported Row","logged_as":"Chest Supported Row","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-21","text":"20kg × 10, 10, 10"},"last":["11-21 20kg × 10, 10, 10","11-07 18kg × 12, 12, 12","10-31 18kg × 10, 10, 10","10-04 18kg × 10, 10, 10"],"readings":5,"alts":[{"name":"Seated Row (Cable)","logged_as":"Seated Row (Cable)","date":"2026-11-19","text":"47kg × 8, 8, 8"}],"line":"New best last time: 20kg × 10, 10, 10 (11-21)."},
       {"slot":3,"name":"Lateral Raise","logged_as":"Lateral Raise (Cable)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-21","text":"5kg × 12, 12, 12"},"last":["11-21 5kg × 12, 12, 12","11-07 5kg × 10, 10, 10","10-31 5kg × 8, 8, 8","10-04 5kg × 10, 10, 10"],"readings":4,"line":"New best last time: 5kg × 12, 12, 12 (11-21)."},
-      {"slot":4,"name":"Face Pull","logged_as":"Face Pull (Cable)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-21","text":"21kg × 12, 12, 12"},"last":["11-21 21kg × 12, 12, 12","11-07 21kg × 10, 10, 10","10-31 17.5kg × 15, 15, 15","10-04 17.5kg × 12, 12, 12"],"readings":6,"alts":[{"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","date":"2026-11-23","text":"47.5kg × 10, 10, 10"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"New best last time: 21kg × 12, 12, 12 (11-21)."},
+      {"slot":4,"name":"Face Pull","logged_as":"Face Pull (Cable)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-21","text":"21kg × 12, 12, 12"},"last":["11-21 21kg × 12, 12, 12","11-07 21kg × 10, 10, 10","10-31 17.5kg × 15, 15, 15","10-04 17.5kg × 12, 12, 12"],"readings":6,"alts":[{"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","date":"2026-11-30","text":"47.5kg × 8, 8, 8"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"New best last time: 21kg × 12, 12, 12 (11-21)."},
       {"slot":5,"name":"Hammer Curl","logged_as":"Hammer Curl (Dumbbell)","type":"rotate","status":"flat","since_best":3,"top_streak":0,"best":{"date":"2026-10-04","text":"16kg × 10, 10, 10"},"last":["11-21 16kg × 10, 10, 10","11-07 16kg × 10, 10, 10","10-31 16kg × 8, 8, 8","10-04 16kg × 10, 10, 10"],"readings":5,"alts":[{"name":"Bicep Curl (Barbell)","logged_as":"Bicep Curl (Barbell)","date":"2026-11-14","text":"30kg × 8, 8, 7"},{"name":"Preacher Curl","logged_as":"Preacher Curl (Barbell)","date":"2026-09-10","text":"30kg × 8, 7"}],"line":"No new best in 3 sessions since 10-04 (16kg × 10, 10, 10)."},
-      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"holding","since_best":2,"top_streak":0,"best":{"date":"2026-10-04","text":"BW × 10, 10, 10"},"last":["11-07 BW × 10, 10, 10","10-31 BW × 10, 10","10-04 BW × 10, 10, 10"],"readings":3,"not_run":"2026-11-21","alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"2 sessions since the best, BW × 10, 10, 10 (10-04). Not run 11-21."}
+      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"holding","since_best":2,"top_streak":0,"best":{"date":"2026-10-04","text":"BW × 10, 10, 10"},"last":["11-07 BW × 10, 10, 10","10-31 BW × 10, 10","10-04 BW × 10, 10, 10"],"readings":3,"not_run":"2026-11-21","alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-11-30","text":"1:00, 1:00"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"2 sessions since the best, BW × 10, 10, 10 (10-04). Not run 11-21."}
     ],
     "lower": [
       {"slot":1,"name":"Squat (Barbell)","logged_as":"Squat (Barbell)","type":"rotate","status":"flat","since_best":3,"top_streak":4,"best":{"date":"2026-09-27","text":"80kg × 5, 5, 5"},"last":["11-27 80kg × 5, 5, 5","11-22 80kg × 5, 5, 5","10-02 80kg × 5, 5, 5","09-27 80kg × 5, 5, 5"],"readings":4,"alts":[{"name":"Pendulum Squat","logged_as":"Pendulum Squat","date":"2026-11-15","text":"25kg × 8, 8"},{"name":"Bulgarian Split Squat","date":null,"text":"never logged"}],"line":"No new best in 3 sessions since 09-27 (80kg × 5, 5, 5). Top of the band on every set, 4 sessions running."},
@@ -355,7 +375,7 @@
       {"slot":3,"name":"Leg Extension (Machine)","logged_as":"Leg Extension (Machine)","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-22","text":"10kg × 10, 12, 12"},"last":["11-27 10kg × 10, 10, 10","11-22 10kg × 10, 12, 12","10-02 10kg × 10, 10, 10","09-27 10kg × 10, 10, 10"],"readings":4,"alts":[{"name":"Leg Press","logged_as":"Leg Press","date":"2026-11-15","text":"130kg × 8, 8, 8"},{"name":"Seated Leg Press (Machine)","logged_as":"Seated Leg Press (Machine)","date":"2026-09-12","text":"80kg × 8, 8"}],"line":"1 session since the best, 10kg × 10, 12, 12 (11-22)."},
       {"slot":4,"name":"Nordic Curl","logged_as":"Nordic Curl","type":"rotate","status":"new","since_best":0,"top_streak":1,"best":{"date":"2026-11-27","text":"BW × 8, 8, 8"},"last":["11-27 BW × 8, 8, 8"],"readings":1,"alts":[{"name":"Kneeling Leg Curl","logged_as":"Kneeling Leg Curl","date":"2026-11-22","text":"10kg × 9, 9, 9"}],"line":"1 reading so far, too few to call a trend. Top of the band on every set, 1 session running."},
       {"slot":5,"name":"Seated Calf Raise","logged_as":"Seated Calf Raise (Plate Loaded)","type":"rotate","status":"new","since_best":1,"top_streak":0,"best":{"date":"2026-10-02","text":"40kg × 10, 10, 10"},"last":["11-22 40kg × 10, 10, 10","10-02 40kg × 10, 10, 10","09-12 40kg × 12, 12, 12 (re-entry)"],"readings":2,"not_run":"2026-11-27","line":"2 readings so far, too few to call a trend. Not run 11-27."},
-      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-10-02","text":"BW × 10, 10, 10"},"last":["10-02 BW × 10, 10, 10"],"readings":1,"not_run":"2026-11-27","alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"1 reading so far, too few to call a trend. Not run 11-27."}
+      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-10-02","text":"BW × 10, 10, 10"},"last":["10-02 BW × 10, 10, 10"],"readings":1,"not_run":"2026-11-27","alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-11-30","text":"1:00, 1:00"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"1 reading so far, too few to call a trend. Not run 11-27."}
     ]
   }
 }
