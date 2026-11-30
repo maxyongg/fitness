@@ -2229,7 +2229,7 @@ function renderHistory() {
     return { at: (item.date || "") + (w ? w.start : ""), html: sessionCard(item, i, w, debriefsCache, canDebrief) };
   });
   watch.forEach(function(w, j) {
-    if (!used[healthKey(w)]) rows.push({ at: w.date + w.start, html: watchCard(w, j, logIdx) });
+    if (!used[healthKey(w)]) rows.push({ at: w.date + w.start, html: watchCard(w, j, logIdx, watch) });
   });
   if (!rows.length) {
     el.innerHTML = '<div class="empty">Nothing saved from this phone yet.<br>Log a session from Train.</div>';
@@ -3594,7 +3594,7 @@ function renderHealthFound() {
   if (!ws.length) { el.innerHTML = '<p class="foot">No workouts in that export.</p>'; return; }
   var count = function(f) { return ws.filter(f).length; };
   var watch = ws.filter(function(w) { return w.source === "Apple Watch"; });
-  var shown = (watch.length ? watch : ws).slice(-8).reverse();
+  var pool = watch.length ? watch : ws, shown = pool.slice(-8).reverse();
   var logIdx = {};
   try { logIdx = logByDate(localStorage.getItem("matchday_log")); } catch (e) {}
   var h = '<div class="block info-block"><div class="info-p"><b>' + ws.length + ' workouts</b>, '
@@ -3605,7 +3605,7 @@ function renderHealthFound() {
     + watch.length + ' from the watch, ' + count(function(w) { return w.hr; }) + ' with heart rate.</div>'
     + '<table class="vol"><tr><th>Date</th><th>What</th><th>Min</th><th>HR</th></tr>'
     + shown.map(function(w) {
-        return '<tr><td>' + esc(fmtDate(w.date)) + '</td><td class="src">' + esc(healthTitle(w, logIdx)) + '</td>'
+        return '<tr><td>' + esc(fmtDate(w.date)) + '</td><td class="src">' + esc(healthTitle(w, logIdx, pool)) + '</td>'
           + '<td class="n">' + w.min + '</td><td class="n">' + (w.hr ? w.hr.avg + (w.hr.max ? '/' + w.hr.max : '') : '—') + '</td></tr>';
       }).join("")
     + '</table></div>'
@@ -3833,11 +3833,15 @@ function logByDate(text) {
   return idx;
 }
 
-function healthTitle(w, logIdx) {
+/* A lifting workout takes the name of that day's lift in log.md, but only the one matchWatch
+   pairs with the lift (the day's longest non-football workout in ws). Any other is just
+   "Lifting": 11-30 had a stray 14-minute workout at 12:43 beside the 17:05 session, and
+   History showed it as a second Upper A. */
+function healthTitle(w, logIdx, ws) {
   if (w.kind === "football") return "Football";
   if (w.kind === "lifting") {
     var lift = (logIdx[w.date] || []).filter(function(s) { return s.name !== "Football"; })[0];
-    return lift ? lift.name : "Lifting";
+    return lift && (!ws || matchWatch({ date: w.date }, ws) === w) ? lift.name : "Lifting";
   }
   return w.type;
 }
@@ -3890,13 +3894,13 @@ function watchRows(w, logIdx) {
   return h;
 }
 
-function watchCard(w, j, logIdx) {
+function watchCard(w, j, logIdx, ws) {
   var d = parseIso(w.date);
   var sub = [w.min + " min"];
   if (w.hr) sub.push(w.hr.avg + " bpm avg");
   return '<div class="hist" id="watch-' + j + '"><div class="hist-h" onclick="toggleCard(this.parentNode)">'
     + '<div class="hist-date"><b>' + d.getDate() + '</b>' + SHORT_MON[d.getMonth()] + '</div>'
-    + '<div class="hist-t"><b>' + esc(healthTitle(w, logIdx)) + '</b><span>Watch · ' + sub.join(" · ") + '</span></div>'
+    + '<div class="hist-t"><b>' + esc(healthTitle(w, logIdx, ws)) + '</b><span>Watch · ' + sub.join(" · ") + '</span></div>'
     + '<span class="hist-chev">' + ICON_CHEV + '</span></div><div class="hist-d">' + watchRows(w, logIdx) + '</div></div>';
 }
 
