@@ -48,12 +48,20 @@ them on his phone (ISO, "30 Oct 2026 at 8:03 PM",
 
 A workout shows up as a block of dense readings: about one every 5s while a workout is
 recording, against one every few minutes otherwise. A minute with 3+ readings is
-dense; dense minutes with gaps of up to 10 minutes are one block, and a block of 10+
-dense minutes that is dense for at least two-thirds of its length is a workout. A real
-one is dense end to end; the share rule (2026-11-16) drops the watch's stray bursts of
-fast readings outside a workout, which once made 10 dense minutes scattered over 22 at
-lunch read as a lift. Its summary has the same shape as the Health-export import
-(index.html, Import tab), plus "via": "shortcut". `min` here is elapsed time, start to
+dense; dense minutes with gaps of up to 10 minutes are one block. A block is a workout
+when it has 10+ dense minutes, is dense for at least two-thirds of its length, has 10+
+dense minutes in a row, and its heart rate reaches 100 bpm. A real one is dense end to
+end and peaks well above that: every workout to 11-30, lifting and football, was dense
+in every minute and peaked at 132+. The other rules drop what isn't a workout:
+  - the share rule (2026-11-16): the watch's stray bursts of fast readings outside a
+    workout once made 10 dense minutes scattered over 22 at lunch read as a lift;
+  - the run rule (2026-11-30): bursts of 2-4 dense minutes, 10 of 15 in all, passed the
+    share rule at exactly two-thirds and logged a 14-minute "lift" at 12:43 when he
+    wasn't training. The longest dense run in any stray block so far is 6 minutes;
+  - the peak rule (2026-11-30): a workout started on the watch by mistake records
+    densely, end to end, but at rest. That 12:43 block peaked at 86.
+A block that fails is named in the log, not stored. A workout's summary has the same
+shape as the Health-export import (index.html, Import tab), plus "via": "shortcut". `min` here is elapsed time, start to
 end; the export's is workout time, which leaves out pauses.
 
 Merging: an export record (no "via") for the same stretch of time always wins. A newer
@@ -92,6 +100,8 @@ HEALTH_NOTE = ("Workout summaries, and one summary per night. hr.bins: minutes p
                "rate. Read via health.py. Each workout's heart-rate curve is in data/hr/YYYY-MM.json.")
 DENSE_PER_MIN, MAX_GAP_MIN, MIN_DENSE_MIN, MIN_FOOTBALL_OVERLAP = 3, 10, 10, 45
 MIN_DENSE_SHARE = 2 / 3   # of a block's minutes that must be dense; real workouts are ~1.0
+MIN_DENSE_RUN = 10        # dense minutes in a row; real workouts run end to end, stray bursts 2-4
+MIN_PEAK_BPM = 100        # a block that never reaches this is the watch at rest; real peaks 132+
 
 TIME_RE = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])?\.?\s*m?\.?(?![a-z])", re.I)
 LABEL_RE = re.compile(r"^(sleep\s+start|sleep\s+end|sleep|rhr\s+times|rhr|hrv\s+times|hrv|kcal\s+times|times|kcal|hr|sent)\s*:\s*(.*)$", re.I)
@@ -314,6 +324,22 @@ def merge_night(nights, rec):
 
 def blocks(hr):
     """Runs of dense minutes → [(start, end)] of each workout."""
+    return [(s, e) for s, e, why in candidates(hr) if not why]
+
+
+def longest_run(minutes):
+    """The most consecutive minutes in a sorted list of whole minutes."""
+    best = cur = 0
+    for i, m in enumerate(minutes):
+        cur = cur + 1 if i and (m - minutes[i - 1]).total_seconds() == 60 else 1
+        best = max(best, cur)
+    return best
+
+
+def candidates(hr):
+    """Every block of 10+ dense minutes → [(start, end, why)]; why is None for a workout,
+    else the reason it isn't one (the module docstring has the rules). Shorter blocks are
+    the watch's everyday noise and aren't listed."""
     per_min = {}
     for when, _ in hr:
         per_min.setdefault(when.replace(second=0, microsecond=0), []).append(when)
@@ -326,9 +352,20 @@ def blocks(hr):
         cur.append(m)
     if cur:
         runs.append(cur)
-    return [(min(per_min[r[0]]), max(per_min[r[-1]])) for r in runs
-            if len(r) >= MIN_DENSE_MIN
-            and len(r) / ((r[-1] - r[0]).total_seconds() / 60 + 1) >= MIN_DENSE_SHARE]
+    out = []
+    for r in runs:
+        if len(r) < MIN_DENSE_MIN:
+            continue
+        start, end = min(per_min[r[0]]), max(per_min[r[-1]])
+        share = len(r) / ((r[-1] - r[0]).total_seconds() / 60 + 1)
+        run = longest_run(r)
+        peak = max((v for w, v in hr if start <= w <= end), default=0)
+        why = (None if share >= MIN_DENSE_SHARE and run >= MIN_DENSE_RUN and peak >= MIN_PEAK_BPM else
+               f"dense for {share:.0%} of it" if share < MIN_DENSE_SHARE else
+               f"at most {run} dense minutes in a row" if run < MIN_DENSE_RUN else
+               f"heart rate never above {peak:.0f}")
+        out.append((start, end, why))
+    return out
 
 
 def summarise(start, end, hr, kcal, rx):
@@ -565,7 +602,11 @@ def main():
             if note:
                 print(f"{name}: " + ("" if recs else "night not read: ") + note
                       + ("" if recs else ". The upload stays in git history; fix and run --from-git."))
-        found = blocks(hr)
+        cands = candidates(hr)
+        found = [(s, e) for s, e, why in cands if not why]
+        for s, e, why in cands:
+            if why:
+                print(f"{name}: {s:%d %b %H:%M}–{e:%H:%M} not a workout ({why}), skipped.")
         if not hr:
             print(f"{name}: no heart-rate readings in it (phone locked when it ran?).")
         elif not found:
