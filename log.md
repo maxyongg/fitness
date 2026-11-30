@@ -934,6 +934,12 @@ note: worked out with friends today, so did some extras here and there
 - One Handed Triceps Pull — 12.5kg × 8, 10, 8
 - Hollow Body Hold — 1:00, 1:00
 
+<!-- Re-prescribed 2026-11-30 after Upper A (with friends, extras; 6h22 sleep). Incline 70 x 7, 7, 6
+     and pull-ups +10 x 8, 7, 5 new bests: hold, build reps. Chest fly 12, 10, 10 again, holds.
+     Reverse fly 8s after 10s, in band on a social day: holds. Triceps pull 12.5 x 8, 10, 8 first run
+     at the pin: one more Monday, 10kg if the first set is under 10 again. Upper B 12-03 unchanged;
+     asked whether the RDL back is quiet, which decides 60kg deadlift sets vs 40kg technique. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0

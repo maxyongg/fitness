@@ -205,6 +205,15 @@ raise 17, 17, 15 with the last set to failure: the first move off 15s since 09-2
 15 was a habit; the 9kg/12–15 fallback is shelved while the reps climb. **Triceps pull
 12s ×3 twice: 12.5kg** by the everything-else rule.
 
+**2026-11-30.** Social session ("worked out with friends, extras here and there"), 6h22
+sleep. Incline 70 × 7, 7, 6 and pull-ups +10kg × 8, 7, 5, both new bests: hold, build
+reps. Chest fly 12, 10, 10 again, holds. Reverse fly 47.5 × 8, 8, 8 after 10s, in band on
+a social day: holds, not a regression. Lateral raise 15s, holds. **Triceps pull 12.5kg ×
+8, 10, 8**, first run at the pin: the first set is under the 10 fallback, but the middle
+set made the band, so it holds one more Monday; under 10 on the first set again → 10kg.
+Upper B 12-03 unchanged; the deadlift's 40kg fallback stands until he says the back is
+quiet (asked in `RX.note`).
+
 ## Upper B — Thursday (~60 min)
 
 The pull-heavy upper day, and the week's deadlift. Deadlift first, pull-ups second.
