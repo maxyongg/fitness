@@ -940,6 +940,9 @@ note: worked out with friends today, so did some extras here and there
      at the pin: one more Monday, 10kg if the first set is under 10 again. Upper B 12-03 unchanged;
      asked whether the RDL back is quiet, which decides 60kg deadlift sets vs 40kg technique. -->
 
+## 2026-12-01 · Tue · Football
+effort: 7/10 | 80 min | load: 560 | 7-a-side, Shelton College, Telok Blangah
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
