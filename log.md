@@ -951,6 +951,11 @@ effort: 7/10 | 80 min | load: 560 | 7-a-side, Shelton College, Telok Blangah
 - Cable Crossover — 13.75kg × 10, 10, 10
 - Bicep Curl (Cable) — 11.25kg × 10, 10, 10
 
+<!-- Re-prescribed 2026-12-03 after Upper B (6h22 sleep, HRV 99). No deadlift, no note: 60kg rebuild
+     stays, keep or drop asked in RX.note. Pull-ups BW 9, 9, 8 from slot 1, held by design. Row 42.5
+     x 9s (10s earn 45). SAP 17.5 x 10, 11, 11, flat only vs 21kg: holds. Dips +10 x 10s, crossover
+     13.75 x 10s, both in band. Cable curl 11.25 x 10s, top once. Upper C 12-05 unchanged. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0

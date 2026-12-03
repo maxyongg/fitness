@@ -326,8 +326,8 @@
       }
     ]
   },
-  "rx_asof": "2026-11-30",
-  "rx_after": "2026-11-30 Upper A",
+  "rx_asof": "2026-12-03",
+  "rx_after": "2026-12-03 Upper B",
   "flags": [
     "Pull-up: top set 9, total 26"
   ],

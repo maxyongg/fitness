@@ -222,11 +222,11 @@ The pull-heavy upper day, and the week's deadlift. Deadlift first, pull-ups seco
 |---|---|---|---|---|
 | 1 | **Anchor** | Deadlift (Barbell) | 3 × 5 | **60kg form rebuild** from 12-03 (form off from the warm-up on 11-26; +5kg a session back while the 5s stay clean) |
 | 2 | **Anchor** | Pull Up | 3 × AMRAP−2 | bodyweight |
-| 3 | **Anchor** | Iso-Lateral Row (Machine), both arms | 3 × 8–10 | **42.5kg** (8, 8, 8 on 11-26, first run; 10s ×3 earn 45kg) |
-| 4 | Rotate — vertical pull | **Straight Arm Pulldown** · Lat Pulldown · Alternate Single-Arm Lat Pulldown · Underhand Pulldown | 3 × 8–12 | **17.5kg**, his load (10s ×3 on 11-19 and 11-26); 12s ×3 twice earn 21kg (the stack has no 20) |
+| 3 | **Anchor** | Iso-Lateral Row (Machine), both arms | 3 × 8–10 | **42.5kg** (8s on 11-26, 9s on 12-03; 10s ×3 earn 45kg) |
+| 4 | Rotate — vertical pull | **Straight Arm Pulldown** · Lat Pulldown · Alternate Single-Arm Lat Pulldown · Underhand Pulldown | 3 × 8–12 | **17.5kg**, his load (10s ×3 on 11-19 and 11-26, 10, 11, 11 on 12-03); 12s ×3 twice earn 21kg (the stack has no 20) |
 | 5 | Rotate — push compound | **Triceps Dip**, weighted · bodyweight | 3 × 8–12 | **+10kg** from 11-19 |
-| 6 | Rotate — chest isolation | **Cable Crossover** · Single Arm Cable Chest Fly · Decline Chest Press · Chest Fly · Incline Chest Press | 3 × 10–12 | **13.75kg** from 12-03 (12s ×3 on 11-19 and 11-26) |
-| 7 | Rotate — biceps | **Bicep Curl (Cable)** · Bicep Curl (Barbell) · Preacher Curl · Hammer Curl · Incline Curl | 3 × 8–10 | **11.25kg** (10, 10, then 10kg × 10 on 11-26, first run at the pin) |
+| 6 | Rotate — chest isolation | **Cable Crossover** · Single Arm Cable Chest Fly · Decline Chest Press · Chest Fly · Incline Chest Press | 3 × 10–12 | **13.75kg** from 12-03 (12s ×3 on 11-19 and 11-26; 10s ×3 on 12-03) |
+| 7 | Rotate — biceps | **Bicep Curl (Cable)** · Bicep Curl (Barbell) · Preacher Curl · Hammer Curl · Incline Curl | 3 × 8–10 | **11.25kg** (10s ×3 on 12-03, top of band once; again earns 12.5kg) |
 
 **AMRAP−2 on pull-ups**, not AMRAP. This is the second pull-up session of the week —
 two full AMRAP sessions 72h apart is more joint stress than the frequency warrants. Two
@@ -279,6 +279,17 @@ second session at 17.5 over the 21kg ask: **17.5kg is the load**, 12s twice earn
 BW × 15, 15, 12, his pick on a tired day; +10kg stays the slot. **Crossover 12s ×3 twice:
 13.75kg.** Cable curl 11.25 × 10, 10, 10kg × 10: holds; the swap call is dropped, it is
 moving. Upper C 11-28 unchanged.
+
+**2026-12-03.** No deadlift and no note; the debrief asked whether it is out for good or
+parked, unanswered. It is an anchor, so the 60kg rebuild stays written and the keep/drop
+question stays in `RX.note`. Pull-ups ran from slot 1, BW × 9, 9, 8, the best Thursday at
+bodyweight; held at AMRAP−2 on purpose (Monday is the day read for progress). Row
+42.5 × 9, 9, 9 (10s earn 45kg). Straight-arm pulldown 17.5 × 10, 11, 11: the review calls
+it flat only against 21kg × 8, 8 on 11-14, a load he stepped off; at 17.5kg the reps climb,
+so it **holds, no swap**. Dips +10 × 10, 10, 10, best yet. Crossover 13.75 × 10 ×3, in band,
+holds. Cable curl 11.25 × 10 ×3, top of band once: a second earns 12.5kg. Sleep 6h22, HRV
+99, and nothing flat. Upper C 12-05 (first since 11-21, the day after Friday's 9-a-side)
+unchanged.
 
 **Second run, 2026-10-01. Pain(R) 6/10, the highest reading in the log.** He saved it
 from Strong as "B - Pull". The import matched exercise names only, so it logged and
