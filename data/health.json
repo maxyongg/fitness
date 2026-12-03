@@ -1,5 +1,5 @@
 {
-  "_generated": "2026-12-02T10:30:19",
+  "_generated": "2026-12-03T10:07:22",
   "_by": "index.html (Apple Health import) + watch.py (shortcut uploads)",
   "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple's resting heart rate. Read via health.py. Each workout's heart-rate curve is in data/hr/YYYY-MM.json.",
   "exported": "2026-11-05",
@@ -774,6 +774,7 @@
     {"date":"2026-11-29","start":"02:53","end":"09:17","asleep":366,"awake":18,"stages":{"core":296,"deep":10,"rem":60},"via":"shortcut","hrv":145,"hrv_n":3,"rhr":52},
     {"date":"2026-11-30","start":"02:36","end":"09:00","asleep":382,"awake":2,"stages":{"core":306,"deep":8,"rem":68},"via":"shortcut","hr":{"avg":49,"low":45,"n":80},"hrv":182,"hrv_n":3,"rhr":55},
     {"date":"2026-12-01","start":"01:17","end":"09:49","asleep":499,"awake":13,"stages":{"core":382,"deep":34,"rem":83},"via":"shortcut","hr":{"avg":48,"low":43,"n":108},"hrv":152,"hrv_n":5},
-    {"date":"2026-12-02","start":"01:31","end":"09:33","asleep":474,"awake":8,"stages":{"core":372,"deep":19,"rem":83},"via":"shortcut","hr":{"avg":49,"low":43,"n":101},"hrv":116,"hrv_n":4}
+    {"date":"2026-12-02","start":"01:31","end":"09:33","asleep":474,"awake":8,"stages":{"core":372,"deep":19,"rem":83},"via":"shortcut","hr":{"avg":49,"low":43,"n":101},"hrv":116,"hrv_n":4},
+    {"date":"2026-12-03","start":"03:03","end":"09:49","asleep":382,"awake":24,"stages":{"core":318,"deep":14,"rem":50},"via":"shortcut","hr":{"avg":46,"low":42,"n":85},"hrv":99,"hrv_n":4}
   ]
 }
