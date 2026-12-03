@@ -943,6 +943,14 @@ note: worked out with friends today, so did some extras here and there
 ## 2026-12-01 · Tue · Football
 effort: 7/10 | 80 min | load: 560 | 7-a-side, Shelton College, Telok Blangah
 
+## 2026-12-03 · Thu · Upper B
+- Pull Up — bodyweight × 9, 9, 8
+- Iso-Lateral Row (Machine) — 42.5kg × 9, 9, 9
+- Straight Arm Pulldown — 17.5kg × 10, 11, 11
+- Triceps Dip — +10kg × 10, 10, 10
+- Cable Crossover — 13.75kg × 10, 10, 10
+- Bicep Curl (Cable) — 11.25kg × 10, 10, 10
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
