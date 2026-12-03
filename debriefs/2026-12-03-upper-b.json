@@ -1,0 +1,232 @@
+{
+  "key": "2026-12-03-upper-b",
+  "date": "2026-12-03",
+  "session": "Upper B",
+  "session_id": "upper_b",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-03T08:10:05.153Z",
+  "logged": {
+    "date": "2026-12-03",
+    "session": "Upper B",
+    "session_id": "upper_b",
+    "exercises": [
+      {
+        "name": "Pull Up",
+        "sets": [
+          {
+            "weight": 0,
+            "reps": 9
+          },
+          {
+            "weight": 0,
+            "reps": 9
+          },
+          {
+            "weight": 0,
+            "reps": 8
+          }
+        ],
+        "bodyweight": true
+      },
+      {
+        "name": "Iso-Lateral Row (Machine)",
+        "sets": [
+          {
+            "weight": 42.5,
+            "reps": 9
+          },
+          {
+            "weight": 42.5,
+            "reps": 9
+          },
+          {
+            "weight": 42.5,
+            "reps": 9
+          }
+        ],
+        "weight": 42.5
+      },
+      {
+        "name": "Straight Arm Pulldown",
+        "sets": [
+          {
+            "weight": 17.5,
+            "reps": 10
+          },
+          {
+            "weight": 17.5,
+            "reps": 11
+          },
+          {
+            "weight": 17.5,
+            "reps": 11
+          }
+        ],
+        "weight": 17.5
+      },
+      {
+        "name": "Triceps Dip",
+        "sets": [
+          {
+            "weight": 10,
+            "reps": 10
+          },
+          {
+            "weight": 10,
+            "reps": 10
+          },
+          {
+            "weight": 10,
+            "reps": 10
+          }
+        ],
+        "bodyweight": true
+      },
+      {
+        "name": "Cable Crossover",
+        "sets": [
+          {
+            "weight": 13.75,
+            "reps": 10
+          },
+          {
+            "weight": 13.75,
+            "reps": 10
+          },
+          {
+            "weight": 13.75,
+            "reps": 10
+          }
+        ],
+        "weight": 13.75
+      },
+      {
+        "name": "Bicep Curl (Cable)",
+        "sets": [
+          {
+            "weight": 11.25,
+            "reps": 10
+          },
+          {
+            "weight": 11.25,
+            "reps": 10
+          },
+          {
+            "weight": 11.25,
+            "reps": 10
+          }
+        ],
+        "weight": 11.25
+      }
+    ],
+    "notes": "Imported from Strong",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-03",
+      "start": "14:58",
+      "end": "16:06",
+      "kind": "lifting",
+      "type": "Workout",
+      "source": "Apple Watch",
+      "via": "shortcut",
+      "min": 68,
+      "kcal": 272,
+      "hr": {
+        "avg": 103,
+        "min": 78,
+        "max": 138,
+        "n": 815,
+        "bins": {
+          "70": 0.2,
+          "80": 5.9,
+          "90": 21.1,
+          "100": 23.5,
+          "110": 12.9,
+          "120": 4,
+          "130": 1.4
+        }
+      },
+      "curve5": {
+        "t0": "14:58",
+        "every": 5,
+        "bpm": [
+          100,
+          107,
+          102,
+          91,
+          104,
+          97,
+          106,
+          106,
+          106,
+          107,
+          106,
+          107,
+          108,
+          99
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-11-26",
+        "kind": "lifting",
+        "min": 69,
+        "hr": {
+          "avg": 97,
+          "max": 139
+        },
+        "kcal": 262
+      },
+      {
+        "date": "2026-11-27",
+        "kind": "other",
+        "min": 50,
+        "hr": {
+          "avg": 93,
+          "max": 134
+        },
+        "kcal": 194
+      },
+      {
+        "date": "2026-11-30",
+        "kind": "lifting",
+        "min": 115,
+        "hr": {
+          "avg": 95,
+          "max": 152
+        },
+        "kcal": 411
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-03",
+        "start": "03:03",
+        "end": "09:49",
+        "asleep": 382,
+        "awake": 24,
+        "hrv": 99,
+        "hr": 46
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 424,
+        "hrv": 132
+      },
+      "nights_known": 18,
+      "normal": {
+        "asleep": 438,
+        "hrv": 121,
+        "hr": 47
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Deadlift wasn't run, which lines up with your 11-26 note about possibly pulling it from the slot. Pull-ups moved into first position and still gave 9, 9, 8 (26 total), close to 11-26's 24 from slot 2. Row hit 42.5kg × 9, 9, 9, right in the 9–10 band the prescription called for after last week's first-run 8s. Straight arm pulldown nudged forward to 17.5kg × 10, 11, 11 after two sessions flat at 10, 10, 10. Dips held +10kg × 10, 10, 10, a rep up on 11-19's third set (9). Crossover's first run at 13.75kg landed right on the 10s it was chasing. Cable curl went 11.25kg × 10, 10, 10, the first clean sweep at that pin since 11-26's drop to 10kg on the last set.\n\nHeart rate: 68 minutes start to end, almost the same length as 11-26's 69, but it averaged higher (103 vs 97) with no real fade — the trace sits in the 100s to 110s through most of the back half rather than climbing then dropping. Lower total load than the 115-minute session on 11-30, but a steadier, more consistent grind for its length.\n\nSleep: 6h22 the night before, under your 7h18 normal, HRV at 99 against a 121 normal. The week's average (7h04, HRV 132) is closer to normal. Nothing in the lifts looks flat despite the shorter night.\n\nTrend: cable curl and crossover are each one clean session from their next pin — crossover's 10s target was just met for the first time, curl needs one more 10,10,10 at 11.25kg. Row's 9s answer 11-26's first-run 8s; 10s on all three next earns 45kg.\n\nNext session: Upper C, Sat 5 Dec. Press 30kg chasing 10s across all three, row 20kg building to 11–12s, lateral raise cable 5kg aiming for 20 holds, face pull 21kg building to 15s, hammer curl 16kg with the third set logged to failure.\n\nQuestion: is deadlift out of Upper B for good now, or just parked for this week?",
+      "at": "2026-12-03T08:10:05.153Z"
+    }
+  ]
+}
