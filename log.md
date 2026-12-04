@@ -956,6 +956,9 @@ effort: 7/10 | 80 min | load: 560 | 7-a-side, Shelton College, Telok Blangah
      x 9s (10s earn 45). SAP 17.5 x 10, 11, 11, flat only vs 21kg: holds. Dips +10 x 10s, crossover
      13.75 x 10s, both in band. Cable curl 11.25 x 10s, top once. Upper C 12-05 unchanged. -->
 
+## 2026-12-04 · Fri · Football
+effort: 9/10 | 80 min | load: 720 | 9-a-side, ICS@Clementi
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
