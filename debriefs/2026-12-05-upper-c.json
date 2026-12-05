@@ -1,0 +1,234 @@
+{
+  "key": "2026-12-05-upper-c",
+  "date": "2026-12-05",
+  "session": "Upper C",
+  "session_id": "upper_c",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-05T03:47:19.736Z",
+  "logged": {
+    "date": "2026-12-05",
+    "session": "Upper C",
+    "session_id": "upper_c",
+    "exercises": [
+      {
+        "name": "Bench Press (Dumbbell)",
+        "sets": [
+          {
+            "weight": 24,
+            "reps": 10
+          },
+          {
+            "weight": 30,
+            "reps": 10
+          },
+          {
+            "weight": 30,
+            "reps": 10
+          },
+          {
+            "weight": 30,
+            "reps": 10
+          }
+        ],
+        "weight": 24
+      },
+      {
+        "name": "Chest Supported Row",
+        "sets": [
+          {
+            "weight": 20,
+            "reps": 10
+          },
+          {
+            "weight": 20,
+            "reps": 10
+          },
+          {
+            "weight": 20,
+            "reps": 10
+          }
+        ],
+        "weight": 20
+      },
+      {
+        "name": "Lateral Raise (Cable)",
+        "sets": [
+          {
+            "weight": 5,
+            "reps": 12
+          },
+          {
+            "weight": 5,
+            "reps": 12
+          },
+          {
+            "weight": 5,
+            "reps": 12
+          }
+        ],
+        "weight": 5
+      },
+      {
+        "name": "Face Pull (Cable)",
+        "sets": [
+          {
+            "weight": 21,
+            "reps": 12
+          },
+          {
+            "weight": 21,
+            "reps": 12
+          },
+          {
+            "weight": 21,
+            "reps": 12
+          }
+        ],
+        "weight": 21
+      },
+      {
+        "name": "Hammer Curl (Dumbbell)",
+        "sets": [
+          {
+            "weight": 16,
+            "reps": 10
+          },
+          {
+            "weight": 16,
+            "reps": 10
+          },
+          {
+            "weight": 16,
+            "reps": 18
+          }
+        ],
+        "weight": 16
+      },
+      {
+        "name": "Hanging Leg Raise",
+        "sets": [
+          {
+            "weight": 0,
+            "reps": 10
+          },
+          {
+            "weight": 0,
+            "reps": 10
+          },
+          {
+            "weight": 0,
+            "reps": 10
+          }
+        ],
+        "bodyweight": true
+      }
+    ],
+    "notes": "Imported from Strong",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-05",
+      "start": "10:46",
+      "end": "11:45",
+      "kind": "lifting",
+      "type": "Workout",
+      "source": "Apple Watch",
+      "via": "shortcut",
+      "min": 59,
+      "kcal": 232,
+      "hr": {
+        "avg": 95,
+        "min": 71,
+        "max": 137,
+        "n": 702,
+        "bins": {
+          "70": 2.1,
+          "80": 23.1,
+          "90": 15.2,
+          "100": 10,
+          "110": 6.8,
+          "120": 2.5,
+          "130": 0.4
+        }
+      },
+      "curve5": {
+        "t0": "10:46",
+        "every": 5,
+        "bpm": [
+          90,
+          95,
+          102,
+          101,
+          89,
+          93,
+          94,
+          92,
+          98,
+          93,
+          103,
+          95
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-11-30",
+        "kind": "lifting",
+        "min": 115,
+        "hr": {
+          "avg": 95,
+          "max": 152
+        },
+        "kcal": 411
+      },
+      {
+        "date": "2026-12-03",
+        "kind": "lifting",
+        "min": 68,
+        "hr": {
+          "avg": 103,
+          "max": 138
+        },
+        "kcal": 272
+      },
+      {
+        "date": "2026-12-04",
+        "kind": "football",
+        "min": 107,
+        "hr": {
+          "avg": 150,
+          "max": 186
+        },
+        "kcal": 1020
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-05",
+        "start": "01:30",
+        "end": "09:54",
+        "asleep": 490,
+        "awake": 14,
+        "hrv": 67,
+        "hr": 51
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 426,
+        "hrv": 126
+      },
+      "nights_known": 20,
+      "normal": {
+        "asleep": 429,
+        "hrv": 120,
+        "hr": 47
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Bench press hit 30kg × 10, 10, 10 (after a 24kg warm-up), up from 10, 10, 8 on 11-21 — a clean band hit across all three sets, one step from the 12s that would earn 32kg. Chest supported row held at 20kg × 10, 10, 10, identical to 11-21, not the 11s/12s the prescription called for. Lateral raise (cable) stayed at 5kg × 12, 12, 12, matching 11-21 rather than building toward the 15-20 band. Face pull sat at 21kg × 12, 12, 12 again, same as 11-21, short of the 15s needed for the next pin. Hammer curl's owed failure test landed: 16kg × 10, 10, then 18 on the last set. Hanging leg raise ran 10, 10, 10, matching the last logged run back on 11-07.\n\nHeart rate: 59 minutes start to end, averaging 95bpm across a 71-137 range, with most of the time sitting in the 80s and 90s bands (23 and 15 minutes) and only a few minutes above 110. That's shorter and cooler than Thursday's 68-minute Upper B (103 avg) and well under Monday's 115-minute Upper A (95 avg, 152 max) — a lighter system load, in step with the flat numbers in several slots.\n\nSleep: 8h10 asleep, more than his 7h09 normal, but HRV read 67ms against a 120ms normal and resting heart rate 51 against 47 — a system still carrying something, which lines up with Friday's 9/10 football effort the day before and the three slots that didn't move today.\n\nTrend: Row, lateral raise and face pull all repeated their exact 11-21 numbers rather than progressing. That's two data points across a two-week gap, not yet a stall pattern, but worth a look next run. Bench is the one slot that clearly moved.\n\nNext session: Lower, Sun 6 Dec. Squat 82.5kg for 3-5 reps after the 40kg warm-up, knees as the guard. RDL stays at 80kg for 8s on all three if the back's quiet, drop to 75kg if the first set grinds.\n\nQuestion: row, lateral raise and face pull all landed exactly where they did on 11-21 instead of building — was Friday's 9/10 match still in your shoulders and upper back today, or is something else behind it?",
+      "at": "2026-12-05T03:47:19.736Z"
+    }
+  ]
+}
