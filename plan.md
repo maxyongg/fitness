@@ -320,8 +320,8 @@ The rounding day. Picks up everything the other two sessions don't hit twice a w
 | 2 | Rotate — horizontal pull | **Chest Supported Row** (trial passed, four runs) | 3 × 10–12 | **20kg** (12, 12, 12 at 18kg on 11-07) |
 | 3 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 15–20 | **cable 5kg** (dumbbell 8kg, Monday's scale) |
 | 4 | Rotate — rear delt | **Face Pull** · Reverse Fly (Machine) · ★ Bent-Over Rear-Delt Raise | 3 × 12–15 | **21kg** (his load, confirmed 11-21) |
-| 5 | Rotate — arms | **Hammer Curl** · Bicep Curl (Barbell) · Preacher Curl | 3 × 10–12, last set to failure | **16kg** (flat since 10-04, see 11-21) |
-| 6 | Rotate — core | **Hanging Leg Raise** · Toes To Bar · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 10–12 | bodyweight |
+| 5 | Rotate — arms | **Hammer Curl** · Bicep Curl (Barbell) · Preacher Curl | 3 × 10–12, asking 12s | **16kg** (failure set 18 on 12-05) |
+| 6 | Rotate — core | **Toes To Bar** · Hanging Leg Raise · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 6–10 | bodyweight (from 12-12) |
 
 **Flat DB press is the mid-chest movement** the old programme didn't have. Incline bench
 is the anchor on Monday; this covers the flat pressing pattern without reintroducing
@@ -363,6 +363,21 @@ scale. **Face pull** started at 15kg (15 × 12, 12, then 17.5 × 12). It isn't r
 drop, and the debrief already asked why, so it holds at 17.5kg. **Toes To Bar**
 (8, 6) ran in the core slot. It is the harder rung of the hanging leg raise and is now
 an alternative in both core slots. The call stays the hanging leg raise.
+
+**2026-12-05, after Upper C** (the morning after a 9/10 match; 8h10 asleep, HRV 67).
+**DB press 30kg × 10, 10, 10**, all three in band for the first time: holds, 12s twice
+earn 32kg. **Row 20kg, cable raises 5kg and face pull 21kg** each repeated 11-21 exactly:
+on that night and that HRV, a hold, not a stall, and the loads stay. If the cable raises
+read 12s a third time, the last set goes to failure, Monday's test. **Hammer curl
+16kg × 10, 10, then 18 to failure**: the owed test answered, 10 was a habit, so the ask
+is 12s on all three at 16kg and the extra failure set is dropped; 12s twice earn 18kg.
+**Core slot swapped to Toes To Bar** (3 × 6–10): the hanging leg raise read BW × 10, 10, 10
+four runs running since 10-04 with no rep added, a three-session stall. Toes to bar is a
+listed alternative already logged (09-26, 8, 6), so no trial; it is the harder rung and
+the calisthenics direction. Trade-off: fewer reps and more grip and lat the morning after
+football. Lower keeps the hanging leg raise, so the easier rung still runs weekly.
+Lower's hanging leg raise reads flat on the same history; it holds as the week's only
+leg raise, chasing 11s and 12s, and becomes the hollow body hold if it reads 10s again.
 
 ## Lower — Sunday (~45 min)
 

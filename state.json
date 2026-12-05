@@ -244,14 +244,14 @@
         ]
       },
       {
-        "name": "Hanging Leg Raise",
+        "name": "Toes To Bar",
         "type": "rotate",
         "sets": 3,
-        "reps": "10-12",
+        "reps": "6-10",
         "load": 0,
         "unit": "BW",
         "alts": [
-          "Toes To Bar",
+          "Hanging Leg Raise",
           "Hollow Body Hold",
           "Plank",
           "Ab Wheel"
@@ -326,8 +326,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-03",
-  "rx_after": "2026-12-03 Upper B",
+  "rx_asof": "2026-12-05",
+  "rx_after": "2026-12-05 Upper C",
   "flags": [],
   "last_done": {
     "upper_a": "2026-11-30",
@@ -359,7 +359,7 @@
       {"slot":3,"name":"Lateral Raise","logged_as":"Lateral Raise (Cable)","type":"anchor","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-21","text":"5kg × 12, 12, 12"},"last":["12-05 5kg × 12, 12, 12","11-21 5kg × 12, 12, 12","11-07 5kg × 10, 10, 10","10-31 5kg × 8, 8, 8"],"readings":5,"line":"1 session since the best, 5kg × 12, 12, 12 (11-21)."},
       {"slot":4,"name":"Face Pull","logged_as":"Face Pull (Cable)","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-21","text":"21kg × 12, 12, 12"},"last":["12-05 21kg × 12, 12, 12","11-21 21kg × 12, 12, 12","11-07 21kg × 10, 10, 10","10-31 17.5kg × 15, 15, 15"],"readings":7,"alts":[{"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","date":"2026-11-30","text":"47.5kg × 8, 8, 8"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"1 session since the best, 21kg × 12, 12, 12 (11-21)."},
       {"slot":5,"name":"Hammer Curl","logged_as":"Hammer Curl (Dumbbell)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-05","text":"16kg × 10, 10, 18"},"last":["12-05 16kg × 10, 10, 18","11-21 16kg × 10, 10, 10","11-07 16kg × 10, 10, 10","10-31 16kg × 8, 8, 8"],"readings":6,"alts":[{"name":"Bicep Curl (Barbell)","logged_as":"Bicep Curl (Barbell)","date":"2026-11-14","text":"30kg × 8, 8, 7"},{"name":"Preacher Curl","logged_as":"Preacher Curl (Barbell)","date":"2026-09-10","text":"30kg × 8, 7"}],"line":"New best last time: 16kg × 10, 10, 18 (12-05)."},
-      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"flat","since_best":3,"top_streak":0,"best":{"date":"2026-10-04","text":"BW × 10, 10, 10"},"last":["12-05 BW × 10, 10, 10","11-07 BW × 10, 10, 10","10-31 BW × 10, 10","10-04 BW × 10, 10, 10"],"readings":4,"alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-11-30","text":"1:00, 1:00"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"No new best in 3 sessions since 10-04 (BW × 10, 10, 10)."}
+      {"slot":6,"name":"Toes To Bar","logged_as":"Toes To Bar","type":"rotate","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-09-26","text":"BW × 8, 6"},"last":["09-26 BW × 8, 6"],"readings":1,"alts":[{"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","date":"2026-12-05","text":"BW × 10, 10, 10"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-11-30","text":"1:00, 1:00"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"1 reading so far, too few to call a trend."}
     ],
     "lower": [
       {"slot":1,"name":"Squat (Barbell)","logged_as":"Squat (Barbell)","type":"rotate","status":"flat","since_best":3,"top_streak":4,"best":{"date":"2026-09-27","text":"80kg × 5, 5, 5"},"last":["11-27 80kg × 5, 5, 5","11-22 80kg × 5, 5, 5","10-02 80kg × 5, 5, 5","09-27 80kg × 5, 5, 5"],"readings":4,"alts":[{"name":"Pendulum Squat","logged_as":"Pendulum Squat","date":"2026-11-15","text":"25kg × 8, 8"},{"name":"Bulgarian Split Squat","date":null,"text":"never logged"}],"line":"No new best in 3 sessions since 09-27 (80kg × 5, 5, 5). Top of the band on every set, 4 sessions running."},
@@ -367,7 +367,7 @@
       {"slot":3,"name":"Leg Extension (Machine)","logged_as":"Leg Extension (Machine)","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-11-22","text":"10kg × 10, 12, 12"},"last":["11-27 10kg × 10, 10, 10","11-22 10kg × 10, 12, 12","10-02 10kg × 10, 10, 10","09-27 10kg × 10, 10, 10"],"readings":4,"alts":[{"name":"Leg Press","logged_as":"Leg Press","date":"2026-11-15","text":"130kg × 8, 8, 8"},{"name":"Seated Leg Press (Machine)","logged_as":"Seated Leg Press (Machine)","date":"2026-09-12","text":"80kg × 8, 8"}],"line":"1 session since the best, 10kg × 10, 12, 12 (11-22)."},
       {"slot":4,"name":"Nordic Curl","logged_as":"Nordic Curl","type":"rotate","status":"new","since_best":0,"top_streak":1,"best":{"date":"2026-11-27","text":"BW × 8, 8, 8"},"last":["11-27 BW × 8, 8, 8"],"readings":1,"alts":[{"name":"Kneeling Leg Curl","logged_as":"Kneeling Leg Curl","date":"2026-11-22","text":"10kg × 9, 9, 9"}],"line":"1 reading so far, too few to call a trend. Top of the band on every set, 1 session running."},
       {"slot":5,"name":"Seated Calf Raise","logged_as":"Seated Calf Raise (Plate Loaded)","type":"rotate","status":"new","since_best":1,"top_streak":0,"best":{"date":"2026-10-02","text":"40kg × 10, 10, 10"},"last":["11-22 40kg × 10, 10, 10","10-02 40kg × 10, 10, 10","09-12 40kg × 12, 12, 12 (re-entry)"],"readings":2,"not_run":"2026-11-27","line":"2 readings so far, too few to call a trend. Not run 11-27."},
-      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-10-02","text":"BW × 10, 10, 10"},"last":["10-02 BW × 10, 10, 10"],"readings":1,"not_run":"2026-11-27","alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-11-30","text":"1:00, 1:00"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"1 reading so far, too few to call a trend. Not run 11-27."}
+      {"slot":6,"name":"Hanging Leg Raise","logged_as":"Hanging Leg Raise","type":"rotate","status":"flat","since_best":5,"top_streak":0,"best":{"date":"2026-09-20","text":"BW × 10, 10, 10"},"last":["12-05 BW × 10, 10, 10","11-07 BW × 10, 10, 10","10-31 BW × 10, 10","10-04 BW × 10, 10, 10"],"readings":6,"not_run":"2026-11-27","alts":[{"name":"Toes To Bar","logged_as":"Toes To Bar","date":"2026-09-26","text":"BW × 8, 6"},{"name":"Hollow Body Hold","logged_as":"Hollow Body Hold","date":"2026-11-30","text":"1:00, 1:00"},{"name":"Plank","logged_as":"Plank","date":"2026-10-26","text":"0:30, 0:30, 0:30"},{"name":"Ab Wheel","date":null,"text":"never logged"}],"line":"No new best in 5 sessions since 09-20 (BW × 10, 10, 10). Not run 11-27."}
     ]
   }
 }
