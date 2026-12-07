@@ -980,6 +980,11 @@ effort: 9/10 | 80 min | load: 720 | 9-a-side, ICS@Clementi
 - Lateral Raise (Dumbbell) — 8kg × 17, 17, 17
 - One Handed Triceps Pull — 12.5kg × 10, 10, 10kg × 10
 
+<!-- Re-prescribed 2026-12-07 after Upper A (7h00, HRV 135). Incline 70 x 8, 8, 6 and pull-ups +10
+     x 8, 8, 5, new bests, third sets the gap: hold. Lateral 8kg x 17s, best yet. Fly 12, 12, 8,
+     reverse fly 10, 10, 8, triceps pull 12.5 x 10, 10: hold. Deadlift dropped for the time being,
+     his answer in the debrief: Upper B 12-10 opens with pull-ups, row second, rest unchanged. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0

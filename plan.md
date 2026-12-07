@@ -214,14 +214,20 @@ set made the band, so it holds one more Monday; under 10 on the first set again 
 Upper B 12-03 unchanged; the deadlift's 40kg fallback stands until he says the back is
 quiet (asked in `RX.note`).
 
+**2026-12-07.** HRV 135 on 7h00. Incline 70 × 8, 8, 6 and pull-ups +10kg × 8, 8, 5, both
+new bests; the third set is the gap on each, so both hold. Lateral raise 8kg × 17, 17, 17,
+best yet, holds. Chest fly 12, 12, 8 (third set under the band), reverse fly 10, 10, 8,
+triceps pull 12.5 × 10, 10 then 10kg × 10: all in band on the first set, all hold.
+
 ## Upper B — Thursday (~60 min)
 
-The pull-heavy upper day, and the week's deadlift. Deadlift first, pull-ups second.
+The pull-heavy upper day. **Deadlift out for the time being** (his call, debrief 12-07), so
+pull-ups lead and the row follows.
 
 | # | Slot | Exercise | Sets | Now |
 |---|---|---|---|---|
-| 1 | **Anchor** | Deadlift (Barbell) | 3 × 5 | **60kg form rebuild** from 12-03 (form off from the warm-up on 11-26; +5kg a session back while the 5s stay clean) |
-| 2 | **Anchor** | Pull Up | 3 × AMRAP−2 | bodyweight |
+| 1 | **Anchor** | Deadlift (Barbell) | 3 × 5 | **Out for the time being** (his call, 12-07). On return: 60kg form rebuild, +5kg a session while the 5s stay clean |
+| 2 | **Anchor** | Pull Up | 3 × AMRAP−2 | bodyweight, slot 1 while the deadlift is out |
 | 3 | **Anchor** | Iso-Lateral Row (Machine), both arms | 3 × 8–10 | **42.5kg** (8s on 11-26, 9s on 12-03; 10s ×3 earn 45kg) |
 | 4 | Rotate — vertical pull | **Straight Arm Pulldown** · Lat Pulldown · Alternate Single-Arm Lat Pulldown · Underhand Pulldown | 3 × 8–12 | **17.5kg**, his load (10s ×3 on 11-19 and 11-26, 10, 11, 11 on 12-03); 12s ×3 twice earn 21kg (the stack has no 20) |
 | 5 | Rotate — push compound | **Triceps Dip**, weighted · bodyweight | 3 × 8–12 | **+10kg** from 11-19 |
@@ -290,6 +296,14 @@ so it **holds, no swap**. Dips +10 × 10, 10, 10, best yet. Crossover 13.75 × 1
 holds. Cable curl 11.25 × 10 ×3, top of band once: a second earns 12.5kg. Sleep 6h22, HRV
 99, and nothing flat. Upper C 12-05 (first since 11-21, the day after Friday's 9-a-side)
 unchanged.
+
+**2026-12-07, his decision.** Asked in the debrief whether to keep the 60kg rebuild or drop
+it, he said **"drop for the time being"**. The deadlift is an anchor, so the slot stays
+written (the page tells him to skip it) and nothing is owed; when he brings it back, it
+restarts at 60kg × 5 × 3. Pull-ups take slot 1, the best position the log knows, and the
+row slot 2, the order 12-03 already ran. Flat day is pull-ups, row and dips. The loss is
+the week's only heavy hinge from the floor; Sunday's RDL keeps the posterior chain loaded.
+When it returns is asked in `RX.note`.
 
 **Second run, 2026-10-01. Pain(R) 6/10, the highest reading in the log.** He saved it
 from Strong as "B - Pull". The import matched exercise names only, so it logged and
