@@ -1,0 +1,594 @@
+matchday-watch 1
+sent: 7 Dec 2026 at 9:55 AM
+hr:60
+58.2920036315918
+55
+49
+49
+53
+48
+48
+46.00000000000001
+47
+46.00000000000001
+45
+45
+44
+44
+44
+43.93745040893555
+44
+45
+44
+47
+51
+48
+46.00000000000001
+46.00000000000001
+42
+48
+46.00000000000001
+45
+46.00000000000001
+44
+43
+42
+43
+43
+43
+43
+43
+45
+43
+43
+41.74810409545898
+42
+44
+44
+44
+44
+53
+54
+50
+49
+48
+44
+38
+42
+39
+43
+37
+41
+36
+42
+39
+41
+38
+39
+41
+38
+41
+38
+44
+46.00000000000001
+43
+46.00000000000001
+44
+44
+43.4658088684082
+43
+46.00000000000001
+48
+46.00000000000001
+46.00000000000001
+46.00000000000001
+54
+54
+52
+51
+52
+47
+43
+41
+41
+41
+41
+43
+45
+43
+44
+45
+48
+47
+46.75340270996094
+46.00000000000001
+45
+48
+times:7 Dec 2026 at 2:25 AM
+7 Dec 2026 at 2:26 AM
+7 Dec 2026 at 2:27 AM
+7 Dec 2026 at 2:31 AM
+7 Dec 2026 at 2:37 AM
+7 Dec 2026 at 2:43 AM
+7 Dec 2026 at 2:46 AM
+7 Dec 2026 at 2:51 AM
+7 Dec 2026 at 2:56 AM
+7 Dec 2026 at 3:02 AM
+7 Dec 2026 at 3:06 AM
+7 Dec 2026 at 3:11 AM
+7 Dec 2026 at 3:16 AM
+7 Dec 2026 at 3:21 AM
+7 Dec 2026 at 3:26 AM
+7 Dec 2026 at 3:33 AM
+7 Dec 2026 at 3:36 AM
+7 Dec 2026 at 3:36 AM
+7 Dec 2026 at 3:42 AM
+7 Dec 2026 at 3:48 AM
+7 Dec 2026 at 3:53 AM
+7 Dec 2026 at 4:00 AM
+7 Dec 2026 at 4:02 AM
+7 Dec 2026 at 4:08 AM
+7 Dec 2026 at 4:11 AM
+7 Dec 2026 at 4:19 AM
+7 Dec 2026 at 4:23 AM
+7 Dec 2026 at 4:26 AM
+7 Dec 2026 at 4:32 AM
+7 Dec 2026 at 4:37 AM
+7 Dec 2026 at 4:41 AM
+7 Dec 2026 at 4:46 AM
+7 Dec 2026 at 4:51 AM
+7 Dec 2026 at 4:56 AM
+7 Dec 2026 at 5:01 AM
+7 Dec 2026 at 5:06 AM
+7 Dec 2026 at 5:11 AM
+7 Dec 2026 at 5:16 AM
+7 Dec 2026 at 5:22 AM
+7 Dec 2026 at 5:26 AM
+7 Dec 2026 at 5:32 AM
+7 Dec 2026 at 5:35 AM
+7 Dec 2026 at 5:36 AM
+7 Dec 2026 at 5:41 AM
+7 Dec 2026 at 5:46 AM
+7 Dec 2026 at 5:51 AM
+7 Dec 2026 at 5:56 AM
+7 Dec 2026 at 6:03 AM
+7 Dec 2026 at 6:06 AM
+7 Dec 2026 at 6:12 AM
+7 Dec 2026 at 6:16 AM
+7 Dec 2026 at 6:21 AM
+7 Dec 2026 at 6:26 AM
+7 Dec 2026 at 6:30 AM
+7 Dec 2026 at 6:31 AM
+7 Dec 2026 at 6:34 AM
+7 Dec 2026 at 6:37 AM
+7 Dec 2026 at 6:38 AM
+7 Dec 2026 at 6:42 AM
+7 Dec 2026 at 6:44 AM
+7 Dec 2026 at 6:46 AM
+7 Dec 2026 at 6:48 AM
+7 Dec 2026 at 6:51 AM
+7 Dec 2026 at 6:53 AM
+7 Dec 2026 at 6:54 AM
+7 Dec 2026 at 6:56 AM
+7 Dec 2026 at 6:59 AM
+7 Dec 2026 at 7:01 AM
+7 Dec 2026 at 7:03 AM
+7 Dec 2026 at 7:07 AM
+7 Dec 2026 at 7:11 AM
+7 Dec 2026 at 7:18 AM
+7 Dec 2026 at 7:23 AM
+7 Dec 2026 at 7:26 AM
+7 Dec 2026 at 7:31 AM
+7 Dec 2026 at 7:36 AM
+7 Dec 2026 at 7:37 AM
+7 Dec 2026 at 7:41 AM
+7 Dec 2026 at 7:46 AM
+7 Dec 2026 at 7:51 AM
+7 Dec 2026 at 7:56 AM
+7 Dec 2026 at 8:01 AM
+7 Dec 2026 at 8:06 AM
+7 Dec 2026 at 8:11 AM
+7 Dec 2026 at 8:19 AM
+7 Dec 2026 at 8:22 AM
+7 Dec 2026 at 8:26 AM
+7 Dec 2026 at 8:35 AM
+7 Dec 2026 at 8:36 AM
+7 Dec 2026 at 8:41 AM
+7 Dec 2026 at 8:46 AM
+7 Dec 2026 at 8:51 AM
+7 Dec 2026 at 8:56 AM
+7 Dec 2026 at 9:02 AM
+7 Dec 2026 at 9:06 AM
+7 Dec 2026 at 9:11 AM
+7 Dec 2026 at 9:16 AM
+7 Dec 2026 at 9:21 AM
+7 Dec 2026 at 9:27 AM
+7 Dec 2026 at 9:31 AM
+7 Dec 2026 at 9:36 AM
+7 Dec 2026 at 9:38 AM
+7 Dec 2026 at 9:44 AM
+7 Dec 2026 at 9:46 AM
+kcal:0.028
+0.407
+0.299
+0.116
+1.17
+0.179
+0.161
+0.3
+0.9399999999999999
+0.073
+0.105
+0.043
+0.8680000000000001
+0.09
+0.326
+0.03
+0.3160000000000001
+0.33
+0.372
+0.031
+0.324
+0.238
+0.09
+0.12
+0.354
+0.236
+0.075
+0.7479999999999999
+0.15
+0.6509999999999999
+0.08599999999999999
+0.176
+0.06
+0.368
+0.251
+0.043
+0.298
+kcal times:7 Dec 2026 at 2:23 AM
+7 Dec 2026 at 2:23 AM
+7 Dec 2026 at 2:24 AM
+7 Dec 2026 at 2:26 AM
+7 Dec 2026 at 2:28 AM
+7 Dec 2026 at 2:46 AM
+7 Dec 2026 at 3:06 AM
+7 Dec 2026 at 3:08 AM
+7 Dec 2026 at 3:40 AM
+7 Dec 2026 at 4:06 AM
+7 Dec 2026 at 4:10 AM
+7 Dec 2026 at 4:21 AM
+7 Dec 2026 at 4:21 AM
+7 Dec 2026 at 4:34 AM
+7 Dec 2026 at 4:36 AM
+7 Dec 2026 at 4:49 AM
+7 Dec 2026 at 4:58 AM
+7 Dec 2026 at 5:21 AM
+7 Dec 2026 at 5:39 AM
+7 Dec 2026 at 6:23 AM
+7 Dec 2026 at 6:26 AM
+7 Dec 2026 at 6:40 AM
+7 Dec 2026 at 6:51 AM
+7 Dec 2026 at 6:55 AM
+7 Dec 2026 at 7:08 AM
+7 Dec 2026 at 7:22 AM
+7 Dec 2026 at 7:37 AM
+7 Dec 2026 at 7:42 AM
+7 Dec 2026 at 8:02 AM
+7 Dec 2026 at 8:30 AM
+7 Dec 2026 at 8:40 AM
+7 Dec 2026 at 8:53 AM
+7 Dec 2026 at 9:03 AM
+7 Dec 2026 at 9:08 AM
+7 Dec 2026 at 9:25 AM
+7 Dec 2026 at 9:35 AM
+7 Dec 2026 at 9:40 AM
+sleep: In Bed
+Core
+Deep
+Core
+Awake
+In Bed
+Core
+Awake
+In Bed
+Core
+Awake
+In Bed
+Core
+REM
+Core
+Awake
+In Bed
+Core
+Awake
+Core
+In Bed
+Awake
+Core
+In Bed
+Awake
+In Bed
+Core
+REM
+Core
+REM
+Awake
+In Bed
+Core
+Awake
+In Bed
+Core
+REM
+Awake
+In Bed
+Core
+Awake
+Core
+In Bed
+Core
+In Bed
+Awake
+Core
+In Bed
+Awake
+Core
+In Bed
+Deep
+Core
+Awake
+In Bed
+Core
+REM
+Core
+Awake
+In Bed
+Core
+Awake
+Core
+In Bed
+REM
+Core
+REM
+Core
+Awake
+Core
+In Bed
+Awake
+Core
+In Bed
+Awake
+In Bed
+Core
+REM
+Core
+REM
+Awake
+In Bed
+Core
+Awake
+Core
+In Bed
+REM
+Core
+REM
+Core
+REM
+Core
+REM
+Awake
+In Bed
+Core
+sleep start:6 Dec 2026 at 4:23 AM
+6 Dec 2026 at 4:23 AM
+6 Dec 2026 at 4:58 AM
+6 Dec 2026 at 5:18 AM
+6 Dec 2026 at 5:35 AM
+6 Dec 2026 at 5:38 AM
+6 Dec 2026 at 5:38 AM
+6 Dec 2026 at 5:50 AM
+6 Dec 2026 at 5:51 AM
+6 Dec 2026 at 5:51 AM
+6 Dec 2026 at 6:19 AM
+6 Dec 2026 at 6:20 AM
+6 Dec 2026 at 6:20 AM
+6 Dec 2026 at 7:15 AM
+6 Dec 2026 at 7:35 AM
+6 Dec 2026 at 8:28 AM
+6 Dec 2026 at 8:29 AM
+6 Dec 2026 at 8:29 AM
+6 Dec 2026 at 9:13 AM
+6 Dec 2026 at 9:15 AM
+6 Dec 2026 at 9:15 AM
+6 Dec 2026 at 9:17 AM
+6 Dec 2026 at 9:25 AM
+6 Dec 2026 at 9:25 AM
+6 Dec 2026 at 9:34 AM
+6 Dec 2026 at 9:36 AM
+6 Dec 2026 at 9:36 AM
+6 Dec 2026 at 10:14 AM
+6 Dec 2026 at 10:41 AM
+6 Dec 2026 at 11:03 AM
+6 Dec 2026 at 11:14 AM
+6 Dec 2026 at 11:15 AM
+6 Dec 2026 at 11:15 AM
+6 Dec 2026 at 11:19 AM
+6 Dec 2026 at 11:20 AM
+6 Dec 2026 at 11:20 AM
+6 Dec 2026 at 11:24 AM
+6 Dec 2026 at 11:26 AM
+6 Dec 2026 at 11:27 AM
+6 Dec 2026 at 11:27 AM
+6 Dec 2026 at 11:30 AM
+6 Dec 2026 at 11:32 AM
+6 Dec 2026 at 11:32 AM
+7 Dec 2026 at 2:39 AM
+7 Dec 2026 at 2:39 AM
+7 Dec 2026 at 2:54 AM
+7 Dec 2026 at 2:55 AM
+7 Dec 2026 at 2:55 AM
+7 Dec 2026 at 3:06 AM
+7 Dec 2026 at 3:08 AM
+7 Dec 2026 at 3:08 AM
+7 Dec 2026 at 3:21 AM
+7 Dec 2026 at 3:40 AM
+7 Dec 2026 at 3:40 AM
+7 Dec 2026 at 3:41 AM
+7 Dec 2026 at 3:41 AM
+7 Dec 2026 at 3:54 AM
+7 Dec 2026 at 4:06 AM
+7 Dec 2026 at 4:21 AM
+7 Dec 2026 at 4:23 AM
+7 Dec 2026 at 4:23 AM
+7 Dec 2026 at 5:40 AM
+7 Dec 2026 at 5:40 AM
+7 Dec 2026 at 5:40 AM
+7 Dec 2026 at 6:00 AM
+7 Dec 2026 at 6:25 AM
+7 Dec 2026 at 6:32 AM
+7 Dec 2026 at 6:32 AM
+7 Dec 2026 at 7:17 AM
+7 Dec 2026 at 7:17 AM
+7 Dec 2026 at 7:17 AM
+7 Dec 2026 at 7:22 AM
+7 Dec 2026 at 7:23 AM
+7 Dec 2026 at 7:23 AM
+7 Dec 2026 at 7:42 AM
+7 Dec 2026 at 7:43 AM
+7 Dec 2026 at 7:43 AM
+7 Dec 2026 at 8:10 AM
+7 Dec 2026 at 8:21 AM
+7 Dec 2026 at 8:26 AM
+7 Dec 2026 at 8:30 AM
+7 Dec 2026 at 8:32 AM
+7 Dec 2026 at 8:32 AM
+7 Dec 2026 at 9:08 AM
+7 Dec 2026 at 9:09 AM
+7 Dec 2026 at 9:09 AM
+7 Dec 2026 at 9:22 AM
+7 Dec 2026 at 9:25 AM
+7 Dec 2026 at 9:30 AM
+7 Dec 2026 at 9:33 AM
+7 Dec 2026 at 9:34 AM
+7 Dec 2026 at 9:35 AM
+7 Dec 2026 at 9:38 AM
+7 Dec 2026 at 9:47 AM
+7 Dec 2026 at 9:50 AM
+7 Dec 2026 at 9:50 AM
+sleep end:6 Dec 2026 at 5:35 AM
+6 Dec 2026 at 4:58 AM
+6 Dec 2026 at 5:18 AM
+6 Dec 2026 at 5:35 AM
+6 Dec 2026 at 5:38 AM
+6 Dec 2026 at 5:50 AM
+6 Dec 2026 at 5:50 AM
+6 Dec 2026 at 5:51 AM
+6 Dec 2026 at 6:19 AM
+6 Dec 2026 at 6:19 AM
+6 Dec 2026 at 6:20 AM
+6 Dec 2026 at 8:28 AM
+6 Dec 2026 at 7:15 AM
+6 Dec 2026 at 7:35 AM
+6 Dec 2026 at 8:28 AM
+6 Dec 2026 at 8:29 AM
+6 Dec 2026 at 9:13 AM
+6 Dec 2026 at 9:13 AM
+6 Dec 2026 at 9:15 AM
+6 Dec 2026 at 9:17 AM
+6 Dec 2026 at 9:17 AM
+6 Dec 2026 at 9:25 AM
+6 Dec 2026 at 9:34 AM
+6 Dec 2026 at 9:34 AM
+6 Dec 2026 at 9:36 AM
+6 Dec 2026 at 11:14 AM
+6 Dec 2026 at 10:14 AM
+6 Dec 2026 at 10:41 AM
+6 Dec 2026 at 11:03 AM
+6 Dec 2026 at 11:14 AM
+6 Dec 2026 at 11:15 AM
+6 Dec 2026 at 11:19 AM
+6 Dec 2026 at 11:19 AM
+6 Dec 2026 at 11:20 AM
+6 Dec 2026 at 11:26 AM
+6 Dec 2026 at 11:24 AM
+6 Dec 2026 at 11:26 AM
+6 Dec 2026 at 11:27 AM
+6 Dec 2026 at 11:30 AM
+6 Dec 2026 at 11:30 AM
+6 Dec 2026 at 11:32 AM
+6 Dec 2026 at 11:35 AM
+6 Dec 2026 at 11:35 AM
+7 Dec 2026 at 2:54 AM
+7 Dec 2026 at 2:54 AM
+7 Dec 2026 at 2:55 AM
+7 Dec 2026 at 3:06 AM
+7 Dec 2026 at 3:06 AM
+7 Dec 2026 at 3:08 AM
+7 Dec 2026 at 3:21 AM
+7 Dec 2026 at 3:40 AM
+7 Dec 2026 at 3:40 AM
+7 Dec 2026 at 3:40 AM
+7 Dec 2026 at 3:41 AM
+7 Dec 2026 at 4:21 AM
+7 Dec 2026 at 3:54 AM
+7 Dec 2026 at 4:06 AM
+7 Dec 2026 at 4:21 AM
+7 Dec 2026 at 4:23 AM
+7 Dec 2026 at 5:40 AM
+7 Dec 2026 at 5:40 AM
+7 Dec 2026 at 5:40 AM
+7 Dec 2026 at 6:00 AM
+7 Dec 2026 at 7:17 AM
+7 Dec 2026 at 6:25 AM
+7 Dec 2026 at 6:32 AM
+7 Dec 2026 at 6:32 AM
+7 Dec 2026 at 7:17 AM
+7 Dec 2026 at 7:17 AM
+7 Dec 2026 at 7:22 AM
+7 Dec 2026 at 7:22 AM
+7 Dec 2026 at 7:23 AM
+7 Dec 2026 at 7:42 AM
+7 Dec 2026 at 7:42 AM
+7 Dec 2026 at 7:43 AM
+7 Dec 2026 at 8:30 AM
+7 Dec 2026 at 8:10 AM
+7 Dec 2026 at 8:21 AM
+7 Dec 2026 at 8:26 AM
+7 Dec 2026 at 8:30 AM
+7 Dec 2026 at 8:32 AM
+7 Dec 2026 at 9:08 AM
+7 Dec 2026 at 9:08 AM
+7 Dec 2026 at 9:09 AM
+7 Dec 2026 at 9:22 AM
+7 Dec 2026 at 9:47 AM
+7 Dec 2026 at 9:25 AM
+7 Dec 2026 at 9:30 AM
+7 Dec 2026 at 9:33 AM
+7 Dec 2026 at 9:34 AM
+7 Dec 2026 at 9:35 AM
+7 Dec 2026 at 9:38 AM
+7 Dec 2026 at 9:47 AM
+7 Dec 2026 at 9:50 AM
+7 Dec 2026 at 9:53 AM
+7 Dec 2026 at 9:53 AM
+rhr:62.00000000000001
+rhr times:6 Dec 2026 at 4:01 AM
+hrv:28.53980939847556
+56.77387271168508
+60.55786589277394
+43.27727042988452
+50.94770487134553
+88.7903044785663
+89.13666989919231
+100.696682081062
+176.0506832190325
+173.7337829565534
+hrv times:6 Dec 2026 at 4:02 AM
+6 Dec 2026 at 5:36 AM
+6 Dec 2026 at 7:36 AM
+6 Dec 2026 at 9:36 AM
+6 Dec 2026 at 11:37 AM
+7 Dec 2026 at 2:26 AM
+7 Dec 2026 at 3:36 AM
+7 Dec 2026 at 5:35 AM
+7 Dec 2026 at 7:36 AM
+7 Dec 2026 at 9:36 AM
