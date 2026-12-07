@@ -972,6 +972,14 @@ effort: 9/10 | 80 min | load: 720 | 9-a-side, ICS@Clementi
      stall. Hammer curl failure set 18: ask is 12s at 16kg. Leg raise flat 10s x4 since 10-04:
      Upper C core to toes to bar (logged 09-26). Lower 12-06: squat 82.5 first run, rest unchanged. -->
 
+## 2026-12-07 · Mon · Upper A
+- Incline Bench Press (Barbell) — 40kg × 10, 70kg × 8, 8, 6, 50kg × 12
+- Pull Up — +10kg × 8, 8, 5, bodyweight × 3
+- Chest Fly — 67.5kg × 12, 12, 8
+- Reverse Fly (Machine) — 47.5kg × 10, 10, 8
+- Lateral Raise (Dumbbell) — 8kg × 17, 17, 17
+- One Handed Triceps Pull — 12.5kg × 10, 10, 10kg × 10
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
