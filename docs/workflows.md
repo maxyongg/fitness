@@ -236,6 +236,14 @@ steps) without asking him first.
   number. Don't reconcile them.
 - **The bands assume no max HR or zones.** If zones ever matter, ask him. Don't
   estimate a max from age.
+- **An upload with the night but no heart rate** (2026-12-09): the 12-08 match, sent at
+  01:40 and 01:41, came up with sleep, resting HR and HRV but empty `hr:` and `kcal:`. On
+  his phone the Heart Rate and Active Energy steps have only ever returned readings from
+  midnight of the day sent: 53 uploads, none reaching into the day before, while Sleep
+  and HRV in the same uploads reach back a day or more. So a match sent after midnight is
+  out of reach, whatever step 1 below says. The fix is on the phone: set those two
+  steps' Start Date filter to the one the Sleep step has. Until that's confirmed, send
+  before midnight. A match that was missed comes back through the Health export.
 - **A watch upload stuck in `inbox/`** means `watch.py` couldn't read it (the Action run
   failed). Run `python3 watch.py inbox/<file>` to see why. The likely cause is a date
   format `parse_when()` doesn't know yet: add it, then run `python3 watch.py`, commit

@@ -608,7 +608,12 @@ def main():
             if why:
                 print(f"{name}: {s:%d %b %H:%M}–{e:%H:%M} not a workout ({why}), skipped.")
         if not hr:
-            print(f"{name}: no heart-rate readings in it (phone locked when it ran?).")
+            # Locked, iOS returns nothing at all. With the night in, Health was readable and
+            # the heart-rate step's date window missed: the 12-08 match, sent at 01:40.
+            print(f"{name}: no heart-rate readings in it" + (
+                ", though the night is, so Health was readable: the heart-rate step's date filter "
+                "missed (docs/workflows.md, 'night but no heart rate')." if any(sec.values())
+                else " (phone locked when it ran?)."))
         elif not found:
             print(f"{name}: {len(hr)} readings, {hr[0][0]:%d %b %H:%M}–{hr[-1][0]:%H:%M}, but no workout among them.")
         for start, end in found:
