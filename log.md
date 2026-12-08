@@ -985,6 +985,9 @@ effort: 9/10 | 80 min | load: 720 | 9-a-side, ICS@Clementi
      reverse fly 10, 10, 8, triceps pull 12.5 x 10, 10: hold. Deadlift dropped for the time being,
      his answer in the debrief: Upper B 12-10 opens with pull-ups, row second, rest unchanged. -->
 
+## 2026-12-08 · Tue · Football
+effort: 4/10 | 80 min | load: 320 | 7-a-side, Shelton College, Telok Blangah
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
