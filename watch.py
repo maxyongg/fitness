@@ -3,8 +3,8 @@
 
     python3 watch.py            # every inbox/watch-*.txt; the Watch upload Action runs this
     python3 watch.py FILE ...   # just these, left in place (for testing)
-    python3 watch.py --from-git # curves for data/health.json's workouts, and the nights,
-                                # rebuilt from the uploads in git history
+    python3 watch.py --from-git # curves for data/health.json's workouts, and the nights and
+                                # their timelines, rebuilt from the uploads in git history
 
 The iPhone shortcut ("Matchday watch", set up in docs/workflows.md) runs when a watch
 workout ends, or by hand. Shortcuts can't read a workout record out of Health, only
@@ -37,8 +37,9 @@ filters can't go shorter). The file looks like:
     hrv times:
     <date>
 
-Each night becomes one record in data/health.json's "nights" (nights() says what's in it).
-Nothing in those sections can fail an upload: a night that can't be read is named in the
+Each night becomes one record in data/health.json's "nights" (nights() says what's in it),
+and its timeline goes to data/hr/sleep-YYYY-MM.json for the page's Sleep tab (timeline() says
+what's in that). Nothing in those sections can fail an upload: a night that can't be read is named in the
 log and skipped, and the upload stays in git history for --from-git once it's fixed.
 
 A variable may sit on its label's line ("hr: <first bpm>", then one per line), which is
@@ -90,6 +91,11 @@ CURVE_NOTE = ("Heart rate per workout as 15-second means (bpm; null where the wa
               "from t0. Keyed by the workout's date and start in data/health.json. Workout minutes "
               "only. Shortcut uploads time readings to the minute, so within a minute their place is "
               "spread evenly. Written by watch.py and the page's Health import; read via health.py --curve.")
+SLEEP_NOTE = ("Each night's timeline for the page's Sleep tab, keyed by the date it ended (as data/health.json's "
+              "nights). t0: local time the timeline starts. stages: [from, to, stage] in minutes from t0, the watch's "
+              "own samples (awake, rem, core, deep; asleep = unspecified). inbed: [from, to]. hr: [minute, bpm], "
+              "the mean of that minute's readings. hrv: [minute, ms], the watch's SDNN readings inside the sleep. "
+              "Written by watch.py.")
 SGT = dt.timezone(dt.timedelta(hours=8))
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -97,7 +103,8 @@ HEALTH_BY = "index.html (Apple Health import) + watch.py (shortcut uploads)"
 HEALTH_NOTE = ("Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by "
                "its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: "
                "minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple's resting heart "
-               "rate. Read via health.py. Each workout's heart-rate curve is in data/hr/YYYY-MM.json.")
+               "rate. Read via health.py. Each workout's heart-rate curve is in data/hr/YYYY-MM.json, each "
+               "night's stages and heart rate in data/hr/sleep-YYYY-MM.json.")
 DENSE_PER_MIN, MAX_GAP_MIN, MIN_DENSE_MIN, MIN_FOOTBALL_OVERLAP = 3, 10, 10, 45
 MIN_DENSE_SHARE = 2 / 3   # of a block's minutes that must be dense; real workouts are ~1.0
 MIN_DENSE_RUN = 10        # dense minutes in a row; real workouts run end to end, stray bursts 2-4
@@ -252,18 +259,19 @@ def nights(sec, ref, hr):
     readings inside it, the heart rate the upload holds for it (average and the median
     of its five lowest readings), and Apple's resting heart rate for that day, which
     Apple often writes only later in the day. Dated by the morning it ended. Lenient on purpose: a section it can't read is left
-    out and named in the note, never fails the upload."""
+    out and named in the note, never fails the upload.
+    Returns (records, {date: timeline}, note)."""
     notes = []
     vals, starts, ends = sec.get("sleep", []), sec.get("sleep start", []), sec.get("sleep end", [])
     if not vals:
-        return [], "the sleep: section is empty" if "sleep" in sec else "no sleep: section"
+        return [], {}, "the sleep: section is empty" if "sleep" in sec else "no sleep: section"
     if not (len(vals) == len(starts) == len(ends)):
-        return [], f"sleep has {len(vals)} values, {len(starts)} starts, {len(ends)} ends"
+        return [], {}, f"sleep has {len(vals)} values, {len(starts)} starts, {len(ends)} ends"
     samples = []
     for v, a, b in zip(vals, starts, ends):
         st, s0, s1 = stage(v), parse_when(a, ref), parse_when(b, ref)
         if not st or not s0 or not s1:
-            return [], f"can't read sleep sample {v!r} {a!r}–{b!r}"
+            return [], {}, f"can't read sleep sample {v!r} {a!r}–{b!r}"
         if s1 < s0:
             s1 += dt.timedelta(days=1)
         samples.append((s0, s1, st))
@@ -277,7 +285,8 @@ def nights(sec, ref, hr):
         sleeps.append(cur)
     sleeps = [c for c in sleeps if union_min([(a, b) for a, b, t in c if t in ASLEEP]) >= MIN_NIGHT_MIN]
     if not sleeps:
-        return [], f"{len(samples)} sleep samples but no sleep of {MIN_NIGHT_MIN}+ minutes"
+        return [], {}, f"{len(samples)} sleep samples but no sleep of {MIN_NIGHT_MIN}+ minutes"
+    inbed = [(a, b) for a, b, t in samples if t == "inbed"]
     def read(label):
         out = []
         for v, t in zip(sec.get(label, []), sec.get(label + " times", [])):
@@ -288,7 +297,7 @@ def nights(sec, ref, hr):
             notes.append(f"{label}: values and times differ in number")
         return sorted(out, key=lambda p: p[0])
 
-    hrv_all, rhr_all, out = read("hrv"), read("rhr"), []
+    hrv_all, rhr_all, out, tls = read("hrv"), read("rhr"), [], {}
     for c in sleeps:
         start, end = min(a for a, _, _ in c), max(b for _, b, _ in c)
         rec = {"date": end.date().isoformat(), "start": start.strftime("%H:%M"), "end": end.strftime("%H:%M"),
@@ -307,7 +316,65 @@ def nights(sec, ref, hr):
         if rhr:
             rec["rhr"] = round(rhr[-1])
         out.append(rec)
-    return out, "; ".join(notes)
+        tls[rec["date"]] = timeline(c, inbed, hr, hrv_all)
+    return out, tls, "; ".join(notes)
+
+
+def timeline(c, inbed, hr, hrv):
+    """One sleep's samples → the page's timeline for it (SLEEP_NOTE): the watch's stages as
+    it wrote them, the in-bed spans that touch the sleep, the heart-rate readings from the
+    first in-bed or sleep sample to the last sleep sample (one point per minute, its mean),
+    and the HRV readings inside the sleep. Minutes are counted from t0, so the page needs
+    no date arithmetic and a sleep that starts before midnight draws the same way."""
+    start, end = min(a for a, _, _ in c), max(b for _, b, _ in c)
+    beds = sorted((a, b) for a, b in inbed if a < end and b > start - dt.timedelta(hours=NIGHT_GAP_H))
+    t0 = min([start] + [a for a, _ in beds]).replace(second=0, microsecond=0)
+    off = lambda w: round((w - t0).total_seconds() / 60)
+    stages = []
+    for a, b, t in sorted(c):
+        s0, s1 = off(a), off(b)
+        if s1 <= s0:
+            continue
+        if stages and stages[-1][2] == t and stages[-1][1] == s0:
+            stages[-1][1] = s1                       # one stage written as two touching samples
+        else:
+            stages.append([s0, s1, t])
+    per_min = {}
+    for w, v in hr:
+        if t0 <= w <= end:
+            per_min.setdefault(off(w), []).append(v)
+    tl = {"t0": t0.strftime("%Y-%m-%dT%H:%M"), "stages": stages}
+    if beds:
+        tl["inbed"] = [[off(a), off(b)] for a, b in beds]
+    if per_min:
+        tl["hr"] = [[m, round(sum(vs) / len(vs))] for m, vs in sorted(per_min.items())]
+    inside = [[off(w), round(v, 1)] for w, v in hrv if start <= w <= end]
+    if inside:
+        tl["hrv"] = inside
+    return tl
+
+
+def load_sleep(month):
+    try:
+        return json.load(open(os.path.join(CURVES, "sleep-" + month + ".json"), encoding="utf-8")).get("nights", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def store_sleep(new):
+    """new: {date: timeline}. Merged into each touched month the way merge_night merges:
+    the newer reading wins, but keeps what it lacks (heart rate an upload couldn't see)."""
+    for month in sorted({d[:7] for d in new}):
+        tls = load_sleep(month)
+        for d, tl in new.items():
+            if d[:7] == month:
+                tls[d] = dict(tls.get(d, {}), **tl)
+                if tls[d].get("t0") != tl["t0"]:     # stale minutes from another t0: drop them
+                    tls[d] = tl
+        os.makedirs(CURVES, exist_ok=True)
+        body = ",\n".join(f"    {json.dumps(k)}: {json.dumps(tls[k], separators=(',', ':'))}" for k in sorted(tls))
+        with open(os.path.join(CURVES, "sleep-" + month + ".json"), "w", encoding="utf-8") as f:
+            f.write("{\n" + f'  "_note": {json.dumps(SLEEP_NOTE)},\n' + '  "nights": {\n' + body + "\n  }\n}\n")
 
 
 def merge_night(nights, rec):
@@ -531,7 +598,7 @@ def from_git():
             uploads.append((sha[1], sha[0], line))
         elif line.strip():
             sha = line.split()
-    data, found, nights_found = load_health(), {}, []
+    data, found, nights_found, tls_found = load_health(), {}, [], {}
     watch_ws = [w for w in data["workouts"] if w.get("source") == "Apple Watch"]
     with tempfile.TemporaryDirectory() as tmp:
         for when, commit, path in sorted(uploads):
@@ -544,10 +611,12 @@ def from_git():
                 print(f"{path}: can't read it ({e})")
                 continue
             if sec:
-                recs, note = nights(sec, sref, hr)
+                recs, tls, note = nights(sec, sref, hr)
                 for rec in recs:
                     merge_night(data.setdefault("nights", []), rec)
                     nights_found.append(rec["date"])
+                for d, tl in tls.items():           # oldest upload first, so the merge runs as it did live
+                    tls_found[d] = dict(tls_found.get(d, {}), **tl) if tls_found.get(d, {}).get("t0") == tl["t0"] else tl
                 if note:
                     print(f"{path}: {note}")
             for start, end in blocks(hr):
@@ -560,8 +629,11 @@ def from_git():
         store_curves(found, data["workouts"])
     if nights_found:
         save_health(data)
+    if tls_found:
+        store_sleep(tls_found)
     print(f"Curves from git history: {len(found)} ({', '.join(sorted(found)) or 'none'})")
     print(f"Nights from git history: {len(set(nights_found))} ({', '.join(sorted(set(nights_found))) or 'none'})")
+    print(f"Sleep timelines from git history: {len(tls_found)}")
     return 0
 
 
@@ -581,7 +653,7 @@ def main():
         print(f"RX unreadable ({e}); kinds are guesses.")
         rx = None
 
-    data, bad, subjects, curves = load_health(), 0, [], {}
+    data, bad, subjects, curves, sleep_tls = load_health(), 0, [], {}, {}
     for path in files:
         name = os.path.basename(path)
         ref = dt.datetime.fromtimestamp(os.path.getmtime(path), SGT)
@@ -592,7 +664,8 @@ def main():
             bad += 1
             continue
         if sec:
-            recs, note = nights(sec, sref, hr)
+            recs, tls, note = nights(sec, sref, hr)
+            sleep_tls.update(tls)
             for rec in recs:
                 what = merge_night(data.setdefault("nights", []), rec)
                 print(f"{name}: night of {rec['date']}, {rec['start']}–{rec['end']}, {rec['asleep']} min asleep, "
@@ -631,6 +704,8 @@ def main():
         save_health(data)
     if curves:
         store_curves(curves, data["workouts"])
+    if sleep_tls:
+        store_sleep(sleep_tls)
     subject = "health: watch " + (", ".join(dict.fromkeys(subjects)) if subjects else "upload, nothing new")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:

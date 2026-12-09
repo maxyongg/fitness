@@ -499,6 +499,69 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 
 input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[type=number] { -moz-appearance: textfield; }
+/* ---- sleep ---- */
+:root { --s-awake: #ee6a4c; --s-rem: #22aacb; --s-core: #3d6ef0; --s-deep: #b47ef7; }
+@media (prefers-color-scheme: light) {
+  :root { --s-awake: #d9502f; --s-rem: #1690b5; --s-core: #2b5cdc; --s-deep: #a678ee; }
+}
+.sl-hero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 2px 0 12px; }
+.sl-hero b { font-family: var(--font-d); font-weight: 700; font-size: 52px; line-height: .95; letter-spacing: .01em; }
+.sl-hero span { font-family: var(--font-m); font-size: 12px; color: var(--ink-2); }
+.sl-stale { display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; color: var(--ink-3); margin: -4px 0 12px; }
+.sl-stale button { margin-left: auto; }
+.sl-chart { padding: 10px 6px 6px; }
+.sl-read { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 30px; padding: 0 6px 6px;
+  font-family: var(--font-m); font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sl-read b { color: var(--ink); font-weight: 600; }
+.sl-read i, .sl-legend i, .sl-st .k i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.sl-open { margin-left: auto; appearance: none; border: 0; background: none; cursor: pointer; padding: 4px 2px;
+  font-family: var(--font-m); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.sl-plot { width: 100%; overflow: hidden; }
+.slsvg .slrow { stroke: var(--rule); stroke-width: 1; }
+.slsvg .hpl { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.slsvg .slref { stroke: var(--ink-3); stroke-width: 1; opacity: .7; }
+.slsvg .slt { font-family: var(--font-m); font-size: 9.5px; letter-spacing: .12em; fill: var(--ink-3); }
+.slsvg .slmk { fill: var(--ink-2); }
+.slsvg .slmk.ring { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+.slsvg .slav { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.slsvg .sllo { fill: var(--ink-3); stroke: var(--surface); stroke-width: 1.5; }
+.slsvg .slnil { fill: var(--rule-2); }
+.sl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 2px 6px 6px;
+  font-family: var(--font-m); font-size: 10.5px; color: var(--ink-2); }
+.sl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sl-legend i.ln { width: 14px; height: 2px; border-radius: 1px; }
+.sl-legend i.dot { width: 8px; height: 8px; border-radius: 50%; }
+.sl-legend i.ring { width: 8px; height: 8px; border-radius: 50%; background: none !important; border: 1.4px solid var(--ink-2); }
+.sl-st { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+.sl-st + .sl-st { border-top: 1px solid var(--rule); }
+.sl-st .k { flex: 0 0 62px; display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink); }
+.sl-st .bar { flex: 1; min-width: 40px; height: 8px; background: var(--surface-2); border-radius: 4px; position: relative; }
+.sl-st .bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.sl-st .bar em { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink); }
+.sl-st .v { flex: 0 0 96px; text-align: right; font-family: var(--font-m); font-size: 12.5px; font-weight: 600; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.sl-st .v small { display: block; font-size: 10.5px; font-weight: 400; color: var(--ink-3); }
+.sl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sl-tile { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); padding: 10px 12px 11px; min-width: 0; }
+.sl-tile span { display: block; font-family: var(--font-m); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); }
+.sl-tile b { display: block; font-family: var(--font-d); font-size: 28px; font-weight: 600; line-height: 1.05; margin: 3px 0 3px; }
+.sl-tile b small { font-family: var(--font-m); font-size: 11px; font-weight: 500; color: var(--ink-2); margin-left: 3px; }
+.sl-tile p { font-size: 11.5px; line-height: 1.4; color: var(--ink-2); }
+.sl-tile.off b { color: var(--amber); }
+.sl-h { display: flex; align-items: baseline; gap: 8px; padding: 0 6px 2px; }
+.sl-h b { font-family: var(--font-d); font-size: 19px; font-weight: 600; line-height: 1.1; }
+.sl-h span { font-family: var(--font-m); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.sl-tbl td, .sl-tbl th { padding: 7px 5px; }
+.sl-tbl td:first-child, .sl-tbl th:first-child { padding-left: 12px; }
+.sl-tbl td:last-child, .sl-tbl th:last-child { padding-right: 12px; }
+.sl-tbl th { white-space: nowrap; }
+.sl-tbl td.n { font-size: 12px; white-space: nowrap; }
+.sl-tbl tr.go { cursor: pointer; }
+.sl-tbl tr.go:active td { background: var(--surface-2); }
+details.sl-more > summary { list-style: none; cursor: pointer; padding: 12px; font-family: var(--font-m); font-size: 11px;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+details.sl-more > summary::-webkit-details-marker { display: none; }
+details.sl-more[open] > summary { border-bottom: 1px solid var(--rule); }
 </style>
 </head>
 <body>
@@ -635,6 +698,36 @@ input[type=number] { -moz-appearance: textfield; }
   </div>
 </div>
 
+<!-- SLEEP VIEW -->
+<div class="view" id="view-sleep">
+  <div class="wrap">
+    <h1 class="page-title">Sleep</h1>
+    <div class="seg" role="tablist">
+      <button class="segb active" data-s="night" onclick="sleepTab('night')">Night</button>
+      <button class="segb" data-s="trends" onclick="sleepTab('trends')">Trends</button>
+    </div>
+    <div id="sleep-night">
+      <div class="wk-nav">
+        <button class="icon-btn" id="sl-prev" onclick="slStep(-1)" aria-label="Night before">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div><b id="sl-label"></b><span id="sl-sub"></span></div>
+        <button class="icon-btn" id="sl-next" onclick="slStep(1)" aria-label="Night after">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div id="sl-night"></div>
+    </div>
+    <div id="sleep-trends" hidden>
+      <div class="seg sm" role="tablist">
+        <button class="segb" data-sr="14" onclick="slRangeSet(14)">2 weeks</button>
+        <button class="segb active" data-sr="30" onclick="slRangeSet(30)">30 days</button>
+        <button class="segb" data-sr="90" onclick="slRangeSet(90)">90 days</button>
+        <button class="segb" data-sr="0" onclick="slRangeSet(0)">All</button>
+      </div>
+      <div id="sl-trends"></div>
+    </div>
+  </div>
+</div>
+
 <!-- INFO VIEW -->
 <div class="view" id="view-info">
   <div class="wrap">
@@ -705,6 +798,9 @@ input[type=number] { -moz-appearance: textfield; }
   </button>
   <button class="nav-item" data-view="progress" onclick="switchView('progress')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Progress
+  </button>
+  <button class="nav-item" data-view="sleep" onclick="switchView('sleep')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg>Sleep
   </button>
   <button class="nav-item" data-view="info" onclick="switchView('info')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info
@@ -1090,6 +1186,7 @@ function switchView(v) {
     if (histMode === "debriefs") { renderDebriefList(); syncDebriefs(); }
   }
   if (v === "progress") loadProgress();
+  if (v === "sleep") loadSleep();
   window.scrollTo(0, 0);
 }
 
@@ -1836,7 +1933,9 @@ async function pollWatch() {
     var text = await fetchRepoFile("data/health.json");
     try { localStorage.setItem("matchday_health", text); } catch (e) {}
     hrFetched = {};
+    sleepFetched = {};
     renderReady();
+    if (sleepShowing()) renderSleep();
     if (document.getElementById("view-history").classList.contains("active")) renderHistory();
   } catch (e) {}
   var found = watchStatus();
@@ -3650,7 +3749,7 @@ async function saveHealth() {
       .sort(function(a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
     var text = '{\n  "_generated": ' + JSON.stringify(new Date().toISOString().slice(0, 19))
       + ',\n  "_by": "index.html (Apple Health import) + watch.py (shortcut uploads)",'
-      + '\n  "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple\'s resting heart rate. Read via health.py. Each workout\'s heart-rate curve is in data/hr/YYYY-MM.json.",'
+      + '\n  "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple\'s resting heart rate. Read via health.py. Each workout\'s heart-rate curve is in data/hr/YYYY-MM.json, each night\'s stages and heart rate in data/hr/sleep-YYYY-MM.json.",'
       + '\n  "exported": ' + JSON.stringify(healthOut.exported || "")
       + ',\n  "workouts": [\n' + list.map(function(w) {
           return "    " + JSON.stringify(w, function(k, v) { return k === "_curve" ? undefined : v; });
@@ -3918,6 +4017,766 @@ async function refreshHealth() {
   if ((got[0] || got[1]) && document.getElementById("view-history").classList.contains("active")) renderHistory();
   return got[0];
 }
+
+/* ---- sleep ----
+
+   The Sleep tab. data/health.json "nights" (one summary per night) and data/hr/sleep-YYYY-MM.json
+   (each night's timeline: the watch's stage samples, the heart rate inside the sleep a
+   point a minute, the HRV readings), both written by watch.py from the morning upload.
+   Night: Apple's stage graph, with the heart rate and HRV under it on the same clock and one
+   finger reading all three, then what Apple's Sleep screen leaves out: efficiency, wakings,
+   the longest unbroken stretch, the first deep and REM, when the heart rate bottomed out,
+   and the training the day before. Trends: when he slept, how long by stage, HRV and
+   sleeping heart rate night by night, and nights grouped by the day before. "Usual" is the
+   readiness card's normal: the median of up to 28 nights before, once there are 14.
+   Shows only. It changes nothing in the programme and never nags about sleep. */
+var SL_ROWS = ["awake", "rem", "core", "deep"];
+var SL_NAME = { awake: "Awake", rem: "REM", core: "Core", deep: "Deep", asleep: "Asleep" };
+var SL_ROW = { awake: 0, rem: 1, core: 2, deep: 3, asleep: 2 };
+var SL_ASLEEP = { core: 1, deep: 1, rem: 1, asleep: 1 };
+var SL_BEFORE = { football: "Football", lift: "A lift", rest: "Neither" };
+var sleepMonths = {}, sleepFetched = {}, sleepMode = "night", sleepRange = 30, sleepAt = null;
+
+function slPad(n) { return String(n).padStart(2, "0"); }
+function slClock(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return slPad(Math.floor(m / 60)) + ":" + slPad(m % 60); }
+function slMin(hm) { var p = hm.split(":"); return +p[0] * 60 + +p[1]; }
+/* minutes past noon, so bedtimes either side of midnight sort and average */
+function slNoon(hm) { return (slMin(hm) + 720) % 1440; }
+function slDur(m) { m = Math.round(m); return m < 60 ? m + "m" : Math.floor(m / 60) + "h" + slPad(m % 60); }
+function slDay(iso) { var d = parseIso(iso); return SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()]; }
+function slF(v) { return Math.round(v * 10) / 10; }
+function slSd(a) {
+  if (a.length < 2) return null;
+  var m = mean(a);
+  return Math.sqrt(a.reduce(function(s, v) { return s + (v - m) * (v - m); }, 0) / (a.length - 1));
+}
+function slVals(list, f) { return list.map(f).filter(function(v) { return v != null && !isNaN(v); }); }
+function slSw(k) { return '<i style="background:var(--s-' + (k === "asleep" ? "core" : k) + ')"></i>'; }
+function slNear(pts, t, within) {
+  var best = null;
+  (pts || []).forEach(function(p) {
+    if (Math.abs(p[0] - t) <= within && (!best || Math.abs(p[0] - t) < Math.abs(best[0] - t))) best = p;
+  });
+  return best;
+}
+/* "18 min later than your usual 02:03" */
+function slVsClock(v, usual) {
+  var d = Math.round(v - usual);
+  if (Math.abs(d) < 10) return "about your usual " + slClock(usual + 720);
+  return slDur(Math.abs(d)) + (d > 0 ? " later" : " earlier") + " than your usual " + slClock(usual + 720);
+}
+function slVsDur(v, usual) {
+  var d = Math.round(v - usual);
+  if (Math.abs(d) < 5) return "about your usual " + slDur(usual);
+  return slDur(Math.abs(d)) + (d > 0 ? " more" : " less") + " than your usual " + slDur(usual);
+}
+
+/* ---- data ---- */
+function slCached(m) {
+  if (!sleepMonths[m]) try { sleepMonths[m] = JSON.parse(localStorage.getItem("matchday_sleep_" + m) || "null"); } catch (e) {}
+  return sleepMonths[m];
+}
+function slTimeline(date) { var c = slCached(date.slice(0, 7)); return (c && c[date]) || null; }
+
+async function slFetch(months) {
+  var got = false;
+  await Promise.all(months.map(async function(m) {
+    sleepFetched[m] = true;
+    try {
+      sleepMonths[m] = JSON.parse(await fetchRepoFile("data/hr/sleep-" + m + ".json")).nights || {};
+      try { localStorage.setItem("matchday_sleep_" + m, JSON.stringify(sleepMonths[m])); } catch (e) {}
+      got = true;
+    } catch (e) {}
+  }));
+  return got;
+}
+
+/* The months the view on screen needs, fetched once each time the tab opens. */
+function slEnsure(ns) {
+  var m = {};
+  (sleepMode === "night" ? [slNight(ns)] : slRange(ns).nights).forEach(function(n) { if (n) m[n.date.slice(0, 7)] = 1; });
+  var need = Object.keys(m).filter(function(k) { return !sleepFetched[k]; });
+  if (need.length) slFetch(need).then(function(got) { if (got) renderSleep(); });
+}
+
+async function loadSleep() {
+  sleepFetched = {};
+  renderSleep();
+  if (await refreshHealth()) renderSleep();
+}
+
+function sleepShowing() { return document.getElementById("view-sleep").classList.contains("active"); }
+
+function sleepTab(mode) {
+  sleepMode = mode;
+  document.querySelectorAll(".segb[data-s]").forEach(function(b) { b.classList.toggle("active", b.dataset.s === mode); });
+  renderSleep();
+}
+function slRangeSet(r) {
+  sleepRange = r;
+  document.querySelectorAll(".segb[data-sr]").forEach(function(b) { b.classList.toggle("active", +b.dataset.sr === r); });
+  renderSleep();
+}
+function slNight(ns) {
+  if (!ns.length) return null;
+  if (sleepAt) for (var i = ns.length - 1; i >= 0; i--) if (ns[i].date <= sleepAt) return ns[i];
+  return ns[ns.length - 1];
+}
+function slStep(d) {
+  var ns = getNights(), i = ns.indexOf(slNight(ns)) + d;
+  if (i < 0 || i >= ns.length) return;
+  sleepAt = i === ns.length - 1 ? null : ns[i].date;
+  renderSleep();
+}
+function slOpen(date) {
+  var ns = getNights();
+  sleepAt = ns.length && date === ns[ns.length - 1].date ? null : date;
+  sleepTab("night");
+  window.scrollTo(0, 0);
+}
+
+/* Calendar days, not nights recorded, so a night with no data shows as a gap. */
+function slRange(ns) {
+  var end = isoDate(new Date());
+  if (ns.length && ns[ns.length - 1].date > end) end = ns[ns.length - 1].date;
+  var days = sleepRange || (ns.length ? Math.round((parseIso(end) - parseIso(ns[0].date)) / 864e5) + 1 : 1);
+  days = Math.max(days, 7);
+  var start = addDays(end, -(days - 1));
+  return { start: start, end: end, days: days,
+    nights: ns.filter(function(n) { return n.date >= start && n.date <= end; }) };
+}
+
+/* His normal for the night at index i: the median of up to NORMAL_SPAN nights before it. */
+function slNormal(ns, i) {
+  var before = ns.slice(Math.max(0, i - NORMAL_SPAN), i), out = { count: before.length };
+  if (before.length < NORMAL_NIGHTS) return out;
+  var med = function(f) { var v = slVals(before, f); return v.length ? median(v) : null; };
+  var st = function(k) { return function(n) { return (n.stages || {})[k] || 0; }; };
+  var share = function(k) { return function(n) { return n.asleep ? ((n.stages || {})[k] || 0) / n.asleep : null; }; };
+  out.ready = true;
+  out.asleep = med(function(n) { return n.asleep; });
+  out.awake = med(function(n) { return n.awake || 0; });
+  out.deep = med(st("deep")); out.core = med(st("core")); out.rem = med(st("rem"));
+  out.share = { deep: med(share("deep")), core: med(share("core")), rem: med(share("rem")),
+    awake: med(function(n) { return (n.awake || 0) / ((n.asleep + (n.awake || 0)) || 1); }) };
+  out.bed = med(function(n) { return slNoon(n.start); });
+  out.wake = med(function(n) { return slNoon(n.end); });
+  var hv = slVals(before, function(n) { return n.hrv; });
+  out.hrv = hv.length ? mean(hv) : null;
+  out.hr = med(function(n) { return n.hr && n.hr.avg; });
+  return out;
+}
+
+/* What the timeline says that the totals don't. Minutes are from the timeline's t0. */
+function slStats(n, tl) {
+  var s = {};
+  if (!tl || !tl.stages || !tl.stages.length) return s;
+  var segs = tl.stages, sl = segs.filter(function(x) { return SL_ASLEEP[x[2]]; });
+  if (!sl.length) return s;
+  var last = function(a) { return Math.max.apply(null, a.map(function(x) { return x[1]; })); };
+  var beds = tl.inbed || [];
+  s.tl = tl;
+  s.base = slMin(tl.t0.slice(11, 16));
+  s.from = Math.min(segs[0][0], beds.length ? beds[0][0] : Infinity);
+  s.to = Math.max(last(segs), beds.length ? last(beds) : 0);
+  s.onset = sl[0][0];
+  s.final = last(sl);
+  s.latency = s.onset - s.from;
+  s.efficiency = n.asleep / Math.max(1, s.to - s.from);
+  /* wakings between falling asleep and the end of the sleep; touching samples are one */
+  var aw = [];
+  segs.forEach(function(x) {
+    if (x[2] !== "awake" || x[0] < s.onset || x[1] > s.final) return;
+    var l = aw[aw.length - 1];
+    if (l && x[0] <= l[1] + 1) l[1] = Math.max(l[1], x[1]); else aw.push([x[0], x[1]]);
+  });
+  s.wakes = aw.length;
+  s.waso = aw.reduce(function(a, x) { return a + x[1] - x[0]; }, 0);
+  /* the longest run of sleep samples with no gap between them */
+  var best = [0, 0], rs = sl[0][0], re = sl[0][1];
+  sl.forEach(function(x) {
+    if (x[0] > re) { if (re - rs > best[1] - best[0]) best = [rs, re]; rs = x[0]; }
+    re = Math.max(re, x[1]);
+  });
+  if (re - rs > best[1] - best[0]) best = [rs, re];
+  s.longest = best;
+  var first = function(k) {
+    for (var i = 0; i < segs.length; i++) if (segs[i][2] === k) return segs[i][0] - s.onset;
+    return null;
+  };
+  s.firstDeep = first("deep");
+  s.firstRem = first("rem");
+  var mid = (s.onset + s.final) / 2, deep = 0, early = 0;
+  segs.forEach(function(x) {
+    if (x[2] !== "deep") return;
+    deep += x[1] - x[0];
+    early += Math.max(0, Math.min(x[1], mid) - x[0]);
+  });
+  s.deepEarly = deep ? early / deep : null;
+  /* REM samples less than 20 minutes apart are one REM period */
+  var rem = [];
+  segs.forEach(function(x) {
+    if (x[2] !== "rem") return;
+    var l = rem[rem.length - 1];
+    if (l && x[0] - l[1] < 20) l[1] = Math.max(l[1], x[1]); else rem.push([x[0], x[1]]);
+  });
+  s.remPeriods = rem.length;
+  var hr = (tl.hr || []).filter(function(p) { return p[0] >= s.onset && p[0] <= s.final; });
+  if (hr.length >= 4) {
+    var low = hr[0];
+    hr.forEach(function(p) { if (p[1] < low[1]) low = p; });
+    s.low = low;
+    s.lowFrac = (low[0] - s.onset) / Math.max(1, s.final - s.onset);
+  }
+  s.hrv = (tl.hrv || []).map(function(p) { return p[1]; });
+  return s;
+}
+
+/* The day before the night (the night is dated by its morning): log.md's sessions and
+   the watch's football and lifting workouts. Football wins over a lift for the grouping. */
+function slBefore(date, idx, ws) {
+  var prev = addDays(date, -1), logged = idx[prev] || [];
+  var mine = ws.filter(function(w) { return w.date === prev && (w.kind === "football" || w.kind === "lifting"); });
+  var kind = "rest";
+  if (logged.some(function(s) { return s.name !== "Football"; }) || mine.some(function(w) { return w.kind === "lifting"; })) kind = "lift";
+  if (logged.some(function(s) { return s.name === "Football"; }) || mine.some(function(w) { return w.kind === "football"; })) kind = "football";
+  return { prev: prev, logged: logged, ws: mine, kind: kind };
+}
+
+/* ---- render ---- */
+function renderSleep() {
+  var ns = getNights();
+  document.getElementById("sleep-night").hidden = sleepMode !== "night";
+  document.getElementById("sleep-trends").hidden = sleepMode !== "trends";
+  var el = document.getElementById(sleepMode === "night" ? "sl-night" : "sl-trends");
+  if (!ns.length) {
+    document.getElementById("sl-label").textContent = "";
+    document.getElementById("sl-sub").textContent = "";
+    el.innerHTML = '<div class="empty">No nights yet. The morning watch upload brings them.<br>'
+      + '<button class="hist-link" onclick="sendWatch()">Send watch data</button></div>';
+    return;
+  }
+  if (sleepMode === "night") slRenderNight(ns, el); else slRenderTrends(ns, el);
+  slEnsure(ns);
+}
+
+function slTile(label, value, note, off) {
+  return '<div class="sl-tile' + (off ? ' off' : '') + '"><span>' + label + '</span><b>' + value + '</b><p>' + (note || "&nbsp;") + '</p></div>';
+}
+
+function slRenderNight(ns, el) {
+  var n = slNight(ns), i = ns.indexOf(n), tl = slTimeline(n.date), s = slStats(n, tl), nm = slNormal(ns, i);
+  var today = isoDate(new Date()), latest = i === ns.length - 1;
+  document.getElementById("sl-label").textContent = slDay(n.date);
+  document.getElementById("sl-sub").textContent = "Night " + (i + 1) + " of " + ns.length;
+  document.getElementById("sl-prev").disabled = i === 0;
+  document.getElementById("sl-next").disabled = latest;
+
+  var h = '<div class="sl-hero"><b>' + slDur(n.asleep) + '</b><span>asleep · ' + esc(n.start) + ' → ' + esc(n.end) + '</span></div>';
+  if (latest && n.date < today) h += '<p class="sl-stale">Last night isn&rsquo;t in yet.<button class="rd-up" onclick="sendWatch()">Update</button></p>';
+
+  if (s.tl) {
+    h += '<div class="block sl-chart"><div class="sl-read"></div><div class="sl-plot"></div></div>';
+  } else {
+    h += '<p class="foot">This night&rsquo;s timeline isn&rsquo;t stored, only its totals, so there&rsquo;s no graph for it.</p>';
+  }
+
+  /* stages: minutes, share of the sleep, and where his usual share sits */
+  var st = n.stages || {}, rows = "";
+  SL_ROWS.forEach(function(k) {
+    var v = k === "awake" ? (n.awake || 0) : (st[k] || 0);
+    var whole = k === "awake" ? n.asleep + (n.awake || 0) : n.asleep;
+    var pct = whole ? v / whole * 100 : 0;
+    var usual = nm.ready ? nm[k] : null, uShare = nm.ready ? nm.share[k] : null;
+    rows += '<div class="sl-st"><span class="k">' + slSw(k) + SL_NAME[k] + '</span>'
+      + '<span class="bar"><span style="width:' + slF(Math.min(100, pct)) + '%;background:var(--s-' + k + ')"></span>'
+      + (uShare != null ? '<em style="left:' + slF(Math.min(100, uShare * 100)) + '%" title="your usual"></em>' : '') + '</span>'
+      + '<span class="v">' + slDur(v) + (k === "awake" ? "" : " · " + Math.round(pct) + "%")
+      + '<small>' + (usual != null ? "usual " + slDur(usual) : "&nbsp;") + '</small></span></div>';
+  });
+  h += '<div class="sec">Stages</div><div class="block info-block">' + rows + '</div>';
+  if (nm.ready) h += '<p class="foot" style="margin:-2px 0 0">The bar is each stage&rsquo;s share of the sleep (awake: of the night); the tick is your usual share.</p>';
+
+  /* the detail Apple's Sleep screen leaves out */
+  var t = [];
+  if (s.tl) {
+    t.push(slTile("Efficiency", Math.round(s.efficiency * 100) + "%", "asleep " + slDur(n.asleep) + " of " + slDur(s.to - s.from)
+      + " from first to last sample" + (s.latency > 0 ? ", " + s.latency + " min to fall asleep" : "")));
+    t.push(slTile("Woke up", s.wakes + "<small>" + (s.wakes === 1 ? "time" : "times") + "</small>",
+      s.waso + " min awake in all after falling asleep"));
+    t.push(slTile("Longest unbroken", slDur(s.longest[1] - s.longest[0]),
+      slClock(s.base + s.longest[0]) + "–" + slClock(s.base + s.longest[1]) + " with no waking"));
+    t.push(slTile("First deep", s.firstDeep != null ? slDur(s.firstDeep) : "—",
+      s.firstDeep != null ? "after falling asleep · " + Math.round(s.deepEarly * 100) + "% of the deep in the first half"
+        : "no deep sleep recorded this night"));
+    t.push(slTile("First REM", s.firstRem != null ? slDur(s.firstRem) : "—",
+      s.firstRem != null ? "after falling asleep · " + s.remPeriods + " REM " + (s.remPeriods === 1 ? "period" : "periods")
+        : "no REM recorded this night"));
+    if (s.low) t.push(slTile("Lowest heart rate", s.low[1] + "<small>bpm</small>", "at " + slClock(s.base + s.low[0]) + ", "
+      + Math.round(s.lowFrac * 100) + "% of the way through the sleep"));
+  }
+  if (n.hr) {
+    var hOff = nm.ready && nm.hr != null && n.hr.avg >= nm.hr + 3;
+    t.push(slTile("Sleeping heart rate", n.hr.avg + "<small>bpm avg</small>",
+      (n.rhr ? Math.abs(n.rhr - n.hr.avg) + (n.hr.avg <= n.rhr ? " under" : " over") + " Apple&rsquo;s resting " + n.rhr : "")
+      + (nm.ready && nm.hr != null ? (n.rhr ? " · " : "") + "usual " + Math.round(nm.hr) : ""), hOff));
+  }
+  if (n.hrv) {
+    var wk = slVals(ns.slice(Math.max(0, i - 6), i + 1), function(x) { return x.hrv; }), hv = s.hrv || [];
+    var vOff = nm.ready && nm.hrv && wk.length > 1 && mean(wk) <= nm.hrv * 0.9;
+    t.push(slTile("HRV", n.hrv + "<small>ms</small>",
+      (hv.length > 1 ? hv.length + " readings, " + Math.round(Math.min.apply(null, hv)) + "–" + Math.round(Math.max.apply(null, hv)) + " · " : "")
+      + (wk.length > 1 ? "7-night " + Math.round(mean(wk)) : "") + (nm.ready && nm.hrv ? " · usual " + Math.round(nm.hrv) : ""), vOff));
+  }
+  t.push(slTile("Fell asleep", esc(n.start), nm.ready ? slVsClock(slNoon(n.start), nm.bed) : ""));
+  t.push(slTile("Woke", esc(n.end), nm.ready ? slVsClock(slNoon(n.end), nm.wake) : ""));
+  t.push(slTile("Time asleep", slDur(n.asleep), nm.ready ? slVsDur(n.asleep, nm.asleep) : "", nm.ready && n.asleep <= nm.asleep - 60));
+  if (t.length % 2) t.push(slTile("In bed", slDur(s.tl ? s.to - s.from : n.asleep + (n.awake || 0)), "first to last sample"));
+  h += '<div class="sec">The night in detail</div><div class="sl-tiles">' + t.join("") + '</div>';
+
+  /* the day before */
+  var idx = cachedLogIdx(), ws = watchWorkouts(), b = slBefore(n.date, idx, ws), lines = [];
+  var sleepAbs = slMin(n.start) + (slMin(n.start) > slMin(n.end) ? 0 : 1440);   /* from the day before's midnight */
+  var used = {};
+  b.ws.forEach(function(w) {
+    var end = slMin(w.end) + (slMin(w.end) < slMin(w.start) ? 1440 : 0), gap = sleepAbs - end;
+    var title = healthTitle(w, idx, ws);
+    used[w.kind === "football" ? "fb" : "lift"] = true;
+    var lg = b.logged.filter(function(x) { return (x.name === "Football") === (w.kind === "football"); })[0];
+    lines.push('<div class="rule"><b>' + esc(title) + '</b>' + esc(w.start) + '–' + esc(w.end)
+      + (w.hr ? ' · heart rate ' + w.hr.avg + ' avg, ' + w.hr.max + ' peak' : '')
+      + (lg && lg.effort ? ' · effort ' + lg.effort + '/10' : '')
+      + (gap > 0 ? ' · ended ' + slDur(gap) + ' before you fell asleep' : '') + '</div>');
+  });
+  b.logged.forEach(function(x) {
+    if (used[x.name === "Football" ? "fb" : "lift"]) return;
+    lines.push('<div class="rule"><b>' + esc(x.name) + '</b>Logged' + (x.effort ? ', effort ' + x.effort + '/10' : '')
+      + '. No watch workout for it.</div>');
+  });
+  if (!lines.length) lines.push('<div class="rule"><b>No training</b>Nothing logged or recorded on ' + esc(slDay(b.prev)) + '.</div>');
+  h += '<div class="sec">The day before · ' + esc(slDay(b.prev)) + '</div><div class="block info-block">' + lines.join("") + '</div>';
+
+  h += '<p class="foot">From the watch, by the morning upload. Stages are the watch&rsquo;s own estimate. Heart rate is a reading '
+    + 'every few minutes, HRV (SDNN) one every couple of hours. '
+    + (nm.ready ? "Usual: the median of the " + nm.count + " nights before this one. "
+      : "Usual shows once there are " + NORMAL_NIGHTS + " nights before this one (" + nm.count + " so far). ")
+    + 'Shows only; it changes nothing in the programme.</p>';
+  el.innerHTML = h;
+  if (s.tl) slDrawNight(el.querySelector(".sl-chart"), n, s);
+}
+
+/* ---- the night's graph ----
+   Apple's layout: a row per stage, Awake at the top, each sample a rounded bar, joined to
+   the next by a line that fades from one stage's colour to the other's. Under it, on the
+   same clock, the heart rate (a line, its low marked, Apple's resting rate as a reference)
+   and the HRV readings (dots, each labelled: there are only a handful). One finger reads
+   the stage, heart rate and HRV at a time, and the reading stays when it lifts. */
+function slDrawNight(box, n, s) {
+  var tl = s.tl, plot = box.querySelector(".sl-plot"), read = box.querySelector(".sl-read");
+  var W = Math.max(240, Math.round(plot.clientWidth || 330)), L = 44, R = 12;
+  var from = s.from, to = s.to, span = Math.max(1, to - from), base = s.base, f = slF;
+  var X = function(t) { return L + (W - L - R) * (t - from) / span; };
+  var rowH = 28, top = 4, y = top + rowH * 4;
+  var rowC = function(r) { return top + r * rowH + rowH / 2; };
+
+  var hr = (tl.hr || []).filter(function(p) { return p[0] >= from && p[0] <= to; });
+  var hv = (tl.hrv || []).filter(function(p) { return p[0] >= from && p[0] <= to; });
+  var hasHr = hr.length >= 4, hasHv = hv.length > 0, hrTop, hrBot, hvTop, hvBot, Yh, Yv;
+  if (hasHr) { y += 30; hrTop = y; y += 96; hrBot = y; }
+  if (hasHv) { y += 30; hvTop = y; y += 48; hvBot = y; }
+  var bottom = y, H = bottom + 22;
+
+  var g = "", defs = "";
+  /* hour lines through every panel */
+  var step = (W - L - R) * 60 / span < 44 ? 120 : 60;
+  for (var tk = Math.ceil((base + from) / step) * step - base; tk <= to; tk += step) {
+    var x = X(tk);
+    g += '<line class="hg" x1="' + f(x) + '" x2="' + f(x) + '" y1="' + top + '" y2="' + bottom + '"/>';
+    if (x > L + 14 && x < W - R - 14) g += '<text class="ht" x="' + f(x) + '" y="' + (bottom + 15) + '" text-anchor="middle">' + slClock(base + tk) + '</text>';
+  }
+  for (var r = 0; r <= 4; r++) g += '<line class="slrow" x1="' + L + '" x2="' + (W - R) + '" y1="' + (top + r * rowH) + '" y2="' + (top + r * rowH) + '"/>';
+  SL_ROWS.forEach(function(k, r) {
+    g += '<text class="ht" x="' + (L - 7) + '" y="' + f(rowC(r) + 3.5) + '" text-anchor="end">' + SL_NAME[k] + '</text>';
+  });
+
+  /* stage bars and the lines between them */
+  var segs = tl.stages, bars = "", links = "", pairs = {};
+  segs.forEach(function(sg, k) {
+    var row = SL_ROW[sg[2]];
+    if (row == null) return;
+    var c = sg[2] === "asleep" ? "core" : sg[2], x0 = X(sg[0]), w = Math.max(1.6, X(sg[1]) - x0);
+    bars += '<rect x="' + f(x0) + '" y="' + (top + row * rowH + 4) + '" width="' + f(w) + '" height="' + (rowH - 8) + '" rx="'
+      + f(Math.min(4, w / 2)) + '" style="fill:var(--s-' + c + ')"' + (sg[2] === "asleep" ? ' opacity=".6"' : '') + '/>';
+    var nx = segs[k + 1];
+    if (nx && SL_ROW[nx[2]] != null && SL_ROW[nx[2]] !== row && nx[0] - sg[1] <= 1) {
+      var c2 = nx[2] === "asleep" ? "core" : nx[2], id = "slg-" + c + "-" + c2, xl = f(X(nx[0]));
+      pairs[id] = [c, c2];
+      links += '<line x1="' + xl + '" x2="' + xl + '" y1="' + f(rowC(row)) + '" y2="' + f(rowC(SL_ROW[nx[2]])) + '" stroke="url(#' + id
+        + ')" stroke-width="1.5" opacity=".75"/>';
+    }
+  });
+  Object.keys(pairs).forEach(function(id) {
+    var p = pairs[id];
+    defs += '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + f(rowC(SL_ROW[p[0]])) + '" y2="'
+      + f(rowC(SL_ROW[p[1]])) + '"><stop offset="0" style="stop-color:var(--s-' + p[0] + ')"/><stop offset="1" style="stop-color:var(--s-'
+      + p[1] + ')"/></linearGradient>';
+  });
+  g += links + bars;
+
+  /* heart rate */
+  if (hasHr) {
+    var vals = hr.map(function(p) { return p[1]; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    var rhr = n.rhr && n.rhr <= hi + 12 && n.rhr >= lo - 12 ? n.rhr : null;
+    if (rhr) { lo = Math.min(lo, rhr); hi = Math.max(hi, rhr); }
+    var hs = hi - lo > 36 ? 20 : 10, y0 = Math.floor((lo - 5) / hs) * hs, y1 = Math.ceil((hi + 2) / hs) * hs;
+    Yh = function(v) { return hrTop + (hrBot - hrTop) * (1 - (v - y0) / (y1 - y0)); };
+    g += '<text class="slt" x="' + L + '" y="' + (hrTop - 10) + '">HEART RATE · BPM</text>';
+    for (var v = y0; v <= y1; v += hs) {
+      g += '<line class="hg" x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Yh(v)) + '" y2="' + f(Yh(v)) + '"/>'
+        + '<text class="ht" x="' + (L - 7) + '" y="' + f(Yh(v) + 3.5) + '" text-anchor="end">' + v + '</text>';
+    }
+    if (rhr) {
+      g += '<line class="slref" x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Yh(rhr)) + '" y2="' + f(Yh(rhr)) + '"/>'
+        + '<text class="hpl" x="' + (W - R) + '" y="' + f(Yh(rhr) - 4) + '" text-anchor="end">resting ' + rhr + '</text>';
+    }
+    var line = "", area = "", run = [];
+    var flush = function() {
+      if (run.length > 1) {
+        var d = run.map(function(p, k) { return (k ? "L" : "M") + f(X(p[0])) + " " + f(Yh(p[1])); }).join("");
+        line += d;
+        area += d + "L" + f(X(run[run.length - 1][0])) + " " + hrBot + "L" + f(X(run[0][0])) + " " + hrBot + "Z";
+      }
+      run = [];
+    };
+    hr.forEach(function(p, k) { if (k && p[0] - hr[k - 1][0] > 20) flush(); run.push(p); });
+    flush();
+    g += '<path class="ha" d="' + area + '"/><path class="hl" d="' + line + '"/>';
+    if (s.low) {
+      var px = X(s.low[0]), py = Yh(s.low[1]), lx = Math.min(Math.max(px, L + 22), W - R - 22);
+      g += '<circle class="hp" cx="' + f(px) + '" cy="' + f(py) + '" r="4"/>'
+        + '<text class="hpl" x="' + f(lx) + '" y="' + f(py + 15) + '" text-anchor="middle">low ' + s.low[1] + '</text>';
+    }
+  }
+
+  /* HRV readings */
+  if (hasHv) {
+    var hvals = hv.map(function(p) { return p[1]; }), vlo = Math.min.apply(null, hvals), vhi = Math.max.apply(null, hvals);
+    var vs = vhi - vlo > 100 ? 50 : 25, v0 = Math.max(0, Math.floor(vlo * 0.9 / vs) * vs), v1 = Math.ceil(vhi * 1.05 / vs) * vs;
+    if (v1 <= v0) v1 = v0 + vs;
+    Yv = function(v) { return hvTop + 14 + (hvBot - hvTop - 14) * (1 - (v - v0) / (v1 - v0)); };
+    g += '<text class="slt" x="' + L + '" y="' + (hvTop - 10) + '">HRV · MS</text>';
+    [v0, v1].forEach(function(v) {
+      g += '<line class="hg" x1="' + L + '" x2="' + (W - R) + '" y1="' + f(Yv(v)) + '" y2="' + f(Yv(v)) + '"/>'
+        + '<text class="ht" x="' + (L - 7) + '" y="' + f(Yv(v) + 3.5) + '" text-anchor="end">' + v + '</text>';
+    });
+    var lastX = -99;
+    hv.forEach(function(p) {
+      var px = X(p[0]), py = Yv(p[1]), below = px - lastX < 30;
+      g += '<circle class="hp" cx="' + f(px) + '" cy="' + f(py) + '" r="4"/>'
+        + '<text class="hpl" x="' + f(Math.min(Math.max(px, L + 10), W - R - 10)) + '" y="' + f(below ? py + 15 : py - 8)
+        + '" text-anchor="middle">' + Math.round(p[1]) + '</text>';
+      if (!below) lastX = px;
+    });
+  }
+
+  g += '<g class="hx" visibility="hidden"><line x1="0" x2="0" y1="' + top + '" y2="' + bottom + '"/>'
+    + (hasHr ? '<circle r="4"/>' : '') + '</g>';
+  plot.innerHTML = '<svg class="hrsvg slsvg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="'
+    + esc('Sleep stages, ' + n.start + ' to ' + n.end + (hasHr ? ', with heart rate' : '') + (hasHv ? ' and HRV' : '')) + '">'
+    + '<defs>' + defs + '</defs>' + g + '</svg>';
+
+  var idle = (s.low ? "Lowest heart rate <b>" + s.low[1] + "</b> at " + slClock(base + s.low[0]) + " · " : "") + "touch the graph to read it";
+  read.innerHTML = idle;
+  var svg = plot.firstChild, hx = svg.querySelector(".hx"), hl = hx.querySelector("line"), dot = hx.querySelector("circle");
+  var move = function(e) {
+    var rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) * W / rc.width;
+    var t = Math.round(from + (Math.min(Math.max(x, L), W - R) - L) / (W - L - R) * span), at = null;
+    segs.forEach(function(sg) { if (sg[0] <= t && t < sg[1] && (!at || sg[2] === "awake")) at = sg; });
+    var bed = !at && (tl.inbed || []).some(function(b) { return b[0] <= t && t < b[1]; });
+    var near = hasHr ? slNear(hr, t, 8) : null, nv = hasHv ? slNear(hv, t, 6) : null;
+    hx.setAttribute("visibility", "visible");
+    hl.setAttribute("x1", f(X(t)));
+    hl.setAttribute("x2", f(X(t)));
+    if (dot) {
+      dot.setAttribute("visibility", near ? "visible" : "hidden");
+      if (near) { dot.setAttribute("cx", f(X(near[0]))); dot.setAttribute("cy", f(Yh(near[1]))); }
+    }
+    read.innerHTML = "<b>" + slClock(base + t) + "</b>"
+      + (at ? slSw(at[2]) + SL_NAME[at[2]] : bed ? " in bed" : " —")
+      + (near ? " · <b>" + near[1] + "</b> bpm" : "") + (nv ? " · HRV <b>" + Math.round(nv[1]) + "</b> ms" : "");
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerdown", move);
+}
+
+/* ---- trends ---- */
+function slRenderTrends(ns, el) {
+  var rg = slRange(ns), rn = rg.nights, N = rg.days, idx = cachedLogIdx(), ws = watchWorkouts();
+  if (!rn.length) {
+    el.innerHTML = '<div class="empty">No nights in the last ' + N + ' days.</div>';
+    return;
+  }
+  var info = rn.map(function(n) {
+    return { n: n, slot: Math.round((parseIso(n.date) - parseIso(rg.start)) / 864e5), before: slBefore(n.date, idx, ws).kind };
+  });
+  var asl = slVals(rn, function(n) { return n.asleep; }), bed = slVals(rn, function(n) { return slNoon(n.start); });
+  var wake = slVals(rn, function(n) { return slNoon(n.end); }), hrv = slVals(rn, function(n) { return n.hrv; });
+  var hra = slVals(rn, function(n) { return n.hr && n.hr.avg; }), hrl = slVals(rn, function(n) { return n.hr && n.hr.low; });
+  var st = function(k) { return slVals(rn, function(n) { return (n.stages || {})[k] || 0; }); };
+  var sdB = slSd(bed), sdW = slSd(wake);
+
+  var t = [];
+  t.push(slTile("Asleep", slDur(mean(asl)) + "<small>avg</small>", rn.length + " nights · " + slDur(Math.min.apply(null, asl)) + " to "
+    + slDur(Math.max.apply(null, asl))));
+  t.push(slTile("Deep · REM", slDur(mean(st("deep"))) + " · " + slDur(mean(st("rem"))), "a night, on average"));
+  t.push(slTile("Fell asleep", slClock(mean(bed) + 720) + "<small>avg</small>", sdB != null ? "give or take " + slDur(sdB) + " night to night" : ""));
+  t.push(slTile("Woke", slClock(mean(wake) + 720) + "<small>avg</small>", sdW != null ? "give or take " + slDur(sdW) + " night to night" : ""));
+  if (hrv.length) t.push(slTile("HRV", Math.round(mean(hrv)) + "<small>ms avg</small>", "nightly " + Math.min.apply(null, hrv) + " to " + Math.max.apply(null, hrv)));
+  if (hra.length) t.push(slTile("Sleeping HR", Math.round(mean(hra)) + "<small>bpm avg</small>", hrl.length ? "lowest night " + Math.min.apply(null, hrl) : ""));
+
+  var key = SL_ROWS.map(function(k) { return '<span>' + slSw(k) + SL_NAME[k] + '</span>'; }).join("");
+  var marks = '<span><i class="dot" style="background:var(--ink-2)"></i>football the day before</span>'
+    + '<span><i class="ring"></i>a lift</span>';
+  var h = '<div class="sl-tiles">' + t.join("") + '</div>'
+    + '<div class="sec">When you slept</div><div class="block sl-chart" id="slc-when"><div class="sl-legend">' + key + '</div>'
+    + '<div class="sl-read"></div><div class="sl-plot"></div><div class="sl-legend">' + marks + '</div></div>'
+    + '<div class="sec">Time asleep</div><div class="block sl-chart" id="slc-dur"><div class="sl-legend">'
+    + ["deep", "core", "rem"].map(function(k) { return '<span>' + slSw(k) + SL_NAME[k] + '</span>'; }).join("")
+    + '<span><i class="ln" style="background:var(--ink-3)"></i>median</span></div><div class="sl-read"></div><div class="sl-plot"></div></div>';
+  if (hrv.length) h += '<div class="sec">HRV</div><div class="block sl-chart" id="slc-hrv"><div class="sl-legend">'
+    + '<span><i class="dot" style="background:var(--accent)"></i>the night&rsquo;s average</span>'
+    + '<span><i class="ln" style="background:var(--accent)"></i>7-night average</span></div><div class="sl-read"></div><div class="sl-plot"></div></div>';
+  if (hra.length) h += '<div class="sec">Sleeping heart rate</div><div class="block sl-chart" id="slc-hr"><div class="sl-legend">'
+    + '<span><i class="ln" style="background:var(--accent)"></i>average</span>'
+    + '<span><i class="dot" style="background:var(--ink-3)"></i>lowest</span></div><div class="sl-read"></div><div class="sl-plot"></div></div>';
+
+  /* nights grouped by the day before */
+  var groups = ["football", "lift", "rest"].map(function(k) {
+    var g = info.filter(function(x) { return x.before === k; }).map(function(x) { return x.n; });
+    var avg = function(f, fmt) { var v = slVals(g, f); return v.length ? fmt(mean(v)) : "—"; };
+    return '<tr><td>' + SL_BEFORE[k] + '</td><td class="n">' + g.length + '</td><td class="n">' + avg(function(n) { return n.asleep; }, slDur)
+      + '</td><td class="n">' + avg(function(n) { return (n.stages || {}).deep || 0; }, slDur)
+      + '</td><td class="n">' + avg(function(n) { return n.hrv; }, Math.round)
+      + '</td><td class="n">' + avg(function(n) { return n.hr && n.hr.avg; }, Math.round) + '</td></tr>';
+  }).join("");
+  h += '<div class="sec">By the day before</div><div class="block info-block"><table class="vol sl-tbl"><tr><th>Day before</th>'
+    + '<th style="text-align:right">Nights</th><th style="text-align:right">Asleep</th><th style="text-align:right">Deep</th>'
+    + '<th style="text-align:right">HRV</th><th style="text-align:right">HR</th></tr>' + groups + '</table></div>'
+    + '<p class="foot" style="margin-top:0">Averages for the nights after each kind of day, from log.md and the watch. '
+    + 'A handful of nights each: it shows, it doesn&rsquo;t conclude.</p>';
+
+  /* every night, as a table (the charts' numbers without the finger) */
+  var mk = { football: "F", lift: "L", rest: "" };
+  h += '<div class="block info-block" style="margin-top:14px"><details class="sl-more"><summary>Every night as a table</summary>'
+    + '<table class="vol sl-tbl"><tr><th>Night</th><th>Asleep</th><th style="text-align:right">Deep</th><th style="text-align:right">REM</th>'
+    + '<th style="text-align:right">HRV</th><th style="text-align:right">HR</th><th></th></tr>'
+    + info.slice().reverse().map(function(x) {
+      var n = x.n, s2 = n.stages || {};
+      return '<tr class="go" onclick="slOpen(\'' + n.date + '\')"><td>' + esc(fmtDate(n.date)) + '<br><span class="mono" style="font-size:10.5px;color:var(--ink-3);font-weight:400">'
+        + esc(n.start + "–" + n.end) + '</span></td><td class="n" style="text-align:left">' + slDur(n.asleep) + '</td><td class="n">' + slDur(s2.deep || 0)
+        + '</td><td class="n">' + slDur(s2.rem || 0) + '</td><td class="n">' + (n.hrv || "—") + '</td><td class="n">' + (n.hr ? n.hr.avg : "—")
+        + '</td><td class="n" style="color:var(--ink-3)">' + mk[x.before] + '</td></tr>';
+    }).join("") + '</table><p class="foot" style="padding:0 12px 12px">F: football the day before. L: a lift. Tap a night to open it.</p></details></div>';
+  el.innerHTML = h;
+
+  slDrawWhen(document.getElementById("slc-when"), info, rg);
+  slDrawDur(document.getElementById("slc-dur"), info, rg);
+  if (hrv.length) slDrawHrv(document.getElementById("slc-hrv"), info, rg, ns);
+  if (hra.length) slDrawHr(document.getElementById("slc-hr"), info, rg);
+}
+
+/* A trend chart's frame: date labels under the slots, the crosshair, and the finger. The
+   reading stays when the finger lifts, with a button to open that night. */
+function slFrame(box, rg, o) {
+  var plot = box.querySelector(".sl-plot"), read = box.querySelector(".sl-read");
+  var W = Math.max(240, Math.round(plot.clientWidth || 330)), L = o.L || 34, R = 10, N = rg.days;
+  var band = (W - L - R) / N, X = function(i) { return L + band * (i + 0.5); };
+  return { plot: plot, read: read, W: W, L: L, R: R, N: N, band: band, X: X,
+    bw: Math.max(1.5, Math.min(16, band * (band > 8 ? 0.62 : 0.8))) };
+}
+
+function slDates(fr, rg, y) {
+  var g = "", f = slF;
+  if (fr.band >= 17) {
+    for (var i = 0; i < fr.N; i++) {
+      var d = parseIso(addDays(rg.start, i));
+      g += '<text class="ht" x="' + f(fr.X(i)) + '" y="' + y + '" text-anchor="middle">' + d.getDate() + '</text>';
+    }
+    return g;
+  }
+  var stp = Math.ceil(46 / fr.band);
+  for (var j = fr.N - 1; j >= 0; j -= stp) {
+    var dd = parseIso(addDays(rg.start, j)), x = fr.X(j);
+    if (x < fr.L + 12) break;
+    g += '<text class="ht" x="' + f(Math.min(x, fr.W - fr.R - 16)) + '" y="' + y + '" text-anchor="middle">' + dd.getDate() + " " + SHORT_MON[dd.getMonth()] + '</text>';
+  }
+  return g;
+}
+
+function slFinish(fr, H, top, bottom, label, g, info, readout) {
+  var f = slF, bySlot = {};
+  info.forEach(function(x) { bySlot[x.slot] = x; });
+  fr.plot.innerHTML = '<svg class="hrsvg slsvg" width="' + fr.W + '" height="' + H + '" viewBox="0 0 ' + fr.W + ' ' + H + '" role="img" aria-label="'
+    + esc(label) + '">' + g + '<g class="hx" visibility="hidden"><line x1="0" x2="0" y1="' + top + '" y2="' + bottom + '"/></g></svg>';
+  var svg = fr.plot.firstChild, hx = svg.querySelector(".hx");
+  fr.read.innerHTML = "Touch a night to read it";
+  var move = function(e) {
+    var rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) * fr.W / rc.width;
+    var i = Math.min(fr.N - 1, Math.max(0, Math.floor((x - fr.L) / fr.band))), hit = null;
+    for (var d = 0; d < fr.N && !hit; d++) hit = bySlot[i + d] || bySlot[i - d] || null;
+    if (!hit) return;
+    hx.setAttribute("visibility", "visible");
+    hx.setAttribute("transform", "translate(" + f(fr.X(hit.slot)) + " 0)");
+    fr.read.innerHTML = "<b>" + esc(slDay(hit.n.date)) + "</b> " + readout(hit)
+      + '<button class="sl-open" onclick="slOpen(\'' + hit.n.date + '\')">Open</button>';
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerdown", move);
+}
+
+/* When he slept: each night a bar from first to last sample on the clock, coloured by
+   stage like the night's graph; grey where only the totals are stored. */
+function slDrawWhen(box, info, rg) {
+  var fr = slFrame(box, rg, { L: 40 }), f = slF, top = 6, ph = 210, bottom = top + ph, H = bottom + 34;
+  var spans = info.map(function(x) {
+    var tl = slTimeline(x.n.date), s = slStats(x.n, tl);
+    x.s = s;
+    return s.tl ? [slNoon(tl.t0.slice(11, 16)) + s.from, slNoon(tl.t0.slice(11, 16)) + s.to]
+      : [slNoon(x.n.start), slNoon(x.n.start) + x.n.asleep + (x.n.awake || 0)];
+  });
+  var lo = Math.min.apply(null, spans.map(function(p) { return p[0]; })), hi = Math.max.apply(null, spans.map(function(p) { return p[1]; }));
+  var hs = hi - lo > 600 ? 120 : 60, y0 = Math.floor(lo / hs) * hs, y1 = Math.ceil(hi / hs) * hs;
+  var Y = function(m) { return top + ph * (m - y0) / (y1 - y0); }, g = "";
+  for (var m = y0; m <= y1; m += hs) {
+    g += '<line class="hg" x1="' + fr.L + '" x2="' + (fr.W - fr.R) + '" y1="' + f(Y(m)) + '" y2="' + f(Y(m)) + '"/>'
+      + '<text class="ht" x="' + (fr.L - 6) + '" y="' + f(Y(m) + 3.5) + '" text-anchor="end">' + slClock(m + 720) + '</text>';
+  }
+  info.forEach(function(x, k) {
+    var cx = fr.X(x.slot), x0 = f(cx - fr.bw / 2), s = x.s;
+    if (s.tl) {
+      var b0 = slNoon(s.tl.t0.slice(11, 16));
+      s.tl.stages.forEach(function(sg) {
+        if (SL_ROW[sg[2]] == null) return;
+        var ya = Y(b0 + sg[0]), yb = Y(b0 + sg[1]);
+        g += '<rect x="' + x0 + '" y="' + f(ya) + '" width="' + f(fr.bw) + '" height="' + f(Math.max(0.8, yb - ya)) + '" style="fill:var(--s-'
+          + (sg[2] === "asleep" ? "core" : sg[2]) + ')"/>';
+      });
+    } else {
+      g += '<rect class="slnil" x="' + x0 + '" y="' + f(Y(spans[k][0])) + '" width="' + f(fr.bw) + '" height="' + f(Y(spans[k][1]) - Y(spans[k][0]))
+        + '" rx="' + f(Math.min(3, fr.bw / 2)) + '"/>';
+    }
+    var r = Math.min(3, Math.max(1.8, fr.band * 0.3));
+    if (x.before === "football") g += '<circle class="slmk" cx="' + f(cx) + '" cy="' + (bottom + 9) + '" r="' + f(r) + '"/>';
+    else if (x.before === "lift") g += '<circle class="slmk ring" cx="' + f(cx) + '" cy="' + (bottom + 9) + '" r="' + f(r - 0.5) + '"/>';
+  });
+  g += slDates(fr, rg, bottom + 28);
+  slFinish(fr, H, top, bottom, "When you slept, " + info.length + " nights", g, info, function(x) {
+    var s = x.s;
+    return esc(x.n.start + "–" + x.n.end) + " · <b>" + slDur(x.n.asleep) + "</b> asleep"
+      + (s.tl ? " · " + s.wakes + (s.wakes === 1 ? " waking" : " wakings") : "") + (x.before !== "rest" ? " · after " + (x.before === "football" ? "football" : "a lift") : "");
+  });
+}
+
+/* Time asleep by stage, deep at the bottom, with the range's median as a line. */
+function slDrawDur(box, info, rg) {
+  var fr = slFrame(box, rg, { L: 30 }), f = slF, top = 8, ph = 150, bottom = top + ph, H = bottom + 22, g = "";
+  var hi = Math.max.apply(null, info.map(function(x) { return x.n.asleep; })), y1 = Math.max(6, Math.ceil(hi / 120) * 2) * 60;
+  var Y = function(m) { return bottom - ph * m / y1; };
+  for (var m = 0; m <= y1; m += 120) {
+    g += '<line class="hg" x1="' + fr.L + '" x2="' + (fr.W - fr.R) + '" y1="' + f(Y(m)) + '" y2="' + f(Y(m)) + '"/>'
+      + '<text class="ht" x="' + (fr.L - 6) + '" y="' + f(Y(m) + 3.5) + '" text-anchor="end">' + (m / 60) + 'h</text>';
+  }
+  var gap = fr.bw >= 6 ? 1.5 : 0;
+  info.forEach(function(x) {
+    var st = x.n.stages || {}, cx = fr.X(x.slot), x0 = cx - fr.bw / 2, acc = 0;
+    var parts = ["deep", "core", "rem"].filter(function(k) { return st[k]; });
+    if (!parts.length) { parts = ["asleep"]; st = { asleep: x.n.asleep }; }
+    parts.forEach(function(k, j) {
+      var ya = Y(acc + st[k]), yb = Y(acc) - (j ? gap : 0), hgt = Math.max(0.8, yb - ya), r = Math.min(3, fr.bw / 2);
+      var fill = k === "asleep" ? "var(--rule-2)" : "var(--s-" + k + ")";
+      if (j === parts.length - 1 && hgt > r)
+        g += '<path d="M' + f(x0) + ' ' + f(yb) + 'V' + f(ya + r) + 'Q' + f(x0) + ' ' + f(ya) + ' ' + f(x0 + r) + ' ' + f(ya) + 'H' + f(x0 + fr.bw - r)
+          + 'Q' + f(x0 + fr.bw) + ' ' + f(ya) + ' ' + f(x0 + fr.bw) + ' ' + f(ya + r) + 'V' + f(yb) + 'Z" style="fill:' + fill + '"/>';
+      else g += '<rect x="' + f(x0) + '" y="' + f(ya) + '" width="' + f(fr.bw) + '" height="' + f(hgt) + '" style="fill:' + fill + '"/>';
+      acc += st[k];
+    });
+  });
+  var md = median(info.map(function(x) { return x.n.asleep; }));
+  g += '<line class="slref" x1="' + fr.L + '" x2="' + (fr.W - fr.R) + '" y1="' + f(Y(md)) + '" y2="' + f(Y(md)) + '"/>';
+  g += slDates(fr, rg, bottom + 16);
+  slFinish(fr, H, top, bottom, "Time asleep by stage, " + info.length + " nights, median " + slDur(md), g, info, function(x) {
+    var st = x.n.stages || {};
+    return "<b>" + slDur(x.n.asleep) + "</b> · deep " + slDur(st.deep || 0) + " · core " + slDur(st.core || 0) + " · REM " + slDur(st.rem || 0)
+      + " · awake " + (x.n.awake || 0) + "m";
+  });
+  box.querySelector(".sl-legend").lastChild.lastChild.textContent = "median " + slDur(md);
+}
+
+/* HRV: each night's average as a dot, the 7-night average as a line. */
+function slDrawHrv(box, info, rg, ns) {
+  var fr = slFrame(box, rg, { L: 34 }), f = slF, top = 10, ph = 130, bottom = top + ph, H = bottom + 22, g = "";
+  var pts = info.filter(function(x) { return x.n.hrv; });
+  var roll = function(date) {
+    var v = slVals(ns.filter(function(n) { return n.date <= date && n.date > addDays(date, -7); }), function(n) { return n.hrv; });
+    return v.length ? mean(v) : null;
+  };
+  pts.forEach(function(x) { x.roll = roll(x.n.date); });
+  var vals = pts.map(function(x) { return x.n.hrv; });
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), hs = hi - lo > 120 ? 50 : 25;
+  var y0 = Math.max(0, Math.floor((lo - 5) / hs) * hs), y1 = Math.ceil((hi + 5) / hs) * hs;
+  var Y = function(v) { return bottom - ph * (v - y0) / (y1 - y0); };
+  for (var v = y0; v <= y1; v += hs) {
+    g += '<line class="hg" x1="' + fr.L + '" x2="' + (fr.W - fr.R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"/>'
+      + '<text class="ht" x="' + (fr.L - 6) + '" y="' + f(Y(v) + 3.5) + '" text-anchor="end">' + v + '</text>';
+  }
+  var line = "", prev = null;
+  pts.forEach(function(x) {
+    if (x.roll == null) return;
+    line += (prev != null && x.slot - prev <= 3 ? "L" : "M") + f(fr.X(x.slot)) + " " + f(Y(x.roll));
+    prev = x.slot;
+  });
+  g += '<path class="hl" d="' + line + '"/>';
+  var r = fr.band > 9 ? 4 : 2.6;
+  pts.forEach(function(x) { g += '<circle class="slav" cx="' + f(fr.X(x.slot)) + '" cy="' + f(Y(x.n.hrv)) + '" r="' + r + '" opacity=".75"/>'; });
+  g += slDates(fr, rg, bottom + 16);
+  slFinish(fr, H, top, bottom, "HRV by night, " + pts.length + " nights", g, pts, function(x) {
+    return "<b>" + x.n.hrv + "</b> ms" + (x.n.hrv_n ? " from " + x.n.hrv_n + " readings" : "") + (x.roll != null ? " · 7-night " + Math.round(x.roll) : "");
+  });
+}
+
+/* Sleeping heart rate: the night's average as a line, its lowest as dots. */
+function slDrawHr(box, info, rg) {
+  var fr = slFrame(box, rg, { L: 34 }), f = slF, top = 10, ph = 120, bottom = top + ph, H = bottom + 22, g = "";
+  var pts = info.filter(function(x) { return x.n.hr; });
+  var lo = Math.min.apply(null, pts.map(function(x) { return x.n.hr.low; })), hi = Math.max.apply(null, pts.map(function(x) { return x.n.hr.avg; }));
+  var y0 = Math.floor((lo - 3) / 5) * 5, y1 = Math.ceil((hi + 3) / 5) * 5, hs = y1 - y0 > 30 ? 10 : 5;
+  var Y = function(v) { return bottom - ph * (v - y0) / (y1 - y0); };
+  for (var v = y0; v <= y1; v += hs) {
+    g += '<line class="hg" x1="' + fr.L + '" x2="' + (fr.W - fr.R) + '" y1="' + f(Y(v)) + '" y2="' + f(Y(v)) + '"/>'
+      + '<text class="ht" x="' + (fr.L - 6) + '" y="' + f(Y(v) + 3.5) + '" text-anchor="end">' + v + '</text>';
+  }
+  var line = "", prev = null;
+  pts.forEach(function(x) {
+    line += (prev != null && x.slot - prev <= 3 ? "L" : "M") + f(fr.X(x.slot)) + " " + f(Y(x.n.hr.avg));
+    prev = x.slot;
+  });
+  g += '<path class="hl" d="' + line + '"/>';
+  var r = fr.band > 9 ? 3.5 : 2.4;
+  pts.forEach(function(x) {
+    g += '<circle class="sllo" cx="' + f(fr.X(x.slot)) + '" cy="' + f(Y(x.n.hr.low)) + '" r="' + r + '"/>'
+      + '<circle class="slav" cx="' + f(fr.X(x.slot)) + '" cy="' + f(Y(x.n.hr.avg)) + '" r="' + r + '"/>';
+  });
+  g += slDates(fr, rg, bottom + 16);
+  slFinish(fr, H, top, bottom, "Sleeping heart rate by night, " + pts.length + " nights", g, pts, function(x) {
+    return "<b>" + x.n.hr.avg + "</b> avg · lowest " + x.n.hr.low + (x.n.rhr ? " · Apple&rsquo;s resting " + x.n.rhr : "");
+  });
+}
+
+var slResizeTimer = null;
+window.addEventListener("resize", function() {
+  clearTimeout(slResizeTimer);
+  slResizeTimer = setTimeout(function() { if (sleepShowing()) renderSleep(); }, 200);
+});
 
 /* ---- toast ---- */
 var toastTimer = null;

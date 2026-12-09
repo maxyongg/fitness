@@ -213,8 +213,15 @@ open if he changes his mind: Worker endpoint plus a GitHub token secret on the W
 and step 8 pointed at the Worker with the PIN. The full Health export never reaches
 the repo. Don't ask for it. **Nightly data went in on 2026-11-14, his call:** sleep,
 resting heart rate and HRV, from the same shortcut, kept in the repo (public) as one
-summary per night in `data/health.json`'s `nights`. Nothing daily beyond that (weight,
-steps) without asking him first.
+summary per night in `data/health.json`'s `nights`. **Since 2026-12-09 (he asked for a
+sleep graph) each night's timeline too**, in `data/hr/sleep-YYYY-MM.json`
+(beside the workout curves because the Watch upload Action already commits `data/hr/`,
+and this session's token couldn't edit `watch.yml`): the watch's stage
+samples as it wrote them, the in-bed spans, the heart rate inside the sleep (a point a
+minute) and the HRV readings, all in minutes from the night's start. The same readings
+were already in the uploads in git history. Nothing daily beyond that (weight, steps), and
+no new kind of reading (respiratory rate, blood oxygen, wrist temperature), without
+asking him first.
 
 - **Reading it:** `python3 health.py` (last 12 weeks; `--since`, `--all`; `--curve`
   adds each workout's curve as 5-minute means). Football
@@ -224,9 +231,11 @@ steps) without asking him first.
   writes them for the watch's workouts of the last 180 days (its readings carry
   seconds, so they replace a shortcut's). His phone prints the shortcut's times to the
   minute only, so within a minute the readings are spread evenly, in the watch's order.
-  **The Watch upload Action must commit `data/hr/`** (`watch.yml`, `git add`); if a
-  curve is missing for a workout in `health.json`, `python3 watch.py --from-git`
-  rebuilds every curve from the uploads in git history, then commit `data/hr/`.
+  **The Watch upload Action must commit `data/hr/`** (`watch.yml`, `git add`), which
+  holds the nights' timelines too; if a curve or a night's timeline is missing, `python3 watch.py --from-git`
+  rebuilds every curve, night and timeline from the uploads in git history (a shallow
+  clone has only some of them: `git fetch --unshallow` first), then commit `data/hr/` and
+  `data/health.json`.
 - **Football** is the Soccer type, or any workout that fills 45+ minutes of a
   `RX.football` slot. A shortcut workout outside a slot is `lifting` on a lift day and
   `other` otherwise; it can't tell a walk from a session.
@@ -360,6 +369,21 @@ sleeping heart rate 3 bpm up). The **debrief** gets the night before, the week a
 normal, and writes a "Sleep:" line, as context and never as advice; it also gets the
 workout's heart rate every 5 minutes, for the session's shape. The **nightly brief** gets
 the week's nights (`health.py`'s lines). None of them may nag about sleep.
+
+**The Sleep tab (2026-12-09, he asked for it).** A bottom-nav tab on the page, display
+only. **Night**: Apple's stage graph (a row per stage, Awake at the top) with the heart
+rate and HRV readings under it on the same clock, one finger reading all three; each
+stage's minutes and share against his usual; then what Apple's Sleep screen leaves out:
+efficiency (asleep over first-to-last sample), wakings after falling asleep, the longest
+unbroken stretch, time to the first deep and first REM, the share of deep in the first
+half, REM periods (REM samples under 20 minutes apart are one), when the heart rate
+bottomed out, sleeping heart rate against Apple's resting, bed and wake times against
+his usual, and the training the day before (`log.md` and the watch). **Trends** (2 weeks,
+30 days, 90 days, all): when he slept, coloured by stage; time asleep by stage; HRV with
+a 7-night average; sleeping heart rate; and nights grouped by the day before (football, a
+lift, neither), labelled as too few to conclude. "Usual" is the readiness card's normal.
+Amber only where the readiness card would flag. A night with no timeline still shows its
+totals.
 
 **The automations ask first (2026-11-14).** The workout automation fired on 11-05 with
 the phone locked and sent nothing: iOS keeps Health shut while locked. So it has
