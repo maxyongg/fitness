@@ -135,7 +135,7 @@
         "type": "anchor",
         "sets": 3,
         "reps": "8-10",
-        "load": 42.5,
+        "load": 45,
         "unit": "kg"
       },
       {
@@ -326,8 +326,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-07",
-  "rx_after": "2026-12-07 Upper A",
+  "rx_asof": "2026-12-10",
+  "rx_after": "2026-12-10 Upper B",
   "flags": [
     "Pull-up: top set 10, total 29"
   ],

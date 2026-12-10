@@ -996,6 +996,12 @@ effort: 4/10 | 80 min | load: 320 | 7-a-side, Shelton College, Telok Blangah
 - Cable Crossover — 13.75kg × 12, 12, 12
 - Bicep Curl (Barbell) — 30kg × 8, 8, 26kg × 12
 
+<!-- Re-prescribed 2026-12-10 after Upper B (6h57, HRV 89). No deadlift, as decided. Pull-ups
+     BW x 10, 10, 9 from slot 1, best Thursday; straight-arm pulldown 12, 12, 11, best yet: both
+     calls dropped. Row 42.5 x 10 x3 fired the rule: 45kg from 12-17. Crossover 13.75 x 12 x3,
+     top once. Dips +10 x 10 x3, holds. Curl on the barbell (30 x 8, 8): a swap, cable stays the
+     call, asked why. Upper C 12-12 unchanged. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
