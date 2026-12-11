@@ -1,5 +1,5 @@
 {
-  "_generated": "2026-12-11T08:58:57",
+  "_generated": "2026-12-11T10:30:18",
   "_by": "index.html (Apple Health import) + watch.py (shortcut uploads)",
   "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple's resting heart rate. Read via health.py. Each workout's heart-rate curve is in data/hr/YYYY-MM.json, each night's stages and heart rate in data/hr/sleep-YYYY-MM.json.",
   "exported": "2026-11-05",
