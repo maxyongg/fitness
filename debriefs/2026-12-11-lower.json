@@ -1,0 +1,224 @@
+{
+  "key": "2026-12-11-lower",
+  "date": "2026-12-11",
+  "session": "Lower",
+  "session_id": "lower",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-11T11:29:37.682Z",
+  "logged": {
+    "date": "2026-12-11",
+    "session": "Lower",
+    "session_id": "lower",
+    "exercises": [
+      {
+        "name": "Squat (Barbell)",
+        "sets": [
+          {
+            "weight": 40,
+            "reps": 8
+          },
+          {
+            "weight": 85,
+            "reps": 4
+          },
+          {
+            "weight": 85,
+            "reps": 3
+          },
+          {
+            "weight": 80,
+            "reps": 5
+          }
+        ],
+        "weight": 40
+      },
+      {
+        "name": "Romanian Deadlift (Barbell)",
+        "sets": [
+          {
+            "weight": 40,
+            "reps": 8,
+            "warmup": true
+          },
+          {
+            "weight": 80,
+            "reps": 8
+          },
+          {
+            "weight": 80,
+            "reps": 8
+          },
+          {
+            "weight": 40,
+            "reps": 8
+          }
+        ],
+        "weight": 40
+      },
+      {
+        "name": "Leg Extension (Machine)",
+        "sets": [
+          {
+            "weight": 10,
+            "reps": 11
+          },
+          {
+            "weight": 10,
+            "reps": 11
+          },
+          {
+            "weight": 10,
+            "reps": 11
+          }
+        ],
+        "weight": 10
+      },
+      {
+        "name": "Nordic Curl",
+        "sets": [
+          {
+            "weight": 0,
+            "reps": 10
+          },
+          {
+            "weight": 0,
+            "reps": 8
+          },
+          {
+            "weight": 0,
+            "reps": 8
+          }
+        ],
+        "bodyweight": true
+      }
+    ],
+    "notes": "lower back strained after RDLs. nordic curl hit my calves so i stopped. raise a note to the coach to find alternatives for rdl. i don’t think i will do any until i can fix my form",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-11",
+      "start": "18:18",
+      "end": "19:13",
+      "kind": "other",
+      "type": "Workout",
+      "source": "Apple Watch",
+      "via": "shortcut",
+      "min": 55,
+      "kcal": 233,
+      "hr": {
+        "avg": 101,
+        "min": 72,
+        "max": 147,
+        "n": 660,
+        "bins": {
+          "70": 5.1,
+          "80": 9.9,
+          "90": 11.1,
+          "100": 12.3,
+          "110": 9.2,
+          "120": 6.1,
+          "130": 1.5,
+          "140": 0.8
+        }
+      },
+      "curve5": {
+        "t0": "18:18",
+        "every": 5,
+        "bpm": [
+          110,
+          113,
+          114,
+          110,
+          121,
+          92,
+          81,
+          87,
+          90,
+          100,
+          98,
+          94
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-12-04",
+        "kind": "football",
+        "min": 107,
+        "hr": {
+          "avg": 150,
+          "max": 186
+        },
+        "kcal": 1020
+      },
+      {
+        "date": "2026-12-05",
+        "kind": "lifting",
+        "min": 59,
+        "hr": {
+          "avg": 95,
+          "max": 137
+        },
+        "kcal": 232
+      },
+      {
+        "date": "2026-12-07",
+        "kind": "lifting",
+        "min": 83,
+        "hr": {
+          "avg": 99,
+          "max": 149
+        },
+        "kcal": 351
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "football",
+        "min": 107,
+        "hr": {
+          "avg": 138,
+          "max": 181
+        },
+        "kcal": 803
+      },
+      {
+        "date": "2026-12-10",
+        "kind": "lifting",
+        "min": 76,
+        "hr": {
+          "avg": 96,
+          "max": 146
+        },
+        "kcal": 299
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-11",
+        "start": "01:38",
+        "end": "08:55",
+        "asleep": 431,
+        "awake": 6,
+        "hrv": 77,
+        "hr": 47
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 436,
+        "hrv": 99
+      },
+      "nights_known": 26,
+      "normal": {
+        "asleep": 429,
+        "hrv": 116,
+        "hr": 47
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: squat ran 85kg × 4, 3, 80kg × 5 off the 40kg warm-up — a jump past the 82.5kg the rule had just earned (80kg × 5,5,5 on both 11-22 and 11-27), and only the first set landed in the 3-5 band before it dropped to 80kg. RDL held 80kg × 8, 8 before the lower back strained and you cut it to 40kg × 8 — noted, and the note to find RDL alternatives goes to your coach as flagged. Leg extension was 10kg × 11, 11, 11, inside band but under 11-22's 10,12,12. Nordic curl stopped at 10, 8, 8 once it hit your calves — taken as given, no comment needed there.\n\nHeart rate: 55 minutes start to end, shorter than the week's other three lifting sessions (76-83 min), which tracks with cutting RDL and Nordic curl short. Average 101 is the highest of the four lifting sessions this week (95, 96, 99 before this), with most time sitting in the 90s-110s band rather than fading. The early readings (110-121) through the heavy squat sets, then a drop into the 80s-90s once RDL/extension rest periods took over, is a normal lifting shape, not a fade.\n\nSleep: 7h11 the night before, close to your 7h09 normal, but HRV read 77ms against a 116ms normal, and the week's average HRV (99ms) is also below normal. Resting HR asleep matched normal at 47. Worth holding in mind next to the back strain, though one night doesn't explain it on its own.\n\nNext session: Upper C, Sat 12 Dec. Bench 30kg for 11s and 12s, row 20kg, lateral raise 5kg with the third set to failure if it reads 12s again, face pull 21kg building to 15s, hammer curl 16kg for 12s, and toes to bar's first run at 6-10, no kip.\n\nQuestion: the squat called for 82.5kg first-time today, 3-5 reps across three sets — was going to 85kg instead a deliberate call, or a loading mix-up?",
+      "at": "2026-12-11T11:29:37.682Z"
+    }
+  ]
+}
