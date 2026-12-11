@@ -1002,6 +1002,13 @@ effort: 4/10 | 80 min | load: 320 | 7-a-side, Shelton College, Telok Blangah
      top once. Dips +10 x 10 x3, holds. Curl on the barbell (30 x 8, 8): a swap, cable stays the
      call, asked why. Upper C 12-12 unchanged. -->
 
+## 2026-12-11 · Fri · Lower
+note: lower back strained after RDLs. nordic curl hit my calves so i stopped. raise a note to the coach to find alternatives for rdl. i don’t think i will do any until i can fix my form
+- Squat (Barbell) — 40kg × 8, 85kg × 4, 3, 80kg × 5
+- Romanian Deadlift (Barbell) — 40kg × 8 (warm-up), 80kg × 8, 8, 40kg × 8
+- Leg Extension (Machine) — 10kg × 11, 11, 11
+- Nordic Curl — bodyweight × 10, 8, 8
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
