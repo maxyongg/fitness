@@ -1,5 +1,5 @@
 {
-  "_generated": "2026-12-12T09:56:50",
+  "_generated": "2026-12-12T11:43:00",
   "_by": "index.html (Apple Health import) + watch.py (shortcut uploads)",
   "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple's resting heart rate. Read via health.py. Each workout's heart-rate curve is in data/hr/YYYY-MM.json, each night's stages and heart rate in data/hr/sleep-YYYY-MM.json.",
   "exported": "2026-11-05",
@@ -762,7 +762,8 @@
     {"date":"2026-12-07","start":"18:05","end":"19:28","kind":"lifting","type":"Workout","source":"Apple Watch","via":"shortcut","min":83,"kcal":351,"hr":{"avg":99,"min":69,"max":149,"n":972,"bins":{"70":2.3,"80":20.5,"90":24.9,"100":17.6,"110":8.9,"120":6.9,"130":2.2,"140":0.6}}},
     {"date":"2026-12-08","start":"20:07","end":"21:54","kind":"football","type":"Workout","source":"Apple Watch","via":"shortcut","min":107,"kcal":803,"hr":{"avg":138,"min":96,"max":181,"n":1174,"bins":{"90":1.2,"100":12.7,"110":15.5,"120":8.6,"130":11.2,"140":17.7,"150":12.9,"160":16.9,"170":7.2}}},
     {"date":"2026-12-10","start":"18:08","end":"19:24","kind":"lifting","type":"Workout","source":"Apple Watch","via":"shortcut","min":76,"kcal":299,"hr":{"avg":96,"min":74,"max":146,"n":901,"bins":{"70":3.8,"80":22.4,"90":23.4,"100":16.2,"110":6.7,"120":3.5,"130":0.9,"140":0.2}}},
-    {"date":"2026-12-11","start":"18:18","end":"19:13","kind":"other","type":"Workout","source":"Apple Watch","via":"shortcut","min":55,"kcal":233,"hr":{"avg":101,"min":72,"max":147,"n":660,"bins":{"70":5.1,"80":9.9,"90":11.1,"100":12.3,"110":9.2,"120":6.1,"130":1.5,"140":0.8}}}
+    {"date":"2026-12-11","start":"18:18","end":"19:13","kind":"other","type":"Workout","source":"Apple Watch","via":"shortcut","min":55,"kcal":233,"hr":{"avg":101,"min":72,"max":147,"n":660,"bins":{"70":5.1,"80":9.9,"90":11.1,"100":12.3,"110":9.2,"120":6.1,"130":1.5,"140":0.8}}},
+    {"date":"2026-12-12","start":"10:58","end":"11:42","kind":"lifting","type":"Workout","source":"Apple Watch","via":"shortcut","min":44,"kcal":195,"hr":{"avg":104,"min":81,"max":135,"n":513,"bins":{"80":8.1,"90":9.9,"100":10.4,"110":9.2,"120":6.6,"130":0.9}}}
   ],
   "nights": [
     {"date":"2026-11-13","start":"01:46","end":"09:21","asleep":444,"awake":11,"stages":{"core":323,"deep":29,"rem":92},"via":"shortcut","hrv":104,"hrv_n":4,"rhr":52},
@@ -791,6 +792,6 @@
     {"date":"2026-12-09","start":"02:21","end":"09:50","asleep":440,"awake":9,"stages":{"core":356,"deep":16,"rem":68},"via":"shortcut","hr":{"avg":50,"low":43,"n":94},"hrv":146,"hrv_n":4},
     {"date":"2026-12-10","start":"01:57","end":"08:55","asleep":417,"awake":1,"stages":{"core":309,"deep":43,"rem":65},"via":"shortcut","hr":{"avg":46,"low":39,"n":89},"hrv":89,"hrv_n":3,"rhr":61},
     {"date":"2026-12-11","start":"01:38","end":"08:55","asleep":431,"awake":6,"stages":{"core":339,"deep":28,"rem":64},"via":"shortcut","hr":{"avg":47,"low":42,"n":90},"hrv":77,"hrv_n":3},
-    {"date":"2026-12-12","start":"01:19","end":"09:49","asleep":476,"awake":34,"stages":{"core":427,"deep":19,"rem":30},"via":"shortcut","hr":{"avg":48,"low":42,"n":107},"hrv":109,"hrv_n":5}
+    {"date":"2026-12-12","start":"01:19","end":"09:49","asleep":476,"awake":34,"stages":{"core":427,"deep":19,"rem":30},"via":"shortcut","hr":{"avg":48,"low":42,"n":107},"hrv":109,"hrv_n":5,"rhr":53}
   ]
 }
