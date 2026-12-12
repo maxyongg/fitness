@@ -1833,6 +1833,55 @@ function recentHistory(text, session) {
   return blocks.slice(-HISTORY_MAX).join("\n\n");
 }
 
+/* Asks the Worker with `stream: true`. It answers with server-sent events from the start:
+   {t} as the text is written, a keep-alive comment every 10 seconds, then {done} with the
+   whole text, or {error}. The keep-alive is the point: a debrief takes 40-70 seconds,
+   and iOS drops a request that has been silent for a minute (2026-12-12). A Worker not
+   yet redeployed answers with one JSON body, read as before. onText gets the text so far. */
+var WORKER_GIVE_UP_MS = 5 * 60000;
+
+async function askWorker(payload, onText) {
+  var ctl = new AbortController();
+  var timer = setTimeout(function() { ctl.abort(); }, WORKER_GIVE_UP_MS);
+  try {
+    var res = await fetch(getWorkerUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ stream: true }, payload)),
+      signal: ctl.signal
+    });
+    if (!/event-stream/.test(res.headers.get("Content-Type") || "")) {
+      var result = await res.json().catch(function() { return {}; });
+      if (!res.ok) throw new Error(result.error || "Worker error " + res.status);
+      return result;
+    }
+    var reader = res.body.getReader(), dec = new TextDecoder(), buf = "", text = "";
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      buf += dec.decode(r.value, { stream: true });
+      var cut;
+      while ((cut = buf.indexOf("\n\n")) >= 0) {
+        var ev = buf.slice(0, cut);
+        buf = buf.slice(cut + 2);
+        var data = ev.split("\n").filter(function(l) { return l.indexOf("data: ") === 0; })
+          .map(function(l) { return l.slice(6); }).join("\n");
+        if (!data) continue;
+        var msg = JSON.parse(data);
+        if (msg.error) throw new Error(msg.error);
+        if (msg.done) return msg;
+        if (msg.t) { text += msg.t; if (onText) onText(text); }
+      }
+    }
+    throw new Error("the connection closed before the end");
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error("no answer after " + WORKER_GIVE_UP_MS / 60000 + " minutes");
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function renderDebrief(text) {
   return String(text).trim().split(/\n\s*\n/).map(function(para) {
     var m = para.match(/^([A-Za-z][A-Za-z ]{1,22}):\s+([\s\S]*)$/);
@@ -1988,6 +2037,14 @@ async function requestDebrief(data, cardId, ctx) {
   card.hidden = false;
   body.innerHTML = '<span class="debrief-loading">Reading the session against your recent history…</span>';
   card.scrollIntoView({ behavior: "smooth", block: "center" });
+  /* Claude thinks for most of a minute before the first word: count it, so a slow debrief
+     doesn't look like a stuck one. */
+  var t0 = Date.now(), streaming = false;
+  var tick = setInterval(function() {
+    var el = body.querySelector(".debrief-loading");
+    if (el && !streaming) el.textContent = "Reading the session against your recent history… "
+      + Math.round((Date.now() - t0) / 1000) + "s";
+  }, 1000);
 
   if (!ctx) try { ctx = await watchContext(data); } catch (e) { ctx = { match: null, recent: [] }; }
   var sent = Object.assign({}, data);
@@ -2000,13 +2057,10 @@ async function requestDebrief(data, cardId, ctx) {
   try { history = recentHistory(await fetchLog(), data); } catch (e) {}
 
   try {
-    var res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session: sent, rx: RX, history: history, pin: pin })
+    var result = await askWorker({ session: sent, rx: RX, history: history, pin: pin }, function(text) {
+      streaming = true;
+      body.innerHTML = renderDebrief(text);
     });
-    var result = await res.json().catch(function() { return {}; });
-    if (!res.ok) throw new Error(result.error || "Worker error " + res.status);
     /* Only the current Worker sends `model`; the pre-Sep-23 build answers a thinking model with {}. */
     if (!result.debrief) throw new Error(result.model ? "Empty reply from the Worker"
       : "the Worker is running old code. Redeploy it: GitHub → Actions → Deploy Worker → Run workflow");
@@ -2021,7 +2075,10 @@ async function requestDebrief(data, cardId, ctx) {
     renderHistory();
     storeDebrief(rec);
   } catch (e) {
-    body.innerHTML = '<span class="debrief-error">Debrief unavailable — ' + esc(e.message) + '</span>';
+    body.innerHTML = '<span class="debrief-error">Debrief unavailable — ' + esc(e.message)
+      + '. Try again from History.</span>';
+  } finally {
+    clearInterval(tick);
   }
 }
 
@@ -2096,16 +2153,10 @@ async function askFollowup(btn) {
   try {
     var history = "";
     try { history = recentHistory(await fetchLog(), rec.logged); } catch (e) {}
-    var res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session: rec.logged, rx: RX, history: history, pin: pin,
-        thread: rec.thread.map(function(t) { return { role: t.role, text: t.text }; })
-      })
+    var result = await askWorker({
+      session: rec.logged, rx: RX, history: history, pin: pin,
+      thread: rec.thread.map(function(t) { return { role: t.role, text: t.text }; })
     });
-    var result = await res.json().catch(function() { return {}; });
-    if (!res.ok) throw new Error(result.error || "Worker error " + res.status);
     if (!result.reply) throw new Error("Replies need the Worker redeployed");
     rec.thread.push({ role: "coach", text: result.reply, at: new Date().toISOString() });
     cacheDebrief(rec);

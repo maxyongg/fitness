@@ -8,7 +8,7 @@ const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const allowed = env.ALLOWED_ORIGIN || "https://maxyongg.github.io";
     const cors = {
       "Access-Control-Allow-Origin": allowed,
@@ -30,7 +30,7 @@ export default {
       return Response.json({ error: "Bad request body" }, { status: 400, headers: cors });
     }
 
-    const { session, rx, history, pin, thread } = body;
+    const { session, rx, history, pin, thread, stream } = body;
     if (!env.DEBRIEF_PIN || pin !== env.DEBRIEF_PIN) {
       return Response.json({ error: "Invalid PIN" }, { status: 403, headers: cors });
     }
@@ -42,17 +42,63 @@ export default {
       return Response.json({ error: threadError }, { status: 400, headers: cors });
     }
 
+    // The colo is where the call to Anthropic left from; a 403 "Request not allowed"
+    // from an unsupported region (e.g. HKG) looks identical to a key problem without it.
+    const colo = request.cf && request.cf.colo ? " [Cloudflare " + request.cf.colo + "]" : "";
+    const key = thread ? "reply" : "debrief";
+
+    if (stream === true) return streamAnswer(session, rx, history, thread, env, ctx, cors, key, colo);
+
+    // Pages from before 2026-12-12 ask for one JSON answer. Kept so a cached page still works.
     try {
-      const text = await askClaude(session, rx, history, thread, env);
-      return Response.json(thread ? { reply: text, model: MODEL } : { debrief: text, model: MODEL }, { headers: cors });
+      const text = textOf(await client(env).messages.create(params(session, rx, history, thread)));
+      return Response.json({ [key]: text, model: MODEL }, { headers: cors });
     } catch (e) {
-      // The colo is where the call to Anthropic left from; a 403 "Request not allowed"
-      // from an unsupported region (e.g. HKG) looks identical to a key problem without it.
-      const colo = request.cf && request.cf.colo ? " [Cloudflare " + request.cf.colo + "]" : "";
       return Response.json({ error: describeError(e) + colo }, { status: 502, headers: cors });
     }
   },
 };
+
+/* ---------- streaming ----------
+
+   A debrief takes 40-70 seconds, most of it Claude thinking before the first word. A
+   single JSON answer sends nothing for that long, and iOS drops a request that has been
+   silent for about a minute: the debrief for 2026-12-12 never arrived. So the page asks
+   with `stream: true` and gets server-sent events at once: {t} for each piece of text as
+   it is written, a comment line every HEARTBEAT_MS so the connection is never idle, then
+   {done, model, debrief | reply} with the whole text, or {error}. The status is 200
+   before Claude has answered, so an error after that point arrives as an event.       */
+const HEARTBEAT_MS = 10000;
+
+function streamAnswer(session, rx, history, thread, env, ctx, cors, key, colo) {
+  const enc = new TextEncoder();
+  const { readable, writable } = new TransformStream();
+  const writer = writable.getWriter();
+  // A write fails only once the phone has gone; the debrief finishes regardless.
+  const put = (chunk) => writer.write(enc.encode(chunk)).catch(() => {});
+  const send = (obj) => put("data: " + JSON.stringify(obj) + "\n\n");
+
+  const run = (async () => {
+    put(": open\n\n");
+    const beat = setInterval(() => put(": keep-alive\n\n"), HEARTBEAT_MS);
+    try {
+      const st = client(env).messages.stream(params(session, rx, history, thread));
+      st.on("text", (delta) => { send({ t: delta }); });
+      const text = textOf(await st.finalMessage());
+      await send({ done: true, model: MODEL, [key]: text });
+    } catch (e) {
+      await send({ error: describeError(e) + colo });
+    } finally {
+      clearInterval(beat);
+      await writer.close().catch(() => {});
+    }
+  })();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(run);
+
+  return new Response(readable, {
+    headers: { ...cors, "Content-Type": "text/event-stream", "Cache-Control": "no-cache, no-transform" },
+  });
+}
 
 /* ---------- the prompt ----------
 
@@ -119,27 +165,30 @@ function checkThread(thread) {
   return null;
 }
 
-async function askClaude(session, rx, history, thread, env) {
-  const client = new Anthropic({
+function client(env) {
+  return new Anthropic({
     apiKey: env.ANTHROPIC_API_KEY,
     // Only for local testing against a mock; unset in production.
     ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}),
   });
+}
 
+function params(session, rx, history, thread) {
   const messages = [{ role: "user", content: buildMessage(session, rx, history) }];
   for (const t of thread || []) {
     messages.push({ role: t.role === "coach" ? "assistant" : "user", content: t.text });
   }
-
-  const response = await client.messages.create({
+  return {
     model: MODEL,
     max_tokens: 16000,
     system: SYSTEM,
     messages,
     // Automatic caching: the context message is re-read on every follow-up.
     cache_control: { type: "ephemeral" },
-  });
+  };
+}
 
+function textOf(response) {
   if (response.stop_reason === "refusal") {
     throw new Error("Claude declined to answer this");
   }
