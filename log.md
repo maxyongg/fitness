@@ -1016,6 +1016,14 @@ note: lower back strained after RDLs. nordic curl hit my calves so i stopped. ra
 - Face Pull (Cable) — 21kg × 12, 12, 12
 - Hammer Curl (Dumbbell) — 16kg × 12, 12, 12
 
+<!-- Re-prescribed 2026-12-12 after Lower 12-11 and Upper C 12-12 (7h56, HRV 109). Lower: squat
+     85 x 4, 3 then 80 x 5 against 82.5, a best, 82.5 stays the ask. RDL 80 x 8, 8, lower back
+     strained: out at his word until the form is fixed, back at 60kg filmed; leg curl in the slot
+     proposed in RX.note. Nordic 10, 8, 8, calves ended it, holds (run 2 of 4). Upper C: press 30 x
+     12, 10, 8, holds. Row 22 x 8, 8, 8, his pick, one more run there. Cable raises and face pull
+     12s for the third Saturday: failure set owed on the raise, 13s asked on the face pull. Hammer
+     curl 12s x3, once; again earns 18kg. Upper A 12-14 holds 12-07's loads. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0

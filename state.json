@@ -199,7 +199,7 @@
         "type": "rotate",
         "sets": 3,
         "reps": "10-12",
-        "load": 20,
+        "load": 22,
         "unit": "kg",
         "alts": [
           "Seated Row (Cable)"
@@ -218,7 +218,7 @@
         "type": "rotate",
         "sets": 3,
         "reps": "12-15",
-        "load": 17.5,
+        "load": 21,
         "unit": "kg",
         "alts": [
           "Reverse Fly (Machine)",
@@ -320,8 +320,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-10",
-  "rx_after": "2026-12-10 Upper B",
+  "rx_asof": "2026-12-12",
+  "rx_after": "2026-12-12 Upper C",
   "flags": [],
   "last_done": {
     "upper_a": "2026-12-07",

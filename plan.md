@@ -341,11 +341,11 @@ The rounding day. Picks up everything the other two sessions don't hit twice a w
 | # | Slot | Exercise | Sets | Now |
 |---|---|---|---|---|
 | 1 | Rotate — press | **Bench Press (Dumbbell)** | 3 × 10–12 | **30kg** (his load, confirmed 11-21) |
-| 2 | Rotate — horizontal pull | **Chest Supported Row** (trial passed, four runs) | 3 × 10–12 | **20kg** (12, 12, 12 at 18kg on 11-07) |
+| 2 | Rotate — horizontal pull | **Chest Supported Row** (trial passed, four runs) | 3 × 10–12 | **22kg** from 12-12 (his pick; 20kg if the first set is under 10 again) |
 | 3 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 15–20 | **cable 5kg** (dumbbell 8kg, Monday's scale) |
 | 4 | Rotate — rear delt | **Face Pull** · Reverse Fly (Machine) · ★ Bent-Over Rear-Delt Raise | 3 × 12–15 | **21kg** (his load, confirmed 11-21) |
 | 5 | Rotate — arms | **Hammer Curl** · Bicep Curl (Barbell) · Preacher Curl | 3 × 10–12, asking 12s | **16kg** (failure set 18 on 12-05) |
-| 6 | Rotate — core | **Toes To Bar** · Hanging Leg Raise · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 6–10 | bodyweight (from 12-12) |
+| 6 | Rotate — core | **Toes To Bar** · Hanging Leg Raise · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 6–10 | bodyweight (from 12-12; not logged that day, so still owed) |
 
 **Flat DB press is the mid-chest movement** the old programme didn't have. Incline bench
 is the anchor on Monday; this covers the flat pressing pattern without reintroducing
@@ -403,6 +403,19 @@ football. Lower keeps the hanging leg raise, so the easier rung still runs weekl
 Lower's hanging leg raise reads flat on the same history; it holds as the week's only
 leg raise, chasing 11s and 12s, and becomes the hollow body hold if it reads 10s again.
 
+**2026-12-12, after Upper C** (the morning after Friday's football; 7h56 asleep, HRV 109).
+**DB press 30kg × 12, 10, 8**: the first 12 at the load, third set fell off; holds.
+**Chest supported row 22kg × 8, 8, 8**, his pick over the 20kg ask, clean but under the
+10–12 band: one more run at 22kg; under 10 on the first set again → back to 20kg.
+**Cable raises 5kg × 12, 12, 12**, the third Saturday at 12s and the failure set the 12-05
+page asked for didn't show: it is the ask now. Past 15 → the 12s were a habit; 12 again →
+5kg doesn't fit 15–20 on this stack and the band moves to 12–15 (load can't come down a
+pin without leaving the cable's smallest step). **Face pull 21kg × 12, 12, 12**, third time:
+in band, holds, 13s asked; 12s again makes it flat and it gets a call. **Hammer curl
+16kg × 12, 12, 12**, top of the band once; again earns 18kg. Toes to bar not logged, so
+its first run in the slot is still owed. The page's face-pull load read 17.5kg against the
+21kg in the text and this table; corrected to 21kg.
+
 ## Lower — Sunday (~45 min)
 
 Once a week. Football provides an estimated 4–6 equivalent lower-body sets per match
@@ -412,9 +425,9 @@ fortnight; this doubles the frequency.
 | # | Slot | Exercise | Sets | Now |
 |---|---|---|---|---|
 | 1 | Rotate — quad compound | **Squat (Barbell)** · Pendulum Squat · ★ Bulgarian Split Squat | 3 × 3–5 | **82.5kg** (5, 5, 5 at 80kg twice, 11-22, 11-27) |
-| 2 | **Anchor** | Romanian Deadlift (Barbell) | 3 × 6–8 | **80kg** |
+| 2 | **Anchor** | Romanian Deadlift (Barbell) | 3 × 6–8 | **out** at his call, 12-11, until the form is fixed; back at 60kg filmed |
 | 3 | Rotate — quad volume | **Leg Extension (Machine)** · Leg Press · Seated Leg Press (Machine) | 3 × 10–12 | **10kg** |
-| 4 | Rotate — hamstring | **Nordic Curl** (in trial, run 1 of 4 on 11-27) · Kneeling Leg Curl | 3 × 6–8 | bodyweight |
+| 4 | Rotate — hamstring | **Nordic Curl** (in trial, run 2 of 4 on 12-11) · Kneeling Leg Curl | 3 × 6–8 | bodyweight |
 | 5 | Rotate — calves | Seated Calf Raise (Plate Loaded) | 3 × 10–12 | **40kg** |
 | 6 | Rotate — core | **Hanging Leg Raise** · Toes To Bar · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 10–12 | bodyweight |
 
@@ -515,6 +528,25 @@ chose rather than the 2 × 4 proposed (his volume, not a ramp); the leg curl goe
 swaps. Calves and hanging leg raise not logged. Upper B's 60kg deadlift rebuild gets a
 40kg-only fallback if the back is still there on Thursday.
 
+**Sixth run, Friday 2026-12-11** (moved off Sunday again; 7h11 asleep, HRV 77 against
+his 116 normal). **Squat 85kg × 4, 3, then 80kg × 5** against an 82.5kg ask: a new best,
+but the third set didn't hold the load, so 82.5kg stays the ask, three sets there before
+85kg. The debrief asked whether 85kg was deliberate. **RDL 80kg × 8, 8, then 40kg × 8,
+and the lower back strained after.** His note: find alternatives for the RDL, none until
+he can fix the form. It is the second Lower running the back talked on it (11-27, 12-11),
+so **the RDL is out for the time being, his call**, the same handling as Thursday's
+deadlift: the anchor stays written, nothing is owed, and it returns at 60kg × 6–8 × 3
+filmed from the side, +5kg a session while the reps look identical. The 8s at 80kg are
+not a progression reading and 82.5kg is not owed. **Proposed, not made**: a leg curl in
+the slot while it's out, seated if the gym has one (Maeo 2021, lengthened hamstrings,
+no spinal load; a four-run trial, since it's never been logged), the kneeling leg curl
+(10kg × 9, 9, 9, 11-22) if not. An anchor changes exercise only at his word, so it's the
+question in RX.note. Trade-off: with the deadlift also out, the week has no hinge until
+one returns. **Leg extension 10kg × 11, 11, 11** holds. **Nordic curl BW × 10, 8, 8**,
+run 2 of 4, stopped when it hit his calves: top of the band twice, but the calves, not
+the hamstrings, ended it, so it doesn't progress; cue the pad on the ankles. Calves and
+hanging leg raise not logged. The flat-day version is now squat and leg extension.
+
 **RDL rep range, researched 2026-11-22 (his ask). The verdict is to keep 3 × 6–8.** No
 study compares RDL rep ranges head to head, so the answer is assembled:
 
@@ -573,6 +605,8 @@ stretch · ankle dorsiflexion. Not tracked, not worth tracking.
   becomes the load. The right row's 55kg was handled the same way on 09-24.
   **Fired 2026-11-19** (80 × 5, 5, 5 on 11-05 and again on 11-19): **82.5kg** from 11-26.
 - **RDL** — +2.5kg once all three sets hit 8. 80kg from 2026-10-02, where he took it.
+  **Out from 2026-12-11** (his call, lower back strained): returns at 60kg, +5kg a session
+  while the form holds, and the rule resumes once it's back at 80kg.
 - **Squat** — 3 × 3–5, heavy (his call, 2026-11-22). +2.5kg once 5, 5, 5 holds two
   sessions running with no knee complaint. 80kg × 5, 5, 5 on 11-22, knees ok: one of two.
   If the knees talk, 75kg, never more reps. The old rule (hold 70kg, 10s on all three) is
@@ -686,7 +720,7 @@ added on top.
 | Exercise | Slot | What it is for |
 |---|---|---|
 | Chest-Supported Row | **In trial, Upper C slot 2** — he started it 09-26, run 2 of 4 on 10-04 | Removes torso English from the row. |
-| Nordic Curl (eccentric) | Lower slot 4, displacing Leg Curl | Best-evidence hamstring protection for football. Start at 2×4. **Proposed 2026-11-22**; he ran it 11-27 at 3 × 8, his answer. **In trial, Lower slot 4, run 1 of 4.** |
+| Nordic Curl (eccentric) | Lower slot 4, displacing Leg Curl | Best-evidence hamstring protection for football. Start at 2×4. **Proposed 2026-11-22**; he ran it 11-27 at 3 × 8, his answer. **In trial, Lower slot 4, run 2 of 4 on 12-11.** |
 | Weighted Dips | Upper B slot 4 | Once bodyweight dips hit 12, 12, 12 for three sessions. 1 of 3 on 2026-10-01. |
 | Ab Wheel | Upper C slot 6 or Lower slot 6 | Harder core option once hanging leg raises are easy. |
 
