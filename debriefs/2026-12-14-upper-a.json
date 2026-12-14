@@ -1,0 +1,266 @@
+{
+  "key": "2026-12-14-upper-a",
+  "date": "2026-12-14",
+  "session": "Upper A",
+  "session_id": "upper_a",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-14T13:05:27.454Z",
+  "logged": {
+    "date": "2026-12-14",
+    "session": "Upper A",
+    "session_id": "upper_a",
+    "exercises": [
+      {
+        "name": "Incline Bench Press (Barbell)",
+        "sets": [
+          {
+            "weight": 40,
+            "reps": 10
+          },
+          {
+            "weight": 70,
+            "reps": 8
+          },
+          {
+            "weight": 70,
+            "reps": 8
+          },
+          {
+            "weight": 70,
+            "reps": 8
+          },
+          {
+            "weight": 50,
+            "reps": 10
+          }
+        ],
+        "weight": 40
+      },
+      {
+        "name": "Pull Up",
+        "sets": [
+          {
+            "weight": 11,
+            "reps": 8
+          },
+          {
+            "weight": 11,
+            "reps": 7
+          },
+          {
+            "weight": 11,
+            "reps": 4
+          },
+          {
+            "weight": 0,
+            "reps": 4
+          }
+        ],
+        "bodyweight": true
+      },
+      {
+        "name": "Chest Fly",
+        "sets": [
+          {
+            "weight": 67.5,
+            "reps": 12
+          },
+          {
+            "weight": 67.5,
+            "reps": 12
+          },
+          {
+            "weight": 57.5,
+            "reps": 12
+          }
+        ],
+        "weight": 67.5,
+        "supersetGroup": 1
+      },
+      {
+        "name": "Reverse Fly (Machine)",
+        "sets": [
+          {
+            "weight": 47.5,
+            "reps": 12
+          },
+          {
+            "weight": 47.5,
+            "reps": 12
+          },
+          {
+            "weight": 42.5,
+            "reps": 12
+          }
+        ],
+        "weight": 47.5,
+        "supersetGroup": 1
+      },
+      {
+        "name": "Lateral Raise (Dumbbell)",
+        "sets": [
+          {
+            "weight": 8,
+            "reps": 17
+          },
+          {
+            "weight": 8,
+            "reps": 17
+          },
+          {
+            "weight": 8,
+            "reps": 17
+          }
+        ],
+        "weight": 8
+      },
+      {
+        "name": "One Handed Triceps Pull",
+        "sets": [
+          {
+            "weight": 12.5,
+            "reps": 12
+          },
+          {
+            "weight": 10,
+            "reps": 12
+          },
+          {
+            "weight": 10,
+            "reps": 12
+          }
+        ],
+        "weight": 12.5
+      }
+    ],
+    "notes": "chest fly and reverse fly were a superset so i toned it down on the third set since i didn’t rest much",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-14",
+      "start": "18:22",
+      "end": "19:20",
+      "kind": "lifting",
+      "type": "Workout",
+      "source": "Apple Watch",
+      "via": "shortcut",
+      "min": 58,
+      "kcal": 272,
+      "hr": {
+        "avg": 109,
+        "min": 77,
+        "max": 153,
+        "n": 696,
+        "bins": {
+          "70": 0.5,
+          "80": 3.8,
+          "90": 13.9,
+          "100": 12.8,
+          "110": 15.4,
+          "120": 6.9,
+          "130": 4.2,
+          "140": 1.3,
+          "150": 0.2
+        }
+      },
+      "curve5": {
+        "t0": "18:22",
+        "every": 5,
+        "bpm": [
+          104,
+          107,
+          99,
+          121,
+          110,
+          124,
+          117,
+          100,
+          100,
+          111,
+          112,
+          95
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-12-07",
+        "kind": "lifting",
+        "min": 83,
+        "hr": {
+          "avg": 99,
+          "max": 149
+        },
+        "kcal": 351
+      },
+      {
+        "date": "2026-12-08",
+        "kind": "football",
+        "min": 107,
+        "hr": {
+          "avg": 138,
+          "max": 181
+        },
+        "kcal": 803
+      },
+      {
+        "date": "2026-12-10",
+        "kind": "lifting",
+        "min": 76,
+        "hr": {
+          "avg": 96,
+          "max": 146
+        },
+        "kcal": 299
+      },
+      {
+        "date": "2026-12-11",
+        "kind": "other",
+        "min": 55,
+        "hr": {
+          "avg": 101,
+          "max": 147
+        },
+        "kcal": 233
+      },
+      {
+        "date": "2026-12-12",
+        "kind": "lifting",
+        "min": 47,
+        "hr": {
+          "avg": 103,
+          "max": 135
+        },
+        "kcal": 199
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-14",
+        "start": "01:22",
+        "end": "08:59",
+        "asleep": 453,
+        "awake": 4,
+        "hrv": 82,
+        "hr": 46
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 434,
+        "hrv": 102
+      },
+      "nights_known": 29,
+      "normal": {
+        "asleep": 430,
+        "hrv": 113,
+        "hr": 47
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Incline bench hit the mark: 70kg × 8, 8, 8, then the usual 50kg × 10 back-off. All three working sets at 8 — the third set had sat at 6 for two sessions running, so this clears the band and fires the rule: 72.5kg next Monday. Pull-ups ran at +11kg × 8, 7, 4, then bodyweight × 4, a kilo above the prescribed +10kg and a lower third set (4 vs 5 on 12-07). Chest fly and reverse fly were supersetted per your note — both hit 12, 12 on the first two sets (top of band for both), then dropped to 57.5kg and 42.5kg respectively on the third when rest got short, which explains the dip. Lateral raise repeated 17, 17, 17 from 12-07 exactly. One handed triceps pull opened at 12.5kg × 12 but dropped to 10kg for the next two sets, unlike 12-07 where the drop only came on the last set.\n\nHeart rate: 58 minutes end to end, average 109 — higher than all three other lifting sessions logged this week (99, 96, 103 on 12-07, 12-10, 12-12), and the peak of 153 was also the week's highest for lifting. The early climb to 121 by 18:37 then the on-off pattern through the 100s-110s fits a session with less rest than usual, consistent with the superset.\n\nSleep: 7h33 the night before, above your 7h10 normal, but HRV came in at 82ms, under both your normal (113) and the week's average (102). Longer sleep with lower HRV plausibly lines up with today's higher average heart rate.\n\nNext session: Upper B, Thu 17 Dec. Pull-ups lead at bodyweight — 10, 10, 9 last Thursday was the best yet, keep that order. Row at 45kg for 8-10s, straight arm pulldown at 17.5kg chasing 12s on all three, crossover at 13.75kg chasing a second 12, 12, 12 for the pin to 15kg.\n\nQuestion: the +11kg on pull-ups wasn't the prescribed load and the third set came in lower than last week's — was that a deliberate call, or did you grab the wrong pin?",
+      "at": "2026-12-14T13:05:27.457Z"
+    }
+  ]
+}
