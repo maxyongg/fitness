@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-14",
+  "session": "Upper A",
+  "session_id": "upper_a",
+  "exercises": [
+    {
+      "name": "Incline Bench Press (Barbell)",
+      "sets": [
+        {
+          "weight": 40,
+          "reps": 10
+        },
+        {
+          "weight": 70,
+          "reps": 8
+        },
+        {
+          "weight": 70,
+          "reps": 8
+        },
+        {
+          "weight": 70,
+          "reps": 8
+        },
+        {
+          "weight": 50,
+          "reps": 10
+        }
+      ],
+      "weight": 40
+    },
+    {
+      "name": "Pull Up",
+      "sets": [
+        {
+          "weight": 11,
+          "reps": 8
+        },
+        {
+          "weight": 11,
+          "reps": 7
+        },
+        {
+          "weight": 11,
+          "reps": 4
+        },
+        {
+          "weight": 0,
+          "reps": 4
+        }
+      ],
+      "bodyweight": true
+    },
+    {
+      "name": "Chest Fly",
+      "sets": [
+        {
+          "weight": 67.5,
+          "reps": 12
+        },
+        {
+          "weight": 67.5,
+          "reps": 12
+        },
+        {
+          "weight": 57.5,
+          "reps": 12
+        }
+      ],
+      "weight": 67.5,
+      "supersetGroup": 1
+    },
+    {
+      "name": "Reverse Fly (Machine)",
+      "sets": [
+        {
+          "weight": 47.5,
+          "reps": 12
+        },
+        {
+          "weight": 47.5,
+          "reps": 12
+        },
+        {
+          "weight": 42.5,
+          "reps": 12
+        }
+      ],
+      "weight": 47.5,
+      "supersetGroup": 1
+    },
+    {
+      "name": "Lateral Raise (Dumbbell)",
+      "sets": [
+        {
+          "weight": 8,
+          "reps": 17
+        },
+        {
+          "weight": 8,
+          "reps": 17
+        },
+        {
+          "weight": 8,
+          "reps": 17
+        }
+      ],
+      "weight": 8
+    },
+    {
+      "name": "One Handed Triceps Pull",
+      "sets": [
+        {
+          "weight": 12.5,
+          "reps": 12
+        },
+        {
+          "weight": 10,
+          "reps": 12
+        },
+        {
+          "weight": 10,
+          "reps": 12
+        }
+      ],
+      "weight": 12.5
+    }
+  ],
+  "notes": "chest fly and reverse fly were a superset so i toned it down on the third set since i didn’t rest much",
+  "extra": ""
+}
