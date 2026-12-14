@@ -156,9 +156,9 @@ The push-heavy upper day. Incline bench leads.
 
 | # | Slot | Exercise | Sets | Now |
 |---|---|---|---|---|
-| 1 | **Anchor** | Incline Bench Press (Barbell) | 3 working × 5–8, then a back-off for reps | **70kg** from 11-16 (his pick; 67.5kg from 10-05) |
-| 2 | **Anchor** | Pull Up | 3 × AMRAP | **+10kg** from 11-16 (his pick; +5kg from 09-28) |
-| 3 | Rotate — chest isolation | **Chest Fly** · Cable Crossover · Incline Chest Press | 3 × 10–12 | **67.5kg** from 11-23 (ran it unaware: 12, 10, 10) |
+| 1 | **Anchor** | Incline Bench Press (Barbell) | 3 working × 5–8, then a back-off for reps | **72.5kg** from 12-21 (70 × 8, 8, 8 on 12-14 fired the rule; 70kg from 11-16, his pick) |
+| 2 | **Anchor** | Pull Up | 3 × AMRAP | **+11kg** from 12-14 (his pick; +10kg from 11-16, +5kg from 09-28) |
+| 3 | Rotate — chest isolation | **Chest Fly** · Cable Crossover · Incline Chest Press | 3 × 10–12, straight sets | **67.5kg** from 11-23 (ran it unaware: 12, 10, 10) |
 | 4 | Rotate — rear delt | **Reverse Fly (Machine)** · Face Pull · ★ Bent-Over Rear-Delt Raise | 3 × 8–12 | **47.5kg** from 11-16 (his pick) |
 | 5 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 15–20, last set to failure (11-16) | **8kg** |
 | 6 | Rotate — triceps | **One Handed Triceps Pull** · Triceps Extension · ★ Skullcrusher | 3 × 10–12 | **12.5kg** from 11-30 (12s ×3 on 11-16 and 11-23) |
@@ -218,6 +218,18 @@ quiet (asked in `RX.note`).
 new bests; the third set is the gap on each, so both hold. Lateral raise 8kg × 17, 17, 17,
 best yet, holds. Chest fly 12, 12, 8 (third set under the band), reverse fly 10, 10, 8,
 triceps pull 12.5 × 10, 10 then 10kg × 10: all in band on the first set, all hold.
+
+**2026-12-14.** 7h33, HRV 82. **Incline 70 × 8, 8, 8, then 50 × 10: every working set hit
+8, the rule fired, 72.5kg from 12-21.** Pull-ups +11kg × 8, 7, 4, then BW × 4: his pick
+over +10kg, a new best, so **+11kg is the load** (a load he moves to becomes the load); the
+third set is the gap. He supersetted the chest fly and reverse fly ("toned it down on the
+third set since i didn't rest much"): fly 67.5 × 12, 12, then 57.5 × 12; reverse fly
+47.5 × 12, 12, then 42.5 × 12. The review calls the fly flat since 11-23, but the first two
+sets made 12s on 12-07 and 12-14 and both thirds were cut short, so the **call is a hold as
+straight sets**, not a swap (the crossover is Thursday's chest isolation); if he keeps the
+superset, the third set stops counting toward the pin. Reverse fly a best, holds. Lateral
+raise 17s ×3 again, holds. Triceps pull 12.5 × 12, then 10kg × 12, 12: holds. Upper B 12-17
+unchanged.
 
 ## Upper B — Thursday (~60 min)
 
@@ -584,6 +596,7 @@ stretch · ankle dorsiflexion. Not tracked, not worth tracking.
 - **Incline bench** — +2.5kg once every working set hits 8. His last set is always a
   lighter back-off for reps (his words, 2026-09-28), so it doesn't count. **Fired
   2026-09-28** (65 × 8, 8, 70 × 8, then 50 × 12): **67.5kg** from 10-05.
+  **Fired 2026-12-14** (70 × 8, 8, 8, then 50 × 10): **72.5kg** from 12-21.
 - **Lateral raises** — +1kg once 20 holds across all three sets. Currently 8kg, earned
   on 09-11 (7kg × 20, 20, 20 → 8kg × 15, 15, 15). **Four sessions at exactly 15, 15, 15**
   (09-11, 09-14, 09-21, 09-26). Identical 15s look like stopping at the floor of the

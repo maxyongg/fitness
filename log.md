@@ -1033,6 +1033,13 @@ note: chest fly and reverse fly were a superset so i toned it down on the third 
 - Lateral Raise (Dumbbell) — 8kg × 17, 17, 17
 - One Handed Triceps Pull — 12.5kg × 12, 10kg × 12, 12
 
+<!-- Re-prescribed 2026-12-14 after Upper A 12-14 (7h33, HRV 82). Incline 70 x 8, 8, 8: every
+     working set at 8, the rule fired, 72.5kg from 12-21. Pull-ups +11kg x 8, 7, 4, his pick,
+     a best: +11kg is the load. Fly and reverse fly supersetted, 12, 12 on both before the short
+     rest cut the third set: fly reads flat but the third set is the only gap, so it holds as
+     straight sets (call written); reverse fly a best, holds. Lateral raise 17s again, triceps
+     pull 12 then 10kg 12s: hold. Upper B 12-17 unchanged: row 45kg, pull-ups lead. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
