@@ -1024,6 +1024,15 @@ note: lower back strained after RDLs. nordic curl hit my calves so i stopped. ra
      12s for the third Saturday: failure set owed on the raise, 13s asked on the face pull. Hammer
      curl 12s x3, once; again earns 18kg. Upper A 12-14 holds 12-07's loads. -->
 
+## 2026-12-14 · Mon · Upper A
+note: chest fly and reverse fly were a superset so i toned it down on the third set since i didn’t rest much
+- Incline Bench Press (Barbell) — 40kg × 10, 70kg × 8, 8, 8, 50kg × 10
+- Pull Up — +11kg × 8, 7, 4, bodyweight × 4
+- Chest Fly — 67.5kg × 12, 12, 57.5kg × 12
+- Reverse Fly (Machine) — 47.5kg × 12, 12, 42.5kg × 12
+- Lateral Raise (Dumbbell) — 8kg × 17, 17, 17
+- One Handed Triceps Pull — 12.5kg × 12, 10kg × 12, 12
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
