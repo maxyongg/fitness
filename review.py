@@ -29,7 +29,7 @@ THE PICKER. Which session he trains next: Lower on Sunday if it isn't done that 
 by that day and not done this week, the one gone longest. A missed Monday makes
 Thursday Upper A and Saturday Upper B, and Upper C drops for the week, which is the
 call he made by hand on 2026-11-11. On a lift day with nothing due, the next session
-not done this week is pulled forward. index.html and widget/matchday.js run the same
+not done this week is pulled forward. index.html and widget/claude/widget.js run the same
 rule; keep the three in step.
 """
 import json
