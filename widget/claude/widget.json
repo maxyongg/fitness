@@ -1,21 +1,33 @@
-{"skill": "55f45c6a.88db88cf", "harness": "1.1", 
-  "name": "Matchday",
-  "prompt": "Improve my iPhone training widget: show the gym session I'm owed next (Upper A, B, C or Lower) with every exercise's prescribed load and sets x reps, read live from my fitness repo, plus my football nights.",
-  "look": {
-    "level": 3,
-    "style": "Fixture board",
-    "idea": "Which session is next, and every load in it",
-    "hero": "Session name under its day, lifts led by lime load chips",
-    "archetype": "color-coded list",
-    "palette": "emerald ground, white ink, lime accent",
-    "type": "default, hero 34, rows 13"
+{
+ "skill": "55f45c6a.a012d917",
+ "harness": "1.1",
+ "name": "Matchday",
+ "prompt": "Improve my iPhone training widget: show the gym session I'm owed next (Upper A, B, C or Lower) with every exercise's prescribed load and sets x reps, read live from my fitness repo, plus my football nights. A press opens my web app (the phone page).",
+ "look": {
+  "level": 3,
+  "style": "Fixture board",
+  "idea": "Which session is next, and every load in it",
+  "hero": "Session name under its day, lifts led by lime load chips",
+  "archetype": "color-coded list",
+  "palette": "emerald ground, white ink, lime accent",
+  "type": "default, hero 34, rows 13"
+ },
+ "hosts": [
+  "raw.githubusercontent.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
   },
-  "hosts": ["raw.githubusercontent.com"],
-  "location": false,
-  "settings": [],
-  "connector": null,
-  "updates": [
-    {"kind": "poll", "origin": "inferred", "minutes": 30},
-    {"kind": "clock", "origin": "inferred", "every": 1440}
-  ]
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
 }

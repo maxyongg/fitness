@@ -1,6 +1,7 @@
 // Matchday: the gym session Max is owed next, every slot with its load, from state.json on main.
-// The picker is review.py's rule ("THE PICKER"), as widget/matchday.js and index.html run it.
+// The picker is review.py's rule ("THE PICKER"), as index.html runs it.
 // The weekly template and the football nights are his settled ones (CLAUDE.md): constants here.
+// A press on the session, a lift or the week opens his phone page (the web app).
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light: "#F4F4F4", dark: "#2C2C2C" }, ink = { light: "#1A1A1A", dark: "#EFEFEF" }, gray = { light: "#1A1A1AB3", dark: "#EFEFEFB3" }, accent = ink, muted = { light: "#1A1A1A9E", dark: "#EFEFEF8C" } } = {}) => {
   const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o }), pill = (label, color, { icon, font = 15, ...o }) => HStack({ spacing: 6, clip: "capsule", ...o }, icon ? Icon(icon, { font: 17, weight: "semibold", color }) : null, t(label, font, "semibold", { color, padding: { trailing: icon ? 4 : 0 } }));
@@ -46,6 +47,7 @@ const { ground, well, ink, gray, muted, accent, t, second, round, chip, root: ba
   ground: { light: "#075D42", dark: "#0A4733" }, well: { light: "#054A34", dark: "#073627" }, ink: "#FFFFFF",
   gray: "#FFFFFFB3", accent: "#CBF76A", muted: { light: "#FFFFFFB0", dark: "#FFFFFF94" } });
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
+const go = node => Link(PAGE, node);   // opens the phone page
 const off = wd => (wd + 6) % 7;   // Monday 0 ... Sunday 6
 const short = n => String(n).replace(/\s*\((Barbell|Machine|Plate Loaded)\)$/, "").replace(/^(.*?)\s*\(Dumbbell\)$/, "DB $1").replace(/^(.*?)\s*\(Cable\)$/, "Cable $1");
 const num = x => String(Math.round(x * 100) / 100);
@@ -100,9 +102,9 @@ function infoOf(p, ctx) {
   return { icon: "soccer-ball", label: "Football", text: at + " " + hours(m, ctx.units.hours === 12) };
 }
 
-const empty = (ctx, f) => VStack({ ...base, align: "leading", spacing: 2 },
+const empty = (ctx, f) => VStack({ ...base, align: "leading" }, go(VStack({ align: "leading", spacing: 2, ...FULL },
   Icon("barbell", { font: 28, color: accent, style: "fill", label: "Gym" }), Spacer(),
-  second("Next session", 15), t("Loading", f === "small" ? 17 : 28, "bold"));
+  second("Next session", 15), t("Loading", f === "small" ? 17 : 28, "bold"))));
 
 // A lift on 1 line: the load leads on a chip, the name, then sets × reps at the right edge.
 const line = (r, h) => HStack({ spacing: 10, height: h, ...LEFT },
@@ -113,10 +115,10 @@ const line = (r, h) => HStack({ spacing: 10, height: h, ...LEFT },
 function top(p, ctx) {
   const info = infoOf(p, ctx);
   return HStack({ align: "top", spacing: 8, ...LEFT },
-    VStack({ align: "leading", spacing: 2, ...LEFT },
+    go(VStack({ align: "leading", spacing: 2, ...LEFT },
       second(p.label, 15),
-      Link(PAGE, t(p.name, 34, "bold", { accentable: true })),
-      info ? HStack({ spacing: 6, ...LEFT }, Icon(info.icon, { font: 17, color: accent, label: info.label }), second(info.text, 15)) : null),
+      t(p.name, 34, "bold", { accentable: true }),
+      info ? HStack({ spacing: 6, ...LEFT }, Icon(info.icon, { font: 17, color: accent, label: info.label }), second(info.text, 15)) : null)),
     round("arrow-clockwise", "Refresh", "refresh", {}, { frameAlign: "topTrailing" }));
 }
 
@@ -133,7 +135,7 @@ function week(p, ctx, h) {
       Icon(did ? "check" : "soccer-ball", { font: 17, weight: "bold", color: did ? accent : past ? muted : gray, hidden: !did && !ball, label: did ? NAME[lift] + " done" : "Football" }),
       t(lift ? TAG[lift] : ball ? ball.side : "–", 15, "bold", { color: next ? ground : past && !did ? muted : fg }));
   });
-  return VStack({ align: "leading", spacing: 8, height: h, ...LEFT }, second("This week", 15), HStack({ spacing: 6, maxHeight: "infinity" }, cells));
+  return go(VStack({ align: "leading", spacing: 8, height: h, ...LEFT }, second("This week", 15), HStack({ spacing: 6, maxHeight: "infinity" }, cells)));
 }
 
 widget = {
@@ -168,20 +170,20 @@ widget = {
       p.rows.map(r => VStack({ align: "leading", spacing: 0, height: ctx.height - 68, ...LEFT },
         VStack({ align: "leading", spacing: 6, ...LEFT }, t(r.name, 15, "semibold", { lineLimit: 2, lineGap: 0 }), second(r.sets, 13)),
         Spacer({ minLength: 0 }),
-        chip(r.load, 20, { height: 36, padding: { horizontal: 10 }, maxWidth: "infinity", frameAlign: "leading", margin: { horizontal: -4 }, accentable: true }))));
+        go(chip(r.load, 20, { height: 36, padding: { horizontal: 10 }, maxWidth: "infinity", frameAlign: "leading", margin: { horizontal: -4 }, accentable: true })))));
     if (f === "medium") return ZStack({ ...listRoot, align: "topTrailing" },
       List({ id: "lifts", spacing: 0 },
-        Header({ height: 32, padding: { trailing: 32 } }, t(p.name + " · " + p.when, 15, "semibold", { ...LEFT, minScale: 0.8 })),
-        p.rows.map(r => HStack({ spacing: 10, height: Math.floor((ctx.height - 68) / 2), ...LEFT },
+        Header({ height: 32, padding: { trailing: 32 } }, go(t(p.name + " · " + p.when, 15, "semibold", { ...LEFT, height: 32, minScale: 0.8 }))),
+        p.rows.map(r => go(HStack({ spacing: 10, height: Math.floor((ctx.height - 68) / 2), ...LEFT },
           chip(r.load, 15, { width: 84, padding: 0, accentable: true }),
-          VStack({ align: "leading", spacing: 4, ...LEFT }, t(r.name, 13, "semibold"), second(r.sets, 13))))),
+          VStack({ align: "leading", spacing: 4, ...LEFT }, t(r.name, 13, "semibold"), second(r.sets, 13)))))),
       round("arrow-clockwise", "Refresh", "refresh", {}, { frameAlign: "trailing" }));
     const n = Math.max(p.rows.length, 1), TOP = 84, WEEK = f === "extraLarge" ? 150 : 0;
     const h = Math.floor((ctx.height - 40 - TOP - 8 - (WEEK ? WEEK + 8 : 0)) / n);
     return VStack({ ...base, align: "leading", spacing: 8 },
       top(p, ctx),
       WEEK ? week(p, ctx, WEEK) : null,
-      List({ id: "lifts", spacing: 0 }, p.rows.map(r => line(r, Math.min(Math.max(h, 32), 44)))));
+      List({ id: "lifts", spacing: 0 }, p.rows.map(r => go(line(r, Math.min(Math.max(h, 32), 44))))));
   },
   lockScreen: {
     circular: ctx => {
