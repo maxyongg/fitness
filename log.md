@@ -1040,6 +1040,9 @@ note: chest fly and reverse fly were a superset so i toned it down on the third 
      straight sets (call written); reverse fly a best, holds. Lateral raise 17s again, triceps
      pull 12 then 10kg 12s: hold. Upper B 12-17 unchanged: row 45kg, pull-ups lead. -->
 
+## 2026-12-15 · Tue · Football
+effort: 4/10 | 80 min | load: 320 | 7-a-side, Shelton College, Telok Blangah
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
