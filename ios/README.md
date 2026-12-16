@@ -19,22 +19,21 @@ after the one-off setup below.
 
 Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committed),
 `Info.plist`, `Matchday/` (Swift, icon, colours, privacy manifest), `make_icon.py`
-(draws the icon), `ci/ios.yml` (the workflow, staged here).
+(draws the icon). The workflow is `.github/workflows/ios.yml`; Claude can't edit
+`.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
 
-- **Build 1 (2026-12-16): written, not compiled yet.** Claude's cloud sessions have no
-  Mac, so the first compile is the workflow's, once step 1 below is done.
-- The TestFlight upload (step 6) is the part that can only be tried once the Apple
+- **Build 1 compiles** (2026-12-16, run 49774990871: Xcode 26.6 on `macos-26`, no
+  errors or warnings). Not yet signed or uploaded: waiting for steps 2–6.
+- The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
+  ios → Run workflow. A change to the workflow file alone doesn't start it.
+- The TestFlight upload (step 7) is the part that can only be tried once the Apple
   account exists. If it fails, the log says why (it contains no secrets).
 
 ## Setup (Max)
 
-1. **Add the workflow now** (it compiles the app without an Apple account, so mistakes
-   show up while Apple reviews the enrolment): open `ios/ci/ios.yml` on github.com,
-   tap **Raw**, copy everything; then
-   https://github.com/maxyongg/fitness/new/main?filename=.github/workflows/ios.yml,
-   paste, **Commit changes** to `main`. Actions → **ios** shows the compile (~5 min).
+1. **Add the workflow**: done 2026-12-16 (`.github/workflows/ios.yml`).
 2. **Enrol** in the Apple Developer Program: Apple Developer app → Account → Enroll
    (individual, US$99 a year, charged in local currency). Approval can take up to 48 h.
 3. **Register the app's ID**: developer.apple.com → Account → Certificates, Identifiers &
