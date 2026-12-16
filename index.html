@@ -562,6 +562,23 @@ details.sl-more > summary { list-style: none; cursor: pointer; padding: 12px; fo
   letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 details.sl-more > summary::-webkit-details-marker { display: none; }
 details.sl-more[open] > summary { border-bottom: 1px solid var(--rule); }
+/* ---- wide screens: iPhone Duo unfolded in landscape, iPad, desktop ----
+   The session's brief stays pinned on the left and its slots run down the right. CSS only, so
+   folding or turning the phone keeps every typed set. Below 760px (the Duo's outer screen and
+   its inner screen in portrait, about 626pt) the page stays one column: two panes there
+   would each be narrower than a phone. */
+@media (min-width: 760px) {
+  .top-in { max-width: 1040px; }
+  #view-train .tabs-in { max-width: 1040px; }
+  #view-train .wrap { max-width: 1040px; display: grid; align-items: start;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 28px; }
+  #view-train #main { display: contents; }
+  #view-train .wrap > *, #view-train #main > * { grid-column: 2; }
+  #view-train #main > .brief { grid-column: 1; grid-row: 1 / span 60; position: sticky; align-self: start;
+    top: calc(env(safe-area-inset-top) + 64px); max-height: calc(100vh - env(safe-area-inset-top) - 64px - var(--nav-h) - 28px);
+    overflow-y: auto; padding-top: 22px; }
+  #view-train #main > .brief + * { margin-top: 18px; }
+}
 </style>
 </head>
 <body>
