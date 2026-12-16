@@ -1,0 +1,157 @@
+import UIKit
+import WebKit
+
+/// The phone page (index.html on GitHub Pages) in a full-screen web view.
+///
+/// The page is fetched with URLSession, saved, and shown with loadHTMLString under its
+/// own address, so its origin stays https://maxyongg.github.io: localStorage, its fetches
+/// of data/ and the GitHub API, and the debrief Worker's origin check work as in Safari,
+/// and the saved copy opens with no signal. Coming back to the app checks for a newer
+/// page (a re-prescription) and swaps it in unless a field has focus. The page keeps the
+/// sets being typed in a draft (localStorage), so a swap loses nothing.
+@MainActor
+final class Page: NSObject {
+    static let address = URL(string: "https://maxyongg.github.io/fitness/")!
+    /// Coming back to the app checks for a newer page at most this often.
+    static let checkEvery: TimeInterval = 5 * 60
+    static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1"
+    private static let saved = URL.applicationSupportDirectory.appending(path: "index.html")
+
+    let webView: WKWebView
+    /// The HTML on screen, and the ETag it came with.
+    private var shown: String?
+    private var etag: String?
+    private var lastCheck = Date.distantPast
+    private var checking = false
+
+    override init() {
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = .default()
+        config.allowsInlineMediaPlayback = true
+        // Lets the page tell it is in the app (window.matchdayApp), e.g. to have Shortcuts
+        // come back here after a watch upload.
+        config.userContentController.addUserScript(WKUserScript(
+            source: "window.matchdayApp = { version: \"\(Page.version)\" };",
+            injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        webView = WKWebView(frame: .zero, configuration: config)
+        super.init()
+        let ground = UIColor(named: "Ground") ?? .black
+        webView.isOpaque = false
+        webView.backgroundColor = ground
+        webView.scrollView.backgroundColor = ground
+        // The page lays itself out under the status bar and home indicator with
+        // env(safe-area-inset-*), as it does from the Home Screen.
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.allowsLinkPreview = false
+        webView.isInspectable = true
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+        if let html = try? String(contentsOf: Page.saved, encoding: .utf8) { show(html) }
+    }
+
+    /// The app came to the front (also at launch).
+    func becameActive() {
+        if shown == nil || Date().timeIntervalSince(lastCheck) > Page.checkEvery {
+            Task { await check() }
+        }
+    }
+
+    /// Fetches the page, saves it, and shows it if it differs from what is on screen.
+    func check() async {
+        guard !checking else { return }
+        checking = true
+        defer { checking = false }
+        lastCheck = Date()
+
+        var request = URLRequest(url: Page.address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        if let etag { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
+        guard let reply = try? await URLSession.shared.data(for: request),
+              let http = reply.1 as? HTTPURLResponse else {
+            if shown == nil { showOffline() }
+            return
+        }
+        let data = reply.0
+        if http.statusCode == 304 { return }
+        guard http.statusCode == 200, let html = String(data: data, encoding: .utf8), html.contains("<html") else {
+            if shown == nil { showOffline() }
+            return
+        }
+        let tag = http.value(forHTTPHeaderField: "ETag")
+        if html == shown {
+            etag = tag
+            return
+        }
+        try? FileManager.default.createDirectory(
+            at: Page.saved.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? data.write(to: Page.saved, options: .atomic)
+        if shown != nil {
+            // Typing a set: leave it. The ETag stays old, so the next check swaps it in.
+            let typing = await fieldHasFocus()
+            if typing { return }
+        }
+        etag = tag
+        show(html)
+    }
+
+    private func show(_ html: String) {
+        shown = html
+        webView.loadHTMLString(html, baseURL: Page.address)
+    }
+
+    private func showOffline() {
+        webView.loadHTMLString(Page.offline, baseURL: nil)
+    }
+
+    private func fieldHasFocus() async -> Bool {
+        await withCheckedContinuation { done in
+            webView.evaluateJavaScript(
+                "(function () { var e = document.activeElement; return !!e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName); })()"
+            ) { result, _ in
+                done.resume(returning: (result as? Bool) == true)
+            }
+        }
+    }
+
+    private static let offline = """
+        <!DOCTYPE html><html><head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+          html, body { margin: 0; height: 100%; }
+          body { box-sizing: border-box; display: grid; place-items: center; padding: 0 32px;
+                 font: 17px/1.4 -apple-system, sans-serif; text-align: center;
+                 background: #0b100f; color: #eef2ec; }
+          @media (prefers-color-scheme: light) { body { background: #eef0ea; color: #131a18; } }
+        </style></head><body>
+        <p>Matchday needs a connection the first time it opens.<br>Open it again once you have signal.</p>
+        </body></html>
+        """
+}
+
+extension Page: WKNavigationDelegate, WKUIDelegate {
+    /// Only the page itself stays in the app. Anything else (shortcuts://, GitHub, a link
+    /// in a debrief) opens in its own app or in Safari, so there is never a page here
+    /// without a way back.
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard let url = navigationAction.request.url else { return .cancel }
+        if navigationAction.targetFrame?.isMainFrame == false { return .allow }
+        if ["about", "blob", "data"].contains(url.scheme ?? "") { return .allow }
+        if url.host() == Page.address.host(), ["/fitness", "/fitness/", "/fitness/index.html"].contains(url.path()) {
+            return .allow
+        }
+        _ = await UIApplication.shared.open(url)
+        return .cancel
+    }
+
+    /// target="_blank" and window.open: open outside too.
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url { UIApplication.shared.open(url) }
+        return nil
+    }
+
+    /// iOS ended the page's process (memory, while in the background): show it again
+    /// rather than a blank screen.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        if let shown { webView.loadHTMLString(shown, baseURL: Page.address) } else { showOffline() }
+    }
+}

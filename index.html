@@ -1975,10 +1975,11 @@ function debriefAfterSave(data) {
 
    The "workout ended" automation usually finds the phone locked, and iOS won't let a
    shortcut read Health then. This runs the same shortcut from the page while he's using
-   the phone. iOS stays in Shortcuts afterwards; the ◀ at the top left comes back here.
-   x-success would return automatically but opens Safari, which doesn't share storage
-   with the Home Screen page. Then the page checks data/health.json every WATCH_POLL_MS
-   for a few minutes, so the status line says when the workout is in.
+   the phone. From the Home Screen page iOS stays in Shortcuts afterwards and the ◀ at
+   the top left comes back here: x-success would open Safari, which doesn't share
+   storage with it. In the Matchday app (window.matchdayApp, ios/) x-success opens
+   matchday://, so Shortcuts returns by itself. Then the page checks data/health.json
+   every WATCH_POLL_MS for a few minutes, so the status line says when the workout is in.
    WATCH_SHORTCUT must match the shortcut's name on his phone.                        */
 var WATCH_SHORTCUT = "HR Upload Automation";
 var WATCH_POLL_MS = 15000, WATCH_POLL_FOR = 3 * 60000;
@@ -1987,10 +1988,15 @@ var watchPollUntil = 0, watchPollTimer = null;
 function openUrl(u) { window.location.href = u; }
 
 function sendWatch() {
-  openUrl("shortcuts://run-shortcut?name=" + encodeURIComponent(WATCH_SHORTCUT));
+  var name = encodeURIComponent(WATCH_SHORTCUT), back = encodeURIComponent("matchday://watch");
+  openUrl(window.matchdayApp
+    ? "shortcuts://x-callback-url/run-shortcut?name=" + name + "&x-success=" + back + "&x-cancel=" + back + "&x-error=" + back
+    : "shortcuts://run-shortcut?name=" + name);
   watchPollUntil = Date.now() + WATCH_POLL_FOR;
   if (!watchPollTimer) watchPollTimer = setTimeout(pollWatch, WATCH_POLL_MS);
-  watchStatus("Sent to Shortcuts. Come back with ◀ at the top left; this checks for the upload.");
+  watchStatus(window.matchdayApp
+    ? "Sent to Shortcuts. It comes back here when the upload is done; this checks for it."
+    : "Sent to Shortcuts. Come back with ◀ at the top left; this checks for the upload.");
 }
 
 async function pollWatch() {
