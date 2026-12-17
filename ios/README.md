@@ -46,6 +46,17 @@ after the one-off setup below.
   screen (his recording, 2026-12-17): the ··· menu on an exercise, a full-width "+ Add
   set", a confirm before an exercise with sets typed in it is removed, set boxes that turn
   green once filled, and − and + on the keyboard bar (reps by 1, kg by 2.5, minutes by 5).
+- **Set rows** (build 14 on; his ask, 2026-12-17: "follow Strong's UI a bit more
+  closely"). Each set is a row: last time's set, kg, reps, and a tick that greens the row.
+  Kg and reps come pre-filled grey (the page's rule, `docs/workflows.md`); the tick takes
+  them, or what's typed. Typing alone ticks nothing, as in Strong: Save asks about rows
+  typed in and left unticked. A slot's ··· menu adds or drops a set, swaps, and takes
+  it out for today (a line with Put back); "+ Add exercise" adds one to a session too, all
+  for that session only. Last time is dated rows, not one line. The page's adaptor is
+  version 3 (`state().v`) with ops `kg`, `rep`, `tick`, `sets`, `remove`, `restore`,
+  `add`, `swap`. The app says it draws them with `"sets"` in `native`: **builds 12 and 13
+  don't, so they show the page's own Train**, which has the same rows; a version below 3
+  (an offline copy of an older page) does the same in build 14.
 - **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
   numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
   them) for the native screens and the title bars.
@@ -127,6 +138,10 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
   seen: check it there. The tabs' rail in landscape is iOS's own and was left alone.
   The page side (the History, Progress and Sleep pages' top spacing, the swaps, Own) went
   live with no build.
+- **Build 14** (2026-12-17): set rows (How it works). The page went first, so from that
+  push until build 14 is installed, builds 12 and 13 show the page's Train. Check: the
+  tick on a set with no grey reps opens the reps box; a slot taken out with a ticked set
+  asks first; the ··· menu's swap list; "N more" on the last-time rows.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
