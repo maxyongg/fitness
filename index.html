@@ -63,6 +63,8 @@ body {
   background: var(--ground); color: var(--ink);
   -webkit-font-smoothing: antialiased;
   padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
+  /* sideways: a phone on its side keeps its rounded corners and cut-outs out of the way */
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
 }
 /* solid backdrop under the status bar when launched from the home screen */
 body::before { content: ""; position: fixed; top: 0; left: 0; right: 0;
@@ -286,7 +288,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface);
   border-top: 1px solid var(--rule); height: calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom); }
-.nav-in { max-width: 640px; height: 100%; margin: 0 auto; display: flex; }
+.nav-in { max-width: 640px; height: 100%; margin: 0 auto; display: flex;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 4px; appearance: none; border: 0; background: none; cursor: pointer; color: var(--ink-3);
   font-family: var(--font-m); font-size: 9.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
@@ -628,6 +631,13 @@ details.sl-more[open] > summary { border-bottom: 1px solid var(--rule); }
     </div>
 
     <div class="sec">Apple Health</div>
+    <div id="health-app" hidden>
+      <p class="page-sub">In the app, Matchday reads Health itself: the watch&rsquo;s workouts and nights from the last
+        3 days, saved to the repo. Pressing it again is harmless.</p>
+      <button class="btn btn-pri" onclick="sendWatch()">Send watch data</button>
+      <p class="watch-st" id="import-watch-status"></p>
+      <p class="page-sub" style="margin-top:18px">Further back than 3 days, use the full export:</p>
+    </div>
     <p class="page-sub">Health app &rarr; your picture &rarr; Export All Health Data &rarr; Save to Files. Pick the zip here.
       It is read on this phone. Only workout summaries are saved, to <span class="mono">data/health.json</span>: time,
       type, calories, distance and the watch&rsquo;s heart rate, as a summary and a 15-second curve of the
@@ -799,6 +809,7 @@ details.sl-more[open] > summary { border-bottom: 1px solid var(--rule); }
     </div>
 
     <div class="asof" id="asof-info"></div>
+    <div class="asof mono" id="app-version"></div>
   </div>
 </div>
 
@@ -1074,6 +1085,8 @@ var importSid = null;
 /* ---- init ---- */
 (function init() {
   keepSecrets();
+  document.getElementById("health-app").hidden = !appHealth();
+  renderVersion();
   var d = new Date();
   document.getElementById("hdr-date").textContent = SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()];
   relabelHistory();
@@ -1171,6 +1184,26 @@ function nextRunLabel() {
   }
   return "10pm";
 }
+
+/* The foot of the Info tab: which app build this is (TestFlight's build number), or that
+   it's the web page. Builds before 10 don't say their number: 9 is the first with Health.
+   The second line is the screen and its safe-area insets (top right bottom left), for
+   laying the page out around the Duo's screens. */
+function renderVersion() {
+  var app = window.matchdayApp, el = document.getElementById("app-version");
+  if (!el) return;
+  var b = app && (app.build || (app.health ? "9" : "7 or earlier"));
+  var probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) "
+    + "env(safe-area-inset-bottom) env(safe-area-inset-left)";
+  document.body.appendChild(probe);
+  var cs = getComputedStyle(probe), px = function(k) { return Math.round(parseFloat(cs[k]) || 0); };
+  var safe = [px("paddingTop"), px("paddingRight"), px("paddingBottom"), px("paddingLeft")].join(" ");
+  probe.remove();
+  el.innerHTML = esc(app ? "Matchday app " + (app.version || "1.0") + " · build " + b : "Web page (not the app)")
+    + "<br>" + esc("Screen " + innerWidth + "×" + innerHeight + " · safe area " + safe);
+}
+window.addEventListener("resize", function() { renderVersion(); });
 
 function renderRxStatus() {
   document.getElementById("asof").textContent = rxStatus();
@@ -2041,6 +2074,13 @@ var APP_DAYS = 3, APP_NIGHT_GAP = 2 * 3600e3;   /* watch.py's NIGHT_GAP_H */
 var HKQ = "HKQuantityTypeIdentifier";
 var appReading = false;
 
+/* Progress and the outcome, on the line under whichever button was pressed. */
+function watchNote(text) {
+  watchStatus(text);
+  var el = document.getElementById("import-watch-status");
+  if (el) el.textContent = text;
+}
+
 function appHealth() { return !!(window.matchdayApp && window.matchdayApp.health && window.matchdayApp.call); }
 
 async function readWatchInApp() {
@@ -2048,7 +2088,7 @@ async function readWatchInApp() {
   if (!getToken()) { toast("Add a GitHub token (cog) first", "err"); return; }
   appReading = true;
   var app = window.matchdayApp, to = Date.now(), from = to - APP_DAYS * 864e5, said = [], nights = 0;
-  watchStatus("Reading Health…");
+  watchNote("Reading Health…");
   try {
     var raw = await app.call("health.workouts", { from: from, to: to }), ws = [];
     for (var i = 0; i < raw.length; i++) {
@@ -2060,7 +2100,7 @@ async function readWatchInApp() {
       if (w) ws.push(w);
     }
     if (ws.length) {
-      watchStatus("Saving the workouts…");
+      watchNote("Saving the workouts…");
       var r = await saveWorkouts(ws, { message: function(n, changed) {
         return "health: app " + (changed.length
           ? changed.map(function(w) { return w.date + " " + w.kind; }).join(", ") : "workouts");
@@ -2068,12 +2108,12 @@ async function readWatchInApp() {
       said.push(r.changed.length ? r.changed.length + " workout" + (r.changed.length > 1 ? "s" : "") + " saved"
         : "workouts already in");
     } else said.push("no workouts in " + APP_DAYS + " days");
-    watchStatus("Sending the nights…");
+    watchNote("Sending the nights…");
     nights = await sendNights(app, from, to);
     if (nights) said.push(nights + " night" + (nights > 1 ? "s" : "") + " sent");
   } catch (e) {
     appReading = false;
-    watchStatus("Not read: " + (e && e.message || e));
+    watchNote("Not read: " + (e && e.message || e));
     toast("Couldn't read the watch: " + (e && e.message || e), "err");
     return;
   }
@@ -2084,7 +2124,7 @@ async function readWatchInApp() {
     watchPollUntil = Date.now() + WATCH_POLL_FOR;
     if (!watchPollTimer) watchPollTimer = setTimeout(pollWatch, WATCH_POLL_MS);
   }
-  watchStatus("Read: " + said.join(", ") + ".");
+  watchNote("Read: " + said.join(", ") + ".");
   toast("Watch: " + said.join(", "), "ok");
 }
 
