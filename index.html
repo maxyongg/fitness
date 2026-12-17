@@ -102,6 +102,10 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .tab.active { color: var(--ink); }
 .tab.active::after { background: var(--accent); }
 .nx { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+/* Sets ticked of today's, a bar under the tabs that stays in sight (2026-12-17). */
+.prog-track { height: 3px; background: var(--surface-2); }
+.prog-track[hidden] { display: block !important; background: none; }
+.prog-track i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
 
 /* ---- session brief ---- */
 .brief { padding: 16px 0 14px; }
@@ -113,24 +117,44 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .brief-title { font-family: var(--font-d); font-weight: 700; font-size: 40px; line-height: .92;
   letter-spacing: .01em; text-transform: uppercase; margin: 6px 0 6px; }
 .brief-text { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+/* The brief in two lines, More for the rest; Coach and Last night as two tiles, each
+   opening its full text under them (2026-12-17). */
+.brief-text.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.brief-more { appearance: none; border: 0; background: none; cursor: pointer; padding: 2px 0;
+  font-size: 14px; font-weight: 600; color: var(--accent); }
+.tiles { display: flex; gap: 8px; margin-top: 12px; }
+.tile { flex: 1 1 0; min-width: 0; appearance: none; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--surface); padding: 9px 11px; text-align: left; font-size: 13px; line-height: 1.35; color: var(--ink); }
+.tile > b { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 1px; }
+.tile > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile > span::after { content: "\00a0\203A"; color: var(--ink-3); }
+.tile .g { color: var(--accent); font-weight: 600; }
+.tile .off { color: var(--amber); font-weight: 600; }
+.tile[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tile-panel { margin-top: 8px; }
+.tile-panel .ready { margin-top: 0; }
 .coach-note { margin-top: 10px; padding: 8px 0 8px 12px; border-left: 3px solid var(--accent);
   font-size: 14px; color: var(--ink); line-height: 1.45; }
+.tile-panel .coach-note { margin-top: 0; }
 .coach-note b { display: block; font-family: var(--font-m); font-size: 10px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
-.stats { display: flex; align-items: baseline; gap: 14px; margin-top: 10px; font-family: var(--font-m);
-  font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.stats b { color: var(--ink); font-weight: 600; font-size: 13px; letter-spacing: 0; }
+.stats { display: flex; align-items: baseline; gap: 16px; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+.stats b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .stats .live { margin-left: auto; }
 .stats .live b { color: var(--accent); }
+.stats .short-btn { margin-left: auto; }
 
 /* ---- slot cards (the team sheet) ---- */
 .slots { display: flex; flex-direction: column; gap: 10px; }
-.slot { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
-  padding: 10px 12px 12px; }
+.slot { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px;
+  padding: 12px 14px 12px; }
+@media (prefers-color-scheme: light) { .slot:not(.removed):not(.done) { border-color: transparent; } }
 .slot.done { border-color: var(--accent); }
 .slot-top { display: flex; align-items: center; gap: 10px; min-height: 22px; }
 .slot-n { flex: none; display: inline-flex; align-items: center; gap: 3px; min-width: 12px;
-  font-family: var(--font-d); font-weight: 700; font-size: 21px; line-height: 1; color: var(--ink-3); }
+  font-family: var(--font-d); font-weight: 700; font-size: 21px; line-height: 1; color: var(--ink-3);
+  appearance: none; border: 0; background: none; padding: 0; cursor: default; }
+.slot.done .slot-n { cursor: pointer; }
 .slot.anchor .slot-n { color: var(--ink); }
 .slot-n svg { width: 14px; height: 14px; display: none; }
 .slot.done .slot-n { color: var(--accent); }
@@ -145,14 +169,13 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .slot.removed .rm-t s { color: var(--ink-2); }
 .slot.removed button { flex: none; appearance: none; border: 0; background: none; cursor: pointer; padding: 6px 0;
   font-family: var(--font-m); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.kick { display: flex; align-items: center; gap: 6px; font-family: var(--font-m); font-size: 10px;
-  font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.kick { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
 .slot.anchor .kick { color: var(--accent); }
 button.kick { appearance: none; background: none; border: 0; padding: 4px 0; margin: -4px 0;
   cursor: pointer; text-align: left; }
 button.kick svg { width: 13px; height: 13px; flex: none; }
-.ex { font-family: var(--font-d); font-weight: 600; font-size: 23px; line-height: 1.08;
-  letter-spacing: .005em; margin-top: 3px; }
+.ex { font-family: var(--font-d); font-weight: 700; font-size: 26px; line-height: 1.05;
+  letter-spacing: .005em; margin-top: 2px; }
 .swapped { font-size: 12px; color: var(--ink-3); font-style: italic; margin-top: 2px; }
 /* ---- own workout (a class, the gym with others) ---- */
 .own-name { width: 100%; margin: 6px 0 4px; padding: 0; border: 0; background: none; color: var(--ink);
@@ -168,19 +191,37 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .own-min { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .own-min .kg { flex: 0 0 96px; }
 .own-min p { font-size: 13px; color: var(--ink-3); }
-.tgt { margin-left: auto; flex: none; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.tgt { font-size: 14px; color: var(--ink-2); margin-top: 1px; font-variant-numeric: tabular-nums; }
 .tgt b { color: var(--ink); font-weight: 600; }
 .tgt .tot { color: var(--accent); font-weight: 600; margin-left: 6px; }
-.do { font-size: 14px; line-height: 1.42; color: var(--ink); margin-top: 6px; }
+.do { font-size: 14.5px; line-height: 1.42; color: var(--ink); margin-top: 8px; }
+/* Why and Last time behind a tap each: the Previous column already says last time. */
+.peek { display: flex; gap: 16px; margin-top: 4px; }
+.peek button { appearance: none; border: 0; background: none; cursor: pointer; padding: 4px 0;
+  font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.peek button::after { content: "\00a0\203A"; display: inline-block; transition: transform .15s; }
+.peek button[aria-expanded="true"] { color: var(--ink); }
+.peek button[aria-expanded="true"]::after { transform: rotate(90deg); }
+.peek-p { margin-top: 2px; }
+/* Finished: one line, the sets done; a tap opens it again (2026-12-17). */
+.fold-row { display: none; }
+.slot.folded { padding: 0; }
+.slot.folded > .slot-body { display: none; }
+.slot.folded > .fold-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px;
+  appearance: none; border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); }
+.fold-row .ck { flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--accent);
+  color: var(--accent-ink); display: grid; place-items: center; }
+.fold-row .ck svg { width: 14px; height: 14px; }
+.fold-row .n { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.fold-row .r { flex: 0 1 auto; max-width: 55%; font-family: var(--font-m); font-size: 12.5px; color: var(--ink-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 /* Last time, a row a session: the date, then each load and its reps, and the coach's
    asides under them. */
-.lt { margin-top: 8px; }
-.lt-h { display: flex; align-items: baseline; padding-bottom: 2px; }
-.lt-h .lbl { font-family: var(--font-m); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.lt-h .why-btn { margin-left: auto; }
+.lt { margin-top: 4px; }
 .lt-r { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; align-items: baseline;
   padding: 5px 0; border-top: 1px solid var(--rule); }
-.lt-h + .lt-r { border-top: 0; }
+.lt > .lt-r:first-child { border-top: 0; }
 .lt-r .d { font-family: var(--font-m); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
 .lt-r .s { font-family: var(--font-m); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .lt-r .s b { color: var(--ink); font-weight: 600; }
@@ -192,10 +233,6 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .lt.open .lt-r.more { display: grid; }
 .lt-more { appearance: none; border: 0; background: none; cursor: pointer; padding: 4px 0 0 56px;
   font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-.why-btn { flex: none; appearance: none; border: 0; background: none; cursor: pointer;
-  font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink-3); padding: 6px 0 6px 8px; margin: -6px 0; }
-.why-btn[aria-expanded="true"] { color: var(--ink); }
 .why { font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 8px;
   padding-left: 10px; border-left: 2px solid var(--rule-2); }
 .rv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-top: 6px; font-size: 12.5px;
@@ -206,9 +243,8 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
   text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--ink-3); }
 .st.moving, .st.top { background: var(--accent-soft); color: var(--accent); }
 .st.flat { background: var(--amber-soft); color: var(--amber); }
-.call { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--amber); font-size: 13px; line-height: 1.45; color: var(--ink); }
-.call b { font-family: var(--font-m); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--amber); margin-right: 6px; }
+.call { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--amber); font-size: 13.5px; line-height: 1.45; color: var(--ink); }
+.call b { font-weight: 600; color: var(--amber); margin-right: 6px; }
 .ready { margin-top: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--rule);
   border-radius: 10px; }
 .rd-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
@@ -222,10 +258,9 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .rd-v.off { color: var(--amber); }
 .rd-n { flex: 1; min-width: 0; font-family: var(--font-m); font-size: 11px; color: var(--ink-3); }
 .rd-f { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
-.short-btn { display: block; width: 100%; margin-top: 12px; height: 40px; appearance: none; cursor: pointer;
-  background: none; border: 1px dashed var(--rule-2); border-radius: 9px; color: var(--ink-2);
-  font-family: var(--font-m); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-.short-btn.on { border-style: solid; border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+.short-btn { appearance: none; cursor: pointer; background: none; border: 0; padding: 4px 0; margin: -4px 0;
+  font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.short-btn.on { color: var(--amber); }
 
 /* ---- logging: a row a set, Strong's way ----
    Set, what it was last time, kg, reps, and the tick. The kg and reps are pre-filled in
@@ -238,13 +273,12 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .kg span { position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
   font-family: var(--font-m); font-size: 10px; color: var(--ink-3); pointer-events: none; }
 .sets-t { margin-top: 10px; }
-.st-h, .st-r { display: grid; grid-template-columns: 22px minmax(0, 1fr) 68px 54px 42px; gap: 6px; align-items: center; }
-.st-h { padding: 0 4px 4px; font-family: var(--font-m); font-size: 9.5px; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--ink-3); }
+.st-h, .st-r { display: grid; grid-template-columns: 22px minmax(0, 1fr) 64px 52px 46px; gap: 6px; align-items: center; }
+.st-h { padding: 0 4px 4px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 .st-h span:nth-child(1), .st-h span:nth-child(3), .st-h span:nth-child(4) { text-align: center; }
 .st-h span:last-child { display: grid; place-items: center; }
 .st-h svg { width: 13px; height: 13px; }
-.st-w { position: relative; margin-top: 2px; border-radius: 10px; overflow: hidden; }
+.st-w { position: relative; margin-top: 4px; border-radius: 10px; overflow: hidden; }
 /* Swiped left, a set shows Delete (as in Strong); the row itself is opaque over it. */
 .st-del { position: absolute; top: 0; right: 0; bottom: 0; width: 84px; appearance: none; border: 0; cursor: pointer;
   background: var(--red); color: #fff; font-family: var(--font-m); font-size: 11px; font-weight: 600;
@@ -259,19 +293,36 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
   appearance: none; border: 0; background: none; padding: 0; height: 40px; text-align: left; cursor: pointer; }
 .st-p:disabled { cursor: default; }
 .st-p:not(:disabled):active { color: var(--ink); }
-.st-r input { width: 100%; height: 40px; padding: 0 2px; border: 1px solid var(--rule-2); border-radius: 8px;
-  background: var(--ground); color: var(--ink); text-align: center; font-family: var(--font-m); font-size: 16px;
+.st-r input { width: 100%; height: 38px; padding: 0 2px; border: 0; border-radius: 8px;
+  background: var(--surface-2); color: var(--ink); text-align: center; font-family: var(--font-m); font-size: 16px;
   font-weight: 600; font-variant-numeric: tabular-nums; }
 .st-r input::placeholder { color: var(--ink-3); opacity: .8; font-weight: 400; }
 .st-r.done input { background: transparent; border-color: transparent; }
-.tick { appearance: none; width: 42px; height: 40px; padding: 0; border: 0; border-radius: 9px; cursor: pointer;
+.tick { appearance: none; width: 46px; height: 40px; padding: 0; border: 0; border-radius: 10px; cursor: pointer;
   display: grid; place-items: center; background: var(--surface-2); color: var(--ink-3); }
-.tick svg { width: 18px; height: 18px; }
+.tick svg { width: 20px; height: 20px; }
 .tick.on { background: var(--accent); color: var(--accent-ink); }
-.add-set { display: block; width: 100%; height: 34px; margin-top: 6px; appearance: none; border: 0; border-radius: 8px;
-  cursor: pointer; background: var(--surface-2); color: var(--ink-2); font-family: var(--font-m); font-size: 11px;
-  letter-spacing: .08em; text-transform: uppercase; }
+.add-set { display: block; width: 100%; height: 38px; margin-top: 4px; appearance: none; border: 0; border-radius: 8px;
+  cursor: pointer; background: none; color: var(--accent); font-size: 14px; font-weight: 600; }
 .add-set:disabled { opacity: .45; }
+/* ---- the rest timer: after a tick, the rest counting down (Settings sets it) ---- */
+.rest { position: fixed; z-index: 40; left: 10px; right: 10px; max-width: 620px; margin: 0 auto;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
+  display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 14px; border-radius: 14px; overflow: hidden;
+  background: var(--ink); color: var(--ground); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+html.chrome .rest { bottom: calc(env(safe-area-inset-bottom) + 10px); }
+.rest-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rest-t b { font-family: var(--font-m); font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rest-t span { font-size: 12px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rest button { flex: none; appearance: none; border: 0; cursor: pointer; height: 38px; min-width: 46px; padding: 0 10px;
+  border-radius: 10px; background: rgba(127,127,127,.22); color: inherit; font-family: var(--font-m); font-size: 13px; font-weight: 600; }
+.rest .rest-fill { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); }
+.rest.up { background: var(--accent); color: var(--accent-ink); }
+.rest.up .rest-fill { display: none; }
+.rest-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.rest-opts button { appearance: none; height: 36px; min-width: 52px; padding: 0 10px; border: 1px solid var(--rule-2);
+  border-radius: 9px; background: none; color: var(--ink-2); cursor: pointer; font-family: var(--font-m); font-size: 13px; }
+.rest-opts button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 
 /* ---- section label ---- */
@@ -713,7 +764,7 @@ if (window.matchdayApp && window.matchdayApp.chrome) document.documentElement.cl
 
 <!-- TRAIN VIEW -->
 <div class="view active" id="view-train">
-  <nav class="tabs"><div class="tabs-in" id="tabs"></div></nav>
+  <nav class="tabs"><div class="tabs-in" id="tabs"></div><div class="prog-track" id="prog-track"><i id="prog-bar"></i></div></nav>
   <div class="wrap">
     <main id="main"></main>
     <div class="save-wrap">
@@ -949,6 +1000,15 @@ if (window.matchdayApp && window.matchdayApp.chrome) document.documentElement.cl
 
 <div class="toast" id="toast"></div>
 
+<!-- REST TIMER: after a tick on the page's own Train -->
+<div class="rest" id="rest" hidden onclick="if (this.classList.contains('up')) restStop()">
+  <div class="rest-t"><b id="rest-clock">1:45</b><span id="rest-label"></span></div>
+  <button onclick="restAdd(-15)" aria-label="15 seconds less">&minus;15</button>
+  <button onclick="restAdd(15)" aria-label="15 seconds more">+15</button>
+  <button onclick="restStop()">Skip</button>
+  <i class="rest-fill" id="rest-fill"></i>
+</div>
+
 <!-- SETTINGS SHEET -->
 <div class="scrim" id="settings-bg" onclick="closeSettings()"></div>
 <div class="sheet dialog" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
@@ -961,6 +1021,9 @@ if (window.matchdayApp && window.matchdayApp.chrome) document.documentElement.cl
     <label for="pin-input">Debrief PIN</label>
     <input type="password" id="pin-input" placeholder="PIN" autocomplete="off">
     <p class="hint" style="margin-top:8px">Needed for the AI debrief after saving. Same PIN as the Cloudflare Worker secret.</p>
+    <label>Rest timer</label>
+    <div class="rest-opts" id="rest-opts"></div>
+    <p class="hint" style="margin-top:8px">Counts down after each set you tick. &minus;15 and +15 change that rest only.</p>
     <div class="sheet-btns">
       <button class="btn btn-ghost" onclick="closeSettings()">Cancel</button>
       <button class="btn btn-pri" onclick="saveSettings()">Save</button>
@@ -1057,6 +1120,7 @@ var started = false;      /* start() has run: RX is on screen */
 var pendingView = null;   /* a view the app's tab bar asked for before then */
 function init() {
   keepSecrets();
+  restLoad();
   document.getElementById("health-app").hidden = !appHealth();
   renderVersion();
   var d = new Date();
@@ -1085,6 +1149,7 @@ function start() {
   refreshHealth().then(renderReady, function() {});
   setTimeout(autoReadWatch, 1500);
   if (pendingView) { var v = pendingView; pendingView = null; switchView(v); }
+  restDraw();
 }
 
 /* Reads rx.json and, if it differs from what is on screen, renders again with it. */
@@ -1285,6 +1350,7 @@ function switchView(v) {
   }
   if (v === "progress") loadProgress();
   if (v === "sleep") loadSleep();
+  restDraw();
   window.scrollTo(0, 0);
 }
 
@@ -1305,6 +1371,7 @@ function pick(id) {
   if (id === "football") renderFootball();
   else if (id === "own") renderOwn();
   else renderSession(id);
+  drawProgBar();
   updateSaveBtn();
   window.scrollTo(0, 0);
 }
@@ -1352,20 +1419,21 @@ function renderSession(id) {
   var when = id === nextLiftId && nextLiftDate ? dayLabel(nextLiftDate) : nextDateFor(id);
   var totalSets = s.exercises.reduce(function(n, ex) { return n + ex.sets; }, 0);
   shortOn = false;
+  foldReset(id);
 
+  /* The brief in two lines (More), then Coach and Last night as tiles: the gym wants
+     the sets on screen, not the paragraph (2026-12-17). */
   var h = '<section class="brief">'
     + '<div class="brief-meta mono">' + (when.diff === 0 ? "Today" : when.label)
     + (id === nextLiftId ? ' <span class="pill">Next up</span>' : '') + '</div>'
     + '<h1 class="brief-title">' + s.name + '</h1>'
-    + (s.brief ? '<p class="brief-text">' + esc(s.brief) + '</p>' : '')
-    + (RX.note && id === nextLiftId ? '<p class="coach-note"><b>Coach</b>' + esc(RX.note) + '</p>' : '')
-    + (id === nextLiftId ? '<div id="ready"></div>' : '')
-    + '<div class="stats"><span><b id="st-slots">' + s.exercises.length + '</b> slots</span>'
-    + '<span><b id="st-sets">' + totalSets + '</b> sets</span>'
+    + (s.brief ? '<p class="brief-text clamp" id="brief-text">' + esc(s.brief) + '</p>'
+      + '<button class="brief-more" id="brief-more" onclick="toggleBrief()" hidden>More</button>' : '')
+    + (id === nextLiftId ? '<div id="tiles"></div>' : '')
+    + '<div class="stats"><span><b id="prog">0</b> of <b id="st-of">' + totalSets + '</b> sets</span>'
     + '<span><b>' + s.mins.replace(/\s*min/, "") + '</b> min</span>'
-    + '<span class="live"><b id="prog">0</b>/<span id="st-of">' + totalSets + '</span> logged</span>'
-    + '</div>'
     + (shortSlots(s).length ? '<button class="short-btn" id="short-btn" onclick="toggleShort()"></button>' : '')
+    + '</div>'
     + '</section>';
 
   h += '<div class="slots">';
@@ -1385,6 +1453,22 @@ function renderSession(id) {
   renderReview();
   renderReady();
   refreshProgress();
+  foldQuiet = false;
+  clampBrief();
+}
+
+/* More shows only when the brief runs past its two lines. */
+function clampBrief() {
+  var t = document.getElementById("brief-text"), b = document.getElementById("brief-more");
+  if (!t || !b) return;
+  b.hidden = !t.classList.contains("clamp") ? false : t.scrollHeight <= t.clientHeight + 2;
+}
+
+function toggleBrief() {
+  var t = document.getElementById("brief-text"), b = document.getElementById("brief-more");
+  var open = t.classList.toggle("clamp") === false;
+  b.textContent = open ? "Less" : "More";
+  b.hidden = false;
 }
 
 function dayLabel(d) {
@@ -1410,19 +1494,25 @@ function inShort(i) {
 }
 
 function applyShort() {
-  var s = RX.sessions[cur], keep = shortSlots(s), slots = 0, sets = 0;
+  var s = RX.sessions[cur], keep = shortSlots(s);
   slotIds().forEach(function(i) {
     var card = document.getElementById("slot-" + i);
     if (card) card.hidden = !inShort(i);
-    if (inShort(i) && !isRemoved(i)) { slots++; sets += setCount(i); }
   });
-  document.getElementById("st-slots").textContent = slots;
-  document.getElementById("st-sets").textContent = sets;
-  document.getElementById("st-of").textContent = sets;
+  var el = document.getElementById("st-of");
+  if (el) el.textContent = sessCounts().sets;
   var b = document.getElementById("short-btn");
   if (!b) return;
-  b.textContent = shortOn ? "Back to the full session" : "Short version · " + keep.length + " of " + s.exercises.length + " slots";
+  b.textContent = shortOn ? "Full session" : "Short version";
+  b.title = shortOn ? "Back to all " + s.exercises.length + " slots" : keep.length + " of " + s.exercises.length + " slots, for a flat day";
   b.classList.toggle("on", shortOn);
+}
+
+/* Today's slots and sets: in the short version if it's on, less any taken out. */
+function sessCounts() {
+  var slots = 0, sets = 0;
+  slotIds().forEach(function(i) { if (inShort(i) && !isRemoved(i)) { slots++; sets += setCount(i); } });
+  return { slots: slots, sets: sets };
 }
 
 function toggleShort() {
@@ -1543,8 +1633,46 @@ function readyCard() {
 }
 
 function renderReady() {
-  var el = document.getElementById("ready");
-  if (el) el.innerHTML = readyCard();
+  var el = document.getElementById("tiles");
+  if (el) el.innerHTML = tilesHtml();
+}
+
+/* Coach and Last night, a tile each; a tap opens its whole text under them. */
+var tileOpen = "";
+function tilesHtml() {
+  var note = coachNote(), d = readyState(), sum = readySum(d), h = "";
+  if (!note && !d) return "";
+  h += '<div class="tiles">';
+  if (note) h += '<button class="tile" aria-expanded="' + (tileOpen === "coach") + '" onclick="toggleTile(\'coach\')">'
+    + '<b>Coach</b><span>' + esc(note) + '</span></button>';
+  if (d) h += '<button class="tile" aria-expanded="' + (tileOpen === "ready") + '" onclick="toggleTile(\'ready\')">'
+    + '<b>' + esc(d.title) + '</b><span>' + sum.parts.map(function(x) {
+      return x.cls ? '<span class="' + x.cls + '">' + esc(x.t) + '</span>' : esc(x.t);
+    }).join(" · ") + '</span></button>';
+  h += '</div>';
+  if (tileOpen === "coach" && note) h += '<div class="tile-panel"><p class="coach-note"><b>Coach</b>' + esc(note) + '</p></div>';
+  if (tileOpen === "ready" && d) h += '<div class="tile-panel">' + readyCard() + '</div>';
+  return h;
+}
+
+function coachNote() { return RX.note && cur === nextLiftId ? RX.note : ""; }
+
+/* Last night in a few words: HRV, then sleep, amber where under his normal. */
+function readySum(d) {
+  var parts = [];
+  if (!d) return { parts: parts, text: "" };
+  d.rows.forEach(function(x) {
+    if (x.k === "HRV") parts.unshift({ t: "HRV " + x.v.replace(/ ms$/, ""), cls: x.off ? "off" : "g" });
+    else if (x.k === "Sleep") parts.push({ t: x.v, cls: x.off ? "off" : "" });
+  });
+  if (!parts.length && d.rows[0]) parts.push({ t: d.rows[0].k + " " + d.rows[0].v, cls: "" });
+  return { parts: parts, text: parts.map(function(x) { return x.t; }).join(" · "),
+    off: parts.some(function(x) { return x.cls === "off"; }) };
+}
+
+function toggleTile(k) {
+  tileOpen = tileOpen === k ? "" : k;
+  renderReady();
 }
 
 /* What the debrief gets: the night before the session, the week, and his normal. */
@@ -1733,28 +1861,43 @@ function exCard(info, no) {
   var tgt = "";
   if (ex) {
     var loadStr = info.bw && !info.free ? "BW" : !ex.load || info.swapped ? "TBD" : ex.load + "kg";
-    tgt = '<span class="tgt mono"><b>' + loadStr + '</b> · ' + ex.sets + '×' + ex.reps.replace("-", "–")
-      + (info.amrap ? '<span class="tot" id="tot-' + i + '"></span>' : '') + '</span>';
+    tgt = '<div class="tgt"><b>' + loadStr + '</b> · ' + ex.sets + ' × ' + ex.reps.replace("-", "–")
+      + (info.amrap ? '<span class="tot" id="tot-' + i + '"></span>' : '') + '</div>';
   }
-  var h = '<article class="slot ' + (info.anchor ? "anchor" : "rotate") + '" id="slot-' + i + '">'
-    + '<div class="slot-top"><span class="slot-n">' + no + ICON_CHECK + '</span>' + kick + tgt
-    + '<button class="more"' + (tgt ? '' : ' style="margin-left:auto"') + ' onclick="openSlotSheet(' + i + ')" aria-label="Exercise options">'
+  /* Gym-first (2026-12-17): name, target, today's line, then the sets. Why and last time
+     are a tap away; the Previous column has last time's sets already. */
+  var h = '<article class="slot ' + (info.anchor ? "anchor" : "rotate") + '" id="slot-' + i + '"' + (info.bw ? ' data-bw="1"' : '') + '>'
+    + '<button class="fold-row" onclick="unfoldSlot(' + i + ')" aria-label="' + esc(info.name) + ', done. Open it">'
+    + '<span class="ck">' + ICON_CHECK + '</span><span class="n">' + esc(info.name) + '</span><span class="r" id="fr-' + i + '"></span></button>'
+    + '<div class="slot-body">'
+    + '<div class="slot-top"><button class="slot-n" onclick="foldSlot(' + i + ')" tabindex="-1">' + no + ICON_CHECK + '</button>' + kick
+    + '<button class="more" style="margin-left:auto" onclick="openSlotSheet(' + i + ')" aria-label="Exercise options">'
     + ICON_MORE + '</button></div>'
-    + '<h2 class="ex">' + esc(info.name) + '</h2>';
+    + '<h2 class="ex">' + esc(info.name) + '</h2>' + tgt;
   if (info.swapped) {
     h += '<div class="swapped" id="sw-' + i + '">Swapped from ' + esc(ex.name) + (info.free ? ' for today' : '') + '</div>';
   } else if (!ex && !info.prev) {
     h += '<div class="swapped">New: not in the log yet. Leave kg empty for bodyweight.</div>';
   }
-  if (prog) {
-    if (ex.do) h += '<p class="do">' + esc(ex.do) + '</p>';
-    if (ex.last || ex.why) h += lastHtml(i, parseLast(ex.last), ex.why);
-    h += '<div class="rv" id="rv-' + i + '"></div>';
-    if (ex.call) h += '<p class="call"><b>Call</b>' + esc(ex.call) + '</p>';
-  } else if (info.prev && info.prev.date) {
-    h += lastHtml(i, [prevRow(info.prev)], "");
+  var rows = prog ? parseLast(ex.last) : info.prev && info.prev.date ? [prevRow(info.prev)] : [];
+  var why = prog ? ex.why || "" : "";
+  if (prog && ex.do) h += '<p class="do">' + esc(ex.do) + '</p>';
+  if (why || rows.length || prog) {
+    h += '<div class="peek">'
+      + (why ? '<button aria-expanded="false" onclick="togglePeek(this,\'why-' + i + '\')">Why</button>' : '')
+      + (rows.length || prog ? '<button aria-expanded="false" onclick="togglePeek(this,\'lt-' + i + '\')">Last time</button>' : '')
+      + '</div>';
+    if (why) h += '<p class="why peek-p" id="why-' + i + '" hidden>' + esc(why) + '</p>';
+    h += '<div class="peek-p" id="lt-' + i + '" hidden>' + lastHtml(i, rows) + (prog ? '<div class="rv" id="rv-' + i + '"></div>' : '') + '</div>';
   }
-  return h + setTable(info) + '</article>';
+  if (prog && ex.call) h += '<p class="call"><b>Call</b>' + esc(ex.call) + '</p>';
+  return h + setTable(info) + '</div></article>';
+}
+
+function togglePeek(btn, id) {
+  var el = document.getElementById(id), open = el.hidden;
+  el.hidden = !open;
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 /* ---- last time, restyled ----
@@ -1799,9 +1942,9 @@ function prevRow(prev) {
   return { date: prev.date ? fmtDate(prev.date) : "", groups: lastGroups(setsText({ sets: prev.sets })), note: "" };
 }
 
-function lastHtml(i, rows, why) {
-  var SHOWN = 3, h = '<div class="lt" id="lt-' + i + '"><div class="lt-h"><span class="lbl">Last time</span>'
-    + (why ? '<button class="why-btn" aria-expanded="false" onclick="toggleWhy(this,' + i + ')">Why</button>' : '') + '</div>';
+function lastHtml(i, rows) {
+  var SHOWN = 3, h = '<div class="lt" id="ltb-' + i + '">';
+  if (!rows.length) h += '<div class="lt-r"><span class="d"></span><span class="s"><i>Not in the log on this phone yet.</i></span></div>';
   rows.forEach(function(r, k) {
     h += '<div class="lt-r' + (k >= SHOWN ? " more" : "") + '"><span class="d">' + esc(r.date) + '</span><span class="s">'
       + r.groups.map(function(g) {
@@ -1812,23 +1955,13 @@ function lastHtml(i, rows, why) {
   });
   if (rows.length > SHOWN) h += '<button class="lt-more" onclick="toggleLast(this,' + i + ',' + (rows.length - SHOWN) + ')">'
     + (rows.length - SHOWN) + ' more</button>';
-  h += '</div>';
-  if (why) h += '<p class="why" id="why-' + i + '" hidden>' + esc(why) + '</p>';
-  return h;
+  return h + '</div>';
 }
 
 function toggleLast(btn, i, n) {
-  var el = document.getElementById("lt-" + i), open = !el.classList.contains("open");
+  var el = document.getElementById("ltb-" + i), open = !el.classList.contains("open");
   el.classList.toggle("open", open);
   btn.textContent = open ? "Fewer" : n + " more";
-}
-
-function toggleWhy(btn, idx) {
-  var el = document.getElementById("why-" + idx);
-  var open = el.hidden;
-  el.hidden = !open;
-  btn.setAttribute("aria-expanded", open ? "true" : "false");
-  btn.textContent = open ? "Hide" : "Why";
 }
 
 /* ---- the sets ---- */
@@ -1872,6 +2005,8 @@ function tickSet(i, k) {
   }
   refreshProgress();
   saveDraft();
+  if (d.value) restStart(i, k);
+  else if (rest && rest.i === i && rest.k === k) restStop();   /* a tick taken back: its rest goes too */
 }
 
 /* Last time's set into this row (a tap on Previous, as in Strong); the tick still commits. */
@@ -1934,6 +2069,100 @@ function deleteSet(i, k) {
   });
 })();
 
+/* ---- the rest timer (2026-12-17) ----
+
+   A tick starts it: the rest set in Settings (1:45 unless he changes it, Off for none),
+   counting down. −15 and +15 change this rest only; Skip ends it. It is kept with its end
+   time, so leaving the page, or the app, loses nothing. None after the session's last set.
+   The app's Train (build 16) draws its own from `rest` in the state, and a notification
+   says when it's up with the phone locked. */
+var REST_KEY = "matchday_rest", REST_NOW = "matchday_rest_now", REST_DEFAULT = 105;
+var REST_CHOICES = [0, 60, 90, 105, 120, 150, 180];
+var rest = null, restTimer = null, restShown = "", restPick = null;
+
+function restSecs() {
+  try {
+    var v = localStorage.getItem(REST_KEY);
+    return v === null || v === "" || isNaN(+v) ? REST_DEFAULT : Math.max(0, Math.round(+v));
+  } catch (e) { return REST_DEFAULT; }
+}
+
+function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
+
+function restStart(i, k) {
+  var secs = restSecs();
+  if (!secs || (progOf > 0 && progLogged >= progOf)) return restStop();
+  rest = { end: Date.now() + secs * 1000, secs: secs, i: i, k: k, label: "After set " + (k + 1) + " · " + slotInfo(i).name };
+  restKeep();
+  restDraw();
+}
+
+function restAdd(d) {
+  if (!rest) return;
+  var now = Date.now();
+  if (rest.end < now) { rest.end = now; rest.secs = 0; }   /* +15 after it's up: fifteen more from now */
+  rest.end = Math.max(now, rest.end + d * 1000);
+  rest.secs = Math.max(1, rest.secs + d);
+  restKeep();
+  restDraw();
+}
+
+function restStop() {
+  rest = null;
+  restKeep();
+  restDraw();
+}
+
+function restKeep() {
+  try {
+    if (rest) localStorage.setItem(REST_NOW, JSON.stringify(rest));
+    else localStorage.removeItem(REST_NOW);
+  } catch (e) {}
+}
+
+function restLoad() {
+  try { rest = JSON.parse(localStorage.getItem(REST_NOW)); } catch (e) { rest = null; }
+  if (!rest || !rest.end || Date.now() > rest.end + 10000) rest = null;
+}
+
+/* What the app is told: a rest that is running, or up in the last few seconds. */
+function restState() {
+  return rest && Date.now() < rest.end + 8000 ? { end: rest.end, secs: rest.secs, label: rest.label } : null;
+}
+
+/* The page's own bar, on its own Train only; under the app's Train it doesn't run. */
+function restDraw() {
+  var el = document.getElementById("rest");
+  var show = !!rest && started && document.getElementById("view-train").classList.contains("active") && !nativeTrainUp();
+  clearInterval(restTimer);
+  restTimer = null;
+  restShown = "";
+  if (!show) { el.hidden = true; return; }
+  el.hidden = false;
+  var tick = function() {
+    if (!rest) return restDraw();
+    var left = (rest.end - Date.now()) / 1000, up = left <= 0;
+    if (left < -8) { rest = null; restKeep(); return restDraw(); }
+    var text = up ? "up" : fmtClock(Math.ceil(left));
+    if (text === restShown) return;
+    if (up && restShown && navigator.vibrate) navigator.vibrate(300);
+    restShown = text;
+    el.classList.toggle("up", up);
+    document.getElementById("rest-clock").textContent = up ? "Rest\u2019s up" : text;
+    document.getElementById("rest-label").textContent = up ? "Next set. Tap to close" : rest.label;
+    document.getElementById("rest-fill").style.width = up ? "0" : Math.min(100, left / rest.secs * 100) + "%";
+  };
+  tick();
+  restTimer = setInterval(tick, 250);
+}
+
+function renderRestOpts() {
+  document.getElementById("rest-opts").innerHTML = REST_CHOICES.map(function(v) {
+    return '<button type="button"' + (v === restPick ? ' class="on"' : '') + ' onclick="restPick=' + v + ';renderRestOpts()">'
+      + (v ? fmtClock(v) : "Off") + '</button>';
+  }).join("");
+}
+
 /* The placeholders and last time's sets again, in place, once the log has come in. */
 function refreshHints() {
   if (!started || !cur || cur === "football") return;
@@ -1963,8 +2192,8 @@ function refreshProgress() {
     }
     logged += done;
     of += n;
-    var card = document.getElementById("slot-" + i);
-    if (card) card.classList.toggle("done", n > 0 && done === n);
+    var card = document.getElementById("slot-" + i), all = n > 0 && done === n;
+    if (card) { card.classList.toggle("done", all); foldCard(i, card, all); }
     var tot = document.getElementById("tot-" + i);
     if (tot) tot.textContent = sum ? "Σ " + sum : "";
   });
@@ -1972,6 +2201,81 @@ function refreshProgress() {
   if (el) el.textContent = logged;
   el = document.getElementById("st-of");
   if (el) el.textContent = of;
+  progLogged = logged; progOf = of;
+  drawProgBar();
+}
+
+var progLogged = 0, progOf = 0;
+function drawProgBar() {
+  var bar = document.getElementById("prog-bar"), on = cur && cur !== "football" && progOf > 0;
+  document.getElementById("prog-track").hidden = !on;
+  if (bar) bar.style.width = on ? Math.round(progLogged / progOf * 1000) / 10 + "%" : "0";
+}
+
+/* ---- finished exercises fold to a line (2026-12-17) ----
+
+   An exercise folds once its last set is ticked, a moment after, so the tick is seen;
+   it says what was done. A tap opens it again, and it stays open until it is finished
+   again; a tap on its number folds it. A session opened with exercises already done
+   shows them folded at once. */
+var foldSid = null, foldQuiet = false, doneSeen = {}, openDone = {}, foldTimers = {};
+
+function foldReset(sid) {
+  foldQuiet = true;
+  if (sid === foldSid) return;
+  foldSid = sid;
+  doneSeen = {}; openDone = {}; tileOpen = "";
+  Object.keys(foldTimers).forEach(function(k) { clearTimeout(foldTimers[k]); });
+  foldTimers = {};
+}
+
+function foldCard(i, card, done) {
+  if (!done) {
+    delete doneSeen[i]; delete openDone[i];
+    clearTimeout(foldTimers[i]);
+    card.classList.remove("folded");
+    return;
+  }
+  var r = document.getElementById("fr-" + i);
+  if (r) r.textContent = foldText(i, !!card.dataset.bw);
+  if (openDone[i] || card.classList.contains("folded")) return;
+  if (doneSeen[i] || foldQuiet) { doneSeen[i] = true; card.classList.add("folded"); return; }
+  doneSeen[i] = true;
+  clearTimeout(foldTimers[i]);
+  foldTimers[i] = setTimeout(function() {
+    var c = document.getElementById("slot-" + i);
+    if (c && c.classList.contains("done") && !openDone[i]) c.classList.add("folded");
+  }, 700);
+}
+
+function unfoldSlot(i) {
+  openDone[i] = true;
+  var c = document.getElementById("slot-" + i);
+  if (c) c.classList.remove("folded");
+}
+
+function foldSlot(i) {
+  var c = document.getElementById("slot-" + i);
+  if (!c || !c.classList.contains("done")) return;
+  delete openDone[i];
+  c.classList.add("folded");
+}
+
+/* "30 × 12, 11, 10", a load and its reps; "BW × 8", "+10 × 8, 7" for bodyweight. */
+function foldText(i, bw) {
+  var groups = [];
+  for (var k = 0; k < setCount(i); k++) {
+    if (!elValue("d-" + i + "-" + k)) continue;
+    var w = document.getElementById("w-" + i + "-" + k), r = document.getElementById("s-" + i + "-" + k);
+    var kg = !w ? "" : w.value !== "" ? w.value : /^-?\d+(\.\d+)?$/.test(w.placeholder) ? w.placeholder : "";
+    var reps = r ? r.value || r.placeholder : "";
+    var g = groups[groups.length - 1];
+    if (g && g.kg === kg) g.reps.push(reps); else groups.push({ kg: kg, reps: [reps] });
+  }
+  return groups.map(function(g) {
+    var n = parseFloat(g.kg) || 0;
+    return (bw ? (n ? (n > 0 ? "+" : "") + g.kg : "BW") : g.kg || "BW") + " × " + g.reps.join(", ");
+  }).join(" · ");
 }
 
 /* ---- changing today: sets, exercises ---- */
@@ -2206,6 +2510,7 @@ function ownRead() {
 
 function renderOwn() {
   if (!own) ownLoad();
+  foldReset("own");
   var d = new Date(), total = 0;
   own.exercises.forEach(function(x) { total += x.sets.length; });
   var h = '<section class="brief">'
@@ -2217,7 +2522,7 @@ function renderOwn() {
       }).join("") + '</div>'
     + '<p class="brief-text">' + esc(OWN_TEXT) + '</p>'
     + '<div class="stats"><span><b>' + own.exercises.length + '</b> exercises</span>'
-    + '<span class="live"><b id="prog">0</b>/<span id="st-of">' + total + '</span> logged</span></div></section>';
+    + '<span><b id="prog">0</b> of <b id="st-of">' + total + '</b> sets</span></div></section>';
   h += '<div class="slots">' + own.exercises.map(function(x, i) { return exCard(slotInfo(i), i + 1); }).join("") + '</div>'
     + '<button class="btn btn-ghost own-add" onclick="openAddSheet()">+ Add exercise</button>';
   h += '<div class="sec">Time and effort</div><div class="block">'
@@ -2241,6 +2546,7 @@ function renderOwn() {
     });
   });
   refreshProgress();
+  foldQuiet = false;
 }
 
 function ownChange(fn) {
@@ -2692,6 +2998,7 @@ async function save() {
     await ghPut(path, JSON.stringify(data, null, 2), "session: " + data.date + " " + data.session);
     addToHistory(data);
     clearDraft(cur);
+    restStop();
     btn.textContent = "Saved ✓";
     btn.className = "btn btn-pri";
     toast((fbSave ? "Football" : ownSave ? "Workout" : "Session") + " saved to inbox/", "ok");
@@ -3354,6 +3661,8 @@ function secretsToApp(vals) {
 }
 
 function openSettings() {
+  restPick = restSecs();
+  renderRestOpts();
   document.getElementById("pat-input").value = getToken();
   document.getElementById("pin-input").value = getPin();
   document.getElementById("settings-bg").classList.add("show");
@@ -3371,6 +3680,7 @@ function saveSettings() {
   try {
     localStorage.setItem("matchday_pat", pat);
     localStorage.setItem("matchday_pin", pin);
+    if (restPick !== null) localStorage.setItem(REST_KEY, String(restPick));
   } catch (e) { toast("Could not save settings", "err"); return; }
   secretsToApp({ pat: pat, pin: pin });
   closeSettings();
@@ -5988,6 +6298,9 @@ function nativeTrain() {
 
 function nativeHas(what) { return nativeTrain() && window.matchdayApp.native.indexOf(what) !== -1; }
 
+/* The app draws Train itself: an app with the set rows (build 15 on: "sets2"). */
+function nativeTrainUp() { return TRAIN_NATIVE && started && nativeHas("sets2"); }
+
 window.matchdayTrain = {
   version: 3,
   state: function() { return trainState(); },
@@ -6005,7 +6318,7 @@ function trainState() {
   var st = {
     /* Only an app that draws the set rows (build 14 on: "sets") draws Train; before that
        the page's own Train shows in it. */
-    v: 3, native: TRAIN_NATIVE && started && nativeHas("sets2"), modal: pageModal(),
+    v: 3, native: nativeTrainUp(), modal: pageModal(), rest: restState(),
     status: started ? rxStatus() : "", cur: cur || "", tabs: [], session: null, football: null, own: null,
     save: { text: btn.textContent, enabled: !btn.disabled,
       look: /saving/.test(btn.className) ? "saving" : /error/.test(btn.className) ? "error" : "" },
@@ -6037,13 +6350,16 @@ function elValue(id) { var el = document.getElementById(id); return el ? el.valu
 
 function sessionState() {
   var s = RX.sessions[cur], when = cur === nextLiftId && nextLiftDate ? dayLabel(nextLiftDate) : nextDateFor(cur);
+  var n = sessCounts(), ready = cur === nextLiftId ? readyState() : null, sum = readySum(ready);
   return {
     meta: when.diff === 0 ? "Today" : when.label, next: cur === nextLiftId, name: s.name, brief: s.brief || "",
-    note: RX.note && cur === nextLiftId ? RX.note : "",
-    slots: elText("st-slots"), sets: elText("st-sets"), mins: s.mins.replace(/\s*min/, ""),
+    note: coachNote(),
+    slots: String(n.slots), sets: String(n.sets), mins: s.mins.replace(/\s*min/, ""),
     logged: elText("prog"), of: elText("st-of"),
     short: shortSlots(s).length ? { on: shortOn, label: elText("short-btn") } : null,
-    ready: cur === nextLiftId ? readyState() : null,
+    ready: ready,
+    /* Last night in a few words, for its tile (build 16) */
+    readySum: ready ? { text: sum.text, off: !!sum.off } : null,
     exercises: slotIds().map(function(i, n) { return slotState(i, n + 1); }),
     notes: elValue("notes"), extra: elValue("extra")
   };
@@ -6067,6 +6383,8 @@ function slotState(i, no) {
     today: prog ? ex.do || "" : "", history: history, why: prog ? ex.why || "" : "", call: prog ? ex.call || "" : "",
     review: r && r.readings ? { status: r.status, word: REVIEW_WORDS[r.status] || r.status, top: !!r.top_streak, line: r.line || "" } : null,
     hidden: !!(card && card.hidden), done: !!(card && card.classList.contains("done")),
+    /* Finished and folded to a line (build 16): `summary` is what was done */
+    folded: !!(card && card.classList.contains("folded")), summary: elText("fr-" + i),
     unit: info.bw ? "+kg" : "kg",
     sets: info.rows.map(function(row, k) {
       var id = i + "-" + k;
@@ -6151,6 +6469,10 @@ function trainAct(a) {
     case "tick": tickSet(+a.i, +a.set); break;
     case "prev": fillPrev(+a.i, +a.set); break;          /* last time's set into the row */
     case "delset": deleteSet(+a.i, +a.set); break;       /* one set out, the rest move up */
+    case "fold": foldSlot(+a.i); break;                  /* a finished exercise to its line, and back */
+    case "unfold": unfoldSlot(+a.i); break;
+    case "rest.add": restAdd(+a.delta || 0); break;      /* the rest timer: ±15 s, or done with */
+    case "rest.skip": restStop(); break;
     /* today's shape: sets, out, back, added, swapped (any slot, the own workout's too) */
     case "sets": changeSets(+a.i, +a.delta); break;
     case "remove": removeSlot(+a.i, true); break;
