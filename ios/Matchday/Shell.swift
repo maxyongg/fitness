@@ -17,7 +17,7 @@ import WebKit
 final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate {
     struct Tab {
         let view: String, title: String, symbol: String
-        /// Whether its title bar has the + (Import).
+        /// Whether its title bar has the + (Own workout, Import).
         var add = false
     }
 
@@ -80,8 +80,17 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
             cog.accessibilityLabel = "Settings"
             return [cog]
         }
+        // The + is a menu (build 21): the own workout, out of Train's session bar, and Import.
+        let plus = Shell.barButton("plus", "New", nil)
+        plus.menu = UIMenu(children: [
+            UIAction(title: "Own workout", subtitle: "A class, or the gym with others",
+                     image: UIImage(systemName: "figure.strengthtraining.functional")) { [weak self] _ in self?.startOwn() },
+            UIAction(title: "Import", subtitle: "A Strong workout, the watch’s data, a Health export",
+                     image: UIImage(systemName: "square.and.arrow.down")) { [weak self] _ in self?.openImport() },
+        ])
+        plus.showsMenuAsPrimaryAction = true
         let row = UIStackView(arrangedSubviews: [
-            Shell.barButton("plus", "Import", UIAction { [weak self] _ in self?.openImport() }),
+            plus,
             Shell.barButton("gearshape", "Settings", UIAction { [weak self] _ in self?.openSettings() }),
         ])
         row.axis = .horizontal
@@ -89,13 +98,13 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         return [UIBarButtonItem(customView: row)]
     }
 
-    private static func barButton(_ symbol: String, _ label: String, _ action: UIAction) -> UIButton {
+    private static func barButton(_ symbol: String, _ label: String, _ action: UIAction?) -> UIButton {
         let b = UIButton(type: .system)
         b.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)),
                    for: .normal)
         b.tintColor = .label
         b.accessibilityLabel = label
-        b.addAction(action, for: .touchUpInside)
+        if let action { b.addAction(action, for: .touchUpInside) }
         b.widthAnchor.constraint(equalToConstant: 44).isActive = true
         b.heightAnchor.constraint(equalToConstant: 36).isActive = true
         return b
@@ -173,6 +182,16 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
             }
         }
         SettingsSheet.present(sheet, from: top)
+    }
+
+    /// The own workout (build 21; it was the last of Train's sessions): Train, on it. From
+    /// History's + too.
+    private func startOwn() {
+        if let i = holders.firstIndex(where: { $0 is TrainScreen }), selectedIndex != i {
+            selectedIndex = i
+            attach(to: holders[i])
+        }
+        train?.pick("own")
     }
 
     @objc private func openImport() {

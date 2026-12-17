@@ -8,6 +8,9 @@ import UIKit
 
 /// The sessions across the top, as the page's tabs: name, day, and a dot on the one he's owed.
 /// Under them (build 16), a bar of today's sets ticked, in sight wherever he has scrolled.
+/// The five of the week only (build 21): the own workout is on the title bar's +, and six
+/// were too many for the Duo's inner screen upright, beside the tab bar's rail (Upper A
+/// against the edge, "TUE·F…").
 final class SessionBar: UIView {
     var picked: (String) -> Void = { _ in }
     private let row = Style.stack(.horizontal, 0)
@@ -34,8 +37,8 @@ final class SessionBar: UIView {
         fillWidth = width
         NSLayoutConstraint.activate([
             row.topAnchor.constraint(equalTo: topAnchor),
-            row.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor),
-            row.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor),
+            row.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 8),
+            row.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -8),
             row.heightAnchor.constraint(equalToConstant: 54),
             track.topAnchor.constraint(equalTo: row.bottomAnchor),
             track.leadingAnchor.constraint(equalTo: leadingAnchor),
@@ -107,6 +110,8 @@ final class SessionButton: UIControl {
         name.textAlignment = .center
         name.adjustsFontSizeToFitWidth = true
         name.minimumScaleFactor = 0.7
+        day.adjustsFontSizeToFitWidth = true
+        day.minimumScaleFactor = 0.75
         dot.backgroundColor = Style.accent
         dot.layer.cornerRadius = 3
         underline.backgroundColor = Style.accent

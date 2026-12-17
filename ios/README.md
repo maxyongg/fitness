@@ -42,7 +42,10 @@ after the one-off setup below.
   added). The Own tab (a workout he builds: a class, the gym with others) is drawn by the
   app too, with the same picker for "+ Add exercise". The app says it can draw Own with
   `native: ["train", "own"]`; build 12 says only `"train"`, and the page then shows its
-  own Own view in place of the native screen. Some of the look is from Strong's workout
+  own Own view in place of the native screen. From build 21 the app's session bar shows
+  the five of the week only, and the own workout starts from the title bar's +, a menu of
+  Own workout and Import (his ask: the bar was cramped on the Duo upright). The page's
+  own bar, in Safari or with `TRAIN_NATIVE` off, keeps its Own tab. Some of the look is from Strong's workout
   screen (his recording, 2026-12-17): the ··· menu on an exercise, a full-width "+ Add
   set", a confirm before an exercise with sets typed in it is removed, set boxes that turn
   green once filled, and − and + on the keyboard bar (reps by 1, kg by 2.5, minutes by 5).
@@ -247,6 +250,13 @@ sends the watch's workouts and nights when Health wakes the app). The workflow i
   resource so it is certainly packed. **Rule for every build:** a new use of
   `UserDefaults`, file dates, system uptime, disk space or the keyboards list needs its
   reason in `PrivacyInfo.xcprivacy` first (Apple's "required reason API" list).
+- **Build 21, version 1.3** (2026-12-17): from his screenshot of build 20 on the Duo's
+  inner screen upright, where the tab bar is a rail down the right and six sessions
+  shared what was left: Upper A against the left edge, Football's days cut to "TUE·F…".
+  Own is out of the session bar and under the title bar's + (a menu: Own workout, which
+  opens Train on it, from History's + too; Import), and the bar has 8 points either side.
+  Check: the five fit with Football's "TUE·FRI" whole; + → Own workout from History.
+  Next in 1.3: native widgets (Next builds 4 and 5).
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

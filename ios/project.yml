@@ -5,7 +5,7 @@ options:
   developmentLanguage: en
 settings:
   base:
-    MARKETING_VERSION: "1.2"   # 1.1 from build 17 (his ask, 2026-12-17); 1.2 from build 19, background import
+    MARKETING_VERSION: "1.3"   # 1.1 from build 17 (his ask, 2026-12-17); 1.2 from build 19, background import; 1.3 from build 21
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
 targets:

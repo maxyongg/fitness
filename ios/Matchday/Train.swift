@@ -346,6 +346,12 @@ final class TrainScreen: Holder {
         }
     }
 
+    /// A session or the own workout, from outside the screen (the title bar's +).
+    func pick(_ id: String) {
+        view.endEditing(true)
+        act(["op": "pick", "id": id])
+    }
+
     private func act(_ action: [String: Any]) {
         Task {
             if let data = await page.trainAct(action) { apply(data) }
@@ -376,7 +382,8 @@ final class TrainScreen: Holder {
         show(native && !(st.modal ?? false))
         guard native else { return }
 
-        bar.update(st.tabs ?? [], current: st.cur ?? "")
+        // The own workout isn't in the bar (build 21): it starts from the title bar's +.
+        bar.update((st.tabs ?? []).filter { $0.id != "own" }, current: st.cur ?? "")
         let next = shapeOf(st)
         bar.setProgress(progress(st), animated: next.split(separator: "|").first == shape.split(separator: "|").first)
         restBar.update(st.rest)
