@@ -137,7 +137,14 @@ For every slot you touch, update both `plan.md` and `rx.json`:
   what he did last time on *that machine*, from `log.md` (never a number from a different
   station); `do` is today's instruction in a sentence or two; `why` is the reason the
   slot is what it is. Each session also carries a one-line `brief`. A stale `last` is
-  worse than none, so rewrite it whenever the slot runs.
+  worse than none, so rewrite it whenever the slot runs. The page lays `last` out as
+  rows, so keep its shape: `MM-DD · load × reps, then load × reps · MM-DD · …`, newest
+  first, asides in brackets (two words or more go under the row).
+- **The set rows' grey numbers** are the page's, not yours: every set at the slot's
+  `load` (a bodyweight slot: last time's added load), and the reps a rep a set more than
+  last time in this session at that load, inside `reps`, or the band's bottom after a
+  load step; AMRAP repeats last time. Swaps and additions repeat their last run. So a
+  load and a band are the whole prescription; `do` explains them.
 - **`RX.asof`** — bump the date. **`RX.after`** — the session re-prescribed from,
   as "YYYY-MM-DD Name" matching its `log.md` header. The page shows "Prescribed after
   …", and "updating" while a newer save is waiting. **`RX.note`** — one or two sentences

@@ -56,7 +56,11 @@ never something to tell him to fix.
 
 1. **Pass 1, the sessions just logged.** For every slot they touched, update `last`,
    `do` and `why`. `last` comes from `log.md` and only from the same exercise name;
-   never quote a number from a different machine. Move the load only when a
+   never quote a number from a different machine. Keep its shape, newest first:
+   `12-14 · 70kg × 8, 8, 8, then 50kg × 10 back-off · 12-07 · …`. The page draws each
+   date as a row, splits loads on ", then", and puts a bracketed aside of two words or
+   more under its row. The grey numbers in the set rows come from the log, the `load`
+   and the `reps` band, not from `do`. Move the load only when a
    `plan.md` rule fires or something says come down.
 2. **Pass 2, the next session.** Make {{next}} current, `brief` included. It is the
    page he opens at the gym. Keep its `short` (the slot indexes of the flat-day

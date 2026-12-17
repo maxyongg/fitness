@@ -125,17 +125,26 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 
 /* ---- slot cards (the team sheet) ---- */
 .slots { display: flex; flex-direction: column; gap: 10px; }
-.slot { display: flex; background: var(--surface); border: 1px solid var(--rule);
-  border-radius: var(--r); overflow: hidden; }
-.slot-no { flex: 0 0 34px; display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding-top: 12px; background: var(--surface-2); border-right: 1px solid var(--rule);
-  font-family: var(--font-d); font-weight: 700; font-size: 26px; line-height: 1; color: var(--ink-3); }
-.slot.anchor .slot-no { color: var(--ink); }
-.slot-no svg { width: 16px; height: 16px; opacity: 0; }
-.slot.done .slot-no { background: var(--accent-soft); color: var(--accent); }
-.slot.done .slot-no svg { opacity: 1; }
-.slot-b { flex: 1; min-width: 0; padding: 10px 12px 12px; }
-.slot-top { display: flex; align-items: baseline; gap: 10px; min-height: 16px; }
+.slot { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+  padding: 10px 12px 12px; }
+.slot.done { border-color: var(--accent); }
+.slot-top { display: flex; align-items: center; gap: 10px; min-height: 22px; }
+.slot-n { flex: none; display: inline-flex; align-items: center; gap: 3px; min-width: 12px;
+  font-family: var(--font-d); font-weight: 700; font-size: 21px; line-height: 1; color: var(--ink-3); }
+.slot.anchor .slot-n { color: var(--ink); }
+.slot-n svg { width: 14px; height: 14px; display: none; }
+.slot.done .slot-n { color: var(--accent); }
+.slot.done .slot-n svg { display: block; }
+.more { flex: none; appearance: none; border: 0; background: none; cursor: pointer; color: var(--ink-2);
+  width: 34px; height: 30px; margin: -6px -8px -6px -4px; border-radius: 8px; display: grid; place-items: center; }
+.more svg { width: 20px; height: 20px; }
+/* Taken out for today: a line, and the way back. */
+.slot.removed { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: none;
+  border-style: dashed; }
+.slot.removed .rm-t { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-3); }
+.slot.removed .rm-t s { color: var(--ink-2); }
+.slot.removed button { flex: none; appearance: none; border: 0; background: none; cursor: pointer; padding: 6px 0;
+  font-family: var(--font-m); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .kick { display: flex; align-items: center; gap: 6px; font-family: var(--font-m); font-size: 10px;
   font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .slot.anchor .kick { color: var(--accent); }
@@ -151,12 +160,10 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .own-name::placeholder { color: var(--ink-3); opacity: .55; }
 .own-name:focus { outline: 0; }
 .own-presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
-.own-presets button, .own-ctl button { appearance: none; height: 34px; padding: 0 12px; border: 1px solid var(--rule-2);
+.own-presets button { appearance: none; height: 34px; padding: 0 12px; border: 1px solid var(--rule-2);
   border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer;
   font-family: var(--font-m); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .own-presets button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.own-ctl { display: flex; gap: 6px; margin-top: 8px; }
-.own-ctl .x { margin-left: auto; color: var(--ink-3); border-style: dashed; }
 .own-add { width: 100%; margin: 10px 0 0; }
 .own-min { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .own-min .kg { flex: 0 0 96px; }
@@ -165,9 +172,26 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .tgt b { color: var(--ink); font-weight: 600; }
 .tgt .tot { color: var(--accent); font-weight: 600; margin-left: 6px; }
 .do { font-size: 14px; line-height: 1.42; color: var(--ink); margin-top: 6px; }
-.last { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
-.last .lbl { flex: none; font-family: var(--font-m); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-.last .txt { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+/* Last time, a row a session: the date, then each load and its reps, and the coach's
+   asides under them. */
+.lt { margin-top: 8px; }
+.lt-h { display: flex; align-items: baseline; padding-bottom: 2px; }
+.lt-h .lbl { font-family: var(--font-m); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.lt-h .why-btn { margin-left: auto; }
+.lt-r { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; align-items: baseline;
+  padding: 5px 0; border-top: 1px solid var(--rule); }
+.lt-h + .lt-r { border-top: 0; }
+.lt-r .d { font-family: var(--font-m); font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+.lt-r .s { font-family: var(--font-m); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lt-r .s b { color: var(--ink); font-weight: 600; }
+.lt-r .g + .g::before { content: "→"; color: var(--ink-3); margin: 0 7px 0 5px; }
+.lt-r .lr { white-space: nowrap; }
+.lt-r .g i { font-style: normal; color: var(--ink-3); }
+.lt-r .n { display: block; font-family: var(--font-b); font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+.lt-r.more { display: none; }
+.lt.open .lt-r.more { display: grid; }
+.lt-more { appearance: none; border: 0; background: none; cursor: pointer; padding: 4px 0 0 56px;
+  font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .why-btn { flex: none; appearance: none; border: 0; background: none; cursor: pointer;
   font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
   color: var(--ink-3); padding: 6px 0 6px 8px; margin: -6px 0; }
@@ -203,26 +227,41 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
   font-family: var(--font-m); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 .short-btn.on { border-style: solid; border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
 
-/* ---- logging row ---- */
-.log { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-.log-row { display: flex; gap: 6px; }
+/* ---- logging: a row a set, Strong's way ----
+   Set, what it was last time, kg, reps, and the tick. The kg and reps are pre-filled in
+   grey from the prescription; the tick takes them as done (or what's typed over them)
+   and turns the row green. */
 .kg { flex: 0 0 68px; position: relative; }
 .kg input { width: 100%; height: 46px; padding: 0 24px 0 6px; border: 1px solid var(--rule-2);
   border-radius: 9px; background: var(--ground); color: var(--ink); text-align: right;
   font-family: var(--font-m); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .kg span { position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
   font-family: var(--font-m); font-size: 10px; color: var(--ink-3); pointer-events: none; }
-.kg.bw { display: grid; place-items: center; height: 46px; border: 1px dashed var(--rule-2);
-  border-radius: 9px; font-family: var(--font-m); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
-.sets { flex: 1; display: flex; gap: 6px; min-width: 0; }
-.set { flex: 1; min-width: 0; position: relative; }
-.set i { position: absolute; top: 4px; left: 6px; font-style: normal; font-family: var(--font-m);
-  font-size: 9px; color: var(--ink-3); pointer-events: none; }
-.set-in { width: 100%; height: 46px; border: 1px solid var(--rule-2); border-radius: 9px;
-  background: var(--ground); color: var(--ink); text-align: center; font-family: var(--font-m);
-  font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.set-in::placeholder { color: var(--ink-3); opacity: .6; font-size: 12px; font-weight: 400; }
-.set-in:not(:placeholder-shown) { background: var(--accent-soft); border-color: transparent; }
+.sets-t { margin-top: 10px; }
+.st-h, .st-r { display: grid; grid-template-columns: 22px minmax(0, 1fr) 68px 54px 42px; gap: 6px; align-items: center; }
+.st-h { padding: 0 4px 4px; font-family: var(--font-m); font-size: 9.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3); }
+.st-h span:nth-child(1), .st-h span:nth-child(3), .st-h span:nth-child(4) { text-align: center; }
+.st-h span:last-child { display: grid; place-items: center; }
+.st-h svg { width: 13px; height: 13px; }
+.st-r { padding: 3px 4px; margin-top: 2px; border-radius: 10px; }
+.st-r.done { background: var(--accent-soft); }
+.st-n { font-family: var(--font-m); font-size: 13px; font-weight: 600; color: var(--ink-2); text-align: center; }
+.st-p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-m);
+  font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.st-r input { width: 100%; height: 40px; padding: 0 2px; border: 1px solid var(--rule-2); border-radius: 8px;
+  background: var(--ground); color: var(--ink); text-align: center; font-family: var(--font-m); font-size: 16px;
+  font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-r input::placeholder { color: var(--ink-3); opacity: .8; font-weight: 400; }
+.st-r.done input { background: transparent; border-color: transparent; }
+.tick { appearance: none; width: 42px; height: 40px; padding: 0; border: 0; border-radius: 9px; cursor: pointer;
+  display: grid; place-items: center; background: var(--surface-2); color: var(--ink-3); }
+.tick svg { width: 18px; height: 18px; }
+.tick.on { background: var(--accent); color: var(--accent-ink); }
+.add-set { display: block; width: 100%; height: 34px; margin-top: 6px; appearance: none; border: 0; border-radius: 8px;
+  cursor: pointer; background: var(--surface-2); color: var(--ink-2); font-family: var(--font-m); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; }
+.add-set:disabled { opacity: .45; }
 input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 
 /* ---- section label ---- */
@@ -505,6 +544,12 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 .sheet-body { padding: 0 20px 8px; }
 /* the swap sheet's "any exercise": every exercise in the log, or a new one typed in */
 .sheet-search { padding: 14px 20px 8px; border-top: 1px solid var(--rule); }
+.sheet-acts { display: flex; gap: 8px; padding: 2px 20px 14px; }
+.sheet-acts button { flex: 1; height: 42px; appearance: none; cursor: pointer; border: 1px solid var(--rule-2);
+  border-radius: 9px; background: none; color: var(--ink); font-family: var(--font-m); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; }
+.sheet-acts button.x { color: var(--red); }
+.sheet-acts button:disabled { opacity: .4; }
 .sheet-search span { display: block; font-family: var(--font-m); font-size: 10px; letter-spacing: .12em;
   text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
 .sheet-search input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--rule-2); border-radius: 9px;
@@ -957,8 +1002,6 @@ var ICON_SEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
 var ICON_CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
 
 /* ---- state ---- */
-/* Declared here, above init, because init uses them: an initialiser further down runs
-   after init and would reset what it set. */
 var nextLiftDate = null;   /* the day the picked session is for (pickNext) */
 var shortOn = false;       /* the short version is on (applyShort) */
 var REVIEW_WORDS = { moving: "Moving", holding: "Holding", flat: "Flat", "new": "New" };
@@ -984,9 +1027,12 @@ var importTitle = null;
 var importSid = null;
 
 /* ---- init ---- */
+/* Runs at the foot of the script, once every declaration above it has its value: started
+   any earlier, a cached start renders with constants still unset (a regex read as
+   undefined), and an initialiser further down resets what the first render set. */
 var started = false;      /* start() has run: RX is on screen */
 var pendingView = null;   /* a view the app's tab bar asked for before then */
-(function init() {
+function init() {
   keepSecrets();
   document.getElementById("health-app").hidden = !appHealth();
   renderVersion();
@@ -997,7 +1043,7 @@ var pendingView = null;   /* a view the app's tab bar asked for before then */
   if (RX) start();
   else document.getElementById("main").innerHTML = '<p class="rx-wait mono">Loading the prescriptions…</p>';
   refreshRx();
-})();
+}
 
 /* The first render: everything that needs RX. */
 function start() {
@@ -1278,6 +1324,8 @@ function draftFree(sid) {
 function renderSession(id) {
   var s = RX.sessions[id];
   freeSwaps = draftFree(id);
+  plan = draftPlan(id);
+  ensureLog();
   var when = id === nextLiftId && nextLiftDate ? dayLabel(nextLiftDate) : nextDateFor(id);
   var totalSets = s.exercises.reduce(function(n, ex) { return n + ex.sets; }, 0);
   shortOn = false;
@@ -1298,8 +1346,8 @@ function renderSession(id) {
     + '</section>';
 
   h += '<div class="slots">';
-  s.exercises.forEach(function(ex, i) { h += slotCard(ex, i, id); });
-  h += '</div>';
+  slotIds().forEach(function(i, n) { h += exCard(slotInfo(i), n + 1); });
+  h += '</div><button class="btn btn-ghost own-add" onclick="openAddSheet()">+ Add exercise</button>';
 
   h += '<div class="sec">Notes</div>'
     + '<div class="block"><div class="block-h"><b>Notes</b><span>Saved with the session</span></div>'
@@ -1333,17 +1381,17 @@ function shortSlots(s) {
 }
 
 function inShort(i) {
-  if (cur === "own") return true;
+  if (cur === "own" || i >= ADDED) return true;
   var keep = shortSlots(RX.sessions[cur]);
   return !shortOn || !keep.length || keep.indexOf(i) !== -1;
 }
 
 function applyShort() {
   var s = RX.sessions[cur], keep = shortSlots(s), slots = 0, sets = 0;
-  s.exercises.forEach(function(ex, i) {
+  slotIds().forEach(function(i) {
     var card = document.getElementById("slot-" + i);
     if (card) card.hidden = !inShort(i);
-    if (inShort(i)) { slots++; sets += ex.sets; }
+    if (inShort(i) && !isRemoved(i)) { slots++; sets += setCount(i); }
   });
   document.getElementById("st-slots").textContent = slots;
   document.getElementById("st-sets").textContent = sets;
@@ -1514,68 +1562,236 @@ function renderReview() {
   });
 }
 
-function slotCard(ex, idx, sid) {
-  var anc = ex.type === "anchor";
-  var activeName = getActiveName(sid, idx);
-  var isSwapped = activeName !== ex.name;
-  var free = isFreeSwap(sid, idx), known = free ? catalogEntry(activeName) : null;
-  var bw = ex.unit === "BW" && !free;
-  var tbd = !bw && !ex.load;
+/* ---- today's shape of a session ----
 
-  var loadStr;
-  if (bw) loadStr = "BW";
-  else if (tbd || isSwapped) loadStr = "TBD";
-  else loadStr = ex.load + "kg";
+   What he changes for today only: a slot taken out, an exercise added, a set more or
+   fewer. Kept in the session's draft (v.plan) beside today's swaps, so it lasts until he
+   saves or the draft expires; the programme in rx.json never changes. Added exercises are
+   numbered from ADDED (100, 101…), so taking one out never renumbers another's boxes. */
+var ADDED = 100;
+var plan = blankPlan();
 
-  /* Every slot opens the swap sheet: its alternatives, if it has any, then any exercise. */
-  var kick = '<button class="kick" onclick="openRotateSheet(\'' + sid + '\',' + idx + ')">'
-    + esc(anc ? "Anchor" : ex.slot || "Rotate") + ICON_SWAP + '</button>';
+function blankPlan() { return { removed: {}, added: [], nsets: {} }; }
 
-  var tgt = '<span class="tgt mono"><b>' + loadStr + '</b> · ' + ex.sets + '×' + ex.reps.replace("-", "–")
-    + (ex.reps.indexOf("AMRAP") !== -1 ? '<span class="tot" id="tot-' + idx + '"></span>' : '') + '</span>';
+function draftPlan(sid) {
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(draftKey(sid)) || "null"); } catch (e) {}
+  var p = d && d.v && d.v.plan && Date.now() - d.t <= DRAFT_TTL ? d.v.plan : null;
+  return p ? { removed: p.removed || {}, added: p.added || [], nsets: p.nsets || {} } : blankPlan();
+}
 
-  var h = '<article class="slot ' + (anc ? "anchor" : "rotate") + '" id="slot-' + idx + '">'
-    + '<div class="slot-no">' + (idx + 1) + ICON_CHECK + '</div>'
-    + '<div class="slot-b"><div class="slot-top">' + kick + tgt + '</div>'
-    + '<h2 class="ex">' + esc(activeName) + '</h2>'
-    + (isSwapped ? '<div class="swapped" id="sw-' + idx + '">Swapped from ' + esc(ex.name)
-      + (free ? ' for today — ' + (known && known.last ? 'last ' + esc(fmtDate(known.last) + ': ' + known.text) : 'new, set the load')
-        : ' — no history here, set the load') + '</div>' : '');
+function planUsed() {
+  return Object.keys(plan.removed).length || plan.added.length || Object.keys(plan.nsets).length;
+}
 
-  if (!isSwapped) {
-    if (ex.do) h += '<p class="do">' + esc(ex.do) + '</p>';
-    if (ex.last || ex.why) {
-      h += '<div class="last"><span class="lbl">Last</span><span class="txt">' + esc(ex.last || "—") + '</span>'
-        + (ex.why ? '<button class="why-btn" aria-expanded="false" onclick="toggleWhy(this,' + idx + ')">Why</button>' : '')
-        + '</div>';
-      if (ex.why) h += '<p class="why" id="why-' + idx + '" hidden>' + esc(ex.why) + '</p>';
-    }
-    h += '<div class="rv" id="rv-' + idx + '"></div>';
-    if (ex.call) h += '<p class="call"><b>Call</b>' + esc(ex.call) + '</p>';
+/* The slots on screen, in order: the programme's, then today's additions (own: its list). */
+function slotIds() {
+  if (cur === "own") return own.exercises.map(function(x, i) { return i; });
+  return RX.sessions[cur].exercises.map(function(ex, i) { return i; })
+    .concat(plan.added.map(function(a) { return ADDED + a.id; }));
+}
+
+function addedOf(i) { return plan.added.filter(function(a) { return ADDED + a.id === i; })[0] || null; }
+function isRemoved(i) { return cur !== "own" && !!plan.removed[i]; }
+
+function setCount(i) {
+  if (cur === "own") return own.exercises[i] ? own.exercises[i].sets.length : 0;
+  if (i >= ADDED) { var a = addedOf(i); return a ? a.sets : 0; }
+  return plan.nsets[i] || RX.sessions[cur].exercises[i].sets;
+}
+
+/* Everything about slot i that its card, the app and the save need. `prev` is the last
+   time it was done: a programme slot's in this session (Monday's pull-ups are +11kg,
+   Thursday's bodyweight), anything else's wherever it last was. */
+function slotInfo(i) {
+  var info = { i: i, n: setCount(i), own: cur === "own", added: false, removed: isRemoved(i), free: false, swapped: false };
+  if (cur === "own" || i >= ADDED) {
+    var name = cur === "own" ? own.exercises[i].name : addedOf(i).name;
+    info.name = name; info.kick = cur === "own" ? "Own" : "Added"; info.added = cur !== "own"; info.anchor = false;
+    info.prev = lastRun(null, [name.toLowerCase()]);
+    info.bw = !!(info.prev && info.prev.sets.every(function(st) { return st.bw; }));
+  } else {
+    var ex = RX.sessions[cur].exercises[i], active = getActiveName(cur, i), r = reviewFor(cur, i);
+    info.ex = ex; info.name = active; info.anchor = ex.type === "anchor";
+    info.kick = info.anchor ? "Anchor" : ex.slot || "Rotate";
+    info.free = isFreeSwap(cur, i); info.swapped = active !== ex.name;
+    var names = [active.toLowerCase()];
+    if (!info.swapped && r && r.logged_as) names.push(r.logged_as.toLowerCase());
+    info.prev = lastRun(RX.sessions[cur].name, names) || (info.swapped ? lastRun(null, names) : reviewPrev(r));
+    info.bw = info.free ? !!(info.prev && info.prev.sets.every(function(st) { return st.bw; })) : ex.unit === "BW";
+    info.amrap = !info.swapped && !!bandOf(ex.reps).amrap;
   }
+  info.rows = hintRows(info);
+  return info;
+}
 
-  var load = free ? (known && known.kg ? known.kg : "") : (tbd || isSwapped) ? "" : ex.load;
-  h += '<div class="log">' + logRow(free ? Object.assign({}, ex, { unit: "kg" }) : ex, idx, load) + '</div></div></article>';
+/* The latest run of an exercise (any of `names`, lower case) in sessions called sessName,
+   or in any; its working sets, {kg, bw, reps, secs}. From the log this phone has cached. */
+function lastRun(sessName, names) {
+  var list = logSessions();
+  for (var j = list.length - 1; j >= 0; j--) {
+    var se = list[j];
+    if (se.name === "Football" || (sessName && se.name.indexOf(sessName) !== 0)) continue;
+    for (var k = 0; k < se.exs.length; k++) {
+      if (names.indexOf(se.exs[k].name.toLowerCase()) === -1) continue;
+      var sets = workSets(se.exs[k]);
+      if (sets.length) return { date: se.date, sets: sets };
+    }
+  }
+  return null;
+}
+
+/* With no log on the phone yet: the load review's last reading of the slot. */
+function reviewPrev(r) {
+  var m = r && r.last && r.last[0] && /^(\d{2}-\d{2}) (.+)$/.exec(r.last[0]);
+  var ex = m && parseExLine("- x — " + m[2]);
+  return ex ? { date: "", sets: workSets(ex) } : null;
+}
+
+function bandOf(reps) {
+  var m = /^(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(String(reps || "").trim());
+  return m ? { lo: +m[1], hi: +(m[2] || m[1]) } : { amrap: true };
+}
+
+/* What each set is pre-filled with, grey until it is ticked, and what it was last time.
+   A programme slot: the prescribed load on every set (a bodyweight slot, last time's added
+   load), and the reps by the programme's rule: a rep more a set than last time at that
+   load, inside the band, or the bottom of the band after a step up in load. So 70kg × 8, 8,
+   8 under a 72.5kg prescription reads 5, 5, 5, and 17, 17, 17 at 8kg reads 18s. AMRAP: last
+   time's reps. Anything else (a swap, an addition, an own workout): last time as it was. */
+function hintRows(info) {
+  var prev = info.prev ? info.prev.sets : [], rows = [], ex = info.ex;
+  var prog = !!ex && !info.swapped, band = prog ? bandOf(ex.reps) : null;
+  var load = function(st) { return st.kg || 0; };
+  var top = prev.reduce(function(m, st) { return Math.max(m, load(st)); }, prev.length ? -1e9 : 0);
+  var P = prog && !info.bw && ex.load ? ex.load : top;
+  for (var k = 0; k < info.n; k++) {
+    var p = prev[k], kg = P ? String(P) : "", reps = "";
+    if (!prog) {
+      if (p) { kg = load(p) ? String(load(p)) : ""; reps = p.secs ? "" : String(p.reps || ""); }
+      else if (k) { kg = rows[k - 1].kg; reps = rows[k - 1].reps; }
+    } else if (band.amrap) {
+      reps = p && !p.secs && load(p) === top ? String(p.reps) : k ? rows[k - 1].reps : "";
+    } else if (p && !p.secs && load(p) === top) {
+      reps = String(P > top ? band.lo : Math.min(band.hi, Math.max(band.lo, p.reps + 1)));
+    } else {
+      reps = k ? rows[k - 1].reps : String(band.lo);
+    }
+    rows.push({ kg: kg, reps: reps, prev: p ? fmtPrev(p) : "" });
+  }
+  return rows;
+}
+
+function fmtPrev(st) {
+  if (st.secs) return Math.floor(st.secs / 60) + ":" + ("0" + st.secs % 60).slice(-2);
+  return (st.bw ? (st.kg ? (st.kg > 0 ? "+" : "") + st.kg : "BW") : String(st.kg)) + " × " + st.reps;
+}
+
+/* ---- the card ---- */
+var ICON_MORE = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+
+function exCard(info, no) {
+  var i = info.i;
+  if (info.removed) {
+    return '<article class="slot removed" id="slot-' + i + '"><span class="slot-n">' + no + '</span>'
+      + '<span class="rm-t"><s>' + esc(info.name) + '</s> · out for today</span>'
+      + '<button onclick="restoreSlot(' + i + ')">Put back</button></article>';
+  }
+  var ex = info.ex, prog = !!ex && !info.swapped;
+  var kick = ex
+    ? '<button class="kick" onclick="openSlotSheet(' + i + ')">' + esc(info.kick) + ICON_SWAP + '</button>'
+    : '<span class="kick">' + esc(info.kick) + '</span>';
+  var tgt = "";
+  if (ex) {
+    var loadStr = info.bw && !info.free ? "BW" : !ex.load || info.swapped ? "TBD" : ex.load + "kg";
+    tgt = '<span class="tgt mono"><b>' + loadStr + '</b> · ' + ex.sets + '×' + ex.reps.replace("-", "–")
+      + (info.amrap ? '<span class="tot" id="tot-' + i + '"></span>' : '') + '</span>';
+  }
+  var h = '<article class="slot ' + (info.anchor ? "anchor" : "rotate") + '" id="slot-' + i + '">'
+    + '<div class="slot-top"><span class="slot-n">' + no + ICON_CHECK + '</span>' + kick + tgt
+    + '<button class="more"' + (tgt ? '' : ' style="margin-left:auto"') + ' onclick="openSlotSheet(' + i + ')" aria-label="Exercise options">'
+    + ICON_MORE + '</button></div>'
+    + '<h2 class="ex">' + esc(info.name) + '</h2>';
+  if (info.swapped) {
+    h += '<div class="swapped" id="sw-' + i + '">Swapped from ' + esc(ex.name) + (info.free ? ' for today' : '') + '</div>';
+  } else if (!ex && !info.prev) {
+    h += '<div class="swapped">New: not in the log yet. Leave kg empty for bodyweight.</div>';
+  }
+  if (prog) {
+    if (ex.do) h += '<p class="do">' + esc(ex.do) + '</p>';
+    if (ex.last || ex.why) h += lastHtml(i, parseLast(ex.last), ex.why);
+    h += '<div class="rv" id="rv-' + i + '"></div>';
+    if (ex.call) h += '<p class="call"><b>Call</b>' + esc(ex.call) + '</p>';
+  } else if (info.prev && info.prev.date) {
+    h += lastHtml(i, [prevRow(info.prev)], "");
+  }
+  return h + setTable(info) + '</article>';
+}
+
+/* ---- last time, restyled ----
+
+   RX's `last` is the coach's line, "12-14 · +11kg × 8, 7, 4, then BW × 4 (your pick over
+   +10kg) · 12-07 · …". Each date starts a row; ", then" splits the loads; an aside of two
+   words or more in brackets, or after a semicolon, goes under the row. */
+var LAST_DATE = /^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]* )?(\d{1,2})-(\d{1,2})$/;
+
+function parseLast(text) {
+  var rows = [], row = null;
+  String(text || "").split(" · ").forEach(function(tok) {
+    tok = tok.trim();
+    if (!tok) return;
+    var m = LAST_DATE.exec(tok);
+    if (m) { row = { d: (+m[2]) + " " + SHORT_MON[+m[1] - 1], parts: [] }; rows.push(row); return; }
+    if (!row) { row = { d: "", parts: [] }; rows.push(row); }
+    row.parts.push(tok);
+  });
+  return rows.map(function(r) {
+    var notes = [], t = r.parts.join(" · ");
+    t = t.replace(/\s*\(([^()]*\s[^()]*)\)/g, function(all, n) { notes.push(n); return ""; });
+    var semi = t.indexOf("; ");
+    if (semi !== -1) { notes.push(t.slice(semi + 2)); t = t.slice(0, semi); }
+    return { date: r.d, groups: lastGroups(t.trim()), note: notes.join("; ") };
+  });
+}
+
+/* "40kg × 10 warm-up, then 70kg × 8, 8, 8" → [{load, reps, tag}…]; a group that isn't a
+   load and its reps ("not run") is kept as text. */
+function lastGroups(t) {
+  return t.split(/,\s*then\s+/).filter(Boolean).map(function(g) {
+    var m = /^(.{1,16}?) × (.+)$/.exec(g);
+    if (!m) return { load: "", reps: "", tag: g };
+    var n = /^((?:\d+(?::\d\d)?|\?)(?:\s*,\s*(?:\d+(?::\d\d)?|\?))*)\s*,?\s*(.*)$/.exec(m[2]);
+    return n ? { load: m[1], reps: n[1], tag: n[2] } : { load: m[1], reps: "", tag: m[2] };
+  });
+}
+
+/* A row from the log itself, for an exercise with no `last` line. */
+function prevRow(prev) {
+  return { date: prev.date ? fmtDate(prev.date) : "", groups: lastGroups(setsText({ sets: prev.sets })), note: "" };
+}
+
+function lastHtml(i, rows, why) {
+  var SHOWN = 3, h = '<div class="lt" id="lt-' + i + '"><div class="lt-h"><span class="lbl">Last time</span>'
+    + (why ? '<button class="why-btn" aria-expanded="false" onclick="toggleWhy(this,' + i + ')">Why</button>' : '') + '</div>';
+  rows.forEach(function(r, k) {
+    h += '<div class="lt-r' + (k >= SHOWN ? " more" : "") + '"><span class="d">' + esc(r.date) + '</span><span class="s">'
+      + r.groups.map(function(g) {
+        return '<span class="g">' + (g.load ? '<span class="lr"><b>' + esc(g.load) + '</b> × ' + esc(g.reps) + '</span>' : '')
+          + (g.tag ? (g.load ? ' ' : '') + '<i>' + esc(g.tag) + '</i>' : '') + '</span>';
+      }).join("")
+      + (r.note ? '<span class="n">' + esc(r.note) + '</span>' : '') + '</span></div>';
+  });
+  if (rows.length > SHOWN) h += '<button class="lt-more" onclick="toggleLast(this,' + i + ',' + (rows.length - SHOWN) + ')">'
+    + (rows.length - SHOWN) + ' more</button>';
+  h += '</div>';
+  if (why) h += '<p class="why" id="why-' + i + '" hidden>' + esc(why) + '</p>';
   return h;
 }
 
-function logRow(ex, idx, load) {
-  var ph = ex.reps.replace("AMRAP", "max").replace("-", "–");
-  var h = '<div class="log-row">';
-  if (ex.unit === "BW") {
-    h += '<div class="kg bw">BW</div>';
-  } else {
-    h += '<label class="kg"><input type="number" class="wt-in" id="w-' + idx + '" data-k="w-' + idx + '"'
-      + ' inputmode="decimal" step="any" value="' + (load === "" || load == null ? "" : load) + '" placeholder="–"'
-      + ' aria-label="Weight"><span>kg</span></label>';
-  }
-  h += '<div class="sets">';
-  for (var s = 0; s < ex.sets; s++) {
-    h += '<div class="set"><i>' + (s + 1) + '</i><input type="number" class="set-in" data-ex="' + idx + '"'
-      + ' id="s-' + idx + '-' + s + '" data-k="s-' + idx + '-' + s + '"'
-      + ' inputmode="numeric" placeholder="' + ph + '" aria-label="Set ' + (s + 1) + ' reps"></div>';
-  }
-  return h + '</div></div>';
+function toggleLast(btn, i, n) {
+  var el = document.getElementById("lt-" + i), open = !el.classList.contains("open");
+  el.classList.toggle("open", open);
+  btn.textContent = open ? "Fewer" : n + " more";
 }
 
 function toggleWhy(btn, idx) {
@@ -1586,23 +1802,153 @@ function toggleWhy(btn, idx) {
   btn.textContent = open ? "Hide" : "Why";
 }
 
-/* ---- live feedback: logged count, done slots, AMRAP totals ---- */
+/* ---- the sets ---- */
+function setTable(info) {
+  var i = info.i, unit = info.bw ? "+kg" : "kg";
+  var h = '<div class="sets-t"><div class="st-h"><span>Set</span><span>Previous</span><span>' + unit + '</span><span>Reps</span>'
+    + '<span>' + ICON_CHECK + '</span></div>';
+  info.rows.forEach(function(r, k) {
+    var id = i + '-' + k;
+    h += '<div class="st-r" id="r-' + id + '"><span class="st-n">' + (k + 1) + '</span>'
+      + '<span class="st-p" id="p-' + id + '">' + esc(r.prev || "–") + '</span>'
+      + '<input type="number" class="wt-in" id="w-' + id + '" data-k="w-' + id + '" inputmode="decimal" step="any"'
+      + ' placeholder="' + esc(r.kg || (info.bw ? "BW" : "–")) + '" aria-label="Set ' + (k + 1) + ' ' + unit + '">'
+      + '<input type="number" class="set-in" data-ex="' + i + '" id="s-' + id + '" data-k="s-' + id + '" inputmode="numeric"'
+      + ' placeholder="' + esc(r.reps || (info.amrap ? "max" : "–")) + '" aria-label="Set ' + (k + 1) + ' reps">'
+      + '<button class="tick" id="d-' + id + '" data-k="d-' + id + '" value="" onclick="tickSet(' + i + ',' + k + ')"'
+      + ' aria-label="Set ' + (k + 1) + ' done">' + ICON_CHECK + '</button></div>';
+  });
+  return h + '</div><button class="add-set" onclick="changeSets(' + i + ',1)"' + (info.n >= 10 ? " disabled" : "") + '>+ Add set</button>';
+}
+
+/* The tick: done with what's in the boxes, the grey numbers if nothing is typed. With no
+   reps to take, it opens the reps box instead. Ticked again, it's undone. */
+function tickSet(i, k) {
+  var id = i + "-" + k, d = document.getElementById("d-" + id);
+  var r = document.getElementById("s-" + id), w = document.getElementById("w-" + id);
+  if (!d) return;
+  if (d.value) d.value = "";
+  else {
+    if (r.value === "" && /^\d+$/.test(r.placeholder)) r.value = r.placeholder;
+    if (r.value === "") { r.focus(); return; }
+    if (w && w.value === "" && /^-?\d+(\.\d+)?$/.test(w.placeholder)) w.value = w.placeholder;
+    d.value = "1";
+  }
+  refreshProgress();
+  saveDraft();
+}
+
+/* The placeholders and last time's sets again, in place, once the log has come in. */
+function refreshHints() {
+  if (!started || !cur || cur === "football") return;
+  slotIds().forEach(function(i) {
+    if (isRemoved(i)) return;
+    slotInfo(i).rows.forEach(function(r, k) {
+      var id = i + "-" + k, w = document.getElementById("w-" + id), s = document.getElementById("s-" + id), p = document.getElementById("p-" + id);
+      if (w && r.kg) w.placeholder = r.kg;
+      if (s && r.reps) s.placeholder = r.reps;
+      if (p) p.textContent = r.prev || "–";
+    });
+  });
+}
+
+/* ---- live feedback: ticked sets, done slots, AMRAP totals ---- */
 function refreshProgress() {
-  var list = cur === "own" ? own.exercises : RX.sessions[cur].exercises;
-  var logged = 0;
-  list.forEach(function(ex, i) {
-    if (!inShort(i)) return;
-    var ins = document.querySelectorAll('.set-in[data-ex="' + i + '"]');
-    var n = 0, sum = 0;
-    ins.forEach(function(inp) { if (inp.value !== "") { n++; sum += parseInt(inp.value) || 0; } });
-    logged += n;
+  var logged = 0, of = 0;
+  slotIds().forEach(function(i) {
+    if (isRemoved(i) || !inShort(i)) return;
+    var n = setCount(i), done = 0, sum = 0;
+    for (var k = 0; k < n; k++) {
+      var d = document.getElementById("d-" + i + "-" + k), on = !!(d && d.value);
+      var row = document.getElementById("r-" + i + "-" + k);
+      if (row) row.classList.toggle("done", on);
+      if (d) d.classList.toggle("on", on);
+      if (on) { done++; sum += parseInt(elValue("s-" + i + "-" + k)) || 0; }
+    }
+    logged += done;
+    of += n;
     var card = document.getElementById("slot-" + i);
-    if (card) card.classList.toggle("done", ins.length > 0 && n === ins.length);
+    if (card) card.classList.toggle("done", n > 0 && done === n);
     var tot = document.getElementById("tot-" + i);
     if (tot) tot.textContent = sum ? "Σ " + sum : "";
   });
   var el = document.getElementById("prog");
   if (el) el.textContent = logged;
+  el = document.getElementById("st-of");
+  if (el) el.textContent = of;
+}
+
+/* ---- changing today: sets, exercises ---- */
+function rerender() {
+  var y = window.scrollY;
+  if (cur === "own") renderOwn(); else renderSession(cur);
+  window.scrollTo(0, y);
+}
+
+function changeSets(i, d) {
+  if (cur === "own") return ownSets(i, d);
+  var n = setCount(i) + d;
+  if (n < 1 || n > 10) return;
+  if (d < 0) clearSet(i, n);
+  if (i >= ADDED) addedOf(i).sets = n;
+  else if (n === RX.sessions[cur].exercises[i].sets) delete plan.nsets[i];
+  else plan.nsets[i] = n;
+  saveDraft();
+  rerender();
+}
+
+function clearSet(i, k) {
+  ["w-", "s-", "d-"].forEach(function(p) { var el = document.getElementById(p + i + "-" + k); if (el) el.value = ""; });
+}
+
+function hasTicks(i) {
+  for (var k = 0; k < setCount(i); k++) if (elValue("d-" + i + "-" + k)) return true;
+  return false;
+}
+
+/* Out of today: a programme slot stays on the sheet as a line to put back; an addition
+   goes. Asks first once a set in it is ticked (`sure`: the app has asked already). */
+function removeSlot(i, sure) {
+  if (cur === "own") return ownRemove(i, sure);
+  var name = slotInfo(i).name;
+  if (!sure && hasTicks(i) && !confirm("Take " + name + " out of today? Its ticked sets go with it.")) return;
+  for (var k = 0; k < setCount(i); k++) clearSet(i, k);
+  if (i >= ADDED) plan.added = plan.added.filter(function(a) { return ADDED + a.id !== i; });
+  else plan.removed[i] = true;
+  saveDraft();
+  rerender();
+}
+
+function restoreSlot(i) {
+  delete plan.removed[i];
+  saveDraft();
+  rerender();
+}
+
+/* An exercise for today, after the programme's: as many sets as last time, else three. */
+function sessAdd(name) {
+  saveDraft();
+  var id = plan.added.reduce(function(m, a) { return Math.max(m, a.id + 1); }, 0);
+  var prev = lastRun(null, [name.toLowerCase()]);
+  plan.added.push({ id: id, name: name, sets: prev ? Math.min(10, Math.max(1, prev.sets.length)) : 3 });
+  saveDraft();
+  rerender();
+  var card = document.getElementById("slot-" + (ADDED + id));
+  if (card && !nativeTrain()) card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* A swap from the app or the sheet, wherever the slot is from. */
+function swapAny(i, name) {
+  if (!name) return;
+  if (cur === "own") return ownSwap(i, name);
+  if (i >= ADDED) {
+    var a = addedOf(i);
+    if (!a) return;
+    a.name = name;
+    saveDraft();
+    return rerender();
+  }
+  swapTo(cur, i, name);
 }
 
 /* reply box grows with what's typed */
@@ -1614,7 +1960,13 @@ document.addEventListener("input", function(e) {
 
 document.addEventListener("input", function(e) {
   if (!e.target.closest || !e.target.closest("#main")) return;
-  if (e.target.classList.contains("set-in")) refreshProgress();
+  if (e.target.classList.contains("set-in")) {
+    /* Reps typed in are a set done, at the grey load if none is typed; cleared, not done. */
+    var id = e.target.id.slice(2), d = document.getElementById("d-" + id), w = document.getElementById("w-" + id);
+    if (d) d.value = e.target.value === "" ? "" : "1";
+    if (d && d.value && w && w.value === "" && /^-?\d+(\.\d+)?$/.test(w.placeholder)) w.value = w.placeholder;
+    refreshProgress();
+  }
   saveDraft();
 });
 
@@ -1722,7 +2074,15 @@ function ownLoad() {
   var o = null;
   try { o = JSON.parse(localStorage.getItem(OWN_KEY) || "null"); } catch (e) {}
   own = o && o.exercises && Date.now() - (o.t || 0) <= DRAFT_TTL ? o : ownBlank();
+  /* Kept before the set rows (2026-12-17): one weight, and reps typed meant done. */
+  own.exercises.forEach(function(x) {
+    if (x.sets) return;
+    x.sets = (x.reps || [""]).map(function(r) { return { kg: x.weight || "", reps: r, done: r !== "" }; });
+    delete x.reps; delete x.weight;
+  });
 }
+
+function ownSet() { return { kg: "", reps: "", done: false }; }
 
 function ownStore() {
   own.t = Date.now();
@@ -1737,8 +2097,10 @@ function ownSync() {
   own.minutes = v("own-min", own.minutes);
   own.notes = v("notes", own.notes);
   own.exercises.forEach(function(x, i) {
-    x.weight = v("w-" + i, x.weight);
-    x.reps = x.reps.map(function(r, k) { return v("s-" + i + "-" + k, r); });
+    x.sets = x.sets.map(function(st, k) {
+      var id = i + "-" + k;
+      return { kg: v("w-" + id, st.kg), reps: v("s-" + id, st.reps), done: !!v("d-" + id, st.done ? "1" : "") };
+    });
   });
 }
 
@@ -1750,7 +2112,7 @@ function ownRead() {
 function renderOwn() {
   if (!own) ownLoad();
   var d = new Date(), total = 0;
-  own.exercises.forEach(function(x) { total += x.reps.length; });
+  own.exercises.forEach(function(x) { total += x.sets.length; });
   var h = '<section class="brief">'
     + '<div class="brief-meta mono">Today · ' + SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()]
     + ' <span class="pill">Own</span></div>'
@@ -1761,8 +2123,8 @@ function renderOwn() {
     + '<p class="brief-text">' + esc(OWN_TEXT) + '</p>'
     + '<div class="stats"><span><b>' + own.exercises.length + '</b> exercises</span>'
     + '<span class="live"><b id="prog">0</b>/<span id="st-of">' + total + '</span> logged</span></div></section>';
-  h += '<div class="slots">' + own.exercises.map(ownCard).join("") + '</div>'
-    + '<button class="btn btn-ghost own-add" onclick="openExPicker()">+ Add exercise</button>';
+  h += '<div class="slots">' + own.exercises.map(function(x, i) { return exCard(slotInfo(i), i + 1); }).join("") + '</div>'
+    + '<button class="btn btn-ghost own-add" onclick="openAddSheet()">+ Add exercise</button>';
   h += '<div class="sec">Time and effort</div><div class="block">'
     + '<div class="own-min"><label class="kg"><input type="number" id="own-min" inputmode="numeric" placeholder="–" value="'
     + esc(own.minutes) + '" aria-label="Minutes"><span>min</span></label>'
@@ -1776,23 +2138,14 @@ function renderOwn() {
     h += '<button class="hist-link" onclick="ownClear(true)">Start over</button>';
   document.getElementById("main").innerHTML = h;
   own.exercises.forEach(function(x, i) {
-    x.reps.forEach(function(r, k) { var el = document.getElementById("s-" + i + "-" + k); if (el) el.value = r; });
+    x.sets.forEach(function(st, k) {
+      var id = i + "-" + k, w = document.getElementById("w-" + id), r = document.getElementById("s-" + id), t = document.getElementById("d-" + id);
+      if (w) w.value = st.kg;
+      if (r) r.value = st.reps;
+      if (t) t.value = st.done ? "1" : "";
+    });
   });
   refreshProgress();
-}
-
-function ownCard(x, i) {
-  var c = catalogEntry(x.name);
-  return '<article class="slot rotate" id="slot-' + i + '">'
-    + '<div class="slot-no">' + (i + 1) + ICON_CHECK + '</div>'
-    + '<div class="slot-b"><div class="slot-top"><div class="kick">Own</div></div>'
-    + '<h2 class="ex">' + esc(x.name) + '</h2>'
-    + (c && c.last ? '<div class="last"><span class="lbl">Last</span><span class="txt">' + esc(fmtDate(c.last) + " · " + c.text) + '</span></div>'
-      : '<div class="swapped">New: not in the log yet. Leave kg empty for bodyweight.</div>')
-    + '<div class="log">' + logRow({ unit: "kg", sets: x.reps.length, reps: "reps" }, i, x.weight) + '</div>'
-    + '<div class="own-ctl"><button onclick="ownSets(' + i + ',-1)"' + (x.reps.length < 2 ? " disabled" : "") + '>− Set</button>'
-    + '<button onclick="ownSets(' + i + ',1)">+ Set</button><button class="x" onclick="ownRemove(' + i + ')">Remove</button></div>'
-    + '</div></article>';
 }
 
 function ownChange(fn) {
@@ -1802,21 +2155,30 @@ function ownChange(fn) {
   renderOwn();
 }
 
+/* As many sets as last time, else three; the grey numbers are last time's. */
 function ownAdd(name) {
-  var c = catalogEntry(name);
-  ownChange(function() { own.exercises.push({ name: name, weight: c && c.kg ? String(c.kg) : "", reps: ["", "", ""] }); });
+  var prev = lastRun(null, [name.toLowerCase()]), n = prev ? Math.min(10, Math.max(1, prev.sets.length)) : 3, sets = [];
+  for (var k = 0; k < n; k++) sets.push(ownSet());
+  ownChange(function() { own.exercises.push({ name: name, sets: sets }); });
   var card = document.getElementById("slot-" + (own.exercises.length - 1));
   if (card && !nativeTrain()) card.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-function ownRemove(i) { ownChange(function() { own.exercises.splice(i, 1); }); }
+function ownRemove(i, sure) {
+  var x = own.exercises[i];
+  if (!x) return;
+  ownSync();
+  if (!sure && x.sets.some(function(st) { return st.done; }) && !confirm("Remove " + x.name + "? Its ticked sets go with it.")) return;
+  ownChange(function() { own.exercises.splice(i, 1); });
+}
 function ownSets(i, d) {
   ownChange(function() {
     var x = own.exercises[i];
     if (!x) return;
-    if (d > 0 && x.reps.length < 10) x.reps.push("");
-    else if (d < 0 && x.reps.length > 1) x.reps.pop();
+    if (d > 0 && x.sets.length < 10) x.sets.push(ownSet());
+    else if (d < 0 && x.sets.length > 1) x.sets.pop();
   });
 }
+function ownSwap(i, name) { ownChange(function() { if (own.exercises[i]) own.exercises[i].name = name; }); }
 function ownPreset(p) { ownChange(function() { own.name = own.name === p ? "" : p; }); }
 function ownEffort(v) { ownChange(function() { own.effort = own.effort === v ? null : v; }); }
 function ownClear(ask) {
@@ -1826,9 +2188,9 @@ function ownClear(ask) {
   renderOwn();
 }
 
-function openExPicker() {
+function openAddSheet() {
   rotateTarget = { mode: "add" };
-  document.getElementById("rotate-kick").textContent = "Own workout";
+  document.getElementById("rotate-kick").textContent = cur === "own" ? "Own workout" : "Today only";
   document.getElementById("rotate-title").textContent = "Add exercise";
   document.getElementById("rotate-opts").innerHTML = "";
   document.getElementById("ex-search-h").textContent = "Any exercise";
@@ -1841,9 +2203,9 @@ function openExPicker() {
 function collectOwn() {
   ownSync();
   var exercises = [];
-  own.exercises.forEach(function(x) {
-    var sets = x.reps.map(function(r) { return { reps: parseInt(r) || 0 }; });
-    if (anyReps(sets)) exercises.push({ name: x.name, sets: sets, weight: parseFloat(x.weight) || 0 });
+  own.exercises.forEach(function(x, i) {
+    var sets = tickedSets(i);
+    if (sets.length) exercises.push(entryOf(x.name, sets, slotInfo(i).bw));
   });
   var name = (own.name || "").trim(), min = parseInt(own.minutes) || 0, eff = own.effort || null;
   return {
@@ -1871,7 +2233,8 @@ function saveDraft() {
   }
   var v = {};
   document.querySelectorAll("#main [data-k]").forEach(function(el) {
-    if (el.value !== el.defaultValue) v[el.dataset.k] = el.value;
+    if (el.classList.contains("tick")) { if (el.value) v[el.dataset.k] = "1"; }
+    else if (el.value !== el.defaultValue) v[el.dataset.k] = el.value;
   });
   if (cur === "football") {
     if (fbEffort !== null) v.effort = fbEffort;
@@ -1879,6 +2242,7 @@ function saveDraft() {
   } else {
     if (shortOn) v.short = true;
     if (Object.keys(freeSwaps).length) v.free = freeSwaps;
+    if (planUsed()) v.plan = plan;
   }
   try {
     if (Object.keys(v).length) localStorage.setItem(draftKey(cur), JSON.stringify({ t: Date.now(), v: v }));
@@ -1890,13 +2254,26 @@ function restoreDraft(sid) {
   var d = null;
   try { d = JSON.parse(localStorage.getItem(draftKey(sid)) || "null"); } catch (e) {}
   if (!d || !d.v || Date.now() - d.t > DRAFT_TTL) return;
-  Object.keys(d.v).forEach(function(k) {
+  /* A draft from before the set rows (2026-12-17): one weight a slot, and reps typed
+     meant a set done. */
+  var keys = Object.keys(d.v), old = !keys.some(function(k) { return /^d-/.test(k); });
+  keys.forEach(function(k) {
     if (k === "effort") { fbEffort = d.v.effort; return; }
     if (k === "played") { fbPlayed = d.v.played; return; }
     if (k === "short") { shortOn = !!d.v.short; return; }
-    if (k === "free") return;          /* read before the cards are drawn (draftFree) */
+    if (k === "free" || k === "plan") return;   /* read before the cards are drawn (draftFree, draftPlan) */
+    var m = old && /^w-(\d+)$/.exec(k);
+    if (m) {
+      document.querySelectorAll('#main .wt-in[id^="w-' + m[1] + '-"]').forEach(function(el) { el.value = d.v[k]; });
+      return;
+    }
     var el = document.querySelector('#main [data-k="' + k + '"]');
     if (el) el.value = d.v[k];
+    if (old && el && el.classList.contains("set-in") && d.v[k] !== "") {
+      var tick = document.getElementById("d-" + k.slice(2)), w = document.getElementById("w-" + k.slice(2));
+      if (tick) tick.value = "1";
+      if (w && w.value === "" && /^-?\d+(\.\d+)?$/.test(w.placeholder)) w.value = w.placeholder;
+    }
   });
 }
 
@@ -1922,22 +2299,35 @@ function rotateOptions(sid, idx) {
   return list;
 }
 
-function openRotateSheet(sid, idx) {
-  rotateTarget = { mode: "swap", sid: sid, idx: idx };
-  var ex = RX.sessions[sid].exercises[idx];
-  document.getElementById("rotate-kick").textContent = "Swap for today";
-  document.getElementById("rotate-title").textContent = ex.type === "anchor" ? ex.name : ex.slot || "Swap exercise";
-  document.getElementById("ex-search-h").textContent = "Or any exercise";
+/* One exercise's sheet, from its ⇄ or its ···: a set more or fewer, out for today, and
+   what to swap it for (a programme slot's own choices first, then anything). */
+function openSlotSheet(idx) {
+  var info = slotInfo(idx), prog = !!info.ex, n = info.n;
+  rotateTarget = { mode: "swap", sid: cur, idx: idx };
+  document.getElementById("rotate-kick").textContent = cur === "own" ? "Own workout" : "Today only";
+  document.getElementById("rotate-title").textContent = info.name;
+  document.getElementById("ex-search-h").textContent = prog ? "Or any exercise" : "Swap for any exercise";
   document.getElementById("ex-search").value = "";
   renderExList();
-  document.getElementById("rotate-opts").innerHTML = rotateOptions(sid, idx).map(function(o, i) {
-    return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
-      + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
-      + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
-      + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
-  }).join("");
+  document.getElementById("rotate-opts").innerHTML = '<div class="sheet-acts">'
+    + '<button onclick="sheetAct(1)"' + (n >= 10 ? " disabled" : "") + '>+ Set</button>'
+    + '<button onclick="sheetAct(-1)"' + (n <= 1 ? " disabled" : "") + '>− Set</button>'
+    + '<button class="x" onclick="sheetAct(0)">' + (prog ? "Out for today" : "Remove") + '</button></div>'
+    + (prog ? rotateOptions(cur, idx).map(function(o, i) {
+      return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
+        + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
+        + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
+        + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
+    }).join("") : "");
   document.getElementById("rotate-bg").classList.add("show");
   document.getElementById("rotate-sheet").classList.add("show");
+}
+
+function sheetAct(d) {
+  var t = rotateTarget;
+  closeRotateSheet();
+  if (!t) return;
+  if (d) changeSets(t.idx, d); else removeSlot(t.idx);
 }
 
 function closeRotateSheet() {
@@ -1975,26 +2365,46 @@ function swapTo(sid, idx, name) {
    Each exercise in log.md and data/history.json (the copies the History and Progress tabs
    cache), with when it was last done and how, newest first; then the programme's names and
    the muscle map's, so a phone with no log cached still has a list. */
-var catalogMemo = null, catalogFetching = false;
+var catalogMemo = null, logMemo = null, logFetching = false;
+
+/* Every session this phone has: data/history.json's, then log.md's, from the copies the
+   History and Progress tabs cache (and ensureLog keeps fresh). */
+function logSessions() {
+  var log = null, hist = null;
+  try { log = localStorage.getItem("matchday_log"); hist = localStorage.getItem("matchday_hist"); } catch (e) {}
+  if (!log) return progSessions || [];
+  var sig = log.length + ":" + (hist ? hist.length : 0);
+  if (logMemo && logMemo.sig === sig) return logMemo.list;
+  var l = [], h = [];
+  try { l = parseLog(log); } catch (e) {}
+  try { if (hist) h = parseHistory(JSON.parse(hist), l.length ? l[0].date : ""); } catch (e) {}
+  logMemo = { sig: sig, list: h.concat(l) };
+  return logMemo.list;
+}
+
+/* The Train tab's last time and grey numbers come from the log: fetched again when this
+   phone's copy is over 15 minutes old, and the boxes updated in place, never redrawn
+   under a thumb. */
+function ensureLog() {
+  var t = 0;
+  try { t = +localStorage.getItem("matchday_log_t") || 0; } catch (e) {}
+  if (logFetching || Date.now() - t < 15 * 60 * 1000) return;
+  logFetching = true;
+  fetchRepoFile("log.md").then(function(text) {
+    if (!/^# Session log/.test(text)) return;
+    try { localStorage.setItem("matchday_log", text); localStorage.setItem("matchday_log_t", String(Date.now())); } catch (e) {}
+    refreshHints();
+    if (rotateTarget) renderExList();
+  }).catch(function() {}).then(function() { logFetching = false; });
+}
 
 function exerciseCatalog() {
   var log = null, hist = null;
   try { log = localStorage.getItem("matchday_log"); hist = localStorage.getItem("matchday_hist"); } catch (e) {}
   var sig = (progSessions ? progSessions.length : 0) + ":" + (log ? log.length : 0) + ":" + (hist ? hist.length : 0) + ":" + (RX ? RX.asof : "");
   if (catalogMemo && catalogMemo.sig === sig) return catalogMemo.list;
-  if (!log && !catalogFetching && getToken()) {
-    catalogFetching = true;              /* the next look has the log in it */
-    fetchRepoFile("log.md").then(function(t) {
-      if (/^# Session log/.test(t)) try { localStorage.setItem("matchday_log", t); } catch (e) {}
-    }).catch(function() {}).then(function() { catalogFetching = false; if (rotateTarget) renderExList(); });
-  }
-  var sessions = progSessions;
-  if (!sessions && log) {
-    try {
-      var l = parseLog(log);
-      sessions = (hist ? parseHistory(JSON.parse(hist), l.length ? l[0].date : "") : []).concat(l);
-    } catch (e) { sessions = []; }
-  }
+  if (!log) ensureLog();
+  var sessions = logSessions();
   var by = {};
   var add = function(name) {
     var k = name.toLowerCase();
@@ -2054,7 +2464,8 @@ function renderExList() {
   if (!t) return;
   var q = document.getElementById("ex-search").value.trim(), ql = q.toLowerCase();
   var words = ql.split(/\s+/).filter(Boolean), skip = {}, all = exerciseCatalog();
-  if (t.mode === "swap") rotateOptions(t.sid, t.idx).forEach(function(o) { skip[o.name.toLowerCase()] = true; });
+  if (t.mode === "swap" && cur !== "own" && t.idx < ADDED) rotateOptions(t.sid, t.idx).forEach(function(o) { skip[o.name.toLowerCase()] = true; });
+  else if (t.mode === "swap") skip[slotInfo(t.idx).name.toLowerCase()] = true;
   var hits = all.filter(function(c) {
     var n = c.name.toLowerCase();
     return !skip[n] && words.every(function(w) { return n.indexOf(w) !== -1; });
@@ -2075,37 +2486,41 @@ function pickEx(name) {
   var t = rotateTarget;
   closeRotateSheet();
   if (!t || !name) return;
-  if (t.mode === "add") ownAdd(name);
-  else swapTo(t.sid, t.idx, name);
+  if (t.mode === "add") { if (cur === "own") ownAdd(name); else sessAdd(name); }
+  else swapAny(t.idx, name);
 }
 
 /* ---- collect ---- */
-function repsOf(idx, n) {
-  var out = [];
-  for (var j = 0; j < n; j++) {
-    var el = document.getElementById("s-" + idx + "-" + j);
-    out.push({ reps: el ? parseInt(el.value) || 0 : 0 });
+/* The ticked sets of slot i, each with its own load. */
+/* A ticked set's load is what's typed, else the grey number it showed: reps typed into a
+   row tick it without touching its kg. */
+function tickedSets(i) {
+  var sets = [];
+  for (var k = 0; k < setCount(i); k++) {
+    if (!elValue("d-" + i + "-" + k)) continue;
+    var reps = parseInt(elValue("s-" + i + "-" + k)) || 0, w = document.getElementById("w-" + i + "-" + k);
+    var kg = !w ? "" : w.value !== "" ? w.value : /^-?\d+(\.\d+)?$/.test(w.placeholder) ? w.placeholder : "";
+    if (reps > 0) sets.push({ reps: reps, weight: parseFloat(kg) || 0 });
   }
-  return out;
+  return sets;
 }
-function weightOf(id) {
-  var el = document.getElementById(id);
-  return el ? parseFloat(el.value) || 0 : 0;
+
+/* An exercise for the inbox: a bodyweight one's loads are added (or assisting) kg; any
+   other's top load is its `weight`, for state.json. A blank load is bodyweight. */
+function entryOf(name, sets, bw) {
+  var e = { name: name, sets: sets };
+  if (bw) { e.weight = 0; e.bodyweight = true; }
+  else e.weight = sets.reduce(function(m, st) { return Math.max(m, st.weight); }, 0);
+  return e;
 }
-function anyReps(sets) { return sets.some(function(st) { return st.reps > 0; }); }
 
 function collectData() {
   var s = RX.sessions[cur];
   var exercises = [];
-
-  s.exercises.forEach(function(ex, i) {
-    if (!inShort(i)) return;
-    var activeName = getActiveName(cur, i);
-
-    var entry = { name: activeName, sets: repsOf(i, ex.sets) };
-    if (ex.unit === "BW" && !isFreeSwap(cur, i)) { entry.weight = 0; entry.bodyweight = true; }
-    else entry.weight = weightOf("w-" + i);
-    if (anyReps(entry.sets)) exercises.push(entry);
+  slotIds().forEach(function(i) {
+    if (isRemoved(i) || !inShort(i)) return;
+    var sets = tickedSets(i);
+    if (sets.length) { var info = slotInfo(i); exercises.push(entryOf(info.name, sets, info.bw)); }
   });
 
   var data = {
@@ -2142,7 +2557,7 @@ async function save() {
     if (ownSave && !data.own.name) throw new Error("Name the workout first");
     if (ownSave && !data.exercises.length && !(data.own.minutes && data.own.effort))
       throw new Error("Log a set, or the minutes and effort");
-    if (!fbSave && !ownSave && data.exercises.length === 0) throw new Error("No reps entered");
+    if (!fbSave && !ownSave && data.exercises.length === 0) throw new Error("Tick a set first");
     /* Own workouts are named by the time, so two in a day are two files. */
     var t = new Date(), stamp = ownSave ? "-" + ("0" + t.getHours()).slice(-2) + ("0" + t.getMinutes()).slice(-2) : "";
     var path = "inbox/" + data.date + "-" + cur.replace(/_/g, "-") + stamp + ".json";
@@ -3256,7 +3671,7 @@ function parseExLine(line) {
 
 /* Sets that count as work. Lead-in sets at two-thirds of the day's top load or less are
    warm-ups even when unmarked (the 40kg × 10 before a 65kg incline). */
-function workingSets(ex) {
+function workSets(ex) {
   var top = 0;
   ex.sets.forEach(function(s) { if (!s.bw && s.kg > top) top = s.kg; });
   var lead = true;
@@ -3265,8 +3680,9 @@ function workingSets(ex) {
     if (lead && top && !s.bw && s.kg <= top * 2 / 3) return false;
     lead = false;
     return true;
-  }).length;
+  });
 }
+function workingSets(ex) { return workSets(ex).length; }
 
 function parseIso(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
 function addDays(iso, n) { var d = parseIso(iso); d.setDate(d.getDate() + n); return isoDate(d); }
@@ -3289,7 +3705,11 @@ async function loadProgress() {
     var got = await Promise.all([fetchRepoFile("log.md"),
       fetchRepoFile("data/history.json").catch(function() { return null; })]);
     if (!/^# Session log/.test(got[0])) throw new Error("not the log");
-    try { localStorage.setItem("matchday_log", got[0]); if (got[1]) localStorage.setItem("matchday_hist", got[1]); } catch (e) {}
+    try {
+      localStorage.setItem("matchday_log", got[0]);
+      localStorage.setItem("matchday_log_t", String(Date.now()));
+      if (got[1]) localStorage.setItem("matchday_hist", got[1]);
+    } catch (e) {}
     var hist = got[1];
     if (!hist) try { hist = localStorage.getItem("matchday_hist"); } catch (e) {}
     setProgData(got[0], hist);
@@ -5441,7 +5861,7 @@ function nativeTrain() {
 function nativeHas(what) { return nativeTrain() && window.matchdayApp.native.indexOf(what) !== -1; }
 
 window.matchdayTrain = {
-  version: 2,
+  version: 3,
   state: function() { return trainState(); },
   act: function(a) { trainAct(a || {}); return trainState(); },
   /* Every exercise, for the app's picker (build 13): name, and when and how it was last done. */
@@ -5455,8 +5875,9 @@ window.matchdayTrain = {
 function trainState() {
   var btn = document.getElementById("save-btn");
   var st = {
-    /* An app that can't draw the own workout (build 12) shows the page's while it's open. */
-    v: 2, native: TRAIN_NATIVE && started && (cur !== "own" || nativeHas("own")), modal: pageModal(),
+    /* Only an app that draws the set rows (build 14 on: "sets") draws Train; before that
+       the page's own Train shows in it. */
+    v: 3, native: TRAIN_NATIVE && started && nativeHas("sets"), modal: pageModal(),
     status: started ? rxStatus() : "", cur: cur || "", tabs: [], session: null, football: null, own: null,
     save: { text: btn.textContent, enabled: !btn.disabled,
       look: /saving/.test(btn.className) ? "saving" : /error/.test(btn.className) ? "error" : "" },
@@ -5495,46 +5916,48 @@ function sessionState() {
     logged: elText("prog"), of: elText("st-of"),
     short: shortSlots(s).length ? { on: shortOn, label: elText("short-btn") } : null,
     ready: cur === nextLiftId ? readyState() : null,
-    exercises: s.exercises.map(function(ex, i) { return slotState(ex, i); }),
+    exercises: slotIds().map(function(i, n) { return slotState(i, n + 1); }),
     notes: elValue("notes"), extra: elValue("extra")
   };
 }
 
-/* One slot as slotCard() draws it, with what is typed in it. `today` is the slot's `do`.
-   `options` are the slot's own choices (one, for an anchor) and today's swap; `free`, that
-   today's is one of none of them. */
-function slotState(ex, i) {
-  var anc = ex.type === "anchor", name = getActiveName(cur, i), swapped = name !== ex.name;
-  var free = isFreeSwap(cur, i), bw = ex.unit === "BW" && !free, tbd = !bw && !ex.load, r = reviewFor(cur, i);
-  var card = document.getElementById("slot-" + i), reps = [];
-  for (var k = 0; k < ex.sets; k++) reps.push(elValue("s-" + i + "-" + k));
+/* One slot as exCard() draws it, with what is in its boxes: the programme's (`today` is
+   its `do`), an addition, or the own workout's. `history` is its last-time rows; `sets`
+   each set's kg and reps, their grey numbers, last time's, and the tick. `options` are a
+   programme slot's own choices and today's swap; `free`, that today's is none of them. */
+function slotState(i, no) {
+  var info = slotInfo(i), ex = info.ex, prog = !!ex && !info.swapped, r = prog ? reviewFor(cur, i) : null;
+  var card = document.getElementById("slot-" + i);
+  var history = prog ? (ex.last ? parseLast(ex.last) : []) : info.prev && info.prev.date ? [prevRow(info.prev)] : [];
   return {
-    i: i, anchor: anc, kick: anc ? "Anchor" : ex.slot || "Rotate", name: name,
-    swapped: swapped ? elText("sw-" + i) || "Swapped from " + ex.name : "",
-    target: bw ? "BW" : tbd || swapped ? "TBD" : ex.load + "kg", scheme: ex.sets + "×" + ex.reps.replace("-", "–"),
-    total: elText("tot-" + i),
-    today: swapped ? "" : ex.do || "", last: swapped ? "" : ex.last || "",
-    why: swapped ? "" : ex.why || "", call: swapped ? "" : ex.call || "",
-    review: !swapped && r && r.readings ? { status: r.status, word: REVIEW_WORDS[r.status] || r.status, top: !!r.top_streak, line: r.line || "" } : null,
+    i: i, no: no, anchor: !!info.anchor, kick: info.kick, name: info.name,
+    added: info.added, own: info.own, removed: info.removed, free: !!info.free,
+    swapped: info.swapped ? "Swapped from " + ex.name + (info.free ? " for today" : "")
+      : !ex && !info.prev ? "New: not in the log yet. Leave kg empty for bodyweight." : "",
+    target: ex ? (info.bw && !info.free ? "BW" : !ex.load || info.swapped ? "TBD" : ex.load + "kg") : "",
+    scheme: ex ? ex.sets + "×" + ex.reps.replace("-", "–") : "", total: elText("tot-" + i),
+    today: prog ? ex.do || "" : "", history: history, why: prog ? ex.why || "" : "", call: prog ? ex.call || "" : "",
+    review: r && r.readings ? { status: r.status, word: REVIEW_WORDS[r.status] || r.status, top: !!r.top_streak, line: r.line || "" } : null,
     hidden: !!(card && card.hidden), done: !!(card && card.classList.contains("done")),
-    bw: bw, weight: elValue("w-" + i), reps: reps, hint: ex.reps.replace("AMRAP", "max").replace("-", "–"),
-    options: rotateOptions(cur, i), free: free
+    unit: info.bw ? "+kg" : "kg",
+    sets: info.rows.map(function(row, k) {
+      var id = i + "-" + k;
+      return { kg: elValue("w-" + id), kgHint: row.kg || (info.bw ? "BW" : ""), reps: elValue("s-" + id),
+        repsHint: row.reps || (info.amrap ? "max" : ""), prev: row.prev, done: !!elValue("d-" + id) };
+    }),
+    options: ex ? rotateOptions(cur, i) : []
   };
 }
 
-/* The own workout as the app draws it. */
+/* The own workout as the app draws it; its exercises are slots, as a session's are. */
 function ownState() {
   if (!own) ownLoad();
   var d = new Date(), total = 0;
-  own.exercises.forEach(function(x) { total += x.reps.length; });
+  own.exercises.forEach(function(x) { total += x.sets.length; });
   return {
     meta: "Today · " + SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()],
     name: own.name, presets: OWN_PRESETS, text: OWN_TEXT,
-    exercises: own.exercises.map(function(x, i) {
-      var c = catalogEntry(x.name), card = document.getElementById("slot-" + i);
-      return { i: i, name: x.name, last: c && c.last ? fmtDate(c.last) + " · " + c.text : "",
-        weight: x.weight, reps: x.reps.slice(), done: !!(card && card.classList.contains("done")) };
-    }),
+    exercises: slotIds().map(function(i, n) { return slotState(i, n + 1); }),
     logged: elText("prog"), of: String(total),
     minutes: String(own.minutes || ""), effort: own.effort || null, read: ownRead(), notes: own.notes,
     clear: !!(own.name || own.exercises.length || own.minutes || own.effort || own.notes)
@@ -5594,12 +6017,19 @@ function trainAct(a) {
   };
   switch (a.op) {
     case "pick": if (a.id === "football" || a.id === "own" || RX.sessions[a.id]) pick(a.id); break;
-    case "weight": set("w-" + a.i, a.value); break;
+    /* a set: its kg, its reps (typed reps tick it), the tick */
+    case "kg": set("w-" + a.i + "-" + a.set, a.value); break;
     case "rep": set("s-" + a.i + "-" + a.set, a.value); break;
+    case "tick": tickSet(+a.i, +a.set); break;
+    /* today's shape: sets, out, back, added, swapped (any slot, the own workout's too) */
+    case "sets": changeSets(+a.i, +a.delta); break;
+    case "remove": removeSlot(+a.i, true); break;
+    case "restore": if (cur !== "own") restoreSlot(+a.i); break;
+    case "add": if (a.name) { if (cur === "own") ownAdd(String(a.name)); else if (RX.sessions[cur]) sessAdd(String(a.name)); } break;
     case "notes": set("notes", a.value); break;
     case "extra": set("extra", a.value); break;
     case "short": toggleShort(); break;
-    case "swap": if (RX.sessions[cur]) swapTo(cur, a.i, a.name); break;
+    case "swap": if (RX.sessions[cur] || cur === "own") swapAny(+a.i, String(a.name || "")); break;
     case "save": save(); break;
     case "played": setPlayed(!!a.value); break;
     case "effort": if (cur === "own") ownEffort(+a.value); else setEffort(+a.value); break;
@@ -5607,9 +6037,6 @@ function trainAct(a) {
     case "own.name": if (cur === "own") set("own-name", a.value); break;
     case "own.minutes": if (cur === "own") set("own-min", a.value); break;
     case "own.preset": if (cur === "own") ownPreset(String(a.value)); break;
-    case "own.add": if (cur === "own" && a.name) ownAdd(String(a.name)); break;
-    case "own.remove": if (cur === "own") ownRemove(+a.i); break;
-    case "own.sets": if (cur === "own") ownSets(+a.i, +a.delta); break;
     case "own.clear": if (cur === "own") ownClear(false); break;
     case "watch": sendWatch(); break;
     case "debrief": debriefPending(); break;
@@ -5652,6 +6079,8 @@ function toast(msg, cls) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function() { el.classList.remove("show"); }, 3000);
 }
+
+init();
 </script>
 </body>
 </html>
