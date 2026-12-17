@@ -41,6 +41,16 @@
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Matchday doesn't write anything to Health. It only reads your watch's workouts, heart rate and sleep.</string>
 	<!-- Only HTTPS, which is exempt: TestFlight then asks no export-compliance question. -->
+	<!-- Build 19: if Health wakes the app while the phone is locked, it asks iOS for a
+	     background app refresh to try again (Sync.swift). -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.maxyongg.matchday.sync</string>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

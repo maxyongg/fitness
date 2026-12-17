@@ -8,5 +8,10 @@
 	<true/>
 	<key>com.apple.developer.healthkit.access</key>
 	<array/>
+	<!-- Build 19: Health may wake the app when the watch hands over a workout or a night
+	     (Sync.swift). Required for that from iOS 15; without it background delivery is
+	     refused, which Settings shows under Background import. -->
+	<key>com.apple.developer.healthkit.background-delivery</key>
+	<true/>
 </dict>
 </plist>

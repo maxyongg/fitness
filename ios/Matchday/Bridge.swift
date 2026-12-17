@@ -8,6 +8,7 @@ import WebKit
 ///   health.workouts {from, to}               → [{a, stats}]  (Health.workouts)
 ///   health.quantity {type, unit, from, to, watch} → [[ms, value]]
 ///   health.category {type, from, to}         → [[start ms, end ms, value]]
+///   health.nights   {from, to}               → nights sent (build 19: Sync sends the new or changed ones)
 ///   keychain.set    {key, value}             → true  (key: pat or pin)
 ///   train.changed   {}                       → true  (build 12: the app's Train reads the page again)
 ///   settings.open   {}                       → true  (build 16: the app's settings sheet, not the page's)
@@ -45,6 +46,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
                                                   to: date("to"), watch: body["watch"] as? Bool ?? false), nil)
             case "health.category":
                 return (try await health.samples(type: text("type"), from: date("from"), to: date("to")), nil)
+            case "health.nights":
+                return (try await Sync.shared.sendNights(from: date("from"), to: date("to")), nil)
             case "keychain.set":
                 guard Keychain.keys.contains(text("key")) else { return (nil, "No such key.") }
                 guard Keychain.set(text("key"), text("value")) else { return (nil, "The Keychain refused it.") }

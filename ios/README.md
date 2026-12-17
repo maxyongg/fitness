@@ -107,6 +107,24 @@ after the one-off setup below.
   back to the front (at most every 10 minutes), and after a lift is saved, every 30 s for
   4 minutes until that session's workout is in, then the debrief starts on its own. A
   read commits only what is new; unchanged nights aren't sent again.
+- **The watch's data with the app closed** (build 19, version 1.2; his ask: "auto import
+  of sleep data and workout data"). `Sync.swift`: at every launch, background ones too,
+  the app sets up Health observers for workouts, sleep and resting heart rate, with
+  background delivery (the `healthkit.background-delivery` entitlement). When the watch
+  hands the phone one, iOS wakes the app, even if it isn't running, and it uploads what's
+  new by itself: workouts Health hasn't handed it before (an anchored query, the last 3
+  days) as Apple's records with the watch's readings, and the nights that are new or
+  changed, in one `inbox/watch-*-bg.txt` for the Watch upload Action (`docs/workflows.md`,
+  watch data). It always tells Health it's done, or Health stops waking it after three
+  misses. While the phone is locked, Health can't be read (Apple: the store is encrypted
+  while locked): the wake is noted and it asks iOS for a background app refresh to try
+  again (`fetch` mode, `com.maxyongg.matchday.sync`). In front, the page reads as before
+  and the app only tells it to read now (`matchdayWatchNew`), marking those workouts seen
+  so they don't go up twice; the nights always go up from the app (`health.nights`).
+  Settings → Background import shows the last wakes (when, what woke it, what went up or
+  why not) and any type Health refused to deliver. Untested here: no Claude session can
+  run the app, so what iOS actually does is read from that log and from "watch upload
+  (background)" commits.
 - **"Send watch data" reads Health directly** (build 8 on): no trip to Shortcuts, and it
   works whenever the app is open. Workouts arrive as Apple's own records (exact start, end
   and type) through the Import tab's code; nights go up in the shortcut's format for
@@ -129,7 +147,8 @@ the page can call), `Health.swift` (HealthKit reads), `Keychain.swift`; the Trai
 is `Train.swift` (the screen), `TrainViews.swift` (its cards), `TrainState.swift` (the
 page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.swift`
 (the page's colours and faces), `SlotSheet.swift` (an exercise's sheet),
-`SettingsSheet.swift` and `Rest.swift` (the rest bar and its notification). The workflow is `.github/workflows/ios.yml`; Claude can't edit
+`SettingsSheet.swift` and `Rest.swift` (the rest bar and its notification), `Sync.swift` (build 19:
+sends the watch's workouts and nights when Health wakes the app). The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -209,6 +228,16 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
   `restbar` now). Check on the Duo's inner screen on its side: Train in two panes, the
   outline's tap, typing in a set with the keyboard up; then switching tabs, from Train
   above all, with no flash; History's place kept after a trip to another tab.
+- **Build 19, version 1.2** (2026-12-17): the watch's workouts and nights with the app
+  closed (How it works). Needs nothing from him but installing it and opening it once
+  (that first launch sets up the observers; the Health permission is the one he already
+  gave). The page side went first and works on any build: each night goes up once, and
+  again only when it changed (it had gone up ten times on 2026-12-17). Check over the
+  next days: Settings → Background import should fill with wakes after a night and after
+  a workout, and `git log --grep "watch upload (background)"` show uploads with the app
+  closed. If it says "not allowed" for a type, the entitlement didn't survive the cloud
+  signing: check the uploaded build's entitlements (Next builds 1, Risk). Next, if it
+  works: native widgets (Next builds 5) would read the same data.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

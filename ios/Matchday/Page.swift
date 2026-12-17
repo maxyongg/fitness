@@ -125,6 +125,7 @@ final class Page: NSObject {
               version: "\(Page.version)",
               build: "\(Page.build)",
               health: \(Health.available),
+              sync: \(Health.available),
               chrome: true,
               native: ["train", "own", "sets", "sets2", "rest", "settings"],
               saved: \(json),

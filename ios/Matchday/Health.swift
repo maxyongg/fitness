@@ -12,6 +12,11 @@ final class Health {
 
     private let store = HKHealthStore()
     private var asked = false
+    /// false for Sync (build 19): it reads in the background, where no permission sheet
+    /// can show, and only once the page has asked.
+    private let asking: Bool
+
+    init(asking: Bool = true) { self.asking = asking }
 
     /// Everything the page reads. iOS shows the permission sheet the first time only.
     private static let reads: Set<HKObjectType> = [
@@ -43,7 +48,7 @@ final class Health {
 
     private func ask() async throws {
         guard Health.available else { throw Problem("Health isn't available on this phone.") }
-        if asked { return }
+        if asked || !asking { return }
         try await store.requestAuthorization(toShare: [], read: Health.reads)
         asked = true
     }
@@ -56,10 +61,11 @@ final class Health {
             predicates: [.workout(HKQuery.predicateForSamples(withStart: from, end: to, options: .strictStartDate))],
             sortDescriptors: [SortDescriptor(\.startDate)]
         ).result(for: store)
-        return found.map { record($0) }
+        return found.map { Health.record($0) }
     }
 
-    private func record(_ w: HKWorkout) -> [String: Any] {
+    /// One workout as {a, stats}. Sync sends the same shape from the background (build 19).
+    static func record(_ w: HKWorkout) -> [String: Any] {
         var a: [String: Any] = [
             "workoutActivityType": "HKWorkoutActivityType" + Health.name(w.workoutActivityType),
             "startDate": Health.stamp.string(from: w.startDate),

@@ -18,6 +18,16 @@ final class SettingsSheet: UITableViewController, UITextFieldDelegate {
     private var rest: Int
     private let choices: [Int]
     private let save: (String, String, Int) -> Void
+    /// Background import (build 19): whether Health may wake the app, and its last wakes.
+    private let wakes: [String]
+
+    private static func wakeLines() -> [String] {
+        let refused = Sync.delivery.keys.sorted()
+        let head = refused.isEmpty ? [] : ["Not allowed for " + refused.joined(separator: ", ") + ": "
+                                           + (Sync.delivery[refused[0]] ?? "")]
+        let log = Array(Sync.log.prefix(12))
+        return head + (log.isEmpty ? ["Nothing yet. The first shows after the watch hands over a workout or a night."] : log)
+    }
 
     init(_ s: PageSettings, save: @escaping (String, String, Int) -> Void) {
         pat = s.pat ?? ""
@@ -26,6 +36,7 @@ final class SettingsSheet: UITableViewController, UITextFieldDelegate {
         let list = s.choices ?? [0, 60, 90, 105, 120, 150, 180]
         choices = list.contains(rest) ? list : (list + [rest]).sorted()
         self.save = save
+        wakes = SettingsSheet.wakeLines()
         super.init(style: .insetGrouped)
     }
 
@@ -55,14 +66,14 @@ final class SettingsSheet: UITableViewController, UITextFieldDelegate {
         secs <= 0 ? "Off" : "\(secs / 60):" + String(format: "%02d", secs % 60)
     }
 
-    override func numberOfSections(in tableView: UITableView) -> Int { 3 }
+    override func numberOfSections(in tableView: UITableView) -> Int { 4 }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        section == 0 ? choices.count : 1
+        section == 0 ? choices.count : section == 3 ? wakes.count : 1
     }
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        ["Rest timer", "GitHub token", "Debrief PIN"][section]
+        ["Rest timer", "GitHub token", "Debrief PIN", "Background import"][section]
     }
 
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
@@ -70,12 +81,25 @@ final class SettingsSheet: UITableViewController, UITextFieldDelegate {
             "Counts down after each set you tick, with an alert when it’s up. −15 and +15 change that rest only.",
             "A fine-grained token scoped to maxyongg/fitness, with Contents: Read and write. It saves sessions to the repo.",
             "For the debrief after saving: the same PIN as the Worker’s secret. Both are kept on this phone only.",
+            "When the watch hands your phone a workout or a night, Health wakes the app and it sends them to the repo, "
+                + "without you opening it. While the phone is locked Health can’t be read, so it tries again later. "
+                + "Opening the app still reads as before.",
         ][section]
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
         cell.backgroundColor = Style.surface
+        if indexPath.section == 3 {
+            var c = cell.defaultContentConfiguration()
+            c.text = wakes[indexPath.row]
+            c.textProperties.font = Style.body(14)
+            c.textProperties.color = Style.ink2
+            c.textProperties.numberOfLines = 0
+            cell.contentConfiguration = c
+            cell.selectionStyle = .none
+            return cell
+        }
         if indexPath.section == 0 {
             let secs = choices[indexPath.row]
             var c = cell.defaultContentConfiguration()
@@ -123,6 +147,7 @@ final class SettingsSheet: UITableViewController, UITextFieldDelegate {
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+        if indexPath.section == 3 { return }
         guard indexPath.section == 0 else {
             (tableView.cellForRow(at: indexPath)?.contentView.subviews.first as? UITextField)?.becomeFirstResponder()
             return
