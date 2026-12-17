@@ -190,6 +190,17 @@ it in `data/health.json`, and neither needs a Claude session:
   the shortcut's name on his phone ("HR Upload Automation"). Tapping the shortcut in
   Shortcuts does the same.
   Re-sending is harmless: a newer upload replaces the older record for the same stretch.
+- **In the Matchday app (build 8 on): Health, read directly.** The same buttons (Send
+  watch data, Update) read Health through the app's bridge instead of running the
+  shortcut, whenever the app is open, locked phone or not. `readWatchInApp()` in
+  `index.html` takes the last 3 days: workouts as Apple's own records through the Import
+  tab's code (`healthWorkout`, `saveWorkouts`: summaries and curves only, no `via`, and
+  they replace any shortcut record they overlap; no commit if nothing changed), and the
+  nights as an upload in the shortcut's format, `inbox/watch-*-app.txt`, holding the
+  heart rate inside each sleep only, which the Watch upload Action runs through
+  `watch.py` as usual. Its nights read `"via": "shortcut"` too: `watch.py` doesn't tell
+  the two apart. The shortcut stays as a fallback until the two routes have agreed for a
+  couple of weeks (`ios/README.md`, Next builds).
 - **Now and then: the Health export** (Import tab → Apple Health), for backfill or after
   a gap. Health app → profile picture → Export All Health Data → Save to Files, then
   pick the zip on the page. It is read **on the phone**. Its records are Apple's own

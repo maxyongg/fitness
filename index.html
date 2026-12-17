@@ -1073,6 +1073,7 @@ var importSid = null;
 
 /* ---- init ---- */
 (function init() {
+  keepSecrets();
   var d = new Date();
   document.getElementById("hdr-date").textContent = SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()];
   relabelHistory();
@@ -1980,7 +1981,8 @@ function debriefAfterSave(data) {
    storage with it. In the Matchday app (window.matchdayApp, ios/) x-success opens
    matchday://, so Shortcuts returns by itself. Then the page checks data/health.json
    every WATCH_POLL_MS for a few minutes, so the status line says when the workout is in.
-   WATCH_SHORTCUT must match the shortcut's name on his phone.                        */
+   WATCH_SHORTCUT must match the shortcut's name on his phone. In the app from build 8
+   (window.matchdayApp.health) none of this runs: it reads Health itself, readWatchInApp. */
 var WATCH_SHORTCUT = "HR Upload Automation";
 var WATCH_POLL_MS = 15000, WATCH_POLL_FOR = 3 * 60000;
 var watchPollUntil = 0, watchPollTimer = null;
@@ -1988,6 +1990,7 @@ var watchPollUntil = 0, watchPollTimer = null;
 function openUrl(u) { window.location.href = u; }
 
 function sendWatch() {
+  if (appHealth()) { readWatchInApp(); return; }
   var name = encodeURIComponent(WATCH_SHORTCUT), back = encodeURIComponent("matchday://watch");
   openUrl(window.matchdayApp
     ? "shortcuts://x-callback-url/run-shortcut?name=" + name + "&x-success=" + back + "&x-cancel=" + back + "&x-error=" + back
@@ -2004,15 +2007,124 @@ async function pollWatch() {
   try {
     var text = await fetchRepoFile("data/health.json");
     try { localStorage.setItem("matchday_health", text); } catch (e) {}
-    hrFetched = {};
-    sleepFetched = {};
-    renderReady();
-    if (sleepShowing()) renderSleep();
-    if (document.getElementById("view-history").classList.contains("active")) renderHistory();
+    healthShown();
   } catch (e) {}
   var found = watchStatus();
   if (found || Date.now() >= watchPollUntil) { watchPollUntil = 0; watchStatus(); }
   else watchPollTimer = setTimeout(pollWatch, WATCH_POLL_MS);
+}
+
+/* data/health.json (in localStorage) changed: redraw what shows it. */
+function healthShown() {
+  hrFetched = {};
+  sleepFetched = {};
+  renderReady();
+  if (sleepShowing()) renderSleep();
+  if (document.getElementById("view-history").classList.contains("active")) renderHistory();
+}
+
+/* ---- the watch, read in the app ----
+
+   In the Matchday app from build 8 (window.matchdayApp.health), "Send watch data" and
+   "Update" read Health directly instead of running the shortcut: no trip to Shortcuts, and
+   it works whenever the app is open, where the shortcut's automation usually found the
+   phone locked. The app hands over Apple's records and readings as they are
+   (ios/Matchday/Health.swift); everything else is here, so changing it needs no new build.
+   - Workouts take the Health export's path (healthWorkout, saveWorkouts): Apple's own
+     start, end and type, where watch.py has to find the workout in the readings, and only
+     the summary and the 15-second curve leave the phone.
+   - Nights go up as an upload in the shortcut's format (inbox/watch-*-app.txt) holding the
+     heart rate inside each sleep only, so watch.py reads them as it always has.
+   It reads the last APP_DAYS days each time. Re-sending is harmless: a workout already in
+   data/health.json as it is costs no commit, and a night replaces its earlier reading.   */
+var APP_DAYS = 3, APP_NIGHT_GAP = 2 * 3600e3;   /* watch.py's NIGHT_GAP_H */
+var HKQ = "HKQuantityTypeIdentifier";
+var appReading = false;
+
+function appHealth() { return !!(window.matchdayApp && window.matchdayApp.health && window.matchdayApp.call); }
+
+async function readWatchInApp() {
+  if (appReading) return;
+  if (!getToken()) { toast("Add a GitHub token (cog) first", "err"); return; }
+  appReading = true;
+  var app = window.matchdayApp, to = Date.now(), from = to - APP_DAYS * 864e5, said = [], nights = 0;
+  watchStatus("Reading Health…");
+  try {
+    var raw = await app.call("health.workouts", { from: from, to: to }), ws = [];
+    for (var i = 0; i < raw.length; i++) {
+      var x = raw[i], hr = await app.call("health.quantity", { type: HKQ + "HeartRate", unit: "count/min",
+        from: hkTime(x.a.startDate), to: hkTime(x.a.endDate), watch: true });
+      var w = healthWorkout({ a: x.a, stats: x.stats || {}, act: {} },
+        Float64Array.from(hr, function(p) { return p[0]; }),
+        Uint8Array.from(hr, function(p) { return Math.min(255, Math.round(p[1])); }));
+      if (w) ws.push(w);
+    }
+    if (ws.length) {
+      watchStatus("Saving the workouts…");
+      var r = await saveWorkouts(ws, { message: function(n, changed) {
+        return "health: app " + (changed.length
+          ? changed.map(function(w) { return w.date + " " + w.kind; }).join(", ") : "workouts");
+      } });
+      said.push(r.changed.length ? r.changed.length + " workout" + (r.changed.length > 1 ? "s" : "") + " saved"
+        : "workouts already in");
+    } else said.push("no workouts in " + APP_DAYS + " days");
+    watchStatus("Sending the nights…");
+    nights = await sendNights(app, from, to);
+    if (nights) said.push(nights + " night" + (nights > 1 ? "s" : "") + " sent");
+  } catch (e) {
+    appReading = false;
+    watchStatus("Not read: " + (e && e.message || e));
+    toast("Couldn't read the watch: " + (e && e.message || e), "err");
+    return;
+  }
+  appReading = false;
+  healthShown();
+  /* The nights come back through watch.py in about a minute: watch for them. */
+  if (nights) {
+    watchPollUntil = Date.now() + WATCH_POLL_FOR;
+    if (!watchPollTimer) watchPollTimer = setTimeout(pollWatch, WATCH_POLL_MS);
+  }
+  watchStatus("Read: " + said.join(", ") + ".");
+  toast("Watch: " + said.join(", "), "ok");
+}
+
+/* The nights in the shortcut's upload format (watch.py, read_all): every sleep sample in
+   [from, to] as Apple wrote it, the watch's heart rate across each sleep (in bed included),
+   and the resting heart rate and HRV readings. Returns how many sleeps went up. */
+async function sendNights(app, from, to) {
+  var sleep = await app.call("health.category", { type: "HKCategoryTypeIdentifierSleepAnalysis", from: from, to: to });
+  if (!sleep.length) return 0;
+  var spans = [];
+  sleep.slice().sort(function(a, b) { return a[0] - b[0]; }).forEach(function(s) {
+    var last = spans[spans.length - 1];
+    if (last && s[0] - last[1] <= APP_NIGHT_GAP) last[1] = Math.max(last[1], s[1]);
+    else spans.push([s[0], s[1]]);
+  });
+  var hr = [];
+  for (var i = 0; i < spans.length; i++)
+    hr = hr.concat(await app.call("health.quantity", { type: HKQ + "HeartRate", unit: "count/min",
+      from: spans[i][0], to: spans[i][1], watch: true }));
+  var rhr = await app.call("health.quantity", { type: HKQ + "RestingHeartRate", unit: "count/min", from: from, to: to });
+  var hrv = await app.call("health.quantity", { type: HKQ + "HeartRateVariabilitySDNN", unit: "ms", from: from, to: to });
+  var L = ["matchday-watch 1", "sent: " + isoLocal(to)];
+  var num = function(v) { return String(Math.round(v * 10) / 10); };
+  var put = function(label, rows, col, fmt) { L.push(label + ":"); rows.forEach(function(r) { L.push(fmt(r[col])); }); };
+  put("hr", hr, 1, num); put("times", hr, 0, isoLocal);
+  put("sleep", sleep, 2, String); put("sleep start", sleep, 0, isoLocal); put("sleep end", sleep, 1, isoLocal);
+  put("rhr", rhr, 1, num); put("rhr times", rhr, 0, isoLocal);
+  put("hrv", hrv, 1, num); put("hrv times", hrv, 0, isoLocal);
+  var at = isoLocal(to);
+  await ghPut("inbox/watch-" + at.slice(0, 10).replace(/-/g, "") + "-" + at.slice(11, 19).replace(/:/g, "") + "-app.txt",
+    L.join("\n") + "\n", "watch upload (app)");
+  return spans.length;
+}
+
+/* Epoch ms → "2026-12-17T07:03:05+08:00", this phone's time with its offset. */
+function isoLocal(ms) {
+  var d = new Date(ms), off = -d.getTimezoneOffset(), a = Math.abs(off);
+  var p = function(n) { return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":"
+    + p(d.getMinutes()) + ":" + p(d.getSeconds()) + (off < 0 ? "-" : "+") + p(Math.floor(a / 60)) + ":" + p(a % 60);
 }
 
 /* Coming back from Shortcuts: check now rather than at the next tick. */
@@ -2266,6 +2378,35 @@ function getPin() {
   catch (e) { return ""; }
 }
 
+/* In the app (build 8 on, ios/Matchday/Keychain.swift) the token and PIN are kept in the
+   Keychain too, which outlives the web view's storage. At start: if this storage has lost
+   them, they come back from the Keychain (window.matchdayApp.saved); if it holds ones the
+   Keychain doesn't, they are copied there. Saving settings writes both, so a token cleared
+   here is cleared there and doesn't come back. */
+function keepSecrets() {
+  var app = window.matchdayApp;
+  if (!app || !app.saved || !app.call) return;
+  ["pat", "pin"].forEach(function(k) {
+    try {
+      var mine = localStorage.getItem("matchday_" + k) || "";
+      if (!mine && app.saved[k]) localStorage.setItem("matchday_" + k, app.saved[k]);
+      else if (mine && mine !== app.saved[k]) {
+        var put = {}; put[k] = mine;
+        secretsToApp(put);
+      }
+    } catch (e) {}
+  });
+}
+
+function secretsToApp(vals) {
+  var app = window.matchdayApp;
+  if (!app || !app.saved || !app.call) return;
+  Object.keys(vals).forEach(function(k) {
+    app.saved[k] = vals[k];
+    app.call("keychain.set", { key: k, value: vals[k] }).catch(function() {});
+  });
+}
+
 function openSettings() {
   document.getElementById("pat-input").value = getToken();
   document.getElementById("pin-input").value = getPin();
@@ -2285,6 +2426,7 @@ function saveSettings() {
     localStorage.setItem("matchday_pat", pat);
     localStorage.setItem("matchday_pin", pin);
   } catch (e) { toast("Could not save settings", "err"); return; }
+  secretsToApp({ pat: pat, pin: pin });
   closeSettings();
   toast("Settings saved", "ok");
   updateSaveBtn();
@@ -3799,43 +3941,15 @@ async function saveHealth() {
   btn.disabled = true;
   btn.textContent = "Saving…";
   try {
-    var old = [], nights = [];
-    try {
-      var prev = JSON.parse(await fetchRepoFile("data/health.json"));
-      old = prev.workouts || [];
-      nights = prev.nights || [];         /* watch.py's sleep summaries: kept as they are */
-    } catch (e) {}
-    /* A shortcut upload (via: "shortcut", watch.py) is a stand-in until the export brings
-       the workout itself: drop any that overlaps a workout from this import. */
-    var span = function(w) {
-      var s = Date.parse(w.date + "T" + w.start + ":00"), e = Date.parse(w.date + "T" + w.end + ":00");
-      return [s, e < s ? e + 864e5 : e];
-    };
-    var spans = healthOut.workouts.map(span);
-    old = old.filter(function(w) {
-      if (!w.via) return true;
-      var a = span(w);
-      return !spans.some(function(b) { return a[0] < b[1] && b[0] < a[1]; });
+    var r = await saveWorkouts(healthOut.workouts, {
+      exported: healthOut.exported, always: true,
+      message: function(n) {
+        return "health: Apple Health import" + (healthOut.exported ? " " + healthOut.exported : "") + " (" + n + " workouts)";
+      },
+      step: function(t) { btn.textContent = t; }
     });
-    var all = {};
-    old.concat(healthOut.workouts).forEach(function(w) { all[healthKey(w)] = w; });
-    var list = Object.keys(all).map(function(k) { return all[k]; })
-      .sort(function(a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
-    var text = '{\n  "_generated": ' + JSON.stringify(new Date().toISOString().slice(0, 19))
-      + ',\n  "_by": "index.html (Apple Health import) + watch.py (shortcut uploads)",'
-      + '\n  "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple\'s resting heart rate. Read via health.py. Each workout\'s heart-rate curve is in data/hr/YYYY-MM.json, each night\'s stages and heart rate in data/hr/sleep-YYYY-MM.json.",'
-      + '\n  "exported": ' + JSON.stringify(healthOut.exported || "")
-      + ',\n  "workouts": [\n' + list.map(function(w) {
-          return "    " + JSON.stringify(w, function(k, v) { return k === "_curve" ? undefined : v; });
-        }).join(",\n") + '\n  ]'
-      + (nights.length ? ',\n  "nights": [\n' + nights.map(function(n) { return "    " + JSON.stringify(n); }).join(",\n") + '\n  ]' : '')
-      + '\n}\n';
-    await ghPut("data/health.json", text, "health: Apple Health import" + (healthOut.exported ? " " + healthOut.exported : "")
-      + " (" + list.length + " workouts)");
-    try { localStorage.setItem("matchday_health", text); } catch (e) {}
-    var curved = await saveCurves(list, btn);
     btn.textContent = "Saved";
-    toast("Saved " + list.length + " workouts" + (curved ? ", " + curved + " heart-rate curves" : ""), "ok");
+    toast("Saved " + r.total + " workouts" + (r.curved ? ", " + r.curved + " heart-rate curves" : ""), "ok");
   } catch (e) {
     btn.disabled = false;
     btn.textContent = "Save to the repo";
@@ -3843,19 +3957,69 @@ async function saveHealth() {
   }
 }
 
-/* The export's curves into data/hr/YYYY-MM.json, one file per month, merged with what is
-   there (the export's own readings carry seconds, so they replace a shortcut's curve).
+/* Merges workouts (healthWorkout's summaries) into data/health.json and their curves into
+   data/hr/. The Health export (saveHealth) and the app's reading of Health (readWatchInApp)
+   both save through here. opts: exported, the export's date (kept as it was if not given);
+   message(n, changed), the commit message; step(text), progress; always, write even when
+   nothing changed (the export does, to stamp its date). Returns {total, changed, curved}:
+   changed is the workouts that were new or differed. */
+async function saveWorkouts(workouts, opts) {
+  var old = [], nights = [], exported = opts.exported || "";
+  try {
+    var prev = JSON.parse(await fetchRepoFile("data/health.json"));
+    old = prev.workouts || [];
+    nights = prev.nights || [];         /* watch.py's sleep summaries: kept as they are */
+    if (!exported) exported = prev.exported || "";
+  } catch (e) {}
+  /* A shortcut upload (via: "shortcut", watch.py) is a stand-in until Apple's record of the
+     workout arrives: drop any that overlaps one of these. */
+  var span = function(w) {
+    var s = Date.parse(w.date + "T" + w.start + ":00"), e = Date.parse(w.date + "T" + w.end + ":00");
+    return [s, e < s ? e + 864e5 : e];
+  };
+  var spans = workouts.map(span), had = old.length;
+  old = old.filter(function(w) {
+    if (!w.via) return true;
+    var a = span(w);
+    return !spans.some(function(b) { return a[0] < b[1] && b[0] < a[1]; });
+  });
+  var dropped = had - old.length;
+  var plain = function(w) { return JSON.stringify(w, function(k, v) { return k === "_curve" ? undefined : v; }); };
+  var before = {};
+  old.forEach(function(w) { before[healthKey(w)] = plain(w); });
+  var changed = workouts.filter(function(w) { return before[healthKey(w)] !== plain(w); });
+  if (!changed.length && !dropped && !opts.always) return { total: old.length, changed: [], curved: 0 };
+
+  var all = {};
+  old.concat(workouts).forEach(function(w) { all[healthKey(w)] = w; });
+  var list = Object.keys(all).map(function(k) { return all[k]; })
+    .sort(function(a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
+  var text = '{\n  "_generated": ' + JSON.stringify(new Date().toISOString().slice(0, 19))
+    + ',\n  "_by": "index.html (Apple Health import) + watch.py (shortcut uploads)",'
+    + '\n  "_note": "Workout summaries, and one summary per night. hr.bins: minutes per 10-bpm band, keyed by its lower bound. via: shortcut = from a Shortcut upload, where min is elapsed time. Nights: minutes asleep and awake, HRV (ms) and heart rate inside the sleep, Apple\'s resting heart rate. Read via health.py. Each workout\'s heart-rate curve is in data/hr/YYYY-MM.json, each night\'s stages and heart rate in data/hr/sleep-YYYY-MM.json.",'
+    + '\n  "exported": ' + JSON.stringify(exported)
+    + ',\n  "workouts": [\n' + list.map(function(w) { return "    " + plain(w); }).join(",\n") + '\n  ]'
+    + (nights.length ? ',\n  "nights": [\n' + nights.map(function(n) { return "    " + JSON.stringify(n); }).join(",\n") + '\n  ]' : '')
+    + '\n}\n';
+  await ghPut("data/health.json", text, opts.message(list.length, changed));
+  try { localStorage.setItem("matchday_health", text); } catch (e) {}
+  var curved = await saveCurves(list, workouts, opts.step);
+  return { total: list.length, changed: changed, curved: curved };
+}
+
+/* The curves of these workouts into data/hr/YYYY-MM.json, one file per month, merged with
+   what is there (Apple's readings carry seconds, so they replace a shortcut's curve).
    A curve whose workout isn't in the saved list is dropped, the same as watch.py. */
-async function saveCurves(list, btn) {
+async function saveCurves(list, workouts, step) {
   var curves = {}, keep = {}, months = {};
   list.forEach(function(w) { keep[w.date + " " + w.start] = true; });
-  healthOut.workouts.forEach(function(w) {
+  workouts.forEach(function(w) {
     if (w._curve) { curves[w.date + " " + w.start] = w._curve; months[w.date.slice(0, 7)] = true; }
   });
   var ms = Object.keys(months).sort(), n = 0;
   for (var i = 0; i < ms.length; i++) {
     var m = ms[i], all = {};
-    btn.textContent = "Saving heart rate " + (i + 1) + "/" + ms.length + "…";
+    if (step) step("Saving heart rate " + (i + 1) + "/" + ms.length + "…");
     try { all = JSON.parse(await fetchRepoFile("data/hr/" + m + ".json")).curves || {}; } catch (e) {}
     Object.keys(curves).forEach(function(k) { if (k.slice(0, 7) === m) { all[k] = curves[k]; n++; } });
     Object.keys(all).forEach(function(k) { if (!keep[k]) delete all[k]; });
