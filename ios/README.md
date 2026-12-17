@@ -23,6 +23,22 @@ after the one-off setup below.
   titles (`html.chrome` in `index.html`) and sits between the bars by
   env(safe-area-inset-*), which now include them. Every screen's content is still the
   page, so it still changes without a build.
+- **Train is the app's own screen** (build 12 on, `Train.swift`), drawn in UIKit over the
+  web view with **the page as its engine**. The screen reads the page's Train as data
+  (`window.matchdayTrain.state()`) and hands every tap and keystroke back
+  (`window.matchdayTrain.act(...)`), which the page applies to its own fields and buttons.
+  So drafts, swaps, the short version, saving to the inbox, the debrief and the watch are
+  still the page's code, and a re-prescription, a review or a debrief changes the screen
+  with no build. The page says when its Train changed (the bridge's `train.changed`, from a
+  MutationObserver) and the screen reads it again. **The switch:** `TRAIN_NATIVE` in
+  `index.html`. Set it to `false` and push, and the app shows the page's own Train again,
+  no build. The screen also steps aside while a page sheet is up (settings, the rotate
+  sheet) and for a state it can't read. **The trade-off:** what the Train screen *says*
+  still changes with the page, but how it is *laid out* is now Swift, so a layout change
+  there needs a build. A field the page adds is ignored until a build draws it.
+- **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
+  numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
+  them) for the native screens and the title bars.
 - **The watch is read by itself** (page change, 2026-12-17): when the app opens or comes
   back to the front (at most every 10 minutes), and after a lift is saved, every 30 s for
   4 minutes until that session's workout is in, then the debrief starts on its own. A
@@ -43,8 +59,11 @@ after the one-off setup below.
 Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committed),
 `Info.plist`, `Matchday/` (Swift, icon, colours, privacy manifest, entitlements),
 `make_icon.py` (draws the icon). In `Matchday/`: `AppDelegate.swift` (window),
-`Page.swift` (the web view, saved copy, `window.matchdayApp`), `Bridge.swift` (the ops the
-page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow is `.github/workflows/ios.yml`; Claude can't edit
+`Shell.swift` (tab bar, title bars, the web view's holders), `Page.swift` (the web view,
+saved copy, `window.matchdayApp`, the Train state and actions), `Bridge.swift` (the ops
+the page can call), `Health.swift` (HealthKit reads), `Keychain.swift`; the Train screen
+is `Train.swift` (the screen), `TrainViews.swift` (its cards), `TrainState.swift` (the
+page's state as Swift types) and `Style.swift` (the page's colours and faces). The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -76,11 +95,18 @@ page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow
 - **Build 10** hides the status bar in landscape (the Duo's inner screen put it over the
   date and cog) and tells the page its build number.
 - **Build 11** is the native chrome: tab bar, title bars, Import as a + sheet (Shell.swift,
-  replacing PageController). Not yet confirmed on his phone. Build numbers are run numbers, so "build 8"
-  elsewhere in this file means the bridge build, which is 9 in TestFlight. Not yet confirmed on his phone. On first open of
-  "Send watch data", iOS should show the Health permission sheet: if it doesn't and the
-  page says the entitlement is missing, the cloud signing dropped HealthKit (Next builds,
-  risk).
+  replacing PageController). **On his phone 2026-12-17.** His notes, landscape on the
+  Duo's inner screen: the top-right bar was clunky (the + and cog stacked in a pill, the
+  tabs a rail down the right) and the title font was ugly (SF Pro). Build numbers are run
+  numbers, so "build 8" elsewhere in this file means the bridge build, which is 9 in
+  TestFlight.
+- **Build 12** (2026-12-17): the native Train screen (How it works), the titles in
+  Barlow Condensed, and the iPhone layout everywhere: `Shell` overrides the horizontal
+  size class to compact, which should put the tab bar back along the bottom and the
+  title bar's buttons in a row on the Duo's inner screen. That last part is a reading of
+  his screenshot (regular width puts the tabs in a rail), not something seen, so check
+  it in landscape. The web view's alert() and confirm() now show as system alerts; before
+  this, confirm() answered no in the app ("debrief before the watch data is in?").
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
@@ -306,6 +332,11 @@ where it is felt and rarely changes, and the logic stays in the page.
    `finish` refuses an `index.html` edit, broken JSON, a changed anchor and a flat slot
    with no `call`. Its stored step 6 still says `git add index.html …`; `finish` stages
    `rx.json` itself.
+   **Train: build 12** (How it works). Native layout, the page's logic: the nightly
+   routine and the Worker are untouched, and `TRAIN_NATIVE` turns it off with no build.
+   Next candidates, if one still feels webby once Train has been used for a while:
+   History (a list, rarely changes), then Sleep. Progress (the muscle map) stays the
+   page's.
 4. **Open: the rest timer.** A rest timer as a Live Activity (Lock Screen, Dynamic Island)
    and haptics only if he times his rests: nothing in `plan.md`, the log or the debriefs
    gives a rest in seconds or minutes, and a Live Activity needs a second target (a widget

@@ -9,6 +9,10 @@ import WebKit
 /// still the page and still changes without a build. The page hides its own header, bottom
 /// nav and big titles when `window.matchdayApp.chrome` is set, and lays itself out between
 /// the bars with env(safe-area-inset-*). Import isn't a tab: the + button opens it as a sheet.
+///
+/// From build 12 Train is the app's own screen (Train.swift), drawn over the web view with
+/// the page as its engine; the other tabs are still the page. Titles are in the page's
+/// Barlow Condensed, and the layout is the iPhone's (compact width) on every screen.
 @MainActor
 final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate {
     struct Tab {
@@ -41,9 +45,14 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         super.viewDidLoad()
         delegate = self
         view.backgroundColor = UIColor(named: "Ground")
+        // The iPhone layout everywhere: the tab bar along the bottom and the title bar's
+        // buttons in a row. The Duo's inner screen is wide enough to count as regular width,
+        // and in landscape that put the tabs in a rail down the right with the + and the
+        // cog stacked above it (build 11, 2026-12-17).
+        traitOverrides.horizontalSizeClass = .compact
         holders = Shell.tabs.map { tab in
-            let holder = Holder(pageView: tab.view)
-            holder.navigationItem.title = tab.title
+            let holder: Holder = tab.view == "train" ? TrainScreen(page: page) : Holder(pageView: tab.view)
+            holder.navigationItem.title = tab.title.uppercased()
             holder.navigationItem.largeTitleDisplayMode = .never
             let cog = UIBarButtonItem(image: UIImage(systemName: "gearshape"), style: .plain,
                                       target: self, action: #selector(openSettings))
@@ -62,12 +71,35 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         viewControllers = holders.map { holder in
             let nav = UINavigationController(rootViewController: holder)
             nav.tabBarItem = holder.tabBarItem      // the tab bar reads the navigation controller's
+            Shell.styleTitles(nav.navigationBar)
             return nav
         }
         // Each time the page loads (at launch, or a newer page swapped in), it opens on
         // Train: tell it what is on screen.
-        page.loaded = { [weak self] in self?.showCurrent() }
+        page.loaded = { [weak self] in
+            self?.showCurrent()
+            self?.train?.refresh()
+        }
+        page.trainChanged = { [weak self] in self?.train?.refresh() }
         attach(to: holders[0])
+    }
+
+    private var train: TrainScreen? { holders.first { $0 is TrainScreen } as? TrainScreen }
+
+    /// Title bar titles in the page's heading face, Barlow Condensed, spaced like its
+    /// headings. Backgrounds stay the system's.
+    static func styleTitles(_ bar: UINavigationBar) {
+        let title: [NSAttributedString.Key: Any] = [.font: Style.display(21), .kern: 1.4]
+        let standard = UINavigationBarAppearance()
+        standard.configureWithDefaultBackground()
+        standard.titleTextAttributes = title
+        let edge = UINavigationBarAppearance()
+        edge.configureWithTransparentBackground()
+        edge.titleTextAttributes = title
+        bar.standardAppearance = standard
+        bar.compactAppearance = standard
+        bar.scrollEdgeAppearance = edge
+        bar.compactScrollEdgeAppearance = edge
     }
 
     /// The page view on screen: Import while its sheet is open, else the selected tab's.
@@ -90,10 +122,11 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         guard presentedViewController == nil else { return }
         holders[selectedIndex].leaveSnapshot(of: page.webView)
         let holder = Holder(pageView: "import")
-        holder.navigationItem.title = "Import"
+        holder.navigationItem.title = "IMPORT"
         holder.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .close, target: self,
                                                                   action: #selector(closeImport))
         let nav = UINavigationController(rootViewController: holder)
+        Shell.styleTitles(nav.navigationBar)
         nav.presentationController?.delegate = self
         importing = holder
         attach(to: holder)
@@ -133,7 +166,8 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
 
 /// One screen's place for the web view: a tab's, or the Import sheet's. While the web view
 /// is elsewhere (under the Import sheet) it shows a still of the page instead of a blank.
-final class Holder: UIViewController {
+/// TrainScreen is one with the app's own Train drawn over it.
+class Holder: UIViewController {
     /// The page's view id for this screen (index.html's view-<id>).
     let pageView: String
     private var still: UIView?

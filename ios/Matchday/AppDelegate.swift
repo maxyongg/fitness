@@ -4,6 +4,7 @@ import UIKit
 // on iOS 27.3 inside UIKit's gesture handling
 // (-[UIGestureRecognizer _delayTouchesForEvent:inPhase:] inserting nil). From build 11 the
 // root is Shell, the system tab bar and title bars, with the web view inside (Shell.swift).
+// Build 12's own Train screen (Train.swift) is UIKit too, for the same reason.
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {}

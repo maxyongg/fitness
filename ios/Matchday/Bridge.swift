@@ -9,12 +9,15 @@ import WebKit
 ///   health.quantity {type, unit, from, to, watch} → [[ms, value]]
 ///   health.category {type, from, to}         → [[start ms, end ms, value]]
 ///   keychain.set    {key, value}             → true  (key: pat or pin)
+///   train.changed   {}                       → true  (build 12: the app's Train reads the page again)
 /// An op this build doesn't have rejects with a message saying so.
 @MainActor
 final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     let health = Health()
     /// After the Keychain changes: the page's next load is handed the new values.
     var keychainChanged: @MainActor () -> Void = {}
+    /// Something on the page's Train changed: the app's Train screen reads it again.
+    var trainChanged: @MainActor () -> Void = {}
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) async -> (Any?, String?) {
@@ -43,6 +46,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
                 guard Keychain.keys.contains(text("key")) else { return (nil, "No such key.") }
                 guard Keychain.set(text("key"), text("value")) else { return (nil, "The Keychain refused it.") }
                 keychainChanged()
+                return (true, nil)
+            case "train.changed":
+                trainChanged()
                 return (true, nil)
             default:
                 return (nil, "This build of the app has no \(op). A newer build may.")

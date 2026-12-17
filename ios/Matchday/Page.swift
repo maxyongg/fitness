@@ -7,13 +7,15 @@ import WebKit
 /// own address, so its origin stays https://maxyongg.github.io: localStorage, its fetches
 /// of data/ and the GitHub API, and the debrief Worker's origin check work as in Safari,
 /// and the saved copy opens with no signal. Coming back to the app checks for a newer
-/// page (a re-prescription) and swaps it in unless a field has focus. The page keeps the
-/// sets being typed in a draft (localStorage), so a swap loses nothing.
+/// page and swaps it in unless a field has focus. The page keeps the sets being typed in a
+/// draft (localStorage), so a swap loses nothing. Re-prescriptions are rx.json (since
+/// 2026-12-17), which the page re-reads itself each time it comes to the front.
 ///
 /// The page sees `window.matchdayApp` before its own script runs: the version and build
 /// number, whether Health can be read, the token and PIN saved in the Keychain, and `call(op, args)`,
 /// the bridge to the app (Bridge.swift), and `chrome`: the app draws the title and tab bars
-/// (Shell.swift), so the page hides its own.
+/// (Shell.swift), so the page hides its own. `native` lists the screens the app draws
+/// itself (build 12: "train", Train.swift), each with the page as its engine.
 @MainActor
 final class Page: NSObject {
     static let address = URL(string: "https://maxyongg.github.io/fitness/")!
@@ -34,6 +36,8 @@ final class Page: NSObject {
     private var checking = false
     /// Each time a page has loaded: Shell tells it which view is on screen.
     var loaded: @MainActor () -> Void = {}
+    /// The page's Train changed (the bridge's train.changed).
+    var trainChanged: @MainActor () -> Void = {}
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -44,6 +48,7 @@ final class Page: NSObject {
         scripts.addScriptMessageHandler(bridge, contentWorld: .page, name: "matchday")
         installScript()
         bridge.keychainChanged = { [weak self] in self?.installScript() }
+        bridge.trainChanged = { [weak self] in self?.trainChanged() }
         let ground = UIColor(named: "Ground") ?? .black
         webView.isOpaque = false
         webView.backgroundColor = ground
@@ -114,6 +119,7 @@ final class Page: NSObject {
               build: "\(Page.build)",
               health: \(Health.available),
               chrome: true,
+              native: ["train"],
               saved: \(json),
               call: function (op, args) {
                 return window.webkit.messageHandlers.matchday.postMessage(Object.assign({ op: op }, args || {}));
@@ -131,6 +137,29 @@ final class Page: NSObject {
 
     func run(_ script: String) {
         webView.evaluateJavaScript(script, completionHandler: nil)
+    }
+
+    /// The app's Train screen as the page has it (index.html, "the app's own Train
+    /// screen"), as JSON; nil before the page has loaded, or from a page without it.
+    func trainState() async -> Data? {
+        await json("window.matchdayTrain ? JSON.stringify(window.matchdayTrain.state()) : ''")
+    }
+
+    /// Hands the page a tap or a keystroke from the app's Train screen; the state after it.
+    func trainAct(_ action: [String: Any]) async -> Data? {
+        guard let body = try? JSONSerialization.data(withJSONObject: action),
+              let args = String(data: body, encoding: .utf8) else { return nil }
+        return await json("window.matchdayTrain ? JSON.stringify(window.matchdayTrain.act(\(args))) : ''")
+    }
+
+    /// Runs a script that returns a string; nil for an empty one, an error or anything else.
+    private func json(_ script: String) async -> Data? {
+        await withCheckedContinuation { done in
+            webView.evaluateJavaScript(script) { result, _ in
+                let text = result as? String ?? ""
+                done.resume(returning: text.isEmpty ? nil : text.data(using: .utf8))
+            }
+        }
     }
 
     private func show(_ html: String) {
@@ -191,6 +220,32 @@ extension Page: WKNavigationDelegate, WKUIDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         loaded()
+    }
+
+    /// The page's alert() and confirm(), as the system's alerts. Without these a web view
+    /// shows nothing and confirm() answers no (debriefing before the watch data is in asks).
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo) async {
+        _ = await ask(message, cancel: false)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo) async -> Bool {
+        await ask(message, cancel: true)
+    }
+
+    private func ask(_ message: String, cancel: Bool) async -> Bool {
+        guard var top = webView.window?.rootViewController else { return false }
+        while let shown = top.presentedViewController { top = shown }
+        let host = top
+        return await withCheckedContinuation { done in
+            let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+            if cancel {
+                alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in done.resume(returning: false) })
+            }
+            alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in done.resume(returning: true) })
+            host.present(alert, animated: true)
+        }
     }
 
     /// iOS ended the page's process (memory, while in the background): show it again

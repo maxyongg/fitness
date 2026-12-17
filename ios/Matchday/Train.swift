@@ -1,0 +1,355 @@
+import UIKit
+import WebKit
+
+/// The Train tab, drawn by the app (build 12) with the page as its engine.
+///
+/// The page's own Train view is still there, in the web view underneath this screen: this
+/// screen reads it as data (`window.matchdayTrain.state()`, TrainState.swift) and sends
+/// back what is tapped or typed (`act`), which the page applies to its own fields and
+/// buttons. So drafts, swaps, the short version, saving to the inbox, the debrief and the
+/// watch all stay the page's, and a re-prescription, a review or a debrief changes this
+/// screen with no build. The page says when anything changed ("train.changed", through the
+/// bridge) and this screen reads the state again.
+///
+/// This screen steps aside, and the page's Train shows, when the page says so
+/// (`native: false`: TRAIN_NATIVE in index.html, the switch that needs no build), while the
+/// page has a sheet of its own up (settings), and before the page has loaded.
+@MainActor
+final class TrainScreen: Holder {
+    private let page: Page
+    private let overlay = UIView()
+    private let bar = SessionBar()
+    private let scroll = UIScrollView()
+    private let content = Style.stack(.vertical, 14)
+    private let saveButton = UIButton(type: .custom)
+    private let debrief = DebriefCard()
+    private let status = Style.label(Style.mono(11), Style.ink3)
+    private let toastLabel = UILabel()
+    private let refresher = UIRefreshControl()
+
+    private var header: SessionHeader?
+    private var cards: [SlotCard] = []
+    private var notes: NotesPanel?
+    private var football: FootballPanel?
+    /// What the content is built for: the session and its boxes. A change rebuilds it.
+    private var shape = ""
+    private var lastData: Data?
+    private var reading = false
+    private var readAgain = false
+    private var toastSeen: Int?
+
+    private lazy var keys: UIToolbar = {
+        let bar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 320, height: 44))
+        bar.items = [
+            UIBarButtonItem(title: "Next", primaryAction: UIAction { [weak self] _ in self?.nextField() }),
+            .flexibleSpace(),
+            UIBarButtonItem(systemItem: .done, primaryAction: UIAction { [weak self] _ in self?.view.endEditing(true) }),
+        ]
+        bar.tintColor = Style.accent
+        bar.sizeToFit()
+        return bar
+    }()
+
+    init(page: Page) {
+        self.page = page
+        super.init(pageView: "train")
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        overlay.backgroundColor = Style.ground
+        overlay.isHidden = true
+        view.addSubview(overlay)
+        overlay.pin(to: view)
+
+        scroll.alwaysBounceVertical = true
+        scroll.keyboardDismissMode = .interactive
+        scroll.contentInsetAdjustmentBehavior = .automatic
+        scroll.refreshControl = refresher
+        refresher.addAction(UIAction { [weak self] _ in self?.pulled() }, for: .valueChanged)
+        overlay.addSubview(bar)
+        overlay.addSubview(scroll)
+        scroll.addSubview(content)
+        for v in [bar, scroll, content] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false }
+
+        overlay.keyboardLayoutGuide.usesBottomSafeArea = false
+        let guide = overlay.safeAreaLayoutGuide
+        let fullWidth = content.widthAnchor.constraint(equalTo: guide.widthAnchor, constant: -32)
+        fullWidth.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            bar.topAnchor.constraint(equalTo: guide.topAnchor),
+            bar.leadingAnchor.constraint(equalTo: overlay.leadingAnchor),
+            bar.trailingAnchor.constraint(equalTo: overlay.trailingAnchor),
+            scroll.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            scroll.leadingAnchor.constraint(equalTo: overlay.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: overlay.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: overlay.keyboardLayoutGuide.topAnchor),
+            scroll.contentLayoutGuide.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
+            content.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 18),
+            content.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -28),
+            content.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+            content.widthAnchor.constraint(lessThanOrEqualToConstant: 720),
+            content.leadingAnchor.constraint(greaterThanOrEqualTo: guide.leadingAnchor, constant: 16),
+            fullWidth,
+        ])
+
+        bar.picked = { [weak self] id in
+            UISelectionFeedbackGenerator().selectionChanged()
+            self?.view.endEditing(true)
+            self?.act(["op": "pick", "id": id])
+        }
+
+        saveButton.layer.cornerRadius = 12
+        saveButton.layer.cornerCurve = .continuous
+        saveButton.heightAnchor.constraint(equalToConstant: 54).isActive = true
+        saveButton.addAction(UIAction { [weak self] _ in
+            self?.view.endEditing(true)
+            self?.act(["op": "save"])
+        }, for: .touchUpInside)
+
+        debrief.onDismiss = { [weak self] in self?.act(["op": "dismiss"]) }
+        debrief.onWatch = { [weak self] in self?.act(["op": "watch"]) }
+        debrief.onNow = { [weak self] in self?.act(["op": "debrief"]) }
+        debrief.onAsk = { [weak self] text in self?.act(["op": "ask", "text": text]) }
+        debrief.ask.addAction(UIAction { [weak self] _ in
+            if let field = self?.debrief.ask { self?.reveal(field) }
+        }, for: .editingDidBegin)
+        status.textAlignment = .center
+
+        toastLabel.numberOfLines = 0
+        toastLabel.textAlignment = .center
+        toastLabel.font = Style.body(14, .medium)
+        toastLabel.layer.cornerRadius = 18
+        toastLabel.layer.masksToBounds = true
+        toastLabel.alpha = 0
+        overlay.addSubview(toastLabel)
+        toastLabel.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            toastLabel.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+            toastLabel.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -12),
+            toastLabel.widthAnchor.constraint(lessThanOrEqualTo: guide.widthAnchor, constant: -48),
+            toastLabel.heightAnchor.constraint(greaterThanOrEqualToConstant: 36),
+        ])
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        refresh()
+    }
+
+    // The web view comes and goes under this screen; this screen stays on top of it.
+    override func hold(_ web: WKWebView) {
+        super.hold(web)
+        view.bringSubviewToFront(overlay)
+    }
+
+    override func leaveSnapshot(of web: WKWebView) {
+        super.leaveSnapshot(of: web)
+        view.bringSubviewToFront(overlay)
+    }
+
+    // MARK: Reading and acting
+
+    /// Reads the page's state again. Called when the page says something changed.
+    func refresh() {
+        guard isViewLoaded else { return }
+        if reading {
+            readAgain = true
+            return
+        }
+        reading = true
+        Task {
+            let data = await page.trainState()
+            reading = false
+            if let data { apply(data) } else { show(false) }
+            if readAgain {
+                readAgain = false
+                refresh()
+            }
+        }
+    }
+
+    private func act(_ action: [String: Any]) {
+        Task {
+            if let data = await page.trainAct(action) { apply(data) }
+        }
+    }
+
+    private func pulled() {
+        act(["op": "refresh"])
+        Task {
+            try? await Task.sleep(for: .milliseconds(900))
+            refresher.endRefreshing()
+        }
+    }
+
+    private func show(_ on: Bool) {
+        guard overlay.isHidden == on else { return }
+        overlay.isHidden = !on
+        if on { view.bringSubviewToFront(overlay) } else { view.endEditing(true) }
+    }
+
+    private func apply(_ data: Data) {
+        guard data != lastData else { return }
+        lastData = data
+        // A state this build can't read: the page's own Train shows instead of a stale one.
+        guard let st = try? JSONDecoder().decode(TrainState.self, from: data) else { return show(false) }
+        let native = st.native ?? false
+        show(native && !(st.modal ?? false))
+        guard native else { return }
+
+        bar.update(st.tabs ?? [], current: st.cur ?? "")
+        let next = shapeOf(st)
+        if next != shape {
+            let sameSession = next.split(separator: "|").first == shape.split(separator: "|").first
+            let y = scroll.contentOffset.y
+            rebuild(st)
+            shape = next
+            fill(st, quiet: true)
+            view.layoutIfNeeded()
+            let top = -scroll.adjustedContentInset.top
+            if sameSession {
+                let bottom = scroll.contentSize.height - scroll.bounds.height + scroll.adjustedContentInset.bottom
+                scroll.contentOffset.y = max(top, min(y, bottom))
+            } else {
+                scroll.contentOffset.y = top
+            }
+        } else {
+            fill(st, quiet: false)
+        }
+        showToast(st.toast)
+    }
+
+    private func shapeOf(_ st: TrainState) -> String {
+        if st.football != nil { return (st.cur ?? "") + "|football" }
+        let boxes = (st.session?.exercises ?? []).map { "\($0.bw == true ? "b" : "w")\($0.reps?.count ?? 0)" }
+        return (st.cur ?? "") + "|" + boxes.joined(separator: ",")
+    }
+
+    // MARK: Drawing
+
+    private func rebuild(_ st: TrainState) {
+        content.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        header = nil
+        cards = []
+        notes = nil
+        football = nil
+        if st.football != nil {
+            let p = FootballPanel()
+            p.onPlayed = { [weak self] v in self?.act(["op": "played", "value": v]) }
+            p.onEffort = { [weak self] v in
+                UISelectionFeedbackGenerator().selectionChanged()
+                self?.act(["op": "effort", "value": v])
+            }
+            p.onNotes = { [weak self] v in self?.act(["op": "notes", "value": v]) }
+            p.onWatch = { [weak self] in self?.act(["op": "watch"]) }
+            p.notes.onFocus = { [weak self] box in self?.reveal(box) }
+            content.addArrangedSubview(p)
+            football = p
+        } else if let s = st.session {
+            let h = SessionHeader()
+            h.toggleShort = { [weak self] in self?.act(["op": "short"]) }
+            h.ready.onUpdate = { [weak self] in self?.act(["op": "watch"]) }
+            content.addArrangedSubview(h)
+            header = h
+            for (n, x) in (s.exercises ?? []).enumerated() {
+                let i = x.i ?? n
+                let card = SlotCard(bw: x.bw ?? false, sets: x.reps?.count ?? 0, keys: keys)
+                card.onWeight = { [weak self] v in self?.act(["op": "weight", "i": i, "value": v]) }
+                card.onRep = { [weak self] set, v in self?.act(["op": "rep", "i": i, "set": set, "value": v]) }
+                card.onSwap = { [weak self] name in self?.act(["op": "swap", "i": i, "name": name]) }
+                card.onFocus = { [weak self] box in self?.reveal(box) }
+                content.addArrangedSubview(card)
+                cards.append(card)
+            }
+            let n = NotesPanel()
+            n.onNotes = { [weak self] v in self?.act(["op": "notes", "value": v]) }
+            n.onExtra = { [weak self] v in self?.act(["op": "extra", "value": v]) }
+            n.onFocus = { [weak self] box in self?.reveal(box) }
+            content.addArrangedSubview(n)
+            notes = n
+            content.setCustomSpacing(18, after: h)
+        }
+        content.addArrangedSubview(saveButton)
+        content.addArrangedSubview(debrief)
+        content.addArrangedSubview(status)
+        if let last = content.arrangedSubviews.dropLast(3).last { content.setCustomSpacing(20, after: last) }
+    }
+
+    /// Everything that changes without changing the shape: text, typed values, states.
+    private func fill(_ st: TrainState, quiet: Bool) {
+        if let fb = st.football { football?.update(fb) }
+        if let s = st.session {
+            header?.update(s)
+            for (card, x) in zip(cards, s.exercises ?? []) {
+                let was = card.done
+                card.update(x)
+                if !quiet, card.done, !was { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+            }
+            notes?.update(notes: s.notes ?? "", extra: s.extra ?? "")
+        }
+        drawSave(st.save)
+        debrief.update(st.debrief)
+        status.text = st.status
+        status.isHidden = (st.status ?? "").isEmpty
+    }
+
+    private func drawSave(_ save: TrainSave?) {
+        let look = save?.look ?? ""
+        saveButton.isEnabled = save?.enabled ?? true
+        let bg: UIColor = look == "saving" ? Style.surface2 : look == "error" ? Style.red : Style.accent
+        let fg: UIColor = look == "saving" ? Style.ink2 : look == "error" ? .white : Style.accentInk
+        saveButton.backgroundColor = bg
+        saveButton.setAttributedTitle(NSAttributedString(string: (save?.text ?? "Save").uppercased(), attributes: [
+            .font: Style.display(20), .foregroundColor: fg, .kern: 1.6]), for: .normal)
+        saveButton.alpha = saveButton.isEnabled || look == "saving" ? 1 : 0.6
+    }
+
+    private func showToast(_ t: TrainToast?) {
+        guard let t, let id = t.id else { return }
+        guard toastSeen != nil else { toastSeen = id; return }   // the page's last toast, from before
+        guard id != toastSeen else { return }
+        toastSeen = id
+        guard view.window != nil, !overlay.isHidden else { return }
+        let bad = t.kind == "err"
+        UINotificationFeedbackGenerator().notificationOccurred(bad ? .error : .success)
+        toastLabel.backgroundColor = bad ? Style.red : Style.ink
+        toastLabel.textColor = bad ? .white : Style.ground
+        toastLabel.text = "   " + (t.text ?? "") + "   "
+        overlay.bringSubviewToFront(toastLabel)
+        UIView.animate(withDuration: 0.2) { self.toastLabel.alpha = 1 }
+        Task {
+            try? await Task.sleep(for: .seconds(3))
+            guard toastSeen == id else { return }
+            UIView.animate(withDuration: 0.3) { self.toastLabel.alpha = 0 }
+        }
+    }
+
+    // MARK: Typing
+
+    /// The boxes in order down the screen, for the keyboard's Next.
+    private var fields: [UITextField] {
+        cards.filter { !$0.isHidden }.flatMap { $0.fields }
+    }
+
+    private func nextField() {
+        let all = fields
+        guard let i = all.firstIndex(where: { $0.isFirstResponder }), i + 1 < all.count else {
+            view.endEditing(true)
+            return
+        }
+        all[i + 1].becomeFirstResponder()
+    }
+
+    /// Scrolls the box being typed in clear of the keyboard, once the keyboard is up.
+    private func reveal(_ box: UIView) {
+        Task {
+            try? await Task.sleep(for: .milliseconds(350))
+            guard box.window != nil else { return }
+            let r = box.convert(box.bounds, to: scroll).insetBy(dx: 0, dy: -24)
+            scroll.scrollRectToVisible(r, animated: true)
+        }
+    }
+}

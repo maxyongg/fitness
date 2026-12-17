@@ -62,6 +62,16 @@
 			</array>
 		</dict>
 	</dict>
+	<!-- The page's two typefaces, for the app's own screens and title bars (build 12):
+	     Barlow Condensed and IBM Plex Mono, both SIL Open Font License (Fonts/*-OFL.txt). -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>BarlowCondensed-Bold.ttf</string>
+		<string>BarlowCondensed-SemiBold.ttf</string>
+		<string>IBMPlexMono-Regular.ttf</string>
+		<string>IBMPlexMono-Medium.ttf</string>
+		<string>IBMPlexMono-SemiBold.ttf</string>
+	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>
