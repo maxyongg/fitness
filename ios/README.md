@@ -24,12 +24,25 @@ Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committe
 
 ## Status
 
-- **Build 1 compiles** (2026-12-16, run 49774990871: Xcode 26.6 on `macos-26`, no
-  errors or warnings). Not yet signed or uploaded: waiting for steps 2–7.
+- **Build 5 (2026-12-17)** signed, uploaded and installed through TestFlight, so the
+  whole pipeline works. It crashed on every tap on iOS 27.3 (iPhone Duo): the crash log
+  shows UIKit's gesture handling inserting nil
+  (`-[UIGestureRecognizer _delayTouchesForEvent:inPhase:]`), with the web view hosted in
+  SwiftUI.
+- **Build 6** hosts the web view in plain UIKit instead (`AppDelegate.swift`: app and
+  scene delegate, the web view as the root view controller's view), the way Safari
+  does, and declares `UIApplicationSupportsIndirectInputEvents`. Not yet confirmed on
+  his phone.
+- **Runner:** the workflow runs on `macos-26` (Xcode 26.6, iOS 26.5 SDK). App Store
+  Connect warns that from April 2027 uploads need the iOS 27 SDK: change `runs-on:` to
+  `xcode-27` in `.github/workflows/ios.yml` (GitHub names its Xcode 27 image by Xcode,
+  not by macOS). Building against the SDK his phone runs also removes old-SDK
+  compatibility behaviour on iOS 27.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
-  ios → Run workflow. A change to the workflow file alone doesn't start it.
-- The TestFlight upload (step 7) is the part that can only be tried once the Apple
-  account exists. If it fails, the log says why (it contains no secrets).
+  ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
+  with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
+- A crash report from the phone: Settings → Privacy & Security → Analytics &
+  Improvements → Analytics Data → `Matchday-<date>-<time>.ips`.
 
 ## Setup (Max)
 
