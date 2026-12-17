@@ -1378,37 +1378,50 @@ function readiness(asOf) {
   };
 }
 
-function readyCard() {
+/* The card's content, for the page (readyCard) and the app's Train screen alike. */
+function readyState() {
   var today = isoDate(new Date()), r = readiness(today);
-  if (!r) return "";
+  if (!r) return null;
   var last = r.last, age = Math.round((parseIso(today) - parseIso(last.date)) / 864e5);
-  if (age > 3) return "";
-  var nm = r.normal, row = function(k, v, note, off) {
-    return '<div class="rd-row"><span class="rd-k">' + k + '</span><span class="rd-v' + (off ? ' off' : '') + '">' + v
-      + '</span><span class="rd-n">' + note + '</span></div>';
-  };
-  var h = '<section class="ready"><div class="rd-h"><b>' + (age === 0 ? "Last night" : "Night of " + esc(fmtDate(last.date)))
-    + '</b><span class="mono">' + esc(last.start + "–" + last.end) + '</span>'
-    + '<button class="rd-up" onclick="sendWatch()">Update</button></div>';
-  if (age > 0) h += '<p class="rd-f">Last night isn&rsquo;t in yet. Update sends it.</p>';
+  if (age > 3) return null;
+  var nm = r.normal, rows = [];
+  var row = function(k, v, note, off) { rows.push({ k: k, v: v, note: note, off: !!off }); };
   var sOff = nm && nm.asleep != null && last.asleep <= nm.asleep - 60;
-  h += row("Sleep", fmtHM(last.asleep),
+  row("Sleep", fmtHM(last.asleep),
     (nm && nm.asleep != null ? (sOff ? fmtHM(nm.asleep - last.asleep) + " under your normal " + fmtHM(nm.asleep) : "normal " + fmtHM(nm.asleep)) + " · " : "")
     + (r.week.n > 1 ? r.week.n + "-night avg " + fmtHM(r.week.asleep) : (last.awake || 0) + " min awake"), sOff);
   if (last.hrv) {
     var hOff = nm && nm.hrv && r.hrv7 != null && r.hrv7 <= nm.hrv * 0.9;
-    h += row("HRV", last.hrv + " ms", (r.hrv7 != null ? "7-night " + Math.round(r.hrv7) : "")
+    row("HRV", last.hrv + " ms", (r.hrv7 != null ? "7-night " + Math.round(r.hrv7) : "")
       + (nm && nm.hrv ? (hOff ? ", " + Math.round((1 - r.hrv7 / nm.hrv) * 100) + "% under your normal " : " · normal ") + Math.round(nm.hrv) : ""), hOff);
   }
   if (last.hr) {
     var bOff = nm && nm.hr != null && last.hr.avg >= nm.hr + 3;
-    h += row("Sleeping HR", last.hr.avg + " bpm", nm && nm.hr != null
+    row("Sleeping HR", last.hr.avg + " bpm", nm && nm.hr != null
       ? (bOff ? Math.round(last.hr.avg - nm.hr) + " over your normal " : "normal ") + Math.round(nm.hr) : "lowest " + last.hr.low, bOff);
   }
-  if (r.rhr) h += row("Resting HR", r.rhr.bpm + " bpm", "Apple&rsquo;s, for " + esc(fmtDate(r.rhr.date)), false);
-  h += '<p class="rd-f">' + (r.ready ? "Your normal: the " + r.count + " nights before this one." : "Building your normal: "
-    + r.count + " of " + NORMAL_NIGHTS + " nights. Until then, the numbers alone.") + " Shows only; it changes nothing in the session.</p>";
-  return h + '</section>';
+  if (r.rhr) row("Resting HR", r.rhr.bpm + " bpm", "Apple\u2019s, for " + fmtDate(r.rhr.date), false);
+  return {
+    title: age === 0 ? "Last night" : "Night of " + fmtDate(last.date),
+    time: last.start + "\u2013" + last.end,
+    stale: age > 0 ? "Last night isn\u2019t in yet. Update sends it." : "",
+    rows: rows,
+    foot: (r.ready ? "Your normal: the " + r.count + " nights before this one." : "Building your normal: "
+      + r.count + " of " + NORMAL_NIGHTS + " nights. Until then, the numbers alone.") + " Shows only; it changes nothing in the session."
+  };
+}
+
+function readyCard() {
+  var d = readyState();
+  if (!d) return "";
+  var h = '<section class="ready"><div class="rd-h"><b>' + esc(d.title) + '</b><span class="mono">' + esc(d.time) + '</span>'
+    + '<button class="rd-up" onclick="sendWatch()">Update</button></div>';
+  if (d.stale) h += '<p class="rd-f">' + esc(d.stale) + '</p>';
+  d.rows.forEach(function(x) {
+    h += '<div class="rd-row"><span class="rd-k">' + esc(x.k) + '</span><span class="rd-v' + (x.off ? ' off' : '') + '">' + esc(x.v)
+      + '</span><span class="rd-n">' + esc(x.note) + '</span></div>';
+  });
+  return h + '<p class="rd-f">' + esc(d.foot) + '</p></section>';
 }
 
 function renderReady() {
@@ -1579,8 +1592,7 @@ function renderFootball() {
     + '<div class="brief-meta mono">' + (today ? "Today" : SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()])
     + " · " + timeRange(fb) + (isSaved(isoDate(d), "football") ? ' <span class="pill">Logged</span>' : '') + '</div>'
     + '<h1 class="brief-title">Football</h1>'
-    + '<p class="brief-text">' + esc(fb.format) + ' at ' + esc(fb.venue) + '. Three teams rotate 10-minute games: '
-    + fb.games + ' played, ' + fb.minutes + ' minutes on the pitch.</p>'
+    + '<p class="brief-text">' + esc(footballText(fb)) + '</p>'
     + '<div class="stats"><span><b>' + fb.games + '</b> games</span><span><b>' + fb.minutes + '</b> min</span>'
     + '<span class="live">load <b id="fb-load">—</b></span></div></section>';
 
@@ -1605,6 +1617,11 @@ function renderFootball() {
   restoreDraft("football");
   renderFootballState();
   watchStatus();
+}
+
+function footballText(fb) {
+  return fb.format + " at " + fb.venue + ". Three teams rotate 10-minute games: " + fb.games + " played, "
+    + fb.minutes + " minutes on the pitch.";
 }
 
 function setPlayed(p) { fbPlayed = p; renderFootballState(); saveDraft(); }
@@ -1677,21 +1694,28 @@ function clearDraft(sid) {
 /* ---- rotate sheet ---- */
 var rotateTarget = null;
 
+/* A rotate slot's choices: the prescribed exercise first, then its alternatives, each with
+   when it was last done. The page's sheet and the app's menu both list these. */
+function rotateOptions(sid, idx) {
+  var ex = RX.sessions[sid].exercises[idx], activeName = getActiveName(sid, idx);
+  var r = reviewFor(sid, idx), alts = {};
+  ((r && r.alts) || []).forEach(function(a) { alts[a.name] = a; });
+  return [ex.name].concat(ex.alts || []).map(function(name, i) {
+    var a = alts[name];
+    var seen = i === 0 ? (r && r.last && r.last[0]) : a && (a.date ? a.date.slice(5) + " " + a.text : "Never logged");
+    return { name: name, seen: seen || "", prescribed: i === 0, active: name === activeName };
+  });
+}
+
 function openRotateSheet(sid, idx) {
   rotateTarget = { sid: sid, idx: idx };
   var ex = RX.sessions[sid].exercises[idx];
-  var activeName = getActiveName(sid, idx);
   document.getElementById("rotate-title").textContent = ex.slot || "Swap exercise";
-  var opts = [ex.name].concat(ex.alts || []);
-  var r = reviewFor(sid, idx), alts = {};
-  ((r && r.alts) || []).forEach(function(a) { alts[a.name] = a; });
-  document.getElementById("rotate-opts").innerHTML = opts.map(function(name, i) {
-    var a = alts[name];
-    var seen = i === 0 ? (r && r.last && r.last[0]) : a && (a.date ? a.date.slice(5) + " " + a.text : "Never logged");
+  document.getElementById("rotate-opts").innerHTML = rotateOptions(sid, idx).map(function(o, i) {
     return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
-      + '<span class="so-name">' + esc(name) + (seen ? '<small>' + esc(seen) + '</small>' : '') + '</span>'
-      + (i === 0 ? '<span class="so-tag">Prescribed</span>' : '')
-      + '<span class="so-check">' + (name === activeName ? "✓" : "") + '</span></div>';
+      + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
+      + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
+      + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
   }).join("");
   document.getElementById("rotate-bg").classList.add("show");
   document.getElementById("rotate-sheet").classList.add("show");
@@ -1705,11 +1729,14 @@ function closeRotateSheet() {
 
 function pickRotate(i) {
   if (!rotateTarget) return;
-  var ex = RX.sessions[rotateTarget.sid].exercises[rotateTarget.idx];
-  var name = [ex.name].concat(ex.alts || [])[i];
-  saveDraft();
-  saveSwap(rotateTarget.sid, rotateTarget.idx, name);
+  var t = rotateTarget, ex = RX.sessions[t.sid].exercises[t.idx];
   closeRotateSheet();
+  swapTo(t.sid, t.idx, [ex.name].concat(ex.alts || [])[i]);
+}
+
+function swapTo(sid, idx, name) {
+  saveDraft();
+  saveSwap(sid, idx, name);
   var y = window.scrollY;
   renderSession(cur);
   window.scrollTo(0, y);
@@ -5046,9 +5073,193 @@ window.addEventListener("resize", function() {
   slResizeTimer = setTimeout(function() { if (sleepShowing()) renderSleep(); }, 200);
 });
 
+/* ---- the app's own Train screen (build 12 on) ----
+
+   In the app, Train is drawn natively (ios/Matchday/Train.swift) and this page stays the
+   engine behind it. The app reads trainState() and sends what is tapped or typed through
+   trainAct(), which works this page's own fields and buttons: drafts, swaps, the short
+   version, saving, the debrief and the watch all run exactly as they do here, and a new
+   prescription, review or debrief reaches the app's screen with no build. How it looks is
+   the app's (a change there is a build). Any change on this page tells the app to read the
+   state again ("train.changed", coalesced).
+   TRAIN_NATIVE is the switch: false, and the app shows this page's own Train again,
+   with no new build. The page's Train stays whole either way: Safari, and the fallback. */
+var TRAIN_NATIVE = true;
+var trainNotifyTimer = null;
+
+function nativeTrain() {
+  var app = window.matchdayApp;
+  return !!(app && app.call && app.native && app.native.indexOf("train") !== -1);
+}
+
+window.matchdayTrain = {
+  version: 1,
+  state: function() { return trainState(); },
+  act: function(a) { trainAct(a || {}); return trainState(); }
+};
+
+function trainState() {
+  var btn = document.getElementById("save-btn");
+  var st = {
+    v: 1, native: TRAIN_NATIVE && started, modal: pageModal(), status: started ? rxStatus() : "",
+    cur: cur || "", tabs: [], session: null, football: null,
+    save: { text: btn.textContent, enabled: !btn.disabled,
+      look: /saving/.test(btn.className) ? "saving" : /error/.test(btn.className) ? "error" : "" },
+    debrief: debriefState(), toast: toastLast
+  };
+  if (!started) return st;
+  var fbDays = Object.keys(RX.football).map(function(dow) { return SHORT_DAY[dow]; }).join("·");
+  st.tabs = ORDER.concat(["football"]).map(function(id) {
+    var s = RX.sessions[id];
+    return { id: id, name: s ? s.name : "Football", day: id === "football" ? fbDays : s.day.slice(0, 3), next: id === nextId };
+  });
+  if (cur === "football") st.football = footballState();
+  else if (RX.sessions[cur]) st.session = sessionState();
+  return st;
+}
+
+/* A sheet of the page's own is up (settings, or the swap sheet): the app steps aside. */
+function pageModal() {
+  return ["settings-sheet", "rotate-sheet"].some(function(id) {
+    var el = document.getElementById(id);
+    return el && el.classList.contains("show");
+  });
+}
+
+function elText(id) { var el = document.getElementById(id); return el ? el.textContent : ""; }
+function elValue(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+function sessionState() {
+  var s = RX.sessions[cur], when = cur === nextLiftId && nextLiftDate ? dayLabel(nextLiftDate) : nextDateFor(cur);
+  return {
+    meta: when.diff === 0 ? "Today" : when.label, next: cur === nextLiftId, name: s.name, brief: s.brief || "",
+    note: RX.note && cur === nextLiftId ? RX.note : "",
+    slots: elText("st-slots"), sets: elText("st-sets"), mins: s.mins.replace(/\s*min/, ""),
+    logged: elText("prog"), of: elText("st-of"),
+    short: shortSlots(s).length ? { on: shortOn, label: elText("short-btn") } : null,
+    ready: cur === nextLiftId ? readyState() : null,
+    exercises: s.exercises.map(function(ex, i) { return slotState(ex, i); }),
+    notes: elValue("notes"), extra: elValue("extra")
+  };
+}
+
+/* One slot as slotCard() draws it, with what is typed in it. `today` is the slot's `do`. */
+function slotState(ex, i) {
+  var anc = ex.type === "anchor", name = getActiveName(cur, i), swapped = name !== ex.name;
+  var bw = ex.unit === "BW", tbd = !bw && !ex.load, r = reviewFor(cur, i);
+  var card = document.getElementById("slot-" + i), reps = [];
+  for (var k = 0; k < ex.sets; k++) reps.push(elValue("s-" + i + "-" + k));
+  return {
+    i: i, anchor: anc, kick: anc ? "Anchor" : ex.slot || "Rotate", name: name,
+    swapped: swapped ? elText("sw-" + i) || "Swapped from " + ex.name : "",
+    target: bw ? "BW" : tbd || swapped ? "TBD" : ex.load + "kg", scheme: ex.sets + "×" + ex.reps.replace("-", "–"),
+    total: elText("tot-" + i),
+    today: swapped ? "" : ex.do || "", last: swapped ? "" : ex.last || "",
+    why: swapped ? "" : ex.why || "", call: swapped ? "" : ex.call || "",
+    review: !swapped && r && r.readings ? { status: r.status, word: REVIEW_WORDS[r.status] || r.status, top: !!r.top_streak, line: r.line || "" } : null,
+    hidden: !!(card && card.hidden), done: !!(card && card.classList.contains("done")),
+    bw: bw, weight: elValue("w-" + i), reps: reps, hint: ex.reps.replace("AMRAP", "max").replace("-", "–"),
+    options: !anc && ex.alts && ex.alts.length ? rotateOptions(cur, i) : []
+  };
+}
+
+function footballState() {
+  var d = footballDate(), fb = RX.football[d.getDay()], today = isoDate(d) === isoDate(new Date());
+  return {
+    meta: (today ? "Today" : SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()]) + " · " + timeRange(fb),
+    logged: isSaved(isoDate(d), "football"), text: footballText(fb), games: fb.games, minutes: fb.minutes,
+    load: elText("fb-load"), played: fbPlayed, effort: fbEffort, read: elText("effort-read"),
+    notes: elValue("notes"), watch: elText("fb-watch-status")
+  };
+}
+
+/* The Train debrief card, as data. A finished debrief is its thread (the coach's text as
+   the Worker wrote it, "Label: text" paragraphs, and his replies); before that, what the
+   card is waiting on. */
+function debriefState() {
+  var card = document.getElementById("debrief-train");
+  if (!card || card.hidden) return null;
+  var body = card.querySelector(".debrief-b"), key = body.dataset.dkey, rec = key && getDebriefs()[key];
+  var out = { kind: "text", text: "", status: "", ok: false, thread: [], pending: false };
+  if (rec) {
+    out.kind = "thread";
+    out.thread = rec.thread.map(function(t) { return { role: t.role, text: t.text }; });
+    out.pending = !!body.querySelector(".msg.pending");
+    return out;
+  }
+  var ws = body.querySelector("#watch-status"), el;
+  if (ws) {
+    out.kind = "watch";
+    out.text = (body.querySelector("p") || ws).textContent;
+    out.status = ws.textContent;
+    out.ok = ws.classList.contains("ok");
+  } else if ((el = body.querySelector(".debrief-loading"))) {
+    out.kind = "loading"; out.text = el.textContent;
+  } else if ((el = body.querySelector(".debrief-error"))) {
+    out.kind = "error"; out.text = el.textContent;
+  } else {
+    out.text = Array.prototype.map.call(body.querySelectorAll("p"), function(p) {
+      var b = p.querySelector("b");
+      return b ? b.textContent + ": " + p.textContent.slice(b.textContent.length) : p.textContent;
+    }).join("\n\n");
+  }
+  return out;
+}
+
+function trainAct(a) {
+  if (!started) return;
+  var set = function(id, v) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.value = v == null ? "" : String(v);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  switch (a.op) {
+    case "pick": if (a.id === "football" || RX.sessions[a.id]) pick(a.id); break;
+    case "weight": set("w-" + a.i, a.value); break;
+    case "rep": set("s-" + a.i + "-" + a.set, a.value); break;
+    case "notes": set("notes", a.value); break;
+    case "extra": set("extra", a.value); break;
+    case "short": toggleShort(); break;
+    case "swap": if (RX.sessions[cur]) swapTo(cur, a.i, a.name); break;
+    case "save": save(); break;
+    case "played": setPlayed(!!a.value); break;
+    case "effort": setEffort(+a.value); break;
+    case "watch": sendWatch(); break;
+    case "debrief": debriefPending(); break;
+    case "dismiss": dismissDebrief("debrief-train"); break;
+    case "settings": openSettings(); break;
+    case "refresh":       /* pull to refresh: prescriptions, load review, and the watch for the readiness card */
+      refreshRx();
+      loadReview();
+      refreshHealth().then(renderReady, function() {});
+      break;
+    case "ask":
+      var holder = document.querySelector("#debrief-train [data-dkey]");
+      if (!holder) break;
+      holder.querySelector(".ask-in").value = a.text || "";
+      askFollowup(holder.querySelector(".ask-btn"));
+      break;
+  }
+}
+
+function trainChanged() {
+  if (trainNotifyTimer) return;
+  trainNotifyTimer = setTimeout(function() {
+    trainNotifyTimer = null;
+    var p = window.matchdayApp.call("train.changed");
+    if (p && p.catch) p.catch(function() {});
+  }, 40);
+}
+if (nativeTrain()) {
+  new MutationObserver(trainChanged).observe(document.body,
+    { subtree: true, childList: true, characterData: true, attributes: true });
+}
+
 /* ---- toast ---- */
-var toastTimer = null;
+var toastTimer = null, toastLast = null, toastSeq = 0;
 function toast(msg, cls) {
+  toastLast = { id: ++toastSeq, text: String(msg), kind: cls || "" };
   var el = document.getElementById("toast");
   el.textContent = msg;
   el.className = "toast show " + cls;
