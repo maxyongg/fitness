@@ -33,11 +33,9 @@ Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committe
   scene delegate, the web view as the root view controller's view), the way Safari
   does, and declares `UIApplicationSupportsIndirectInputEvents`. Not yet confirmed on
   his phone.
-- **Runner:** the workflow runs on `macos-26` (Xcode 26.6, iOS 26.5 SDK). App Store
-  Connect warns that from April 2027 uploads need the iOS 27 SDK: change `runs-on:` to
-  `xcode-27` in `.github/workflows/ios.yml` (GitHub names its Xcode 27 image by Xcode,
-  not by macOS). Building against the SDK his phone runs also removes old-SDK
-  compatibility behaviour on iOS 27.
+- **Runner:** `xcode-27` since build 7 (2026-12-17: Xcode 27.3, iOS 27 SDK; Max changed
+  `runs-on` from `macos-26`). GitHub names its Xcode images by Xcode, not by macOS.
+- **Build 7** = build 6 built with Xcode 27.3. Not yet confirmed on his phone.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
