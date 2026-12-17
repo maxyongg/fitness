@@ -9,6 +9,10 @@ import WebKit
 /// and the saved copy opens with no signal. Coming back to the app checks for a newer
 /// page (a re-prescription) and swaps it in unless a field has focus. The page keeps the
 /// sets being typed in a draft (localStorage), so a swap loses nothing.
+///
+/// The page sees `window.matchdayApp` before its own script runs: the build's version,
+/// whether Health can be read, the token and PIN saved in the Keychain, and `call(op, args)`,
+/// the bridge to the app (Bridge.swift).
 @MainActor
 final class Page: NSObject {
     static let address = URL(string: "https://maxyongg.github.io/fitness/")!
@@ -18,6 +22,8 @@ final class Page: NSObject {
     private static let saved = URL.applicationSupportDirectory.appending(path: "index.html")
 
     let webView: WKWebView
+    private let bridge = Bridge()
+    private var scripts: WKUserContentController { webView.configuration.userContentController }
     /// The HTML on screen, and the ETag it came with.
     private var shown: String?
     private var etag: String?
@@ -28,13 +34,11 @@ final class Page: NSObject {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
         config.allowsInlineMediaPlayback = true
-        // Lets the page tell it is in the app (window.matchdayApp), e.g. to have Shortcuts
-        // come back here after a watch upload.
-        config.userContentController.addUserScript(WKUserScript(
-            source: "window.matchdayApp = { version: \"\(Page.version)\" };",
-            injectionTime: .atDocumentStart, forMainFrameOnly: true))
         webView = WKWebView(frame: .zero, configuration: config)
         super.init()
+        scripts.addScriptMessageHandler(bridge, contentWorld: .page, name: "matchday")
+        installScript()
+        bridge.keychainChanged = { [weak self] in self?.installScript() }
         let ground = UIColor(named: "Ground") ?? .black
         webView.isOpaque = false
         webView.backgroundColor = ground
@@ -91,6 +95,26 @@ final class Page: NSObject {
         }
         etag = tag
         show(html)
+    }
+
+    /// window.matchdayApp, run before the page's own script on every load. Rebuilt when the
+    /// Keychain changes, so a later load (a re-prescription swapped in) sees the new values.
+    private func installScript() {
+        var saved: [String: String] = [:]
+        for key in Keychain.keys { saved[key] = Keychain.get(key) ?? "" }
+        let json = (try? JSONSerialization.data(withJSONObject: saved)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+        let source = """
+            window.matchdayApp = {
+              version: "\(Page.version)",
+              health: \(Health.available),
+              saved: \(json),
+              call: function (op, args) {
+                return window.webkit.messageHandlers.matchday.postMessage(Object.assign({ op: op }, args || {}));
+              }
+            };
+            """
+        scripts.removeAllUserScripts()
+        scripts.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 
     private func show(_ html: String) {

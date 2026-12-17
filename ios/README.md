@@ -13,13 +13,20 @@ after the one-off setup below.
 - **Page changes need no new build.** Re-prescriptions, page fixes and new tabs arrive
   in the app like in Safari. A new build is only for changes in this folder.
 - Links that leave the page (GitHub, Shortcuts) open in their own app.
-- "Send watch data" comes back to Matchday by itself when the shortcut finishes (in
-  Safari you had to tap ◀).
-- The page sees `window.matchdayApp` (`{ version }`) when it runs in the app.
+- **"Send watch data" reads Health directly** (build 8 on): no trip to Shortcuts, and it
+  works whenever the app is open. Workouts arrive as Apple's own records (exact start, end
+  and type) through the Import tab's code; nights go up in the shortcut's format for
+  `watch.py`. Details in `docs/workflows.md` (watch data).
+- The GitHub token and PIN are kept in the Keychain as well as the page's storage, so they
+  come back if the web view's data is ever cleared.
+- The page sees `window.matchdayApp` when it runs in the app: `version`, `health` (Health
+  can be read), `saved` (token and PIN from the Keychain) and `call(op, args)`, the bridge.
 
 Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committed),
-`Info.plist`, `Matchday/` (Swift, icon, colours, privacy manifest), `make_icon.py`
-(draws the icon). The workflow is `.github/workflows/ios.yml`; Claude can't edit
+`Info.plist`, `Matchday/` (Swift, icon, colours, privacy manifest, entitlements),
+`make_icon.py` (draws the icon). In `Matchday/`: `AppDelegate.swift` (window),
+`Page.swift` (the web view, saved copy, `window.matchdayApp`), `Bridge.swift` (the ops the
+page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -31,11 +38,16 @@ Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committe
   SwiftUI.
 - **Build 6** hosts the web view in plain UIKit instead (`AppDelegate.swift`: app and
   scene delegate, the web view as the root view controller's view), the way Safari
-  does, and declares `UIApplicationSupportsIndirectInputEvents`. Not yet confirmed on
-  his phone.
+  does, and declares `UIApplicationSupportsIndirectInputEvents`.
 - **Runner:** `xcode-27` since build 7 (2026-12-17: Xcode 27.3, iOS 27 SDK; Max changed
   `runs-on` from `macos-26`). GitHub names its Xcode images by Xcode, not by macOS.
-- **Build 7** = build 6 built with Xcode 27.3. Not yet confirmed on his phone.
+- **Build 7** = build 6 built with Xcode 27.3. **Confirmed working on his phone
+  (2026-12-17): no more crashes.**
+- **Build 8** adds the bridge, HealthKit and the Keychain (Next builds). Needs HealthKit
+  ticked on the App ID first (step 3). Not yet confirmed on his phone. On first open of
+  "Send watch data", iOS should show the Health permission sheet: if it doesn't and the
+  page says the entitlement is missing, the cloud signing dropped HealthKit (Next builds,
+  risk).
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
@@ -69,7 +81,9 @@ This tells Apple the app exists and gives it its unique name.
 5. Fill in:
    - **Description:** `Matchday`
    - **Bundle ID:** tap **Explicit**, then type `com.maxyongg.matchday` exactly.
-   - **Capabilities:** leave every box as it is.
+   - **Capabilities:** tick **HealthKit** (nothing under it). Leave the rest.
+   - Made the App ID before build 8? Open it from the list instead, tick **HealthKit**,
+     tap **Save**, then **Confirm**.
 6. Tap **Continue**, check it says `com.maxyongg.matchday`, then tap **Register**.
 7. Get your **Team ID**: open https://developer.apple.com/account, scroll down to
    **Membership details**, and note the **Team ID** (10 letters and digits, like
@@ -214,25 +228,46 @@ Signing & Capabilities, and Product → Archive → Distribute App.
 
 ## Next builds
 
-**Open question (2026-12-17):** Max asked whether to rebuild the app fully native
-instead of the page in a web view. Recommended, not yet decided: native where it is
-felt, through a JavaScript bridge from the page to the app, and native screens one at a
-time only where the page still feels webby, starting with Train. A native screen first
-needs `RX` moved out of `index.html` into a data file that the page, the app,
-`drain.py`, `represcribe.py`, `review.py`, `watch.py` and the nightly brief all read.
-A full rewrite is about 4,900 lines of page (6 tabs) and rewires the nightly
-re-prescription.
+**Decided 2026-12-17.** Max asked whether to rebuild the app fully native instead of the
+page in a web view. His call: follow the plan below, and **the app should eventually feel
+like a native iPhone app**. So native screens are the stage after the bridge, not parked.
 
-The bridge, in order:
+Why not a rewrite: every page change (re-prescriptions included, from the nightly
+routine) reaches the app with no build, and the page is about 4,900 lines over six tabs.
+A native screen turns each change to it into push → 5–10 min build → 10–30 min Apple
+processing → install, and nothing in a Claude session can run Xcode. So native code goes
+where it is felt and rarely changes, and the logic stays in the page.
 
-- HealthKit: read the watch's workouts, heart rate and sleep directly, replacing the
-  upload shortcut. (The App ID then needs the HealthKit capability, and the ad-hoc
-  archive must carry the entitlement for the cloud-signed export to keep it: check the
-  uploaded build's entitlements.)
-- A rest timer as a Live Activity (Lock Screen and Dynamic Island), and haptics.
-- The GitHub token in the Keychain instead of the page's localStorage.
-- Native widgets, Control Center controls, App Intents and a Watch app (step 3 of the
-  plan).
+1. **Build 8: the bridge, HealthKit, the Keychain.** The bridge is one message handler
+   (`Bridge.swift`) with small generic ops; what to do with the answers is the page's, so
+   changing that needs no build:
+   - `health.workouts {from, to}` → workouts as the Health export writes them (`a`,
+     `stats`), so the page's `healthWorkout()` reads both alike.
+   - `health.quantity {type, unit, from, to, watch}` → `[[ms, value]]`, series opened up
+     (the watch stores a workout's heart rate as series). Units: count/min, ms, kcal, km,
+     count.
+   - `health.category {type, from, to}` → `[[start ms, end ms, value]]` (sleep).
+   - `keychain.set {key, value}` for `pat` and `pin`.
+   Why HealthKit first: the shortcut's automation fails most days (iOS blocks Health while
+   the phone is locked), Shortcuts can't read workout records so `watch.py` has to find
+   the workout in the readings (two false-positive fixes so far, 11-16 and 11-30), and the
+   debrief waits on the upload. Keep the shortcut until both routes have agreed for a
+   couple of weeks.
+   **Risk:** the archive is ad-hoc signed and the export re-signs it in the cloud. If the
+   HealthKit entitlement doesn't survive, the build still uploads green and only the
+   phone shows it (no permission sheet; the page reports the error). Then check the
+   uploaded build's entitlements, and ask Max to add a step to the workflow that prints
+   them (`codesign -d --entitlements - <the .app in the archive>`).
+2. **Native feel.** Screens one at a time where the page still feels webby, starting with
+   Train. Before the first one, `RX` moves out of `index.html` into a data file that the
+   page, the app, `drain.py`, `represcribe.py`, `review.py`, `watch.py` and the nightly
+   brief all read (the nightly routine would then edit a small JSON file, not the page).
+3. **Open: the rest timer.** A rest timer as a Live Activity (Lock Screen, Dynamic Island)
+   and haptics only if he times his rests: nothing in `plan.md`, the log or the debriefs
+   gives a rest in seconds or minutes, and a Live Activity needs a second target (a widget
+   extension) with its own signing. Asked 2026-12-17, not yet answered.
+4. **Parked:** native widgets, Control Center controls, App Intents and a Watch app. The
+   Claude-app widget (`widget/claude/`, 2026-12-15) covers the Home Screen for now.
 
 A commit that only changes docs under `ios/` should carry `[skip ci]`; otherwise the
 push builds and uploads a TestFlight build.
