@@ -1822,13 +1822,18 @@ function setTable(info) {
 }
 
 /* The tick: done with what's in the boxes, the grey numbers if nothing is typed. With no
-   reps to take, it opens the reps box instead. Ticked again, it's undone. */
+   reps to take, it opens the reps box instead. Ticked again, it's undone. Typing alone
+   ticks nothing: Save asks about rows typed in and left unticked. */
 function tickSet(i, k) {
   var id = i + "-" + k, d = document.getElementById("d-" + id);
   var r = document.getElementById("s-" + id), w = document.getElementById("w-" + id);
   if (!d) return;
-  if (d.value) d.value = "";
-  else {
+  if (d.value) {
+    /* Undone: numbers the tick took from the grey go back to grey. */
+    d.value = "";
+    if (r.value === r.placeholder) r.value = "";
+    if (w && w.value === w.placeholder) w.value = "";
+  } else {
     if (r.value === "" && /^\d+$/.test(r.placeholder)) r.value = r.placeholder;
     if (r.value === "") { r.focus(); return; }
     if (w && w.value === "" && /^-?\d+(\.\d+)?$/.test(w.placeholder)) w.value = w.placeholder;
@@ -1960,11 +1965,10 @@ document.addEventListener("input", function(e) {
 
 document.addEventListener("input", function(e) {
   if (!e.target.closest || !e.target.closest("#main")) return;
-  if (e.target.classList.contains("set-in")) {
-    /* Reps typed in are a set done, at the grey load if none is typed; cleared, not done. */
-    var id = e.target.id.slice(2), d = document.getElementById("d-" + id), w = document.getElementById("w-" + id);
-    if (d) d.value = e.target.value === "" ? "" : "1";
-    if (d && d.value && w && w.value === "" && /^-?\d+(\.\d+)?$/.test(w.placeholder)) w.value = w.placeholder;
+  /* Typing doesn't tick a set (the tick does, as in Strong); a cleared row is undone. */
+  if (e.target.classList.contains("set-in") && e.target.value === "") {
+    var d = document.getElementById("d-" + e.target.id.slice(2));
+    if (d) d.value = "";
     refreshProgress();
   }
   saveDraft();
@@ -2535,6 +2539,18 @@ function collectData() {
   return data;
 }
 
+/* Rows with reps typed but no tick: Strong asks before it saves them. */
+function untickedTyped() {
+  var list = [];
+  if (!cur || cur === "football") return list;
+  slotIds().forEach(function(i) {
+    if (isRemoved(i) || !inShort(i)) return;
+    for (var k = 0; k < setCount(i); k++)
+      if (elValue("s-" + i + "-" + k) !== "" && !elValue("d-" + i + "-" + k)) list.push([i, k]);
+  });
+  return list;
+}
+
 /* ---- save ---- */
 function updateSaveBtn() {
   var btn = document.getElementById("save-btn");
@@ -2544,6 +2560,12 @@ function updateSaveBtn() {
 
 async function save() {
   if (!getToken()) { openSettings(); return; }
+  var loose = untickedTyped();
+  if (loose.length) {
+    var one = loose.length === 1;
+    if (!confirm((one ? "A set has" : loose.length + " sets have") + " reps typed but no tick. Tick " + (one ? "it" : "them") + " and save?")) return;
+    loose.forEach(function(p) { tickSet(p[0], p[1]); });
+  }
 
   var btn = document.getElementById("save-btn");
   btn.textContent = "Saving…";
@@ -6017,7 +6039,7 @@ function trainAct(a) {
   };
   switch (a.op) {
     case "pick": if (a.id === "football" || a.id === "own" || RX.sessions[a.id]) pick(a.id); break;
-    /* a set: its kg, its reps (typed reps tick it), the tick */
+    /* a set: its kg, its reps, the tick (typing ticks nothing) */
     case "kg": set("w-" + a.i + "-" + a.set, a.value); break;
     case "rep": set("s-" + a.i + "-" + a.set, a.value); break;
     case "tick": tickSet(+a.i, +a.set); break;
