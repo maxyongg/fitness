@@ -199,7 +199,11 @@ it in `data/health.json`, and neither needs a Claude session:
   nights as an upload in the shortcut's format, `inbox/watch-*-app.txt`, holding the
   heart rate inside each sleep only, which the Watch upload Action runs through
   `watch.py` as usual. Its nights read `"via": "shortcut"` too: `watch.py` doesn't tell
-  the two apart. The shortcut stays as a fallback until the two routes have agreed for a
+  the two apart. It also reads by itself (2026-12-17): when the app opens or comes back
+  to the front, at most every 10 minutes, and after a lift is saved, every 30 s for 4
+  minutes until the session's workout is in, then the debrief starts on its own
+  (`autoReadWatch`, `waitForWatchInApp`). No commit when nothing is new; the nights
+  aren't re-sent while they're unchanged (`matchday_nights_sent` in localStorage). The shortcut stays as a fallback until the two routes have agreed for a
   couple of weeks (`ios/README.md`, Next builds).
 - **Now and then: the Health export** (Import tab → Apple Health), for backfill or after
   a gap. Health app → profile picture → Export All Health Data → Save to Files, then

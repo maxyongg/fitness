@@ -582,7 +582,24 @@ details.sl-more[open] > summary { border-bottom: 1px solid var(--rule); }
     overflow-y: auto; padding-top: 22px; }
   #view-train #main > .brief + * { margin-top: 18px; }
 }
+
+/* ---- in the app's own chrome (build 11 on, window.matchdayApp.chrome) ----
+   The app draws the title bar (with the cog, and + for Import) and the tab bar, and the
+   page sits between them: env(safe-area-inset-*) now include the bars. So no page header,
+   no bottom nav, no big page titles (the title bar has them), and no status-bar band. */
+html.chrome .top, html.chrome .nav, html.chrome .page-title, html.chrome body::before { display: none; }
+html.chrome body { padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 28px); }
+html.chrome .wrap > .page-sub:first-child, html.chrome .wrap > .page-title + .page-sub { margin-top: 14px; }
+@media (min-width: 760px) {
+  html.chrome #view-train #main > .brief {
+    max-height: calc(100vh - env(safe-area-inset-top) - 64px - env(safe-area-inset-bottom) - 28px); }
+}
 </style>
+<script>
+/* Before the first paint, so the page's own header and nav never flash in the app. */
+if (window.matchdayApp && window.matchdayApp.chrome) document.documentElement.classList.add("chrome");
+</script>
 </head>
 <body>
 
@@ -1100,6 +1117,7 @@ var importSid = null;
   renderHistory();
   loadReview();
   refreshHealth().then(renderReady, function() {});
+  setTimeout(autoReadWatch, 1500);
 })();
 
 /* Which session opens: the session he's owed, by the rule in review.py ("THE PICKER"),
@@ -1227,6 +1245,9 @@ function esc(s) {
 }
 
 /* ---- view switching ---- */
+/* In the app's chrome the app's tab bar (and the Import sheet) switch views (ios/Matchday/Shell.swift). */
+window.matchdayChrome = { show: function(v) { if (document.getElementById("view-" + v)) switchView(v); } };
+
 function switchView(v) {
   document.querySelectorAll(".view").forEach(function(el) { el.classList.remove("active"); });
   document.getElementById("view-" + v).classList.add("active");
@@ -1996,13 +2017,17 @@ function debriefAfterSave(data) {
   var card = document.getElementById("debrief-train"), body = card.querySelector(".debrief-b");
   delete body.dataset.dkey;
   card.hidden = false;
-  body.innerHTML = '<p>Waiting for the watch. End the workout on the watch, send its data from here, then get '
-    + 'the debrief: it reads your heart rate too. It&rsquo;s also in History.</p>'
+  body.innerHTML = (appHealth()
+      ? '<p>Waiting for the watch. End the workout on the watch: the debrief starts by itself once the workout '
+        + 'is in Health, and reads your heart rate too. It&rsquo;s also in History.</p>'
+      : '<p>Waiting for the watch. End the workout on the watch, send its data from here, then get '
+        + 'the debrief: it reads your heart rate too. It&rsquo;s also in History.</p>')
     + '<p class="watch-st" id="watch-status"></p>'
     + '<button class="btn btn-ghost" onclick="sendWatch()">Send watch data</button>'
     + '<button class="hist-link" onclick="debriefPending()">Get the debrief →</button>';
   watchStatus();
   card.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (appHealth()) waitForWatchInApp(data);
 }
 
 /* ---- send watch data ----
@@ -2083,11 +2108,15 @@ function watchNote(text) {
 
 function appHealth() { return !!(window.matchdayApp && window.matchdayApp.health && window.matchdayApp.call); }
 
-async function readWatchInApp() {
-  if (appReading) return;
-  if (!getToken()) { toast("Add a GitHub token (cog) first", "err"); return; }
+/* Reads Health and saves what's new. quiet (the automatic reads): a toast only when
+   something was saved, none for nothing new or a failure. Resolves to what it did, or
+   null if it didn't run. */
+async function readWatchInApp(opts) {
+  opts = opts || {};
+  if (appReading) return null;
+  if (!getToken()) { if (!opts.quiet) toast("Add a GitHub token (cog) first", "err"); return null; }
   appReading = true;
-  var app = window.matchdayApp, to = Date.now(), from = to - APP_DAYS * 864e5, said = [], nights = 0;
+  var app = window.matchdayApp, to = Date.now(), from = to - APP_DAYS * 864e5, said = [], nights = 0, saved = 0;
   watchNote("Reading Health…");
   try {
     var raw = await app.call("health.workouts", { from: from, to: to }), ws = [];
@@ -2100,32 +2129,63 @@ async function readWatchInApp() {
       if (w) ws.push(w);
     }
     if (ws.length) {
-      watchNote("Saving the workouts…");
       var r = await saveWorkouts(ws, { message: function(n, changed) {
         return "health: app " + (changed.length
           ? changed.map(function(w) { return w.date + " " + w.kind; }).join(", ") : "workouts");
       } });
-      said.push(r.changed.length ? r.changed.length + " workout" + (r.changed.length > 1 ? "s" : "") + " saved"
-        : "workouts already in");
+      saved = r.changed.length;
+      said.push(saved ? saved + " workout" + (saved > 1 ? "s" : "") + " saved" : "workouts already in");
     } else said.push("no workouts in " + APP_DAYS + " days");
-    watchNote("Sending the nights…");
     nights = await sendNights(app, from, to);
     if (nights) said.push(nights + " night" + (nights > 1 ? "s" : "") + " sent");
   } catch (e) {
     appReading = false;
     watchNote("Not read: " + (e && e.message || e));
-    toast("Couldn't read the watch: " + (e && e.message || e), "err");
-    return;
+    if (!opts.quiet) toast("Couldn't read the watch: " + (e && e.message || e), "err");
+    return null;
   }
   appReading = false;
-  healthShown();
+  if (saved) healthShown();
   /* The nights come back through watch.py in about a minute: watch for them. */
   if (nights) {
     watchPollUntil = Date.now() + WATCH_POLL_FOR;
     if (!watchPollTimer) watchPollTimer = setTimeout(pollWatch, WATCH_POLL_MS);
   }
   watchNote("Read: " + said.join(", ") + ".");
-  toast("Watch: " + said.join(", "), "ok");
+  if (!opts.quiet || saved || nights) toast("Watch: " + said.join(", "), "ok");
+  return { saved: saved, nights: nights };
+}
+
+/* Automatic reads, so the button is rarely needed: when the page opens in the app and
+   when the app comes back to the front, at most every APP_AUTO_EVERY. Each costs a commit
+   only when something is new. */
+var APP_AUTO_EVERY = 10 * 60000, appAutoAt = 0;
+function autoReadWatch() {
+  if (!appHealth() || !getToken() || appReading || Date.now() - appAutoAt < APP_AUTO_EVERY) return;
+  appAutoAt = Date.now();
+  readWatchInApp({ quiet: true });
+}
+document.addEventListener("visibilitychange", function() {
+  if (document.visibilityState === "visible") autoReadWatch();
+});
+
+/* After a lift is saved in the app: read Health every APP_WAIT_EVERY for APP_WAIT_FOR and
+   start the debrief by itself once this session's workout is in. Stops if the debrief was
+   asked for by hand meanwhile, or another session took its place. */
+var APP_WAIT_EVERY = 30000, APP_WAIT_FOR = 4 * 60000;
+var debriefAsked = new WeakSet();
+async function waitForWatchInApp(data) {
+  var until = Date.now() + APP_WAIT_FOR;
+  for (;;) {
+    if (!appReading) await readWatchInApp({ quiet: true });
+    if (pendingDebrief !== data || debriefAsked.has(data)) return;
+    if (watchStatus()) { debriefPending(); return; }
+    if (Date.now() > until) {
+      watchNote("The workout isn't in Health yet. End it on the watch, then Send watch data.");
+      return;
+    }
+    await new Promise(function(r) { setTimeout(r, APP_WAIT_EVERY); });
+  }
 }
 
 /* The nights in the shortcut's upload format (watch.py, read_all): every sleep sample in
@@ -2153,9 +2213,13 @@ async function sendNights(app, from, to) {
   put("sleep", sleep, 2, String); put("sleep start", sleep, 0, isoLocal); put("sleep end", sleep, 1, isoLocal);
   put("rhr", rhr, 1, num); put("rhr times", rhr, 0, isoLocal);
   put("hrv", hrv, 1, num); put("hrv times", hrv, 0, isoLocal);
+  /* The same nights as last time (everything but the sent: line): nothing to send. */
+  var body = L.slice(2).join("\n");
+  try { if (localStorage.getItem("matchday_nights_sent") === body) return 0; } catch (e) {}
   var at = isoLocal(to);
   await ghPut("inbox/watch-" + at.slice(0, 10).replace(/-/g, "") + "-" + at.slice(11, 19).replace(/:/g, "") + "-app.txt",
     L.join("\n") + "\n", "watch upload (app)");
+  try { localStorage.setItem("matchday_nights_sent", body); } catch (e) {}
   return spans.length;
 }
 
@@ -2204,6 +2268,7 @@ async function debriefManual(data, cardId) {
 }
 
 async function requestDebrief(data, cardId, ctx) {
+  if (data && typeof data === "object") debriefAsked.add(data);
   var url = getWorkerUrl();
   var pin = getPin();
   if (!url || !pin) return;
