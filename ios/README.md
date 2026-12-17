@@ -182,6 +182,11 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
   prompt comes at the first tick); a finished exercise folding and opening again; the
   kind's sheet at half height, "Any exercise…" growing it to full; the cog's sheet saving
   the rest timer; the bar under the sessions filling.
+- **Build 17, version 1.1** (2026-12-17; his ask: "push down the newest build at v1.1").
+  The app is as build 16; the version is what's new. His recording of 16 showed set rows
+  with reps typed and no tick coming back ticked after a tab switch, + Add set or a
+  delete: the page read a draft with no tick in it as one from before the set rows. A page
+  fix (`restoreDraft`, by the draft's time), so build 13 and 16 have it too.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
@@ -310,7 +315,8 @@ The key lets GitHub's Mac sign the app and upload it as you.
    - **Red cross:** tell Claude, who will read the log. The log contains no secrets.
 3. Apple then processes the build for 10–30 minutes and emails you when it "has
    completed processing". It shows in App Store Connect → Apps → Matchday Training →
-   **TestFlight** tab, as version 1.0 with the run's number as its build number.
+   **TestFlight** tab, as its version (1.1 from build 17; `MARKETING_VERSION` in
+   `project.yml`) with the run's number as its build number.
 
 ### Step 8. Install it with TestFlight (5 min)
 
