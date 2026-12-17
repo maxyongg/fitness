@@ -1,0 +1,255 @@
+{
+  "key": "2026-12-17-upper-b",
+  "date": "2026-12-17",
+  "session": "Upper B",
+  "session_id": "upper_b",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-17T04:47:02.204Z",
+  "logged": {
+    "date": "2026-12-17",
+    "session": "Upper B",
+    "session_id": "upper_b",
+    "exercises": [
+      {
+        "name": "Pull Up",
+        "sets": [
+          {
+            "weight": 0,
+            "reps": 12
+          },
+          {
+            "weight": 0,
+            "reps": 10
+          },
+          {
+            "weight": 0,
+            "reps": 10
+          }
+        ],
+        "bodyweight": true
+      },
+      {
+        "name": "Iso-Lateral Row (Machine)",
+        "sets": [
+          {
+            "weight": 45,
+            "reps": 8
+          },
+          {
+            "weight": 45,
+            "reps": 8
+          },
+          {
+            "weight": 45,
+            "reps": 8
+          }
+        ],
+        "weight": 45
+      },
+      {
+        "name": "Straight Arm Pulldown",
+        "sets": [
+          {
+            "weight": 17.5,
+            "reps": 12
+          },
+          {
+            "weight": 17.5,
+            "reps": 12
+          },
+          {
+            "weight": 17.5,
+            "reps": 10
+          }
+        ],
+        "weight": 17.5
+      },
+      {
+        "name": "Triceps Dip",
+        "sets": [
+          {
+            "weight": 10,
+            "reps": 12
+          },
+          {
+            "weight": 10,
+            "reps": 12
+          },
+          {
+            "weight": 10,
+            "reps": 10
+          }
+        ],
+        "bodyweight": true
+      },
+      {
+        "name": "Cable Crossover",
+        "sets": [
+          {
+            "weight": 13.75,
+            "reps": 12
+          },
+          {
+            "weight": 13.75,
+            "reps": 12
+          },
+          {
+            "weight": 13.75,
+            "reps": 12
+          }
+        ],
+        "weight": 13.75
+      },
+      {
+        "name": "Bicep Curl (Cable)",
+        "sets": [
+          {
+            "weight": 11.25,
+            "reps": 8
+          },
+          {
+            "weight": 11.25,
+            "reps": 10
+          },
+          {
+            "weight": 11.25,
+            "reps": 10
+          }
+        ],
+        "weight": 11.25
+      }
+    ],
+    "notes": "Imported from Strong",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-17",
+      "start": "11:04",
+      "end": "12:20",
+      "kind": "lifting",
+      "type": "Workout",
+      "source": "Apple Watch",
+      "via": "shortcut",
+      "min": 76,
+      "kcal": 290,
+      "hr": {
+        "avg": 92,
+        "min": 63,
+        "max": 137,
+        "n": 899,
+        "bins": {
+          "60": 2.2,
+          "70": 14.7,
+          "80": 20.1,
+          "90": 18.8,
+          "100": 12.7,
+          "110": 5.4,
+          "120": 2.7,
+          "130": 0.5
+        }
+      },
+      "curve5": {
+        "t0": "11:04",
+        "every": 5,
+        "bpm": [
+          92,
+          93,
+          103,
+          77,
+          70,
+          91,
+          93,
+          93,
+          86,
+          87,
+          95,
+          100,
+          97,
+          99,
+          96,
+          94
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-12-10",
+        "kind": "lifting",
+        "min": 76,
+        "hr": {
+          "avg": 96,
+          "max": 146
+        },
+        "kcal": 299
+      },
+      {
+        "date": "2026-12-11",
+        "kind": "other",
+        "min": 55,
+        "hr": {
+          "avg": 101,
+          "max": 147
+        },
+        "kcal": 233
+      },
+      {
+        "date": "2026-12-12",
+        "kind": "lifting",
+        "min": 47,
+        "hr": {
+          "avg": 103,
+          "max": 135
+        },
+        "kcal": 199
+      },
+      {
+        "date": "2026-12-14",
+        "kind": "lifting",
+        "min": 63,
+        "hr": {
+          "avg": 108,
+          "max": 153
+        },
+        "kcal": 287
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "football",
+        "min": 107,
+        "hr": {
+          "avg": 141,
+          "max": 181
+        },
+        "kcal": 950
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-17",
+        "start": "01:45",
+        "end": "09:34",
+        "asleep": 461,
+        "awake": 8,
+        "hrv": 97,
+        "hr": 47
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 425,
+        "hrv": 99
+      },
+      "nights_known": 29,
+      "normal": {
+        "asleep": 426,
+        "hrv": 115,
+        "hr": 47
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Pull-ups led the session at bodyweight 12, 10, 10 — 32 total, the best Thursday yet, beating 12-10's 10, 10, 9. Row held at 45kg for 8, 8, 8, in band but not the 10s across the board that would earn 47.5kg. Straight-arm pulldown came in at 17.5kg × 12, 12, 10, a touch under 12-10's 12, 12, 11, so the 21kg rule stays unmet. Dips at +10kg gave 12, 12, 10 — two of three sets at the target, third fell short of locking the +12.5kg jump. Cable crossover hit 13.75kg × 12, 12, 12 for the second time running (after 12-10's 12, 12, 12), which fires the rule. Curl on the cable was 11.25kg × 8, 10, 10, lower first set than 12-03's clean 10, 10, 10.\n\nHeart rate: 76 minutes start to end, matching 12-10's lifting session almost exactly in length, but this one ran cooler — 92 avg / 137 max against 12-10's 96 avg / 146 max, and both 12-12 and 12-14 ran hotter still. The 5-minute trace shows an early dip to 70-77 a few minutes in (a longer rest, likely after the opening pull-up sets), then a steady 86-103 the rest of the way with no real fade.\n\nSleep: 7h41 the night before, above his 7h06 normal and the week's 7h05 average, though HRV at 97 sat below both his normal (115) and week average (99). Doesn't line up with any flat spot in the lifts — pull-ups were the best Thursday on record.\n\nTrend: Cable crossover has now hit 12, 12, 12 twice (12-10 and today) — that's the progression, move to 15kg next time it's run. Straight-arm pulldown has been flat around 17.5kg for three sessions now without clean 12s across the board.\n\nNext session: Upper C, Sat 19 Dec. Bench press 30kg for 12s across (last time 12, 10, 8), row 22kg looking for 10s on the first set, lateral raise and face pull as written, hammer curl 16kg chasing a second 12, 12, 12, and toes to bar's first outing in this slot at 6-10 reps, no kip.\n\nQuestion: the cable curl's first set dropped to 8 after two sessions of clean 10s — anything feel off in the setup, or just an off set?",
+      "at": "2026-12-17T04:47:02.204Z"
+    }
+  ]
+}
