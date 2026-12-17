@@ -215,9 +215,29 @@ it in `data/health.json`, and neither needs a Claude session:
   the two apart. It also reads by itself (2026-12-17): when the app opens or comes back
   to the front, at most every 10 minutes, and after a lift is saved, every 30 s for 4
   minutes until the session's workout is in, then the debrief starts on its own
-  (`autoReadWatch`, `waitForWatchInApp`). No commit when nothing is new; the nights
-  aren't re-sent while they're unchanged (`matchday_nights_sent` in localStorage). The shortcut stays as a fallback until the two routes have agreed for a
-  couple of weeks (`ios/README.md`, Next builds).
+  (`autoReadWatch`, `waitForWatchInApp`). No commit when nothing is new. Each night goes
+  up once, with only its own readings (heart rate and HRV inside it, the resting heart
+  rate of the day it ended), and again only when one of those changed, usually the day's
+  resting heart rate arriving (`sendNights`, `matchday_nights_sent2` in localStorage;
+  until 2026-12-17 an unchanged night went up at almost every read). The shortcut stays
+  as a fallback until the two routes have agreed for a couple of weeks (`ios/README.md`,
+  Next builds).
+- **With the app closed (build 19, version 1.2): Health wakes it.** When the watch hands
+  the phone a workout, a night or the day's resting heart rate, iOS wakes the app in the
+  background and `ios/Matchday/Sync.swift` sends what's new by itself, as
+  `inbox/watch-*-bg.txt` (commit "watch upload (background)"): the nights in the format
+  above, and each workout as Apple's record with the watch's readings, one JSON line under
+  `workouts:`. `watch.py` reads those with `apple_workout()`, line for line the page's
+  `healthWorkout()` (tested equal on 400 generated workouts, 2026-12-17), so the page
+  finds them already in and commits nothing; `merge_apple()` merges as `saveWorkouts`
+  does. While the phone is locked Health can't be read: the app asks iOS for a
+  background refresh to try again. In front, the page still reads (it saves a workout
+  at once, for the debrief): Health's news only makes it read now
+  (`matchdayWatchNew`), and from build 19 the nights always go up through the app
+  (`health.nights`, the same rules as `sendNights`), so one list says which have gone.
+  Each wake is noted in the app's Settings, under Background import: when, what woke
+  it, what it sent or why not. Commits "watch upload (background)" in the history show
+  the same.
 - **Now and then: the Health export** (Import tab → Apple Health), for backfill or after
   a gap. Health app → profile picture → Export All Health Data → Save to Files, then
   pick the zip on the page. It is read **on the phone**. Its records are Apple's own

@@ -70,15 +70,30 @@ shortcut record replaces an older one for the same stretch, since a later upload
 longer for the watch to sync. A file that can't be read stays in inbox/ and the exit
 code is 1.
 
+From build 19 (1.2) the app uploads by itself, in the background when Health wakes it
+(ios/Matchday/Sync.swift): the nights in this format, and any workout the watch handed over
+while the app wasn't open as Apple's own record, one JSON per line after a label:
+
+    workouts:        (optional: the app, from build 19)
+    {"a": {<Workout> attributes as Health.swift writes them}, "stats": {...}, "hr": [[epoch ms, bpm], ...]}
+
+apple_workout() reads each exactly as the page's healthWorkout() does (index.html), so the
+record matches the one the page saves when it reads the same workout: start, end and type
+are Apple's, nothing is found in the readings, and no "via". merge_apple() merges the way
+the page's saveWorkouts() does: it replaces a shortcut record for the same stretch and a
+record under the same date, start, type and source.
+
 The curve: each workout's heart rate as 15-second means, for the page's graph, kept in
 data/hr/YYYY-MM.json under the workout's "date start" (as data/health.json has it). Only
 the workout's own minutes; the rest of the upload (the night, the day) is dropped with
 the inbox file. An export record without a curve takes the shortcut's for the same
 stretch. A curve whose workout is no longer in health.json is pruned.
 """
+import calendar
 import datetime as dt
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -111,7 +126,7 @@ MIN_DENSE_RUN = 10        # dense minutes in a row; real workouts run end to end
 MIN_PEAK_BPM = 100        # a block that never reaches this is the watch at rest; real peaks 132+
 
 TIME_RE = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap])?\.?\s*m?\.?(?![a-z])", re.I)
-LABEL_RE = re.compile(r"^(sleep\s+start|sleep\s+end|sleep|rhr\s+times|rhr|hrv\s+times|hrv|kcal\s+times|times|kcal|hr|sent)\s*:\s*(.*)$", re.I)
+LABEL_RE = re.compile(r"^(sleep\s+start|sleep\s+end|sleep|rhr\s+times|rhr|hrv\s+times|hrv|kcal\s+times|times|kcal|hr|sent|workouts)\s*:\s*(.*)$", re.I)
 # Sleep Analysis values as Shortcuts may print them (a word, or HealthKit's number).
 SLEEP_WORDS = [("in bed", "inbed"), ("inbed", "inbed"), ("awake", "awake"), ("deep", "deep"),
                ("rem", "rem"), ("core", "core"), ("unspecified", "asleep"), ("asleep", "asleep")]
@@ -223,7 +238,7 @@ def read_all(path, ref):
         raise ValueError("no hr:/times: sections, so not a shortcut upload")
     hr = pairs(sections["hr"], sections["times"])
     kcal = pairs(sections.get("kcal", []), sections.get("kcal times", [])) if "kcal" in sections else []
-    rest = {k: v for k, v in sections.items() if k.startswith(("sleep", "rhr", "hrv"))}
+    rest = {k: v for k, v in sections.items() if k.startswith(("sleep", "rhr", "hrv", "workouts"))}
     return hr, kcal, rest, ref
 
 
@@ -538,6 +553,170 @@ def kind(start, end, rx):
     return "lifting" if session.startswith(("upper", "lower")) else "other"
 
 
+# ---- the app's workouts (build 19): Apple's own records, read as the page reads them ----
+
+HR_IMPORT_DAYS = 180        # the page's: a curve only for workouts newer than this
+STRENGTH_RE = re.compile(r"^(Traditional|Functional) Strength Training$")
+
+
+def js_round(x):
+    """JavaScript's Math.round: halves go up. Python's round() sends them to even."""
+    return int(math.floor(x + 0.5))
+
+
+def tenths(x):
+    """Math.round(x * 10) / 10, written as JSON writes it: 12 rather than 12.0."""
+    v = js_round(x * 10) / 10
+    return int(v) if v == int(v) else v
+
+
+def hk_time(s):
+    """"2026-10-30 20:05:12 +0800" (export.xml's dates, and Health.swift's) → epoch ms."""
+    t = calendar.timegm((int(s[0:4]), int(s[5:7]), int(s[8:10]), int(s[11:13]), int(s[14:16]), int(s[17:19]))) * 1000
+    off = (int(s[21:23]) * 60 + int(s[23:25])) * 60000
+    return t + off if s[20] == "-" else t - off
+
+
+def is_watch_source(a):
+    return bool(re.search("watch", a.get("sourceName") or "", re.I) or re.search("model:Watch", a.get("device") or ""))
+
+
+def apple_kind(w, rx):
+    """index.html's healthKind: Soccer is football, the strength types lifting, and anything
+    filling 45+ minutes of a football slot football; the rest other."""
+    if w["type"] == "Soccer":
+        return "football"
+    if STRENGTH_RE.match(w["type"]):
+        return "lifting"
+    js_dow = str((dt.date.fromisoformat(w["date"]).weekday() + 1) % 7)
+    fb = (rx or {}).get("football", {}).get(js_dow)
+    if fb:
+        hm = lambda t: int(t[:2]) * 60 + int(t[3:5])
+        if min(hm(w["end"]), hm(fb["end"])) - max(hm(w["start"]), hm(fb["start"])) >= MIN_FOOTBALL_OVERLAP:
+            return "football"
+    return "other"
+
+
+def apple_workout(x, rx, now_ms):
+    """One workout from the app ({a, stats, hr}) → (its summary, its curve or None), the
+    page's healthWorkout() line for line, so both write the same record."""
+    a, stats = x.get("a") or {}, x.get("stats") or {}
+    if not a.get("startDate") or not a.get("endDate") or not a.get("workoutActivityType"):
+        return None, None
+    stat = lambda k: stats.get(k)
+    typ = re.sub(r"([a-z])([A-Z])", r"\1 \2", re.sub(r"^HKWorkoutActivityType", "", a["workoutActivityType"]))
+    t0, t1 = hk_time(a["startDate"]), hk_time(a["endDate"])
+    try:
+        mins = float(a.get("duration"))
+    except (TypeError, ValueError):
+        mins = float("nan")
+    unit = a.get("durationUnit")
+    mins = mins / 60 if unit == "s" else mins * 60 if unit == "hr" else mins
+    if not mins > 0:
+        mins = (t1 - t0) / 60000
+
+    out = {"date": a["startDate"][:10], "start": a["startDate"][11:16], "end": a["endDate"][11:16],
+           "kind": "", "type": typ, "source": "", "min": js_round(mins)}
+    src = a.get("sourceName") or ""
+    out["source"] = "Apple Watch" if is_watch_source(a) else "iPhone" if re.search("iphone", src, re.I) else src[:40]
+
+    en, kcal = stat("HKQuantityTypeIdentifierActiveEnergyBurned"), None
+    if en and en.get("sum"):
+        kcal = float(en["sum"]) / (4.184 if en.get("unit") == "kJ" else 1)
+    elif a.get("totalEnergyBurned"):
+        kcal = float(a["totalEnergyBurned"]) / (4.184 if a.get("totalEnergyBurnedUnit") == "kJ" else 1)
+    if kcal is not None and kcal > 0:
+        out["kcal"] = js_round(kcal)
+
+    dist, du = None, ""
+    for k in ("DistanceWalkingRunning", "DistanceCycling", "DistanceSwimming"):
+        s = stat("HKQuantityTypeIdentifier" + k)
+        if s and s.get("sum"):
+            dist, du = float(s["sum"]), s.get("unit")
+            break
+    if dist is None and a.get("totalDistance"):
+        dist, du = float(a["totalDistance"]), a.get("totalDistanceUnit")
+    if dist is not None:
+        dist = dist * 1.609344 if du == "mi" else dist / 1000 if du == "m" else dist * 0.0009144 if du == "yd" else dist
+        if dist > 0.05:
+            out["km"] = tenths(dist)
+
+    # heart rate: the watch's readings inside the workout window, as the page holds them
+    hr = sorted((float(t), min(255, js_round(float(v)))) for t, v in (x.get("hr") or []))
+    T, V = [t for t, _ in hr], [v for _, v in hr]
+    lo = next((i for i, t in enumerate(T) if t >= t0), len(T))
+    bins, n, wsum, vsum, vmin, vmax = {}, 0, 0.0, 0.0, 999, 0
+    i = lo
+    while i < len(T) and T[i] <= t1:
+        nxt = T[i + 1] if i + 1 < len(T) and T[i + 1] <= t1 else t1
+        wt = min(nxt - T[i], 60000)
+        b = V[i] // 10 * 10
+        bins[b] = bins.get(b, 0) + wt
+        n += 1
+        wsum += wt
+        vsum += V[i] * wt
+        vmin, vmax = min(vmin, V[i]), max(vmax, V[i])
+        i += 1
+    hs = stat("HKQuantityTypeIdentifierHeartRate")
+    have = n >= 2 and wsum > 0
+    if hs and hs.get("average"):
+        out["hr"] = {"avg": js_round(float(hs["average"]))}
+        if hs.get("minimum") or have:
+            out["hr"]["min"] = js_round(float(hs["minimum"]) if hs.get("minimum") else vmin)
+        if hs.get("maximum") or have:
+            out["hr"]["max"] = js_round(float(hs["maximum"]) if hs.get("maximum") else vmax)
+    elif have:
+        out["hr"] = {"avg": js_round(vsum / wsum), "min": vmin, "max": vmax}
+    curve = None
+    if "hr" in out and have and out["source"] == "Apple Watch" and t0 > now_ms - HR_IMPORT_DAYS * 864e5:
+        nb = int((t1 - t0) // (STEP * 1000)) + 1
+        sums, cnt = [0.0] * nb, [0] * nb
+        j = lo
+        while j < len(T) and T[j] <= t1:
+            bi = int(math.floor((T[j] - t0) / (STEP * 1000)))
+            if 0 <= bi < nb:
+                sums[bi] += V[j]
+                cnt[bi] += 1
+            j += 1
+        bpm = [js_round(sums[q] / cnt[q]) if cnt[q] else None for q in range(nb)]
+        while bpm and bpm[-1] is None:
+            bpm.pop()
+        if len(bpm) > 1:
+            curve = {"t0": a["startDate"][11:19], "bpm": bpm}
+    if "hr" in out and have:
+        out["hr"]["n"] = n
+        out["hr"]["bins"] = {}
+        for k in sorted(bins):
+            m = js_round(bins[k] / 6000) / 10          # Math.round(ms / 6000) / 10, as the page
+            m = int(m) if m == int(m) else m
+            if m >= 0.1:
+                out["hr"]["bins"][str(k)] = m
+    out["kind"] = apple_kind(out, rx)
+    return out, curve
+
+
+def health_key(w):
+    return f"{w['date']} {w['start']} {w['type']} {w['source']}"
+
+
+def merge_apple(workouts, rec):
+    """The page's saveWorkouts() for one record: a shortcut record (via) for the same stretch
+    gives way to it, and it replaces whatever has its date, start, type and source.
+    Returns what happened."""
+    ns, ne = span(rec)
+    keep = [w for w in workouts if not (w.get("via") and span(w)[0] < ne and ns < span(w)[1])]
+    dropped = len(workouts) - len(keep)
+    workouts[:] = keep
+    for i, w in enumerate(workouts):
+        if health_key(w) == health_key(rec):
+            if w == rec and not dropped:
+                return "already in"
+            workouts[i] = rec
+            return "updated"
+    workouts.append(rec)
+    return "replaced the shortcut's reading" if dropped else "added"
+
+
 def span(w):
     s = dt.datetime.fromisoformat(w["date"] + "T" + w["start"])
     e = dt.datetime.fromisoformat(w["date"] + "T" + w["end"])
@@ -607,9 +786,14 @@ def from_git():
                 out.write(git("show", f"{commit}:{path}"))
             try:
                 hr, _, sec, sref = read_all(f, dt.datetime.fromisoformat(when).astimezone(SGT))
+                apple = [json.loads(line) for line in sec.pop("workouts", [])]
             except ValueError as e:
                 print(f"{path}: can't read it ({e})")
                 continue
+            for x in apple:                         # the app's workouts (build 19) carry their own readings
+                rec, curve = apple_workout(x, None, dt.datetime.now().timestamp() * 1000)
+                if rec and curve and any(curve_key(w) == curve_key(rec) for w in watch_ws):
+                    found[curve_key(rec)] = curve
             if sec:
                 recs, tls, note = nights(sec, sref, hr)
                 for rec in recs:
@@ -654,11 +838,13 @@ def main():
         rx = None
 
     data, bad, subjects, curves, sleep_tls = load_health(), 0, [], {}, {}
+    now_ms = dt.datetime.now().timestamp() * 1000
     for path in files:
         name = os.path.basename(path)
         ref = dt.datetime.fromtimestamp(os.path.getmtime(path), SGT)
         try:
             hr, kcal, sec, sref = read_all(path, ref)
+            apple = [json.loads(line) for line in sec.pop("workouts", [])]
         except (OSError, ValueError) as e:
             print(f"{name}: can't read it ({e}). Left in inbox/.")
             bad += 1
@@ -680,7 +866,21 @@ def main():
         for s, e, why in cands:
             if why:
                 print(f"{name}: {s:%d %b %H:%M}–{e:%H:%M} not a workout ({why}), skipped.")
-        if not hr:
+        for x in apple:
+            rec, curve = apple_workout(x, rx, now_ms)
+            if not rec:
+                print(f"{name}: a workout with no start, end or type, skipped.")
+                continue
+            what = merge_apple(data["workouts"], rec)
+            print(f"{name}: {rec['date']} {rec['start']}–{rec['end']} {rec['kind']} ({rec['type']}), {rec['min']} min"
+                  + (f", HR {rec['hr']['avg']} avg" if rec.get("hr") else "") + f", Apple's record: {what}")
+            if curve:
+                curves[curve_key(rec)] = curve
+            if what != "already in":
+                subjects.append(f"{rec['date']} {rec['kind']}")
+        if not hr and apple:
+            pass                                  # the app's workouts carry their own heart rate
+        elif not hr:
             # Locked, iOS returns nothing at all. With the night in, Health was readable and
             # the heart-rate step's date window missed: the 12-08 match, sent at 01:40.
             print(f"{name}: no heart-rate readings in it" + (
