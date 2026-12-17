@@ -15,6 +15,11 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: Matchday
+        excludes: ["PrivacyInfo.xcprivacy"]
+      # Named here so it is certain to be packed into the app: App Store Connect reads the
+      # reasons in it (build 20; build 19 used UserDefaults without one).
+      - path: Matchday/PrivacyInfo.xcprivacy
+        buildPhase: resources
     settings:
       base:
         PRODUCT_NAME: Matchday

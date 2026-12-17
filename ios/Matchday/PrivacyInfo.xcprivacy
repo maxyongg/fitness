@@ -8,7 +8,20 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
+	<!-- Every "required reason" API the app uses needs its reason here, or App Store Connect
+	     drops the build after a green upload (ITMS-91053, emailed to the account). Build 19
+	     was the first to use one: UserDefaults, for Sync.swift's log, its record of the
+	     nights sent and its place in Health's workouts. CA92.1: the app's own data only. -->
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

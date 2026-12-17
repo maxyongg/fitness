@@ -238,6 +238,15 @@ sends the watch's workouts and nights when Health wakes the app). The workflow i
   closed. If it says "not allowed" for a type, the entitlement didn't survive the cloud
   signing: check the uploaded build's entitlements (Next builds 1, Risk). Next, if it
   works: native widgets (Next builds 5) would read the same data.
+- **Build 20, version 1.2** (2026-12-17): build 19 with its privacy declaration. Build 19
+  uploaded green but never reached TestFlight (over half an hour, on his word "over an
+  hour"): it was the first build to use a "required reason" API (`UserDefaults`, in
+  `Sync.swift`) and `PrivacyInfo.xcprivacy` declared none, which App Store Connect
+  refuses after the upload (ITMS-91053, by email to the account, not in the run's log).
+  Now declared (CA92.1, the app's own data), and `project.yml` names the file as a
+  resource so it is certainly packed. **Rule for every build:** a new use of
+  `UserDefaults`, file dates, system uptime, disk space or the keyboards list needs its
+  reason in `PrivacyInfo.xcprivacy` first (Apple's "required reason API" list).
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
