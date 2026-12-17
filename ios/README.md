@@ -280,7 +280,9 @@ colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The
   Check: the five fit with Football's "TUE·FRI" whole; + → Own workout from History.
   **Uploaded 2026-12-17.**
 - **Build 22, version 1.3** (2026-12-17): the widgets and the rest timer's Live Activity
-  (How it works). The first build with a second target: if the export fails on
+  (How it works). **Uploaded 2026-12-17**: compiled first time, and the export's automatic
+  signing registered the extension's App ID and profile by itself (nothing ticked by hand).
+  The first build with a second target: if a later export fails on
   `com.maxyongg.matchday.widgets` (no App ID, no profile), register it by hand as in
   Setup step 3 (description `Matchday Widgets`, no capabilities) and run the workflow
   again. Check: add both widgets (long-press the Home Screen → Edit → Add Widget →
