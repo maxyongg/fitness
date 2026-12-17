@@ -196,10 +196,14 @@ def shared_names(rx):
 
 
 def entries(log, rx_name, session_name=None):
-    """[(date, session name, exercise)] for every logged variant of rx_name, oldest first."""
+    """[(date, session name, exercise)] for every logged variant of rx_name, oldest first.
+    His own workouts ("Own: …", a class or another gym) are left out: other equipment, not a
+    reading on the programme's lift."""
     out = []
     for s in log:
         if session_name and s["name"] != session_name:
+            continue
+        if s["name"].startswith("Own:"):
             continue
         for ex in s["exs"]:
             if matches(ex["name"], rx_name):

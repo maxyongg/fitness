@@ -223,6 +223,9 @@ function buildMessage(session, rx, history) {
   const cur = rx && rx.sessions && rx.sessions[session.session_id];
   if (cur) {
     parts.push("PRESCRIPTION FOR THIS SESSION (as of " + (rx.asof || "?") + ")\n" + formatRx(cur, true));
+  } else if (session.session_id === "own") {
+    parts.push("PRESCRIPTION FOR THIS SESSION\nNone: his own workout, off the programme (a class, or the gym with others, " +
+      "maybe on other equipment). Read it as extra work around the programme, not against a prescription; it doesn't change the session he's owed next.");
   } else {
     parts.push("PRESCRIPTION FOR THIS SESSION\nNot matched to a programme session (imported). Judge it against the history.");
   }
@@ -304,6 +307,10 @@ function formatSleep(sl) {
 
 function formatSession(s) {
   const lines = [s.date + " · " + (s.session || "Session")];
+  const own = s.own || {};
+  if (own.minutes || own.effort) {
+    lines.push("Own workout: " + [own.minutes ? own.minutes + " min" : "", own.effort ? "effort " + own.effort + "/10" : ""].filter(Boolean).join(", "));
+  }
   if (s.notes && s.notes !== "Imported from Strong") lines.push("Note: " + s.notes);
 
   let lastGroup = 0;

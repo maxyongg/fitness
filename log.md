@@ -26,6 +26,18 @@ effort: n/10 | 80 min | load: n | format, venue | note: free text
 plays 8 of 12 ten-minute games (three teams rotate), so minutes are always 80, and
 `load` is effort × minutes. A missed match reads `did not play` instead of the numbers.
 
+His own workouts (from 2026-12-17, the page's Own tab: a class, the gym with others) are
+named by him and marked `Own:`. Minutes, effort and load appear when he gave them:
+
+```
+## YYYY-MM-DD · Day · Own: name
+60 min | effort: n/10 | load: n | note: free text
+- Exercise — weight × reps, reps, reps
+```
+
+They count as training done, but they are off the programme: the load review, the
+next-session picker and the nightly re-prescription leave them out, like football.
+
 Exercises are listed in the order they were performed. That ordering is data in this
 project, not formatting — do not sort or regroup it.
 

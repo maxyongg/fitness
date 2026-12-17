@@ -93,8 +93,8 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .tabs-in { max-width: 640px; margin: 0 auto; padding: 0 10px; display: flex; }
 .tab { flex: 1; appearance: none; border: 0; background: none; cursor: pointer;
   padding: 8px 2px 10px; position: relative; color: var(--ink-3); text-align: center; }
-.tab b { display: block; font-family: var(--font-d); font-weight: 700; font-size: 18px;
-  letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
+.tab b { display: block; font-family: var(--font-d); font-weight: 700; font-size: min(18px, 3.4vw);
+  letter-spacing: .02em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
 .tab small { display: flex; align-items: center; justify-content: center; gap: 5px;
   font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-top: 1px; }
 .tab::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: -1px; height: 3px;
@@ -145,6 +145,22 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .ex { font-family: var(--font-d); font-weight: 600; font-size: 23px; line-height: 1.08;
   letter-spacing: .005em; margin-top: 3px; }
 .swapped { font-size: 12px; color: var(--ink-3); font-style: italic; margin-top: 2px; }
+/* ---- own workout (a class, the gym with others) ---- */
+.own-name { width: 100%; margin: 6px 0 4px; padding: 0; border: 0; background: none; color: var(--ink);
+  font-family: var(--font-d); font-weight: 700; font-size: min(40px, 9vw); line-height: 1; text-transform: uppercase; }
+.own-name::placeholder { color: var(--ink-3); opacity: .55; }
+.own-name:focus { outline: 0; }
+.own-presets { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+.own-presets button, .own-ctl button { appearance: none; height: 34px; padding: 0 12px; border: 1px solid var(--rule-2);
+  border-radius: 8px; background: none; color: var(--ink-2); cursor: pointer;
+  font-family: var(--font-m); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.own-presets button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.own-ctl { display: flex; gap: 6px; margin-top: 8px; }
+.own-ctl .x { margin-left: auto; color: var(--ink-3); border-style: dashed; }
+.own-add { width: 100%; margin: 10px 0 0; }
+.own-min { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.own-min .kg { flex: 0 0 96px; }
+.own-min p { font-size: 13px; color: var(--ink-3); }
 .tgt { margin-left: auto; flex: none; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .tgt b { color: var(--ink); font-weight: 600; }
 .tgt .tot { color: var(--accent); font-weight: 600; margin-left: 6px; }
@@ -487,6 +503,13 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 .so-tag { font-family: var(--font-m); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .so-check { width: 20px; color: var(--accent); text-align: center; font-weight: 700; }
 .sheet-body { padding: 0 20px 8px; }
+/* the swap sheet's "any exercise": every exercise in the log, or a new one typed in */
+.sheet-search { padding: 14px 20px 8px; border-top: 1px solid var(--rule); }
+.sheet-search span { display: block; font-family: var(--font-m); font-size: 10px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.sheet-search input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--rule-2); border-radius: 9px;
+  background: var(--ground); color: var(--ink); font: 16px var(--font-b); }
+.sheet-opt.new .so-name { color: var(--accent); }
 .sheet-body label { display: block; font-family: var(--font-m); font-size: 10px; letter-spacing: .12em;
   text-transform: uppercase; color: var(--ink-3); margin: 12px 0 6px; }
 .sheet-body input { width: 100%; height: 46px; padding: 0 12px; border: 1px solid var(--rule-2); border-radius: 9px;
@@ -592,7 +615,9 @@ details.sl-more[open] > summary { border-bottom: 1px solid var(--rule); }
 html.chrome .top, html.chrome .nav, html.chrome .page-title, html.chrome body::before { display: none; }
 html.chrome body { padding-top: env(safe-area-inset-top);
   padding-bottom: calc(env(safe-area-inset-bottom) + 28px); }
-html.chrome .wrap > .page-sub:first-child, html.chrome .wrap > .page-title + .page-sub { margin-top: 14px; }
+/* Room under the title bar: the first thing on each page tab (the Sessions/Debriefs
+   switch, the programme's line) sat flush against it (2026-12-17). */
+html.chrome .view:not(#view-train) > .wrap { padding-top: 22px; }
 @media (min-width: 760px) {
   html.chrome #view-train #main > .brief {
     max-height: calc(100vh - env(safe-area-inset-top) - 64px - env(safe-area-inset-bottom) - 28px); }
@@ -879,8 +904,12 @@ if (window.matchdayApp && window.matchdayApp.chrome) document.documentElement.cl
 <div class="scrim" id="rotate-bg" onclick="closeRotateSheet()"></div>
 <div class="sheet" id="rotate-sheet">
   <div class="sheet-handle"></div>
-  <div class="sheet-h"><span>Swap for today</span><b id="rotate-title">Swap exercise</b></div>
+  <div class="sheet-h"><span id="rotate-kick">Swap for today</span><b id="rotate-title">Swap exercise</b></div>
   <div id="rotate-opts"></div>
+  <div class="sheet-search"><span id="ex-search-h">Any exercise</span>
+    <input type="search" id="ex-search" placeholder="Search, or type a new one" autocomplete="off"
+      autocapitalize="words" oninput="renderExList()"></div>
+  <div id="ex-list"></div>
 </div>
 
 <script>
@@ -940,6 +969,9 @@ var HR_NOTE = "Heart rate per workout as 15-second means (bpm; null where the wa
   + "readings to the minute, so within a minute their place is spread evenly. Written by watch.py and the "
   + "page's Health import; read via health.py --curve.";
 var cur = null;
+/* Today's swaps to any exercise, slot index → name, for the session on screen. They live
+   in its draft, so they last until it is saved (or the draft expires), never longer. */
+var freeSwaps = {};
 var nextId = null;
 var nextLiftId = null;
 var fbPlayed = true;
@@ -1025,7 +1057,7 @@ function rxChanged() {
   nextLiftId = pickNext(d);
   nextId = RX.football[d.getDay()] && !isSaved(isoDate(d), "football") ? "football" : nextLiftId;
   renderTabs();
-  pick(cur === "football" || RX.sessions[cur] ? cur : nextId);
+  pick(cur === "football" || cur === "own" || RX.sessions[cur] ? cur : nextId);
   renderWeek();
   renderHistory();
 }
@@ -1104,7 +1136,8 @@ function rxStatus() {
   if (!after) return "Prescribed " + fmtDate(RX.asof);
   var aDate = after.slice(0, 10), aName = after.slice(11);
   var s = "Prescribed after " + aName + ", " + fmtDate(aDate);
-  var h = getHistory().filter(function(x) { return x.session_id !== "football"; })[0];
+  /* Football and own workouts don't get re-prescribed after (represcribe.py). */
+  var h = getHistory().filter(function(x) { return x.session_id !== "football" && x.session_id !== "own"; })[0];
   if (h && h.date && (h.date > aDate || (h.date === aDate && h.session !== aName))) {
     s += " · " + h.session + " next, " + nextRunLabel();
   }
@@ -1189,10 +1222,11 @@ function switchView(v) {
 /* ---- tabs ---- */
 function renderTabs() {
   var fbDays = Object.keys(RX.football).map(function(dow) { return SHORT_DAY[dow]; }).join("·");
-  document.getElementById("tabs").innerHTML = ORDER.concat(["football"]).map(function(id) {
-    var s = RX.sessions[id] || { name: "Football" };
+  document.getElementById("tabs").innerHTML = ORDER.concat(["football", "own"]).map(function(id) {
+    var s = RX.sessions[id] || { name: id === "own" ? "Own" : "Football" };
     return '<button class="tab" data-id="' + id + '" onclick="pick(\'' + id + '\')">'
-      + '<b>' + s.name + '</b><small>' + (id === "football" ? fbDays : s.day.slice(0, 3)) + (id === nextId ? '<i class="nx"></i>' : '') + '</small></button>';
+      + '<b>' + s.name + '</b><small>' + (id === "football" ? fbDays : id === "own" ? "Any" : s.day.slice(0, 3))
+      + (id === nextId ? '<i class="nx"></i>' : '') + '</small></button>';
   }).join("");
 }
 
@@ -1200,6 +1234,7 @@ function pick(id) {
   cur = id;
   document.querySelectorAll(".tab").forEach(function(t) { t.classList.toggle("active", t.dataset.id === id); });
   if (id === "football") renderFootball();
+  else if (id === "own") renderOwn();
   else renderSession(id);
   updateSaveBtn();
   window.scrollTo(0, 0);
@@ -1225,13 +1260,24 @@ function saveSwap(sid, idx, name) {
 /* A stored swap only counts while it is still one of that slot's alternatives, so a slot
    moving position (deadlift to Upper B, 2026-10-02) can't carry an old swap with it. */
 function getActiveName(sid, idx) {
+  if (isFreeSwap(sid, idx)) return freeSwaps[idx];
   var ex = RX.sessions[sid].exercises[idx], sw = swaps[swapKey(sid, idx)];
   return sw && (ex.alts || []).indexOf(sw) !== -1 ? sw : ex.name;
+}
+
+function isFreeSwap(sid, idx) { return sid === cur && !!freeSwaps[idx]; }
+
+/* The free swaps kept in a session's draft. */
+function draftFree(sid) {
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(draftKey(sid)) || "null"); } catch (e) {}
+  return d && d.v && d.v.free && Date.now() - d.t <= DRAFT_TTL ? d.v.free : {};
 }
 
 /* ---- render session ---- */
 function renderSession(id) {
   var s = RX.sessions[id];
+  freeSwaps = draftFree(id);
   var when = id === nextLiftId && nextLiftDate ? dayLabel(nextLiftDate) : nextDateFor(id);
   var totalSets = s.exercises.reduce(function(n, ex) { return n + ex.sets; }, 0);
   shortOn = false;
@@ -1287,6 +1333,7 @@ function shortSlots(s) {
 }
 
 function inShort(i) {
+  if (cur === "own") return true;
   var keep = shortSlots(RX.sessions[cur]);
   return !shortOn || !keep.length || keep.indexOf(i) !== -1;
 }
@@ -1471,7 +1518,8 @@ function slotCard(ex, idx, sid) {
   var anc = ex.type === "anchor";
   var activeName = getActiveName(sid, idx);
   var isSwapped = activeName !== ex.name;
-  var bw = ex.unit === "BW";
+  var free = isFreeSwap(sid, idx), known = free ? catalogEntry(activeName) : null;
+  var bw = ex.unit === "BW" && !free;
   var tbd = !bw && !ex.load;
 
   var loadStr;
@@ -1479,12 +1527,9 @@ function slotCard(ex, idx, sid) {
   else if (tbd || isSwapped) loadStr = "TBD";
   else loadStr = ex.load + "kg";
 
-  var hasAlts = !anc && ex.alts && ex.alts.length > 0;
-  var kick;
-  if (anc) kick = '<div class="kick">Anchor</div>';
-  else if (hasAlts) kick = '<button class="kick" onclick="openRotateSheet(\'' + sid + '\',' + idx + ')">'
-    + esc(ex.slot || "Rotate") + ICON_SWAP + '</button>';
-  else kick = '<div class="kick">' + esc(ex.slot || "Rotate") + '</div>';
+  /* Every slot opens the swap sheet: its alternatives, if it has any, then any exercise. */
+  var kick = '<button class="kick" onclick="openRotateSheet(\'' + sid + '\',' + idx + ')">'
+    + esc(anc ? "Anchor" : ex.slot || "Rotate") + ICON_SWAP + '</button>';
 
   var tgt = '<span class="tgt mono"><b>' + loadStr + '</b> · ' + ex.sets + '×' + ex.reps.replace("-", "–")
     + (ex.reps.indexOf("AMRAP") !== -1 ? '<span class="tot" id="tot-' + idx + '"></span>' : '') + '</span>';
@@ -1493,7 +1538,9 @@ function slotCard(ex, idx, sid) {
     + '<div class="slot-no">' + (idx + 1) + ICON_CHECK + '</div>'
     + '<div class="slot-b"><div class="slot-top">' + kick + tgt + '</div>'
     + '<h2 class="ex">' + esc(activeName) + '</h2>'
-    + (isSwapped ? '<div class="swapped" id="sw-' + idx + '">Swapped from ' + esc(ex.name) + ' — no history here, set the load</div>' : '');
+    + (isSwapped ? '<div class="swapped" id="sw-' + idx + '">Swapped from ' + esc(ex.name)
+      + (free ? ' for today — ' + (known && known.last ? 'last ' + esc(fmtDate(known.last) + ': ' + known.text) : 'new, set the load')
+        : ' — no history here, set the load') + '</div>' : '');
 
   if (!isSwapped) {
     if (ex.do) h += '<p class="do">' + esc(ex.do) + '</p>';
@@ -1507,7 +1554,8 @@ function slotCard(ex, idx, sid) {
     if (ex.call) h += '<p class="call"><b>Call</b>' + esc(ex.call) + '</p>';
   }
 
-  h += '<div class="log">' + logRow(ex, idx, (tbd || isSwapped) ? "" : ex.load) + '</div></div></article>';
+  var load = free ? (known && known.kg ? known.kg : "") : (tbd || isSwapped) ? "" : ex.load;
+  h += '<div class="log">' + logRow(free ? Object.assign({}, ex, { unit: "kg" }) : ex, idx, load) + '</div></div></article>';
   return h;
 }
 
@@ -1540,9 +1588,9 @@ function toggleWhy(btn, idx) {
 
 /* ---- live feedback: logged count, done slots, AMRAP totals ---- */
 function refreshProgress() {
-  var s = RX.sessions[cur];
+  var list = cur === "own" ? own.exercises : RX.sessions[cur].exercises;
   var logged = 0;
-  s.exercises.forEach(function(ex, i) {
+  list.forEach(function(ex, i) {
     if (!inShort(i)) return;
     var ins = document.querySelectorAll('.set-in[data-ex="' + i + '"]');
     var n = 0, sum = 0;
@@ -1655,11 +1703,172 @@ function collectFootball() {
   };
 }
 
+/* ---- own workout ----
+
+   A session he builds himself (2026-12-17): a class, or the gym with others. Named, with any
+   exercises (from the log, or new) and their sets, and how long and how hard it was. Saved
+   as "Own: <name>", session_id "own": drain.py logs it like a session and the Progress tab
+   counts it, but review.py, the picker and the nightly re-prescription leave it out, as they
+   do football, so it never changes the session he is owed. Kept in OWN_KEY until saved. */
+var OWN_KEY = "matchday_own";
+var OWN_PRESETS = ["Class", "Gym with others"];
+var OWN_TEXT = "Off the programme: a class, or the gym with others. It goes in the log and counts on "
+  + "Progress, and doesn’t change the session you’re owed.";
+var own = null;
+
+function ownBlank() { return { t: Date.now(), name: "", minutes: "", effort: null, exercises: [], notes: "" }; }
+
+function ownLoad() {
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem(OWN_KEY) || "null"); } catch (e) {}
+  own = o && o.exercises && Date.now() - (o.t || 0) <= DRAFT_TTL ? o : ownBlank();
+}
+
+function ownStore() {
+  own.t = Date.now();
+  try { localStorage.setItem(OWN_KEY, JSON.stringify(own)); } catch (e) {}
+}
+
+/* What is typed on the page, into `own`. */
+function ownSync() {
+  if (cur !== "own" || !own) return;
+  var v = function(id, was) { var el = document.getElementById(id); return el ? el.value : was; };
+  own.name = v("own-name", own.name);
+  own.minutes = v("own-min", own.minutes);
+  own.notes = v("notes", own.notes);
+  own.exercises.forEach(function(x, i) {
+    x.weight = v("w-" + i, x.weight);
+    x.reps = x.reps.map(function(r, k) { return v("s-" + i + "-" + k, r); });
+  });
+}
+
+function ownRead() {
+  var e = own.effort, m = parseInt(own.minutes) || 0;
+  return e ? e + " / 10 — " + EFFORT_WORDS[e] + (m ? " · load " + e * m : "") : "Effort not recorded";
+}
+
+function renderOwn() {
+  if (!own) ownLoad();
+  var d = new Date(), total = 0;
+  own.exercises.forEach(function(x) { total += x.reps.length; });
+  var h = '<section class="brief">'
+    + '<div class="brief-meta mono">Today · ' + SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()]
+    + ' <span class="pill">Own</span></div>'
+    + '<input class="own-name" id="own-name" placeholder="Name it" maxlength="40" autocapitalize="words" autocomplete="off" value="' + esc(own.name) + '">'
+    + '<div class="own-presets">' + OWN_PRESETS.map(function(p) {
+        return '<button data-p="' + esc(p) + '" onclick="ownPreset(this.dataset.p)"' + (own.name === p ? ' class="on"' : '') + '>' + esc(p) + '</button>';
+      }).join("") + '</div>'
+    + '<p class="brief-text">' + esc(OWN_TEXT) + '</p>'
+    + '<div class="stats"><span><b>' + own.exercises.length + '</b> exercises</span>'
+    + '<span class="live"><b id="prog">0</b>/<span id="st-of">' + total + '</span> logged</span></div></section>';
+  h += '<div class="slots">' + own.exercises.map(ownCard).join("") + '</div>'
+    + '<button class="btn btn-ghost own-add" onclick="openExPicker()">+ Add exercise</button>';
+  h += '<div class="sec">Time and effort</div><div class="block">'
+    + '<div class="own-min"><label class="kg"><input type="number" id="own-min" inputmode="numeric" placeholder="–" value="'
+    + esc(own.minutes) + '" aria-label="Minutes"><span>min</span></label>'
+    + '<p>How long, and how hard the whole thing felt, ~30 min after. All a class needs; optional with sets logged.</p></div>'
+    + '<div class="effort-scale" id="own-effort">';
+  for (var e = 1; e <= 10; e++) h += '<button class="pv' + (own.effort === e ? " on" : "") + '" onclick="ownEffort(' + e + ')">' + e + '</button>';
+  h += '</div><div class="pain-read' + (own.effort ? " g" : "") + '" id="own-read">' + esc(ownRead()) + '</div></div>';
+  h += '<div class="sec">Notes</div><div class="block"><div class="block-h"><b>Notes</b><span>Saved with the workout</span></div>'
+    + '<textarea class="field" id="notes" placeholder="The class, who you trained with, how it felt…">' + esc(own.notes) + '</textarea></div>';
+  if (own.name || own.exercises.length || own.minutes || own.effort || own.notes)
+    h += '<button class="hist-link" onclick="ownClear(true)">Start over</button>';
+  document.getElementById("main").innerHTML = h;
+  own.exercises.forEach(function(x, i) {
+    x.reps.forEach(function(r, k) { var el = document.getElementById("s-" + i + "-" + k); if (el) el.value = r; });
+  });
+  refreshProgress();
+}
+
+function ownCard(x, i) {
+  var c = catalogEntry(x.name);
+  return '<article class="slot rotate" id="slot-' + i + '">'
+    + '<div class="slot-no">' + (i + 1) + ICON_CHECK + '</div>'
+    + '<div class="slot-b"><div class="slot-top"><div class="kick">Own</div></div>'
+    + '<h2 class="ex">' + esc(x.name) + '</h2>'
+    + (c && c.last ? '<div class="last"><span class="lbl">Last</span><span class="txt">' + esc(fmtDate(c.last) + " · " + c.text) + '</span></div>'
+      : '<div class="swapped">New: not in the log yet. Leave kg empty for bodyweight.</div>')
+    + '<div class="log">' + logRow({ unit: "kg", sets: x.reps.length, reps: "reps" }, i, x.weight) + '</div>'
+    + '<div class="own-ctl"><button onclick="ownSets(' + i + ',-1)"' + (x.reps.length < 2 ? " disabled" : "") + '>− Set</button>'
+    + '<button onclick="ownSets(' + i + ',1)">+ Set</button><button class="x" onclick="ownRemove(' + i + ')">Remove</button></div>'
+    + '</div></article>';
+}
+
+function ownChange(fn) {
+  ownSync();
+  fn();
+  ownStore();
+  renderOwn();
+}
+
+function ownAdd(name) {
+  var c = catalogEntry(name);
+  ownChange(function() { own.exercises.push({ name: name, weight: c && c.kg ? String(c.kg) : "", reps: ["", "", ""] }); });
+  var card = document.getElementById("slot-" + (own.exercises.length - 1));
+  if (card && !nativeTrain()) card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function ownRemove(i) { ownChange(function() { own.exercises.splice(i, 1); }); }
+function ownSets(i, d) {
+  ownChange(function() {
+    var x = own.exercises[i];
+    if (!x) return;
+    if (d > 0 && x.reps.length < 10) x.reps.push("");
+    else if (d < 0 && x.reps.length > 1) x.reps.pop();
+  });
+}
+function ownPreset(p) { ownChange(function() { own.name = own.name === p ? "" : p; }); }
+function ownEffort(v) { ownChange(function() { own.effort = own.effort === v ? null : v; }); }
+function ownClear(ask) {
+  if (ask && !confirm("Clear this workout?")) return;
+  own = ownBlank();
+  ownStore();
+  renderOwn();
+}
+
+function openExPicker() {
+  rotateTarget = { mode: "add" };
+  document.getElementById("rotate-kick").textContent = "Own workout";
+  document.getElementById("rotate-title").textContent = "Add exercise";
+  document.getElementById("rotate-opts").innerHTML = "";
+  document.getElementById("ex-search-h").textContent = "Any exercise";
+  document.getElementById("ex-search").value = "";
+  renderExList();
+  document.getElementById("rotate-bg").classList.add("show");
+  document.getElementById("rotate-sheet").classList.add("show");
+}
+
+function collectOwn() {
+  ownSync();
+  var exercises = [];
+  own.exercises.forEach(function(x) {
+    var sets = x.reps.map(function(r) { return { reps: parseInt(r) || 0 }; });
+    if (anyReps(sets)) exercises.push({ name: x.name, sets: sets, weight: parseFloat(x.weight) || 0 });
+  });
+  var name = (own.name || "").trim(), min = parseInt(own.minutes) || 0, eff = own.effort || null;
+  return {
+    date: isoDate(new Date()),
+    session: "Own: " + name,
+    session_id: "own",
+    own: { name: name, minutes: min || null, effort: eff, load: min && eff ? min * eff : null },
+    exercises: exercises,
+    notes: (own.notes || "").trim()
+  };
+}
+
 /* ---- draft: survives a reload, a locked phone, or a peek at another tab ---- */
 function draftKey(sid) { return "matchday_draft_" + sid; }
 
 function saveDraft() {
   if (!cur) return;
+  if (cur === "own") {
+    ownSync();
+    ownStore();
+    var rd = document.getElementById("own-read");
+    if (rd) rd.textContent = ownRead();
+    document.querySelectorAll(".own-presets button").forEach(function(b) { b.classList.toggle("on", b.dataset.p === own.name); });
+    return;
+  }
   var v = {};
   document.querySelectorAll("#main [data-k]").forEach(function(el) {
     if (el.value !== el.defaultValue) v[el.dataset.k] = el.value;
@@ -1667,7 +1876,10 @@ function saveDraft() {
   if (cur === "football") {
     if (fbEffort !== null) v.effort = fbEffort;
     if (!fbPlayed) v.played = false;
-  } else if (shortOn) v.short = true;
+  } else {
+    if (shortOn) v.short = true;
+    if (Object.keys(freeSwaps).length) v.free = freeSwaps;
+  }
   try {
     if (Object.keys(v).length) localStorage.setItem(draftKey(cur), JSON.stringify({ t: Date.now(), v: v }));
     else localStorage.removeItem(draftKey(cur));
@@ -1682,6 +1894,7 @@ function restoreDraft(sid) {
     if (k === "effort") { fbEffort = d.v.effort; return; }
     if (k === "played") { fbPlayed = d.v.played; return; }
     if (k === "short") { shortOn = !!d.v.short; return; }
+    if (k === "free") return;          /* read before the cards are drawn (draftFree) */
     var el = document.querySelector('#main [data-k="' + k + '"]');
     if (el) el.value = d.v[k];
   });
@@ -1700,17 +1913,23 @@ function rotateOptions(sid, idx) {
   var ex = RX.sessions[sid].exercises[idx], activeName = getActiveName(sid, idx);
   var r = reviewFor(sid, idx), alts = {};
   ((r && r.alts) || []).forEach(function(a) { alts[a.name] = a; });
-  return [ex.name].concat(ex.alts || []).map(function(name, i) {
+  var list = [ex.name].concat(ex.alts || []).map(function(name, i) {
     var a = alts[name];
     var seen = i === 0 ? (r && r.last && r.last[0]) : a && (a.date ? a.date.slice(5) + " " + a.text : "Never logged");
     return { name: name, seen: seen || "", prescribed: i === 0, active: name === activeName };
   });
+  if (!list.some(function(o) { return o.active; })) list.push({ name: activeName, seen: "Today only", prescribed: false, active: true });
+  return list;
 }
 
 function openRotateSheet(sid, idx) {
-  rotateTarget = { sid: sid, idx: idx };
+  rotateTarget = { mode: "swap", sid: sid, idx: idx };
   var ex = RX.sessions[sid].exercises[idx];
-  document.getElementById("rotate-title").textContent = ex.slot || "Swap exercise";
+  document.getElementById("rotate-kick").textContent = "Swap for today";
+  document.getElementById("rotate-title").textContent = ex.type === "anchor" ? ex.name : ex.slot || "Swap exercise";
+  document.getElementById("ex-search-h").textContent = "Or any exercise";
+  document.getElementById("ex-search").value = "";
+  renderExList();
   document.getElementById("rotate-opts").innerHTML = rotateOptions(sid, idx).map(function(o, i) {
     return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
       + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
@@ -1722,6 +1941,7 @@ function openRotateSheet(sid, idx) {
 }
 
 function closeRotateSheet() {
+  document.getElementById("ex-search").blur();
   document.getElementById("rotate-bg").classList.remove("show");
   document.getElementById("rotate-sheet").classList.remove("show");
   rotateTarget = null;
@@ -1729,17 +1949,134 @@ function closeRotateSheet() {
 
 function pickRotate(i) {
   if (!rotateTarget) return;
-  var t = rotateTarget, ex = RX.sessions[t.sid].exercises[t.idx];
+  var t = rotateTarget, o = rotateOptions(t.sid, t.idx)[i];
   closeRotateSheet();
-  swapTo(t.sid, t.idx, [ex.name].concat(ex.alts || [])[i]);
+  if (o) swapTo(t.sid, t.idx, o.name);
 }
 
+/* The slot's own choices (its exercise, its alternatives) stay chosen, as they always did;
+   anything else is for today only, kept in the draft. The typed sets stay either way, so a
+   slot logged under the wrong name can be put right before saving. */
 function swapTo(sid, idx, name) {
+  var ex = RX.sessions[sid].exercises[idx];
+  if (!name) return;
+  if (name === ex.name || (ex.alts || []).indexOf(name) !== -1) {
+    delete freeSwaps[idx];
+    saveSwap(sid, idx, name);
+  } else freeSwaps[idx] = name;
   saveDraft();
-  saveSwap(sid, idx, name);
   var y = window.scrollY;
   renderSession(cur);
   window.scrollTo(0, y);
+}
+
+/* ---- every exercise: for a swap to anything, and the own workout ----
+
+   Each exercise in log.md and data/history.json (the copies the History and Progress tabs
+   cache), with when it was last done and how, newest first; then the programme's names and
+   the muscle map's, so a phone with no log cached still has a list. */
+var catalogMemo = null, catalogFetching = false;
+
+function exerciseCatalog() {
+  var log = null, hist = null;
+  try { log = localStorage.getItem("matchday_log"); hist = localStorage.getItem("matchday_hist"); } catch (e) {}
+  var sig = (progSessions ? progSessions.length : 0) + ":" + (log ? log.length : 0) + ":" + (hist ? hist.length : 0) + ":" + (RX ? RX.asof : "");
+  if (catalogMemo && catalogMemo.sig === sig) return catalogMemo.list;
+  if (!log && !catalogFetching && getToken()) {
+    catalogFetching = true;              /* the next look has the log in it */
+    fetchRepoFile("log.md").then(function(t) {
+      if (/^# Session log/.test(t)) try { localStorage.setItem("matchday_log", t); } catch (e) {}
+    }).catch(function() {}).then(function() { catalogFetching = false; if (rotateTarget) renderExList(); });
+  }
+  var sessions = progSessions;
+  if (!sessions && log) {
+    try {
+      var l = parseLog(log);
+      sessions = (hist ? parseHistory(JSON.parse(hist), l.length ? l[0].date : "") : []).concat(l);
+    } catch (e) { sessions = []; }
+  }
+  var by = {};
+  var add = function(name) {
+    var k = name.toLowerCase();
+    return by[k] || (by[k] = { name: name, last: "", text: "", kg: 0, n: 0 });
+  };
+  (sessions || []).forEach(function(se) {
+    if (se.name === "Football") return;
+    se.exs.forEach(function(ex) {
+      var c = add(ex.name);
+      c.n++;
+      if (se.date >= c.last) {
+        c.last = se.date; c.name = ex.name; c.text = setsText(ex);
+        c.kg = 0;
+        ex.sets.forEach(function(st) { if (!st.warm && !st.bw && st.kg > c.kg) c.kg = st.kg; });
+      }
+    });
+  });
+  if (RX) Object.keys(RX.sessions).forEach(function(sid) {
+    RX.sessions[sid].exercises.forEach(function(ex) { [ex.name].concat(ex.alts || []).forEach(add); });
+  });
+  Object.keys(MUSCLES).forEach(add);
+  var list = Object.keys(by).map(function(k) { return by[k]; }).sort(function(a, b) {
+    return a.last !== b.last ? (a.last < b.last ? 1 : -1) : b.n - a.n || (a.name < b.name ? -1 : 1);
+  });
+  catalogMemo = { sig: sig, list: list };
+  return list;
+}
+
+function catalogEntry(name) {
+  var k = String(name || "").toLowerCase();
+  return exerciseCatalog().filter(function(c) { return c.name.toLowerCase() === k; })[0] || null;
+}
+
+/* "60kg × 8, 8, 7", "BW × 10, 9", "+11kg × 8, 7, 4": working sets, as the log writes them. */
+function setsText(ex) {
+  var out = [], load = null, reps = [];
+  ex.sets.forEach(function(st) {
+    if (st.warm) return;
+    var l = st.bw ? (st.kg ? (st.kg > 0 ? "+" : "") + st.kg + "kg" : "BW") : st.kg + "kg";
+    var r = st.secs ? Math.floor(st.secs / 60) + ":" + ("0" + st.secs % 60).slice(-2) : String(st.reps);
+    if (l !== load && reps.length) { out.push(load + " × " + reps.join(", ")); reps = []; }
+    load = l;
+    reps.push(r);
+  });
+  if (reps.length) out.push(load + " × " + reps.join(", "));
+  return out.join(", ");
+}
+
+/* A name typed in lower case reads like the log's ("cable lateral raise" → "Cable Lateral Raise"). */
+function tidyName(q) {
+  q = q.replace(/\s+/g, " ").trim();
+  return q === q.toLowerCase() ? q.replace(/(^|[\s(\-])([a-z])/g, function(m, a, b) { return a + b.toUpperCase(); }) : q;
+}
+
+function renderExList() {
+  var t = rotateTarget;
+  if (!t) return;
+  var q = document.getElementById("ex-search").value.trim(), ql = q.toLowerCase();
+  var words = ql.split(/\s+/).filter(Boolean), skip = {}, all = exerciseCatalog();
+  if (t.mode === "swap") rotateOptions(t.sid, t.idx).forEach(function(o) { skip[o.name.toLowerCase()] = true; });
+  var hits = all.filter(function(c) {
+    var n = c.name.toLowerCase();
+    return !skip[n] && words.every(function(w) { return n.indexOf(w) !== -1; });
+  });
+  var exact = all.some(function(c) { return c.name.toLowerCase() === ql; });
+  var row = function(name, sub, cls) {
+    return '<div class="sheet-opt' + (cls || "") + '" data-name="' + esc(name) + '" onclick="pickEx(this.dataset.name)">'
+      + '<span class="so-name">' + esc(cls ? "Add “" + name + "”" : name) + '<small>' + esc(sub) + '</small></span></div>';
+  };
+  var h = q && !exact ? row(tidyName(q), "New: not in the log yet", " new") : "";
+  h += hits.slice(0, 60).map(function(c) {
+    return row(c.name, c.last ? fmtDate(c.last) + (c.text ? " · " + c.text : "") : "Never logged");
+  }).join("");
+  document.getElementById("ex-list").innerHTML = h || '<p class="hint" style="padding:6px 20px 14px">Nothing by that name.</p>';
+}
+
+function pickEx(name) {
+  var t = rotateTarget;
+  closeRotateSheet();
+  if (!t || !name) return;
+  if (t.mode === "add") ownAdd(name);
+  else swapTo(t.sid, t.idx, name);
 }
 
 /* ---- collect ---- */
@@ -1766,7 +2103,7 @@ function collectData() {
     var activeName = getActiveName(cur, i);
 
     var entry = { name: activeName, sets: repsOf(i, ex.sets) };
-    if (ex.unit === "BW") { entry.weight = 0; entry.bodyweight = true; }
+    if (ex.unit === "BW" && !isFreeSwap(cur, i)) { entry.weight = 0; entry.bodyweight = true; }
     else entry.weight = weightOf("w-" + i);
     if (anyReps(entry.sets)) exercises.push(entry);
   });
@@ -1787,7 +2124,7 @@ function collectData() {
 function updateSaveBtn() {
   var btn = document.getElementById("save-btn");
   if (btn.disabled) return;
-  btn.textContent = getToken() ? (cur === "football" ? "Save match" : "Save session") : "Add a GitHub token to save";
+  btn.textContent = getToken() ? (cur === "football" ? "Save match" : cur === "own" ? "Save workout" : "Save session") : "Add a GitHub token to save";
 }
 
 async function save() {
@@ -1799,18 +2136,27 @@ async function save() {
   btn.disabled = true;
 
   try {
-    var fbSave = cur === "football";
-    var data = fbSave ? collectFootball() : collectData();
+    var fbSave = cur === "football", ownSave = cur === "own";
+    var data = fbSave ? collectFootball() : ownSave ? collectOwn() : collectData();
     if (fbSave && data.football.played && !data.football.effort) throw new Error("Pick an effort, 1-10");
-    if (!fbSave && data.exercises.length === 0) throw new Error("No reps entered");
-    var path = "inbox/" + data.date + "-" + cur.replace(/_/g, "-") + ".json";
+    if (ownSave && !data.own.name) throw new Error("Name the workout first");
+    if (ownSave && !data.exercises.length && !(data.own.minutes && data.own.effort))
+      throw new Error("Log a set, or the minutes and effort");
+    if (!fbSave && !ownSave && data.exercises.length === 0) throw new Error("No reps entered");
+    /* Own workouts are named by the time, so two in a day are two files. */
+    var t = new Date(), stamp = ownSave ? "-" + ("0" + t.getHours()).slice(-2) + ("0" + t.getMinutes()).slice(-2) : "";
+    var path = "inbox/" + data.date + "-" + cur.replace(/_/g, "-") + stamp + ".json";
     await ghPut(path, JSON.stringify(data, null, 2), "session: " + data.date + " " + data.session);
     addToHistory(data);
     clearDraft(cur);
     btn.textContent = "Saved ✓";
     btn.className = "btn btn-pri";
-    toast((fbSave ? "Football" : "Session") + " saved to inbox/", "ok");
+    toast((fbSave ? "Football" : ownSave ? "Workout" : "Session") + " saved to inbox/", "ok");
     if (fbSave) pick("football");
+    else if (ownSave) {
+      ownClear(false);
+      if (data.exercises.length) debriefAfterSave(data);
+    }
     else debriefAfterSave(data);
   } catch (e) {
     btn.textContent = "Failed — tap to retry";
@@ -5092,28 +5438,39 @@ function nativeTrain() {
   return !!(app && app.call && app.native && app.native.indexOf("train") !== -1);
 }
 
+function nativeHas(what) { return nativeTrain() && window.matchdayApp.native.indexOf(what) !== -1; }
+
 window.matchdayTrain = {
-  version: 1,
+  version: 2,
   state: function() { return trainState(); },
-  act: function(a) { trainAct(a || {}); return trainState(); }
+  act: function(a) { trainAct(a || {}); return trainState(); },
+  /* Every exercise, for the app's picker (build 13): name, and when and how it was last done. */
+  exercises: function() {
+    return exerciseCatalog().map(function(c) {
+      return { name: c.name, seen: c.last ? fmtDate(c.last) + (c.text ? " · " + c.text : "") : "Never logged" };
+    });
+  }
 };
 
 function trainState() {
   var btn = document.getElementById("save-btn");
   var st = {
-    v: 1, native: TRAIN_NATIVE && started, modal: pageModal(), status: started ? rxStatus() : "",
-    cur: cur || "", tabs: [], session: null, football: null,
+    /* An app that can't draw the own workout (build 12) shows the page's while it's open. */
+    v: 2, native: TRAIN_NATIVE && started && (cur !== "own" || nativeHas("own")), modal: pageModal(),
+    status: started ? rxStatus() : "", cur: cur || "", tabs: [], session: null, football: null, own: null,
     save: { text: btn.textContent, enabled: !btn.disabled,
       look: /saving/.test(btn.className) ? "saving" : /error/.test(btn.className) ? "error" : "" },
     debrief: debriefState(), toast: toastLast
   };
   if (!started) return st;
   var fbDays = Object.keys(RX.football).map(function(dow) { return SHORT_DAY[dow]; }).join("·");
-  st.tabs = ORDER.concat(["football"]).map(function(id) {
+  st.tabs = ORDER.concat(["football", "own"]).map(function(id) {
     var s = RX.sessions[id];
-    return { id: id, name: s ? s.name : "Football", day: id === "football" ? fbDays : s.day.slice(0, 3), next: id === nextId };
+    return { id: id, name: s ? s.name : id === "own" ? "Own" : "Football",
+      day: id === "football" ? fbDays : id === "own" ? "Any" : s.day.slice(0, 3), next: id === nextId };
   });
   if (cur === "football") st.football = footballState();
+  else if (cur === "own") st.own = ownState();
   else if (RX.sessions[cur]) st.session = sessionState();
   return st;
 }
@@ -5143,10 +5500,12 @@ function sessionState() {
   };
 }
 
-/* One slot as slotCard() draws it, with what is typed in it. `today` is the slot's `do`. */
+/* One slot as slotCard() draws it, with what is typed in it. `today` is the slot's `do`.
+   `options` are the slot's own choices (one, for an anchor) and today's swap; `free`, that
+   today's is one of none of them. */
 function slotState(ex, i) {
   var anc = ex.type === "anchor", name = getActiveName(cur, i), swapped = name !== ex.name;
-  var bw = ex.unit === "BW", tbd = !bw && !ex.load, r = reviewFor(cur, i);
+  var free = isFreeSwap(cur, i), bw = ex.unit === "BW" && !free, tbd = !bw && !ex.load, r = reviewFor(cur, i);
   var card = document.getElementById("slot-" + i), reps = [];
   for (var k = 0; k < ex.sets; k++) reps.push(elValue("s-" + i + "-" + k));
   return {
@@ -5159,7 +5518,26 @@ function slotState(ex, i) {
     review: !swapped && r && r.readings ? { status: r.status, word: REVIEW_WORDS[r.status] || r.status, top: !!r.top_streak, line: r.line || "" } : null,
     hidden: !!(card && card.hidden), done: !!(card && card.classList.contains("done")),
     bw: bw, weight: elValue("w-" + i), reps: reps, hint: ex.reps.replace("AMRAP", "max").replace("-", "–"),
-    options: !anc && ex.alts && ex.alts.length ? rotateOptions(cur, i) : []
+    options: rotateOptions(cur, i), free: free
+  };
+}
+
+/* The own workout as the app draws it. */
+function ownState() {
+  if (!own) ownLoad();
+  var d = new Date(), total = 0;
+  own.exercises.forEach(function(x) { total += x.reps.length; });
+  return {
+    meta: "Today · " + SHORT_DAY[d.getDay()] + " " + d.getDate() + " " + SHORT_MON[d.getMonth()],
+    name: own.name, presets: OWN_PRESETS, text: OWN_TEXT,
+    exercises: own.exercises.map(function(x, i) {
+      var c = catalogEntry(x.name), card = document.getElementById("slot-" + i);
+      return { i: i, name: x.name, last: c && c.last ? fmtDate(c.last) + " · " + c.text : "",
+        weight: x.weight, reps: x.reps.slice(), done: !!(card && card.classList.contains("done")) };
+    }),
+    logged: elText("prog"), of: String(total),
+    minutes: String(own.minutes || ""), effort: own.effort || null, read: ownRead(), notes: own.notes,
+    clear: !!(own.name || own.exercises.length || own.minutes || own.effort || own.notes)
   };
 }
 
@@ -5215,7 +5593,7 @@ function trainAct(a) {
     el.dispatchEvent(new Event("input", { bubbles: true }));
   };
   switch (a.op) {
-    case "pick": if (a.id === "football" || RX.sessions[a.id]) pick(a.id); break;
+    case "pick": if (a.id === "football" || a.id === "own" || RX.sessions[a.id]) pick(a.id); break;
     case "weight": set("w-" + a.i, a.value); break;
     case "rep": set("s-" + a.i + "-" + a.set, a.value); break;
     case "notes": set("notes", a.value); break;
@@ -5224,7 +5602,15 @@ function trainAct(a) {
     case "swap": if (RX.sessions[cur]) swapTo(cur, a.i, a.name); break;
     case "save": save(); break;
     case "played": setPlayed(!!a.value); break;
-    case "effort": setEffort(+a.value); break;
+    case "effort": if (cur === "own") ownEffort(+a.value); else setEffort(+a.value); break;
+    /* the own workout */
+    case "own.name": if (cur === "own") set("own-name", a.value); break;
+    case "own.minutes": if (cur === "own") set("own-min", a.value); break;
+    case "own.preset": if (cur === "own") ownPreset(String(a.value)); break;
+    case "own.add": if (cur === "own" && a.name) ownAdd(String(a.name)); break;
+    case "own.remove": if (cur === "own") ownRemove(+a.i); break;
+    case "own.sets": if (cur === "own") ownSets(+a.i, +a.delta); break;
+    case "own.clear": if (cur === "own") ownClear(false); break;
     case "watch": sendWatch(); break;
     case "debrief": debriefPending(); break;
     case "dismiss": dismissDebrief("debrief-train"); break;

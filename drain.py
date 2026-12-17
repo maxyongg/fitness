@@ -91,6 +91,15 @@ def to_log_entry(data):
     lines.append(header)
 
     notes_parts = []
+    if data.get("session_id") == "own":
+        # His own workout (a class, the gym with others): how long and how hard, when given.
+        own = data.get("own") or {}
+        if own.get("minutes"):
+            notes_parts.append(f"{own['minutes']} min")
+        if own.get("effort"):
+            notes_parts.append(f"effort: {own['effort']}/10")
+        if own.get("load"):
+            notes_parts.append(f"load: {own['load']}")
     extra_notes = data.get("notes", "")
     if extra_notes and extra_notes != "Imported from Strong":
         notes_parts.append(f"note: {extra_notes}")
@@ -405,6 +414,23 @@ def main():
         data = parse_inbox(path)
         entry = to_log_entry(data)
         print(f"  → {append_to_log(entry)} in log.md")
+
+        # His own workout ("Own: <name>", a class or the gym with others) is logged but sits
+        # beside the programme like football: never last_session, never a re-prescription.
+        if data.get("session_id") == "own":
+            with open(STATE) as f:
+                state = json.load(f)
+            own = data.get("own") or {}
+            state["last_own"] = {"date": data["date"], "name": own.get("name", ""),
+                                 "minutes": own.get("minutes"), "effort": own.get("effort"),
+                                 "exercises": [ex["name"] for ex in data.get("exercises", [])]}
+            write_state(state)
+            print(f"  → state.json last_own updated")
+            print(f"\n{entry}\n")
+            print(f"Files to commit: log.md, state.json")
+            print(f"Files to delete: {fname}")
+            print(f"Commit subject: log: {data['date']} {data.get('session', 'Own')}")
+            continue
 
         # Football sits beside the lifts in state.json, never in last_session: that is
         # the lift re-prescription works from.

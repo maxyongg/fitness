@@ -23,6 +23,9 @@ him.
 - Football entries (`## … · Football`, effort 1–10 × 80 min = load) sit between the
   lifts. Read them as context for the session after, like a debrief reply. They are not
   sessions to re-prescribe, and `RX.after` never names one.
+- `## … · Own: <name>` entries are his own workouts, off the programme (a class, the gym
+  with others, maybe other equipment): context like football, never a session to
+  re-prescribe from or a reading on a programme lift. `RX.after` never names one.
 - An entry marked `short version` was the page's flat-day session: the slots left out
   weren't skipped, so don't read them as missing.
 

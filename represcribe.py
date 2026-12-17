@@ -68,9 +68,10 @@ def parse_rx(text):
 
 
 def latest_session():
-    """The newest lifting session. Football is logged too, but RX.after names a lift:
-    a match is context for the session after it, not one to re-prescribe from."""
-    found = [h for h in HEADER.findall(read(LOG)) if h[1] != "Football"]
+    """The newest programme session. Football and his own workouts ("Own: …") are logged
+    too, but RX.after names a programme lift: they are context for the session after them,
+    not ones to re-prescribe from."""
+    found = [h for h in HEADER.findall(read(LOG)) if h[1] != "Football" and not h[1].startswith("Own:")]
     return f"{found[-1][0]} {found[-1][1]}" if found else None
 
 
