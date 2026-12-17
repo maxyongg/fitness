@@ -25,7 +25,7 @@ Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committe
 ## Status
 
 - **Build 1 compiles** (2026-12-16, run 49774990871: Xcode 26.6 on `macos-26`, no
-  errors or warnings). Not yet signed or uploaded: waiting for steps 2–6.
+  errors or warnings). Not yet signed or uploaded: waiting for steps 2–7.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it.
 - The TestFlight upload (step 7) is the part that can only be tried once the Apple
@@ -36,42 +36,166 @@ Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committe
 1. **Add the workflow**: done 2026-12-16 (`.github/workflows/ios.yml`).
 2. **Enrol** in the Apple Developer Program: Apple Developer app → Account → Enroll
    (individual, US$99 a year, charged in local currency). Approval can take up to 48 h.
-3. **Register the app's ID**: developer.apple.com → Account → Certificates, Identifiers &
-   Profiles → Identifiers → **+** → App IDs → App. Description `Matchday`, Bundle ID
-   **Explicit** `com.maxyongg.matchday`, no capabilities → Register. While there, note
-   your **Team ID** (Account → Membership details, 10 characters).
-4. **Create the app in App Store Connect**: appstoreconnect.apple.com → Apps → **+** →
-   New App. iOS; Name: anything unused on the App Store (`Matchday` is likely taken; try
-   `Matchday Training`; the Home Screen still says Matchday); English; Bundle ID
-   `com.maxyongg.matchday`; SKU `matchday`; Full access.
-5. **Make an API key** for GitHub: App Store Connect → Users and Access → Integrations →
-   App Store Connect API → Team Keys (Request Access the first time) → **+**. Name
-   `GitHub`, Access **Admin** (needed to sign with Apple's cloud-managed certificate).
-   Download the `.p8` (only possible once) and note the **Key ID** and the **Issuer ID**
-   above the list.
-6. **Give GitHub the four secrets**: github.com/maxyongg/fitness → Settings → Secrets and
-   variables → Actions → New repository secret:
 
-   | Name | Value |
-   |---|---|
-   | `ASC_KEY_ID` | the Key ID |
-   | `ASC_ISSUER_ID` | the Issuer ID |
-   | `ASC_KEY_P8` | the whole `.p8` text, `-----BEGIN PRIVATE KEY-----` to `-----END PRIVATE KEY-----` (on iPhone: rename it to `.txt` in Files to open and copy it) |
-   | `APPLE_TEAM_ID` | the Team ID |
+Steps 3–6 take about 20 minutes in one sitting, once Apple has approved you. They work
+in Safari on the iPhone; if a page is cramped, tap **aA** in the address bar → **Request
+Desktop Website**. The friend's Mac makes steps 5 and 6 easier (copying the key file).
 
-   Only ever paste these into GitHub's secret form, never into a chat.
-7. **Build**: Actions → ios → Run workflow. About 10 minutes, then Apple processes the
-   build (10–30 min).
-8. **Install**: App Store Connect → your app → TestFlight → Internal Testing → **+** →
-   a group with yourself in it, automatic distribution on. Install TestFlight from the
-   App Store, then Matchday from it.
-9. **First open**: the app has its own storage, so enter the GitHub token and the PIN
-   again (Settings, the cog). Finish any half-logged session in Safari first. Then the
-   Home Screen web app can go.
+Keep a note (the Notes app is fine) of three IDs as you go: **Team ID**, **Key ID** and
+**Issuer ID**. They are not secret on their own. The key **file** from step 5 is.
+
+### Step 3. Register the app's ID (5 min)
+
+This tells Apple the app exists and gives it its unique name.
+
+1. Open https://developer.apple.com/account/resources/identifiers/list and sign in with
+   the Apple ID you enrolled with.
+   - If a banner asks you to review or accept an agreement, accept it first. Nothing
+     else works until you do.
+2. Tap the blue **+** next to "Identifiers".
+3. Choose **App IDs**, then **Continue**.
+4. Choose **App**, then **Continue**.
+5. Fill in:
+   - **Description:** `Matchday`
+   - **Bundle ID:** tap **Explicit**, then type `com.maxyongg.matchday` exactly.
+   - **Capabilities:** leave every box as it is.
+6. Tap **Continue**, check it says `com.maxyongg.matchday`, then tap **Register**.
+7. Get your **Team ID**: open https://developer.apple.com/account, scroll down to
+   **Membership details**, and note the **Team ID** (10 letters and digits, like
+   `A1B2C3D4E5`).
+
+### Step 4. Create the app in App Store Connect (5 min)
+
+1. Open https://appstoreconnect.apple.com, sign in with the same Apple ID, and tap
+   **Apps**.
+2. Tap the blue **+** (top left, next to "Apps"), then **New App**.
+3. Fill in the form:
+   - **Platforms:** tick **iOS**.
+   - **Name:** `Matchday Training`. This is the name on the App Store and in TestFlight,
+     and no other app may use it. Your Home Screen still says "Matchday". If it says the
+     name is taken, try `Matchday Training Log`, or add your initials.
+   - **Primary Language:** English (U.K.).
+   - **Bundle ID:** choose **Matchday - com.maxyongg.matchday** from the list. If it
+     isn't there, step 3 didn't finish; or wait a minute and reload.
+   - **SKU:** `matchday` (your own reference, never shown).
+   - **User Access:** **Full Access**.
+4. Tap **Create**. You land on the app's page. Leave the rest empty: TestFlight for
+   yourself needs no screenshots, description or review.
+
+### Step 5. Make an API key for GitHub (5 min)
+
+The key lets GitHub's Mac sign the app and upload it as you.
+
+1. In App Store Connect, tap **Users and Access** in the top menu (on a phone it may be
+   behind the **☰** menu).
+2. Tap the **Integrations** tab, then **App Store Connect API** in the list on the left,
+   then **Team Keys**.
+3. First time only: tap **Request Access**, tick the box, and tap **Submit**. As the
+   account holder you get access straight away (reload if the page doesn't change).
+4. Tap **Generate API Key** (or the **+**):
+   - **Name:** `GitHub`
+   - **Access:** **Admin**. Lower roles can't sign with Apple's cloud-managed
+     certificate, and the upload would fail.
+   - Tap **Generate**.
+5. Copy two IDs from this page into your note:
+   - **Issuer ID:** above the list of keys, a long ID with dashes. Tap **Copy** next
+     to it.
+   - **Key ID:** in the new key's row, 10 letters and digits.
+6. Tap **Download** in the key's row, then **Download** again. The file
+   `AuthKey_<Key ID>.p8` lands in the Files app → Downloads.
+   - Apple lets you download it **once**. If it is lost, revoke the key on this page
+     and make a new one; nothing else breaks.
+   - This file is the secret: whoever has it can act on your App Store Connect
+     account. It goes only into GitHub's secret form in step 6. Never put it in a chat,
+     an email or a note.
+
+### Step 6. Give GitHub the four secrets (5 min)
+
+1. Copy the key file's text:
+   - Open the **Files** app → **Downloads**. Long-press `AuthKey_….p8` → **Rename**,
+     change the ending from `.p8` to `.txt`, tap **Done**, then **Use ".txt"**.
+   - Tap the file to open it. Long-press the text → **Select All** → **Copy**.
+   - It should start with `-----BEGIN PRIVATE KEY-----` and end with
+     `-----END PRIVATE KEY-----`, with about four lines of letters in between.
+   - If the iPhone won't let you select it, do this on the Mac instead: open the file in
+     TextEdit, then ⌘A, ⌘C.
+2. In Safari (the GitHub app can't add secrets), open
+   https://github.com/maxyongg/fitness/settings/secrets/actions/new
+3. Add the first secret: **Name** `ASC_KEY_P8`, paste the key text into **Secret**, tap
+   **Add secret**.
+4. Open the same link again for each of the other three. Type each **Name** exactly as
+   below, in capitals with underscores:
+
+| Name | Secret |
+|---|---|
+| `ASC_KEY_P8` | the key file's whole text, BEGIN and END lines included (done in 3) |
+| `ASC_KEY_ID` | the Key ID from step 5 |
+| `ASC_ISSUER_ID` | the Issuer ID from step 5 |
+| `APPLE_TEAM_ID` | the Team ID from step 3 |
+
+5. Check that https://github.com/maxyongg/fitness/settings/secrets/actions lists all four.
+   GitHub never shows a value again. To fix a typo, tap the pencil next to the secret and
+   paste the value again.
+6. Delete the key file: Files → Downloads → delete `AuthKey_….txt`, then delete it from
+   **Recently Deleted** too.
+
+### Step 7. Build and upload (about 30 min, mostly waiting)
+
+1. Open https://github.com/maxyongg/fitness/actions/workflows/ios.yml, tap **Run
+   workflow**, leave the branch on `main`, and tap the green **Run workflow**. Or ask
+   Claude to start it.
+2. Wait 5–10 minutes, then tap the run:
+   - **Green tick, and "Archive and upload to TestFlight" ran:** the build is with Apple.
+   - **That step says "skipped":** GitHub has no `ASC_KEY_ID` secret. Check the names in
+     step 6.
+   - **Red cross:** tell Claude, who will read the log. The log contains no secrets.
+3. Apple then processes the build for 10–30 minutes and emails you when it "has
+   completed processing". It shows in App Store Connect → Apps → Matchday Training →
+   **TestFlight** tab, as version 1.0 with the run's number as its build number.
+
+### Step 8. Install it with TestFlight (5 min)
+
+1. In App Store Connect → Apps → Matchday Training → **TestFlight** tab, tap the **+**
+   next to **Internal Testing** in the list on the left.
+2. Name the group `Me`, tick **Enable automatic distribution**, and tap **Create**.
+3. In the new group, tap the **+** next to **Testers**, tick yourself, and tap **Add**.
+4. If the build isn't in the group yet: in the group, tap the **+** next to **Builds**,
+   choose the build, and tap **Add**. From now on new builds arrive by themselves.
+5. On the iPhone, install **TestFlight** from the App Store and open it. It uses the
+   Apple ID you're signed in with on the phone, which must be the one you enrolled with.
+   **Matchday Training** is listed: tap **Install**. (Apple also emails you a link.)
+6. In TestFlight → Matchday Training, turn on **Automatic Updates**, so the monthly
+   builds install themselves.
+
+### Step 9. First open (5 min)
+
+The app has its own storage, separate from Safari and the Home Screen page, so it
+starts without your token and PIN.
+
+1. Finish any half-logged session in the old Home Screen page first. Its draft doesn't
+   carry over.
+2. Open **Matchday** from the Home Screen. The first open needs signal; after that it
+   opens without.
+3. Tap the **cog** and fill in:
+   - **GitHub token:** the old page keeps its token masked, so make a new one (or paste
+     the old one if you saved it). Open
+     https://github.com/settings/personal-access-tokens/new and set:
+     - **Token name:** `Matchday app`
+     - **Expiration:** the longest it offers. Put a reminder in your calendar for that
+       date.
+     - **Repository access:** **Only select repositories** → `maxyongg/fitness`.
+     - **Permissions** → **Repository permissions** → **Contents** → **Read and write**.
+     - Tap **Generate token**, then copy it and paste it into the app.
+   - **Debrief PIN:** the same PIN as now.
+   - Tap **Save**.
+4. Check that the Train tab shows the next session's prescription and that History
+   loads. After your next session, check that the debrief appears.
+5. Once it all works, remove the old Home Screen page (long-press its icon → **Delete
+   Bookmark**). Later, delete its old token at
+   https://github.com/settings/personal-access-tokens.
 
 The workflow also builds on every push to `ios/` and on the 2nd of each month, because
-a TestFlight build stops opening after 90 days. Turn on automatic updates for Matchday in
-the TestFlight app.
+a TestFlight build stops opening after 90 days.
 
 **With a Mac instead** (e.g. to try a change before pushing): `brew install xcodegen`,
 then in this folder `xcodegen generate && open Matchday.xcodeproj`, choose your team under
