@@ -47,7 +47,9 @@ page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow
   ticked on the App ID first (step 3; ticked 2026-12-17). Run 8 compiled, signed and
   exported with the HealthKit entitlement, then App Store Connect refused the upload: an
   app with HealthKit must carry `NSHealthUpdateUsageDescription` too, even read-only.
-  Added; the next run is build 8 proper. Not yet confirmed on his phone. On first open of
+  Added in **build 9** (2026-12-17), the first build with the bridge: compiled, signed
+  and uploaded. Not yet confirmed on his phone. Build numbers are run numbers, so "build 8"
+  elsewhere in this file means the bridge build, which is 9 in TestFlight. Not yet confirmed on his phone. On first open of
   "Send watch data", iOS should show the Health permission sheet: if it doesn't and the
   page says the entitlement is missing, the cloud signing dropped HealthKit (Next builds,
   risk).
