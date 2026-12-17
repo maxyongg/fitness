@@ -403,6 +403,8 @@ final class TrainScreen: Holder {
         card.onKg = { [weak self] set, v in self?.act(["op": "kg", "i": i, "set": set, "value": v]) }
         card.onRep = { [weak self] set, v in self?.act(["op": "rep", "i": i, "set": set, "value": v]) }
         card.onTick = { [weak self] set in self?.act(["op": "tick", "i": i, "set": set]) }
+        card.onPrev = { [weak self] set in self?.act(["op": "prev", "i": i, "set": set]) }
+        card.onDelete = { [weak self] set in self?.act(["op": "delset", "i": i, "set": set]) }
         card.onSets = { [weak self] d in self?.act(["op": "sets", "i": i, "delta": d]) }
         card.onSwap = { [weak self] name in self?.act(["op": "swap", "i": i, "name": name]) }
         card.onAny = { [weak self] in

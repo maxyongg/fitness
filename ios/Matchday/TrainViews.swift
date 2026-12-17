@@ -301,6 +301,9 @@ final class SlotCard: CardView {
     var onKg: (Int, String) -> Void = { _, _ in }
     var onRep: (Int, String) -> Void = { _, _ in }
     var onTick: (Int) -> Void = { _ in }
+    /// Last time's set into set k (a tap on Previous), and set k out (a swipe's Delete).
+    var onPrev: (Int) -> Void = { _ in }
+    var onDelete: (Int) -> Void = { _ in }
     var onSets: (Int) -> Void = { _ in }
     var onSwap: (String) -> Void = { _ in }
     /// "Any exercise…": the app's picker.
@@ -385,6 +388,9 @@ final class SlotCard: CardView {
             row.onKg = { [weak self] v in self?.onKg(k, v) }
             row.onRep = { [weak self] v in self?.onRep(k, v) }
             row.onTick = { [weak self] in self?.tick(k) }
+            row.onPrev = { [weak self] in self?.onPrev(k) }
+            row.onDelete = { [weak self] in self?.onDelete(k) }
+            row.canDelete = count > 1
             row.onFocus = { [weak self] v in self?.onFocus(v) }
             rows.append(row)
             fields.append(row.kg.field)
@@ -689,32 +695,75 @@ final class HistoryBlock: UIView {
     }
 }
 
-/// A set: its number, last time's set, kg and reps, and the tick. Green once ticked.
+/// A set: its number, last time's set, kg and reps, and the tick. Green once ticked. As in
+/// Strong (build 15): a tap on last time's set fills the row, and a swipe left shows
+/// Delete.
 final class SetRow: UIView {
     static let kgWidth: CGFloat = 70
     static let repsWidth: CGFloat = 56
     static let tickWidth: CGFloat = 44
+    static let deleteWidth: CGFloat = 84
     var onKg: (String) -> Void = { _ in }
     var onRep: (String) -> Void = { _ in }
     var onTick: () -> Void = {}
+    var onPrev: () -> Void = {}
+    var onDelete: () -> Void = {}
     var onFocus: (UIView) -> Void = { _ in }
+    /// The only set left can't be swiped out.
+    var canDelete = true { didSet { pan.isEnabled = canDelete } }
     let kg = SetBox(decimal: true)
     let reps = SetBox(decimal: false)
     private(set) var isDone = false
+    private var canFill = false
+    private let content = UIView()
+    private let tint = UIView()
     private let number = Style.label(Style.mono(13, .semibold), Style.ink2, lines: 1)
     private let prev = Style.label(Style.mono(12), Style.ink3, lines: 1)
     private let tickButton = UIButton(type: .custom)
+    private let deleteButton = UIButton(type: .custom)
+    private lazy var pan = UIPanGestureRecognizer(target: self, action: #selector(panned(_:)))
+    private lazy var closeTap = UITapGestureRecognizer(target: self, action: #selector(closeTapped))
+    private var openOffset: CGFloat = 0
 
     init(number n: Int, keys: UIView?) {
         super.init(frame: .zero)
         layer.cornerRadius = 10
         layer.cornerCurve = .continuous
+        clipsToBounds = true
+
+        // Behind the row: Delete, shown as the row slides left.
+        deleteButton.backgroundColor = Style.red
+        deleteButton.setAttributedTitle(Style.caps("Delete", Style.mono(11, .semibold), .white), for: .normal)
+        deleteButton.accessibilityLabel = "Delete set \(n)"
+        deleteButton.addAction(UIAction { [weak self] _ in
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            self?.setOpen(false, animated: false)
+            self?.onDelete()
+        }, for: .touchUpInside)
+        addSubview(deleteButton)
+        deleteButton.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            deleteButton.topAnchor.constraint(equalTo: topAnchor),
+            deleteButton.bottomAnchor.constraint(equalTo: bottomAnchor),
+            deleteButton.trailingAnchor.constraint(equalTo: trailingAnchor),
+            deleteButton.widthAnchor.constraint(equalToConstant: SetRow.deleteWidth),
+        ])
+
+        // The row itself, opaque over Delete; `tint` greens it once ticked.
+        content.backgroundColor = Style.surface
+        addSubview(content)
+        content.pin(to: self)
+        content.addSubview(tint)
+        tint.pin(to: content)
+
         number.text = "\(n)"
         number.textAlignment = .center
         number.widthAnchor.constraint(equalToConstant: 24).isActive = true
         prev.lineBreakMode = .byTruncatingTail
         prev.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         prev.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        prev.isUserInteractionEnabled = true
+        prev.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(prevTapped)))
         for (box, label) in [(kg, "kg"), (reps, "reps")] {
             box.field.inputAccessoryView = keys
             box.field.accessibilityLabel = "Set \(n) \(label)"
@@ -737,9 +786,13 @@ final class SetRow: UIView {
 
         let row = Style.stack(.horizontal, 6, [number, prev, kg, reps, tickButton])
         row.alignment = .fill
-        addSubview(row)
-        row.pin(to: self, inset: UIEdgeInsets(top: 3, left: 0, bottom: 3, right: 3))
+        content.addSubview(row)
+        row.pin(to: content, inset: UIEdgeInsets(top: 3, left: 0, bottom: 3, right: 3))
         heightAnchor.constraint(equalToConstant: 46).isActive = true
+
+        addGestureRecognizer(pan)
+        closeTap.isEnabled = false
+        content.addGestureRecognizer(closeTap)
         draw()
     }
 
@@ -747,17 +800,63 @@ final class SetRow: UIView {
 
     func update(_ s: TrainSet) {
         isDone = s.done ?? false
+        canFill = s.fill ?? false
         prev.text = (s.prev ?? "").isEmpty ? "–" : s.prev
+        prev.accessibilityTraits = canFill ? [.button] : [.staticText]
+        prev.accessibilityHint = canFill ? "Fills this set with last time's" : nil
         kg.set(s.kg ?? "", hint: (s.kgHint ?? "").isEmpty ? "–" : s.kgHint ?? "", done: isDone)
         reps.set(s.reps ?? "", hint: (s.repsHint ?? "").isEmpty ? "–" : s.repsHint ?? "", done: isDone)
         draw()
     }
 
     private func draw() {
-        backgroundColor = isDone ? Style.accentSoft : .clear
+        tint.backgroundColor = isDone ? Style.accentSoft : .clear
         tickButton.backgroundColor = isDone ? Style.accent : Style.surface2
         tickButton.tintColor = isDone ? Style.accentInk : Style.ink2
         tickButton.accessibilityTraits = isDone ? [.button, .selected] : [.button]
+    }
+
+    @objc private func prevTapped() {
+        guard canFill else { return }
+        UISelectionFeedbackGenerator().selectionChanged()
+        onPrev()
+    }
+
+    // MARK: Swipe for Delete
+
+    /// Only a sideways drag starts the swipe; an up-and-down one is the page scrolling.
+    override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard gestureRecognizer === pan else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
+        let v = pan.velocity(in: self)
+        return abs(v.x) > abs(v.y) * 1.5 && (v.x < 0 || openOffset < 0)
+    }
+
+    @objc private func panned(_ g: UIPanGestureRecognizer) {
+        let x = g.translation(in: self).x
+        switch g.state {
+        case .began, .changed:
+            let offset = max(-120, min(0, openOffset + x))
+            content.transform = CGAffineTransform(translationX: offset, y: 0)
+        case .ended, .cancelled, .failed:
+            let offset = content.transform.tx
+            let flick = g.velocity(in: self).x < -600
+            setOpen(offset < -SetRow.deleteWidth / 2 || (flick && offset < 0), animated: true)
+        default:
+            break
+        }
+    }
+
+    @objc private func closeTapped() { setOpen(false, animated: true) }
+
+    func setOpen(_ open: Bool, animated: Bool) {
+        openOffset = open ? -SetRow.deleteWidth : 0
+        closeTap.isEnabled = open
+        let move = { self.content.transform = CGAffineTransform(translationX: self.openOffset, y: 0) }
+        if animated {
+            UIView.animate(withDuration: 0.2, delay: 0, options: [.curveEaseOut, .allowUserInteraction], animations: move)
+        } else {
+            move()
+        }
     }
 }
 

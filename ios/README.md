@@ -57,6 +57,13 @@ after the one-off setup below.
   `add`, `swap`. The app says it draws them with `"sets"` in `native`: **builds 12 and 13
   don't, so they show the page's own Train**, which has the same rows; a version below 3
   (an offline copy of an older page) does the same in build 14.
+- **Previous and Delete** (build 15 on; his ask on build 13, 2026-12-17). A tap on last
+  time's set fills that row's kg and reps (no tick); a set swiped left shows Delete, and
+  the sets under it move up (ops `prev`, `delset`). The page's ··· is now a short menu
+  (add a set, remove the last, Swap exercise › the list, out for today), floats above the
+  app's tab bar, and holds the page still while it's open. The page now asks for
+  `"sets2"`, so **build 14 shows the page's Train too**: its native rows have neither
+  gesture.
 - **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
   numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
   them) for the native screens and the title bars.
@@ -142,6 +149,10 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
   push until build 14 is installed, builds 12 and 13 show the page's Train. Check: the
   tick on a set with no grey reps opens the reps box; a slot taken out with a ticked set
   asks first; the ··· menu's swap list; "N more" on the last-time rows.
+- **Build 15** (2026-12-17): Previous and Delete (How it works), from his recording of
+  build 13: the ··· sheet scrolled the page under it and ran under the tab bar, and a
+  set couldn't be taken out. Check: a sideways swipe on a set, and that an up-and-down
+  drag starting on one still scrolls.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

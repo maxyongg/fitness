@@ -91,6 +91,8 @@ struct TrainSet: Decodable, Equatable {
     var reps: String?
     var repsHint: String?
     var prev: String?
+    /// A tap on `prev` fills the row with it (build 15).
+    var fill: Bool?
     var done: Bool?
 }
 

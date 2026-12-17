@@ -16,7 +16,8 @@ import WebKit
 /// the bridge to the app (Bridge.swift), and `chrome`: the app draws the title and tab bars
 /// (Shell.swift), so the page hides its own. `native` lists the screens the app draws
 /// itself (build 12: "train", Train.swift; build 13: "own", the own workout there; build
-/// 14: "sets", a row a set with a tick, and the page draws Train itself without it), each
+/// 14: "sets", a row a set with a tick; build 15: "sets2", a tap on Previous and a swipe to
+/// delete a set, and the page draws Train itself without it), each
 /// with the page as its engine.
 @MainActor
 final class Page: NSObject {
@@ -121,7 +122,7 @@ final class Page: NSObject {
               build: "\(Page.build)",
               health: \(Health.available),
               chrome: true,
-              native: ["train", "own", "sets"],
+              native: ["train", "own", "sets", "sets2"],
               saved: \(json),
               call: function (op, args) {
                 return window.webkit.messageHandlers.matchday.postMessage(Object.assign({ op: op }, args || {}));
