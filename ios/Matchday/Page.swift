@@ -10,8 +10,8 @@ import WebKit
 /// page (a re-prescription) and swaps it in unless a field has focus. The page keeps the
 /// sets being typed in a draft (localStorage), so a swap loses nothing.
 ///
-/// The page sees `window.matchdayApp` before its own script runs: the build's version,
-/// whether Health can be read, the token and PIN saved in the Keychain, and `call(op, args)`,
+/// The page sees `window.matchdayApp` before its own script runs: the version and build
+/// number, whether Health can be read, the token and PIN saved in the Keychain, and `call(op, args)`,
 /// the bridge to the app (Bridge.swift).
 @MainActor
 final class Page: NSObject {
@@ -19,6 +19,8 @@ final class Page: NSObject {
     /// Coming back to the app checks for a newer page at most this often.
     static let checkEvery: TimeInterval = 5 * 60
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1"
+    /// The build number: the ios workflow's run number, as TestFlight shows it.
+    static let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
     private static let saved = URL.applicationSupportDirectory.appending(path: "index.html")
 
     let webView: WKWebView
@@ -106,6 +108,7 @@ final class Page: NSObject {
         let source = """
             window.matchdayApp = {
               version: "\(Page.version)",
+              build: "\(Page.build)",
               health: \(Health.available),
               saved: \(json),
               call: function (op, args) {

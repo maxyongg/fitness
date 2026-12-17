@@ -44,4 +44,18 @@ final class PageController: UIViewController {
     override func loadView() {
         view = page.webView
     }
+
+    /// No status bar when the screen is wider than tall, as on any iPhone in landscape. The
+    /// Duo's inner screen otherwise keeps it in landscape as a floating cluster in the top
+    /// right corner, over the page's date and cog, with no safe-area inset to avoid it by.
+    private var wide = false {
+        didSet { if wide != oldValue { setNeedsStatusBarAppearanceUpdate() } }
+    }
+
+    override var prefersStatusBarHidden: Bool { wide }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        wide = view.bounds.width > view.bounds.height
+    }
 }

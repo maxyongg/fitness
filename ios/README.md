@@ -19,8 +19,12 @@ after the one-off setup below.
   `watch.py`. Details in `docs/workflows.md` (watch data).
 - The GitHub token and PIN are kept in the Keychain as well as the page's storage, so they
   come back if the web view's data is ever cleared.
-- The page sees `window.matchdayApp` when it runs in the app: `version`, `health` (Health
-  can be read), `saved` (token and PIN from the Keychain) and `call(op, args)`, the bridge.
+- The page sees `window.matchdayApp` when it runs in the app: `version`, `build` (from
+  build 10), `health` (Health can be read), `saved` (token and PIN from the Keychain) and
+  `call(op, args)`, the bridge. The foot of the Info tab shows the build.
+- No status bar when the screen is wider than tall (`PageController`): the Duo's inner
+  screen otherwise keeps it in landscape as a floating cluster over the page's date and
+  cog, and reports no safe-area inset for it.
 
 Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committed),
 `Info.plist`, `Matchday/` (Swift, icon, colours, privacy manifest, entitlements),
@@ -48,7 +52,11 @@ page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow
   exported with the HealthKit entitlement, then App Store Connect refused the upload: an
   app with HealthKit must carry `NSHealthUpdateUsageDescription` too, even read-only.
   Added in **build 9** (2026-12-17), the first build with the bridge: compiled, signed
-  and uploaded. Not yet confirmed on his phone. Build numbers are run numbers, so "build 8"
+  and uploaded, and installed on his phone. He couldn't find Send watch data (it was only
+  on History, Football, the debrief card and the sleep card's Update), so the Import tab
+  now leads with it in the app. Health reading not yet tried on the phone.
+- **Build 10** hides the status bar in landscape (the Duo's inner screen put it over the
+  date and cog) and tells the page its build number. Build numbers are run numbers, so "build 8"
   elsewhere in this file means the bridge build, which is 9 in TestFlight. Not yet confirmed on his phone. On first open of
   "Send watch data", iOS should show the Health permission sheet: if it doesn't and the
   page says the entitlement is missing, the cloud signing dropped HealthKit (Next builds,
