@@ -159,9 +159,6 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .slot-n svg { width: 14px; height: 14px; display: none; }
 .slot.done .slot-n { color: var(--accent); }
 .slot.done .slot-n svg { display: block; }
-.more { flex: none; appearance: none; border: 0; background: none; cursor: pointer; color: var(--ink-2);
-  width: 34px; height: 30px; margin: -6px -8px -6px -4px; border-radius: 8px; display: grid; place-items: center; }
-.more svg { width: 20px; height: 20px; }
 /* Taken out for today: a line, and the way back. */
 .slot.removed { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: none;
   border-style: dashed; }
@@ -580,18 +577,20 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 .foot { font-size: 12px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
 
 /* ---- sheet / modal / toast ---- */
-.scrim { display: none; position: fixed; inset: 0; background: var(--scrim); z-index: 55; }
-.scrim.show { display: block; }
+/* The scrim fades and the sheet moves on the system's curve (2026-12-17): a sheet that
+   blinks a grey wash in and slides on "ease" reads as a web page. */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 55; opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s; }
+.scrim.show { opacity: 1; visibility: visible; transition: opacity .3s ease; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 56; max-width: 640px; margin: 0 auto;
   background: var(--surface); border-radius: 18px 18px 0 0; max-height: 70vh; overflow-y: auto;
-  transform: translateY(105%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s;
+  transform: translateY(105%); visibility: hidden; will-change: transform;
+  transition: transform .34s cubic-bezier(.32,.72,0,1), visibility 0s linear .34s;
   padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
-.sheet.show { transform: translateY(0); visibility: visible; transition: transform .25s ease; }
+.sheet.show { transform: translateY(0); visibility: visible; transition: transform .42s cubic-bezier(.32,.72,0,1); }
 /* Its own scroll stays its own: the page under it doesn't move (2026-12-17). */
 .sheet { overscroll-behavior: contain; }
 html.sheet-open, html.sheet-open body { overflow: hidden; }
-/* The ··· menu: actions only; Swap shows the list. */
-#rotate-sheet.menu .sheet-search, #rotate-sheet.menu #ex-list { display: none; }
 .sheet-opt.off { opacity: .4; pointer-events: none; }
 .sheet-opt.x .so-name { color: var(--red); }
 .sheet-opt .so-go { margin-left: auto; color: var(--ink-3); font-size: 18px; }
@@ -599,7 +598,7 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .sheet.dialog { bottom: auto; top: calc(env(safe-area-inset-top) + 56px); left: 12px; right: 12px;
   border-radius: 18px; padding: 8px 0 12px; transform: translateY(-12px); opacity: 0;
   transition: transform .2s ease, opacity .2s ease, visibility 0s linear .2s; }
-.sheet.dialog.show { transform: none; opacity: 1; transition: transform .2s ease, opacity .2s ease; }
+.sheet.dialog.show { transform: none; opacity: 1; transition: transform .3s cubic-bezier(.32,.72,0,1), opacity .2s ease; }
 .sheet-handle { width: 38px; height: 4px; background: var(--rule-2); border-radius: 2px; margin: 10px auto 4px; }
 .sheet-h { padding: 8px 20px 12px; }
 .sheet-h span { font-family: var(--font-m); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
@@ -1845,7 +1844,6 @@ function fmtPrev(st) {
 }
 
 /* ---- the card ---- */
-var ICON_MORE = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 
 function exCard(info, no) {
   var i = info.i;
@@ -1855,9 +1853,9 @@ function exCard(info, no) {
       + '<button onclick="restoreSlot(' + i + ')">Put back</button></article>';
   }
   var ex = info.ex, prog = !!ex && !info.swapped;
-  var kick = ex
-    ? '<button class="kick" onclick="openSlotSheet(' + i + ',true)">' + esc(info.kick) + ICON_SWAP + '</button>'
-    : '<span class="kick">' + esc(info.kick) + '</span>';
+  /* The kind opens the slot's sheet: its swaps, any exercise, out for today. No ··· (2026-12-17). */
+  var kick = '<button class="kick" onclick="openSlotSheet(' + i + ')" aria-label="' + esc(info.kick)
+    + ': swap or take out">' + esc(info.kick) + ICON_SWAP + '</button>';
   var tgt = "";
   if (ex) {
     var loadStr = info.bw && !info.free ? "BW" : !ex.load || info.swapped ? "TBD" : ex.load + "kg";
@@ -1870,9 +1868,7 @@ function exCard(info, no) {
     + '<button class="fold-row" onclick="unfoldSlot(' + i + ')" aria-label="' + esc(info.name) + ', done. Open it">'
     + '<span class="ck">' + ICON_CHECK + '</span><span class="n">' + esc(info.name) + '</span><span class="r" id="fr-' + i + '"></span></button>'
     + '<div class="slot-body">'
-    + '<div class="slot-top"><button class="slot-n" onclick="foldSlot(' + i + ')" tabindex="-1">' + no + ICON_CHECK + '</button>' + kick
-    + '<button class="more" style="margin-left:auto" onclick="openSlotSheet(' + i + ')" aria-label="Exercise options">'
-    + ICON_MORE + '</button></div>'
+    + '<div class="slot-top"><button class="slot-n" onclick="foldSlot(' + i + ')" tabindex="-1">' + no + ICON_CHECK + '</button>' + kick + '</div>'
     + '<h2 class="ex">' + esc(info.name) + '</h2>' + tgt;
   if (info.swapped) {
     h += '<div class="swapped" id="sw-' + i + '">Swapped from ' + esc(ex.name) + (info.free ? ' for today' : '') + '</div>';
@@ -2591,7 +2587,6 @@ function ownClear(ask) {
 
 function openAddSheet() {
   rotateTarget = { mode: "add" };
-  document.getElementById("rotate-sheet").classList.remove("menu");
   document.documentElement.classList.add("sheet-open");
   document.getElementById("rotate-kick").textContent = cur === "own" ? "Own workout" : "Today only";
   document.getElementById("rotate-title").textContent = "Add exercise";
@@ -2702,40 +2697,32 @@ function rotateOptions(sid, idx) {
   return list;
 }
 
-/* One exercise's sheet, from its ⇄ or its ···: a set more or fewer, out for today, and
-   what to swap it for (a programme slot's own choices first, then anything). */
-function openSlotSheet(idx, swap) {
-  var info = slotInfo(idx), prog = !!info.ex, n = info.n;
+/* One exercise's sheet, from a tap on its kind (2026-12-17; the ··· went): a programme
+   slot's own choices, then out for today, then any exercise. An added or own exercise:
+   remove it, or replace it with anything. Sets are + Add set and a swipe. The list of
+   everything is drawn once the sheet is up, so the sheet moves first. */
+function openSlotSheet(idx) {
+  var info = slotInfo(idx), prog = !!info.ex;
   var sheet = document.getElementById("rotate-sheet");
   rotateTarget = { mode: "swap", sid: cur, idx: idx };
-  sheet.classList.toggle("menu", !swap);
-  document.getElementById("rotate-kick").textContent = swap ? (prog ? "Swap for today" : "Replace") : cur === "own" ? "Own workout" : "Today only";
+  document.getElementById("rotate-kick").textContent = prog ? "Swap for today" : "Replace";
   document.getElementById("rotate-title").textContent = info.name;
   document.getElementById("ex-search-h").textContent = prog ? "Or any exercise" : "Any exercise";
   document.getElementById("ex-search").value = "";
-  var row = function(label, act, cls, go) {
-    return '<div class="sheet-opt' + (cls ? " " + cls : "") + '" onclick="' + act + '"><span class="so-name">' + label + '</span>'
-      + (go ? '<span class="so-go">›</span>' : '') + '</div>';
-  };
-  if (swap) {
-    renderExList();
-    document.getElementById("rotate-opts").innerHTML = prog ? rotateOptions(cur, idx).map(function(o, i) {
-      return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
-        + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
-        + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
-        + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
-    }).join("") : "";
-  } else {
-    document.getElementById("rotate-opts").innerHTML =
-      row("Add a set", "sheetAct(1)", n >= 10 ? "off" : "")
-      + row("Remove the last set", "sheetAct(-1)", n <= 1 ? "off" : "")
-      + row(prog ? "Swap exercise" : "Replace exercise", "openSlotSheet(" + idx + ",true)", "", true)
-      + row(prog ? "Out for today" : "Remove exercise", "sheetAct(0)", "x");
-  }
+  document.getElementById("ex-list").innerHTML = "";
+  document.getElementById("rotate-opts").innerHTML = (prog ? rotateOptions(cur, idx).map(function(o, i) {
+    return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
+      + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
+      + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
+      + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
+  }).join("") : "")
+    + '<div class="sheet-opt x" onclick="sheetAct(0)"><span class="so-name">' + (prog ? "Out for today" : "Remove exercise") + '</span></div>';
   document.documentElement.classList.add("sheet-open");
   document.getElementById("rotate-bg").classList.add("show");
   sheet.classList.add("show");
   sheet.scrollTop = 0;
+  var t = rotateTarget;
+  setTimeout(function() { if (rotateTarget === t) renderExList(); }, 360);
 }
 
 function sheetAct(d) {
@@ -3661,6 +3648,12 @@ function secretsToApp(vals) {
 }
 
 function openSettings() {
+  /* The app has a settings sheet of its own (build 16 on). */
+  if (nativeHas("settings")) {
+    var p = window.matchdayApp.call("settings.open");
+    if (p && p.catch) p.catch(function() {});
+    return;
+  }
   restPick = restSecs();
   renderRestOpts();
   document.getElementById("pat-input").value = getToken();
@@ -3675,18 +3668,23 @@ function closeSettings() {
 }
 
 function saveSettings() {
-  var pat = document.getElementById("pat-input").value.trim();
-  var pin = document.getElementById("pin-input").value.trim();
+  if (storeSettings(document.getElementById("pat-input").value, document.getElementById("pin-input").value, restPick)) closeSettings();
+}
+
+/* The token, the PIN and the rest: from the page's sheet, or the app's (build 16). */
+function storeSettings(pat, pin, rest) {
+  pat = String(pat || "").trim();
+  pin = String(pin || "").trim();
   try {
     localStorage.setItem("matchday_pat", pat);
     localStorage.setItem("matchday_pin", pin);
-    if (restPick !== null) localStorage.setItem(REST_KEY, String(restPick));
-  } catch (e) { toast("Could not save settings", "err"); return; }
+    if (rest !== null && rest !== undefined && REST_CHOICES.indexOf(+rest) !== -1) localStorage.setItem(REST_KEY, String(+rest));
+  } catch (e) { toast("Could not save settings", "err"); return false; }
   secretsToApp({ pat: pat, pin: pin });
-  closeSettings();
   toast("Settings saved", "ok");
   updateSaveBtn();
   renderHistory();
+  return true;
 }
 
 /* ---- info: the week ---- */
@@ -6310,6 +6308,14 @@ window.matchdayTrain = {
     return exerciseCatalog().map(function(c) {
       return { name: c.name, seen: c.last ? fmtDate(c.last) + (c.text ? " · " + c.text : "") : "Never logged" };
     });
+  },
+  /* The app's settings sheet (build 16): what is set, the rest timer's choices, and a save. */
+  settings: function() {
+    return { pat: getToken(), pin: getPin(), rest: restSecs(), choices: REST_CHOICES };
+  },
+  saveSettings: function(v) {
+    v = v || {};
+    return storeSettings(v.pat, v.pin, v.rest);
   }
 };
 
