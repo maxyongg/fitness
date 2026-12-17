@@ -298,7 +298,13 @@ final class SlotCard: CardView {
     var onWeight: (String) -> Void = { _ in }
     var onRep: (Int, String) -> Void = { _, _ in }
     var onSwap: (String) -> Void = { _ in }
+    /// "Any exercise…": the app's picker (build 13).
+    var onAny: () -> Void = {}
     var onFocus: (UIView) -> Void = { _ in }
+    /// An own-workout card's buttons: a set fewer, a set more, take it out.
+    var onLess: () -> Void = {}
+    var onMore: () -> Void = {}
+    var onRemove: () -> Void = {}
     /// The boxes in order, for the keyboard's Next.
     private(set) var fields: [UITextField] = []
     private(set) var done = false
@@ -322,7 +328,7 @@ final class SlotCard: CardView {
     private var lastRow = UIView()
     private var reviewRow = UIView()
 
-    init(bw: Bool, sets count: Int, keys: UIView?) {
+    init(bw: Bool, sets count: Int, keys: UIView?, controls: Bool = false) {
         super.init(frame: .zero)
         check.tintColor = Style.accent
         check.contentMode = .scaleAspectFit
@@ -339,6 +345,28 @@ final class SlotCard: CardView {
         target.setContentCompressionResistancePriority(.required, for: .horizontal)
         let top = Style.stack(.horizontal, 8, [kick, target])
         top.alignment = .center
+        // An own workout's exercise has a ··· menu, as Strong's: a set more or fewer, or out.
+        if controls {
+            let more = UIButton(type: .system)
+            more.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
+            more.setPreferredSymbolConfiguration(UIImage.SymbolConfiguration(pointSize: 20), forImageIn: .normal)
+            more.tintColor = Style.ink2
+            more.accessibilityLabel = "Exercise options"
+            more.setContentHuggingPriority(.required, for: .horizontal)
+            more.widthAnchor.constraint(equalToConstant: 36).isActive = true
+            more.showsMenuAsPrimaryAction = true
+            more.menu = UIMenu(children: [
+                UIAction(title: "Add a set", image: UIImage(systemName: "plus"),
+                         attributes: count < 10 ? [] : [.disabled]) { [weak self] _ in self?.onMore() },
+                UIAction(title: "Remove the last set", image: UIImage(systemName: "minus"),
+                         attributes: count > 1 ? [] : [.disabled]) { [weak self] _ in self?.onLess() },
+                UIMenu(title: "", options: .displayInline, children: [
+                    UIAction(title: "Remove exercise", image: UIImage(systemName: "xmark"),
+                             attributes: .destructive) { [weak self] _ in self?.onRemove() },
+                ]),
+            ])
+            top.addArrangedSubview(more)
+        }
 
         whyButton.setAttributedTitle(Style.caps("Why", Style.mono(10, .semibold), Style.ink3), for: .normal)
         whyButton.setContentHuggingPriority(.required, for: .horizontal)
@@ -378,10 +406,16 @@ final class SlotCard: CardView {
             fields.append(box.field)
             log.addArrangedSubview(box)
         }
-        let setRow = Style.stack(.horizontal, 6)
-        setRow.distribution = .fillEqually
+        // Five sets to a row: more (an own workout's can have ten) wrap under the first five.
+        let setRows = Style.stack(.vertical, 6)
+        var setRow = Style.stack(.horizontal, 6)
         for k in 0..<count {
-            let box = EntryBox(caption: "\(k + 1)", unit: nil, fixed: nil)
+            if k % 5 == 0 {
+                setRow = Style.stack(.horizontal, 6)
+                setRow.distribution = .fillEqually
+                setRows.addArrangedSubview(setRow)
+            }
+            let box = EntryBox(caption: "\(k + 1)", unit: nil, fixed: nil, tints: true)
             box.field.keyboardType = .numberPad
             box.field.inputAccessoryView = keys
             box.field.accessibilityLabel = "Set \(k + 1) reps"
@@ -393,15 +427,36 @@ final class SlotCard: CardView {
             }, for: .editingDidBegin)
             sets.append(box)
             fields.append(box.field)
+            box.heightAnchor.constraint(equalToConstant: 54).isActive = true
             setRow.addArrangedSubview(box)
         }
-        log.addArrangedSubview(setRow)
-        log.heightAnchor.constraint(equalToConstant: 54).isActive = true
+        // The last row keeps the others' box width.
+        if count > 5 { for _ in 0..<((5 - count % 5) % 5) { setRow.addArrangedSubview(UIView()) } }
+        log.addArrangedSubview(setRows)
+        log.alignment = .top
+        if let first = log.arrangedSubviews.first, first !== setRows {
+            first.heightAnchor.constraint(equalToConstant: 54).isActive = true
+        }
+        if count == 0 { log.heightAnchor.constraint(equalToConstant: 54).isActive = true }
 
         let main = Style.stack(.vertical, 8, [top, name, swapped, today, lastLine, why, review, call, log])
         main.setCustomSpacing(2, after: top)
         main.setCustomSpacing(12, after: call)
         main.setCustomSpacing(12, after: review)
+        if controls {
+            // Strong's "+ Add Set", under the boxes.
+            let add = UIButton(type: .custom)
+            add.backgroundColor = Style.surface2
+            add.layer.cornerRadius = 8
+            add.layer.cornerCurve = .continuous
+            add.setAttributedTitle(Style.caps("+ Add set", Style.mono(11, .medium), Style.ink2), for: .normal)
+            add.setAttributedTitle(Style.caps("Ten sets", Style.mono(11, .medium), Style.ink3), for: .disabled)
+            add.isEnabled = count < 10
+            add.heightAnchor.constraint(equalToConstant: 34).isActive = true
+            add.addAction(UIAction { [weak self] _ in self?.onMore() }, for: .touchUpInside)
+            main.addArrangedSubview(add)
+            main.setCustomSpacing(8, after: log)
+        }
 
         addSubview(side)
         addSubview(divider)
@@ -431,19 +486,27 @@ final class SlotCard: CardView {
         check.isHidden = !done
         border = done ? Style.accent : Style.rule
 
+        // Every slot swaps: its own choices, then any exercise at all (the picker). An own
+        // workout's card has no options, so no menu.
         let options = x.options ?? []
-        let swappable = options.count > 1
+        let swappable = !options.isEmpty
         let kickText = NSMutableAttributedString(attributedString: Style.caps(
             x.kick ?? "", Style.mono(11, .semibold), x.anchor == true ? Style.accent : Style.ink3, kern: 1.3))
         if swappable {
             kickText.append(NSAttributedString(string: "  ⇄", attributes: [.font: Style.mono(12, .semibold), .foregroundColor: Style.accent]))
-            kick.menu = UIMenu(title: x.kick ?? "Swap for today", children: options.map { o in
+            let choices: [UIMenuElement] = options.map { o in
                 let name = o.name ?? ""
                 let tags: [String?] = [o.prescribed == true ? "Prescribed" : nil, o.seen]
                 let sub = tags.compactMap { $0 }.filter { !$0.isEmpty }
                 return UIAction(title: name, subtitle: sub.isEmpty ? nil : sub.joined(separator: " · "),
                                 state: o.active == true ? .on : .off) { [weak self] _ in self?.onSwap(name) }
-            })
+            }
+            let anything = UIAction(title: "Any exercise…", subtitle: "Search everything you've logged, or add one",
+                               image: UIImage(systemName: "magnifyingglass")) { [weak self] _ in self?.onAny() }
+            kick.menu = UIMenu(title: "Swap for today", children: [
+                UIMenu(title: "", options: .displayInline, children: choices),
+                UIMenu(title: "", options: .displayInline, children: [anything]),
+            ])
         } else {
             kick.menu = nil
         }
@@ -451,7 +514,9 @@ final class SlotCard: CardView {
         kick.setAttributedTitle(kickText, for: .normal)
 
         let t = NSMutableAttributedString(string: x.target ?? "", attributes: [.font: Style.mono(13, .semibold), .foregroundColor: Style.ink])
-        t.append(NSAttributedString(string: " · " + (x.scheme ?? ""), attributes: [.font: Style.mono(13), .foregroundColor: Style.ink2]))
+        if let scheme = x.scheme, !scheme.isEmpty {
+            t.append(NSAttributedString(string: " · " + scheme, attributes: [.font: Style.mono(13), .foregroundColor: Style.ink2]))
+        }
         if let total = x.total, !total.isEmpty {
             t.append(NSAttributedString(string: "  " + total, attributes: [.font: Style.mono(13, .semibold), .foregroundColor: Style.accent]))
         }
@@ -516,11 +581,15 @@ final class Chip: UILabel {
 }
 
 /// A box to type a number in: the weight, or one set's reps, with its set number in the
-/// corner. `fixed` shows a word instead of a field (BW).
+/// corner. `fixed` shows a word instead of a field (BW). `tints`: green once it holds a
+/// number, as Strong greens a set it's ticked (the reps boxes; the weight is filled in
+/// before he lifts).
 final class EntryBox: CardView {
     let field = UITextField()
+    private let tints: Bool
 
-    init(caption: String?, unit: String?, fixed: String?) {
+    init(caption: String?, unit: String?, fixed: String?, tints: Bool = false) {
+        self.tints = tints
         super.init(frame: .zero)
         backgroundColor = Style.ground
         border = Style.rule2
@@ -571,6 +640,7 @@ final class EntryBox: CardView {
         ])
         // A tap anywhere in the box types in it.
         addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapToType)))
+        if tints { field.addAction(UIAction { [weak self] _ in self?.tint() }, for: .editingChanged) }
     }
 
     required init?(coder: NSCoder) { return nil }
@@ -582,6 +652,14 @@ final class EntryBox: CardView {
         if !field.isFirstResponder, field.text != value { field.text = value }
         field.attributedPlaceholder = NSAttributedString(string: hint, attributes: [
             .font: Style.mono(hint.count > 3 ? 12 : 15), .foregroundColor: Style.ink3])
+        tint()
+    }
+
+    private func tint() {
+        guard tints else { return }
+        let filled = !(field.text ?? "").isEmpty
+        backgroundColor = filled ? Style.accentSoft : Style.ground
+        border = filled ? Style.accent.withAlphaComponent(0.45) : Style.rule2
     }
 }
 
@@ -679,7 +757,7 @@ final class FootballPanel: UIView {
     private let stats = Style.label(Style.mono(11), Style.ink3, lines: 1)
     private let played = UISegmentedControl(items: ["Played", "Didn’t play"])
     private let effortCard = CardView()
-    private var effortButtons: [UIButton] = []
+    private let effort = EffortGrid()
     private let read = Style.label(Style.mono(12, .medium), Style.ink2, lines: 1)
     private let watch = Style.label(Style.mono(12), Style.ink2)
 
@@ -695,24 +773,8 @@ final class FootballPanel: UIView {
         }, for: .valueChanged)
         played.heightAnchor.constraint(equalToConstant: 40).isActive = true
 
-        // Effort: two rows of five.
-        let grid = Style.stack(.vertical, 6)
-        for r in 0..<2 {
-            let row = Style.stack(.horizontal, 6)
-            row.distribution = .fillEqually
-            for c in 1...5 {
-                let v = r * 5 + c
-                let b = UIButton(type: .custom)
-                b.layer.cornerRadius = 10
-                b.layer.cornerCurve = .continuous
-                b.heightAnchor.constraint(equalToConstant: 46).isActive = true
-                b.addAction(UIAction { [weak self] _ in self?.onEffort(v) }, for: .touchUpInside)
-                b.accessibilityLabel = "Effort \(v)"
-                effortButtons.append(b)
-                row.addArrangedSubview(b)
-            }
-            grid.addArrangedSubview(row)
-        }
+        effort.onPick = { [weak self] v in self?.onEffort(v) }
+        let grid = effort
         let effortHead = Style.label(Style.mono(11), Style.ink3, lines: 1)
         let eh = NSMutableAttributedString(attributedString: Style.caps("Effort", Style.mono(11, .semibold), Style.ink))
         eh.append(NSAttributedString(string: "   "))
@@ -765,15 +827,177 @@ final class FootballPanel: UIView {
         let isPlayed = f.played ?? true
         played.selectedSegmentIndex = isPlayed ? 0 : 1
         effortCard.isHidden = !isPlayed
-        for (k, b) in effortButtons.enumerated() {
-            let on = f.effort == k + 1
+        effort.set(f.effort)
+        read.text = f.read
+        notes.update(notes: f.notes ?? "", extra: "")
+        watch.text = f.watch
+    }
+}
+
+/// Effort 1–10 in two rows of five, the page's .effort-scale.
+final class EffortGrid: UIView {
+    var onPick: (Int) -> Void = { _ in }
+    private var buttons: [UIButton] = []
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        let grid = Style.stack(.vertical, 6)
+        for r in 0..<2 {
+            let row = Style.stack(.horizontal, 6)
+            row.distribution = .fillEqually
+            for c in 1...5 {
+                let v = r * 5 + c
+                let b = UIButton(type: .custom)
+                b.layer.cornerRadius = 10
+                b.layer.cornerCurve = .continuous
+                b.heightAnchor.constraint(equalToConstant: 46).isActive = true
+                b.addAction(UIAction { [weak self] _ in
+                    UISelectionFeedbackGenerator().selectionChanged()
+                    self?.onPick(v)
+                }, for: .touchUpInside)
+                b.accessibilityLabel = "Effort \(v)"
+                buttons.append(b)
+                row.addArrangedSubview(b)
+            }
+            grid.addArrangedSubview(row)
+        }
+        addSubview(grid)
+        grid.pin(to: self)
+        set(nil)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func set(_ effort: Int?) {
+        for (k, b) in buttons.enumerated() {
+            let on = effort == k + 1
             b.backgroundColor = on ? Style.accent : Style.ground
             b.setAttributedTitle(NSAttributedString(string: "\(k + 1)", attributes: [
                 .font: Style.mono(16, .semibold), .foregroundColor: on ? Style.accentInk : Style.ink]), for: .normal)
         }
-        read.text = f.read
-        notes.update(notes: f.notes ?? "", extra: "")
-        watch.text = f.watch
+    }
+}
+
+// MARK: - Own workout
+
+/// The top of the own workout: the day, its name (typed, or Class / Gym with others), what
+/// it is, and the counts.
+final class OwnHeader: UIView {
+    var onName: (String) -> Void = { _ in }
+    var onPreset: (String) -> Void = { _ in }
+    var onFocus: (UIView) -> Void = { _ in }
+    let name = UITextField()
+    private let meta = Style.label(Style.mono(11), Style.ink3, lines: 1)
+    private let presets = Style.stack(.horizontal, 6)
+    private let text = Style.label(Style.body(15), Style.ink2)
+    private let counts = Style.label(Style.mono(11), Style.ink3, lines: 1)
+    private var presetNames: [String] = []
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        name.font = Style.display(40)
+        name.textColor = Style.ink
+        name.tintColor = Style.accent
+        name.autocapitalizationType = .words
+        name.autocorrectionType = .no
+        name.returnKeyType = .done
+        name.attributedPlaceholder = NSAttributedString(string: "NAME IT", attributes: [
+            .font: Style.display(40), .foregroundColor: Style.ink3.withAlphaComponent(0.55)])
+        name.addAction(UIAction { [weak self] _ in self?.onName(self?.name.text ?? "") }, for: .editingChanged)
+        name.addAction(UIAction { [weak self] _ in if let self { self.onFocus(self.name) } }, for: .editingDidBegin)
+        name.addAction(UIAction { [weak self] _ in self?.name.resignFirstResponder() }, for: .editingDidEndOnExit)
+        name.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        presets.alignment = .leading
+        let presetRow = Style.stack(.horizontal, 0, [presets, UIView()])
+        let col = Style.stack(.vertical, 8, [meta, name, presetRow, text, counts])
+        col.setCustomSpacing(2, after: meta)
+        col.setCustomSpacing(12, after: presetRow)
+        addSubview(col)
+        col.pin(to: self, inset: UIEdgeInsets(top: 4, left: 0, bottom: 8, right: 0))
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func update(_ o: TrainOwn) {
+        let m = NSMutableAttributedString(attributedString: Style.caps(o.meta ?? "", Style.mono(11), Style.ink3))
+        m.append(NSAttributedString(string: "   "))
+        m.append(Style.caps("Own", Style.mono(10, .semibold), Style.accent))
+        meta.attributedText = m
+        if !name.isFirstResponder, name.text != o.name { name.text = o.name }
+        let list = o.presets ?? []
+        if list != presetNames {
+            presetNames = list
+            presets.arrangedSubviews.forEach { $0.removeFromSuperview() }
+            for p in list {
+                let b = UIButton(type: .custom)
+                b.layer.cornerRadius = 8
+                b.layer.cornerCurve = .continuous
+                b.layer.borderWidth = 1
+                // 12 points either side of the title (contentEdgeInsets is long deprecated).
+                let w = Style.caps(p, Style.mono(11, .medium), Style.ink2).size().width
+                b.widthAnchor.constraint(equalToConstant: ceil(w) + 24).isActive = true
+                b.heightAnchor.constraint(equalToConstant: 36).isActive = true
+                b.addAction(UIAction { [weak self] _ in self?.onPreset(p) }, for: .touchUpInside)
+                presets.addArrangedSubview(b)
+            }
+        }
+        for (b, p) in zip(presets.arrangedSubviews.compactMap { $0 as? UIButton }, list) {
+            let on = (o.name ?? "") == p
+            b.setAttributedTitle(Style.caps(p, Style.mono(11, .medium), on ? Style.accent : Style.ink2), for: .normal)
+            b.backgroundColor = on ? Style.accentSoft : .clear
+            b.layer.borderColor = (on ? Style.accent : Style.rule2).resolvedColor(with: traitCollection).cgColor
+        }
+        text.attributedText = Style.text(o.text ?? "", Style.body(15), Style.ink2)
+        let c = NSMutableAttributedString(string: "\(o.exercises?.count ?? 0)", attributes: [
+            .font: Style.mono(15, .semibold), .foregroundColor: Style.ink])
+        c.append(Style.caps(" exercises   ", Style.mono(11), Style.ink3))
+        c.append(NSAttributedString(string: o.logged ?? "0", attributes: [.font: Style.mono(15, .semibold), .foregroundColor: Style.accent]))
+        c.append(NSAttributedString(string: "/" + (o.of ?? "0"), attributes: [.font: Style.mono(13), .foregroundColor: Style.ink3]))
+        c.append(Style.caps(" logged", Style.mono(11), Style.ink3))
+        counts.attributedText = c
+    }
+}
+
+/// How long and how hard: all a class needs, and optional with sets logged.
+final class OwnTimeCard: CardView {
+    var onMinutes: (String) -> Void = { _ in }
+    var onEffort: (Int) -> Void = { _ in }
+    var onFocus: (UIView) -> Void = { _ in }
+    let minutes = EntryBox(caption: nil, unit: "min", fixed: nil)
+    private let effort = EffortGrid()
+    private let read = Style.label(Style.mono(12, .medium), Style.ink3, lines: 1)
+
+    init(keys: UIView?) {
+        super.init(frame: .zero)
+        let head = Style.label(Style.mono(11), Style.ink3, lines: 1)
+        let h = NSMutableAttributedString(attributedString: Style.caps("Time and effort", Style.mono(11, .semibold), Style.ink))
+        h.append(NSAttributedString(string: "   "))
+        h.append(Style.caps("~30 min after", Style.mono(10), Style.ink3))
+        head.attributedText = h
+        minutes.field.keyboardType = .numberPad
+        minutes.field.inputAccessoryView = keys
+        minutes.field.accessibilityLabel = "Minutes"
+        minutes.field.addAction(UIAction { [weak self] _ in self?.onMinutes(self?.minutes.field.text ?? "") }, for: .editingChanged)
+        minutes.field.addAction(UIAction { [weak self] _ in if let self { self.onFocus(self.minutes) } }, for: .editingDidBegin)
+        minutes.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        minutes.heightAnchor.constraint(equalToConstant: 50).isActive = true
+        let note = Style.label(Style.body(13), Style.ink3)
+        note.text = "How long, and how hard the whole thing felt. All a class needs; optional with sets logged."
+        let row = Style.stack(.horizontal, 12, [minutes, note])
+        row.alignment = .center
+        effort.onPick = { [weak self] v in self?.onEffort(v) }
+        let col = Style.stack(.vertical, 10, [head, row, effort, read])
+        addSubview(col)
+        col.pin(to: self, inset: UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12))
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func update(_ o: TrainOwn) {
+        minutes.set(o.minutes ?? "", hint: "–")
+        effort.set(o.effort)
+        read.text = o.read
+        read.textColor = o.effort == nil ? Style.ink3 : Style.accent
     }
 }
 

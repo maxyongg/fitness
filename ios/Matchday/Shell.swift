@@ -12,7 +12,7 @@ import WebKit
 ///
 /// From build 12 Train is the app's own screen (Train.swift), drawn over the web view with
 /// the page as its engine; the other tabs are still the page. Titles are in the page's
-/// Barlow Condensed, and the layout is the iPhone's (compact width) on every screen.
+/// Barlow Condensed.
 @MainActor
 final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePresentationControllerDelegate {
     struct Tab {
@@ -45,26 +45,11 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         super.viewDidLoad()
         delegate = self
         view.backgroundColor = UIColor(named: "Ground")
-        // The iPhone layout everywhere: the tab bar along the bottom and the title bar's
-        // buttons in a row. The Duo's inner screen is wide enough to count as regular width,
-        // and in landscape that put the tabs in a rail down the right with the + and the
-        // cog stacked above it (build 11, 2026-12-17).
-        traitOverrides.horizontalSizeClass = .compact
         holders = Shell.tabs.map { tab in
             let holder: Holder = tab.view == "train" ? TrainScreen(page: page) : Holder(pageView: tab.view)
             holder.navigationItem.title = tab.title.uppercased()
             holder.navigationItem.largeTitleDisplayMode = .never
-            let cog = UIBarButtonItem(image: UIImage(systemName: "gearshape"), style: .plain,
-                                      target: self, action: #selector(openSettings))
-            cog.accessibilityLabel = "Settings"
-            var items = [cog]
-            if tab.add {
-                let plus = UIBarButtonItem(image: UIImage(systemName: "plus"), style: .plain,
-                                           target: self, action: #selector(openImport))
-                plus.accessibilityLabel = "Import"
-                items.append(plus)
-            }
-            holder.navigationItem.rightBarButtonItems = items
+            holder.navigationItem.rightBarButtonItems = barButtons(add: tab.add)
             holder.tabBarItem = UITabBarItem(title: tab.title, image: UIImage(systemName: tab.symbol), selectedImage: nil)
             return holder
         }
@@ -82,6 +67,37 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         }
         page.trainChanged = { [weak self] in self?.train?.refresh() }
         attach(to: holders[0])
+    }
+
+    /// The title bar's buttons. With the +, both are one item drawn as a row: as two items,
+    /// the Duo's inner screen stacked them in a column in landscape (builds 11 and 12; making
+    /// the width compact in build 12 changed nothing).
+    private func barButtons(add: Bool) -> [UIBarButtonItem] {
+        guard add else {
+            let cog = UIBarButtonItem(image: UIImage(systemName: "gearshape"), style: .plain,
+                                      target: self, action: #selector(openSettings))
+            cog.accessibilityLabel = "Settings"
+            return [cog]
+        }
+        let row = UIStackView(arrangedSubviews: [
+            Shell.barButton("plus", "Import", UIAction { [weak self] _ in self?.openImport() }),
+            Shell.barButton("gearshape", "Settings", UIAction { [weak self] _ in self?.openSettings() }),
+        ])
+        row.axis = .horizontal
+        row.spacing = 0
+        return [UIBarButtonItem(customView: row)]
+    }
+
+    private static func barButton(_ symbol: String, _ label: String, _ action: UIAction) -> UIButton {
+        let b = UIButton(type: .system)
+        b.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)),
+                   for: .normal)
+        b.tintColor = .label
+        b.accessibilityLabel = label
+        b.addAction(action, for: .touchUpInside)
+        b.widthAnchor.constraint(equalToConstant: 44).isActive = true
+        b.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        return b
     }
 
     private var train: TrainScreen? { holders.first { $0 is TrainScreen } as? TrainScreen }

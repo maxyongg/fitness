@@ -31,6 +31,13 @@ final class TrainScreen: Holder {
     private var cards: [SlotCard] = []
     private var notes: NotesPanel?
     private var football: FootballPanel?
+    private var ownHeader: OwnHeader?
+    private var ownTime: OwnTimeCard?
+    private var lastOwn: TrainOwn?
+    private let addButton = UIButton(type: .custom)
+    private let startOver = UIButton(type: .custom)
+    /// An exercise was just added: scroll to it once it's drawn.
+    private var revealNew = false
     /// What the content is built for: the session and its boxes. A change rebuilds it.
     private var shape = ""
     private var lastData: Data?
@@ -40,8 +47,17 @@ final class TrainScreen: Holder {
 
     private lazy var keys: UIToolbar = {
         let bar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 320, height: 44))
+        // Strong's keypad has − and + beside Next: a step down or up from what's in the box.
+        let less = UIBarButtonItem(image: UIImage(systemName: "minus"), primaryAction: UIAction { [weak self] _ in self?.step(-1) })
+        let more = UIBarButtonItem(image: UIImage(systemName: "plus"), primaryAction: UIAction { [weak self] _ in self?.step(1) })
+        less.accessibilityLabel = "Step down"
+        more.accessibilityLabel = "Step up"
         bar.items = [
             UIBarButtonItem(title: "Next", primaryAction: UIAction { [weak self] _ in self?.nextField() }),
+            .flexibleSpace(),
+            less,
+            .fixedSpace(24),
+            more,
             .flexibleSpace(),
             UIBarButtonItem(systemItem: .done, primaryAction: UIAction { [weak self] _ in self?.view.endEditing(true) }),
         ]
@@ -108,6 +124,26 @@ final class TrainScreen: Holder {
             self?.view.endEditing(true)
             self?.act(["op": "save"])
         }, for: .touchUpInside)
+
+        // The own workout's: add an exercise (the picker), and start over (Strong's Add
+        // Exercises and Cancel Workout).
+        addButton.backgroundColor = Style.accentSoft
+        addButton.layer.cornerRadius = 12
+        addButton.layer.cornerCurve = .continuous
+        addButton.setAttributedTitle(Style.caps("+ Add exercise", Style.mono(13, .semibold), Style.accent), for: .normal)
+        addButton.heightAnchor.constraint(equalToConstant: 48).isActive = true
+        addButton.addAction(UIAction { [weak self] _ in
+            self?.pickExercise(title: "Add exercise") { name in
+                self?.revealNew = true
+                self?.act(["op": "own.add", "name": name])
+            }
+        }, for: .touchUpInside)
+        startOver.backgroundColor = Style.red.withAlphaComponent(0.12)
+        startOver.layer.cornerRadius = 12
+        startOver.layer.cornerCurve = .continuous
+        startOver.setAttributedTitle(Style.caps("Start over", Style.mono(12, .semibold), Style.red), for: .normal)
+        startOver.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        startOver.addAction(UIAction { [weak self] _ in self?.confirmStartOver() }, for: .touchUpInside)
 
         debrief.onDismiss = { [weak self] in self?.act(["op": "dismiss"]) }
         debrief.onWatch = { [weak self] in self?.act(["op": "watch"]) }
@@ -219,11 +255,19 @@ final class TrainScreen: Holder {
         } else {
             fill(st, quiet: false)
         }
+        if revealNew, let card = cards.last {
+            revealNew = false
+            view.layoutIfNeeded()
+            scroll.scrollRectToVisible(card.convert(card.bounds, to: scroll).insetBy(dx: 0, dy: -16), animated: true)
+        }
         showToast(st.toast)
     }
 
     private func shapeOf(_ st: TrainState) -> String {
         if st.football != nil { return (st.cur ?? "") + "|football" }
+        if let o = st.own {
+            return "own|" + (o.exercises ?? []).map { "w\($0.reps?.count ?? 0)" }.joined(separator: ",")
+        }
         let boxes = (st.session?.exercises ?? []).map { "\($0.bw == true ? "b" : "w")\($0.reps?.count ?? 0)" }
         return (st.cur ?? "") + "|" + boxes.joined(separator: ",")
     }
@@ -236,18 +280,54 @@ final class TrainScreen: Holder {
         cards = []
         notes = nil
         football = nil
+        ownHeader = nil
+        ownTime = nil
         if st.football != nil {
             let p = FootballPanel()
             p.onPlayed = { [weak self] v in self?.act(["op": "played", "value": v]) }
-            p.onEffort = { [weak self] v in
-                UISelectionFeedbackGenerator().selectionChanged()
-                self?.act(["op": "effort", "value": v])
-            }
+            p.onEffort = { [weak self] v in self?.act(["op": "effort", "value": v]) }
             p.onNotes = { [weak self] v in self?.act(["op": "notes", "value": v]) }
             p.onWatch = { [weak self] in self?.act(["op": "watch"]) }
             p.notes.onFocus = { [weak self] box in self?.reveal(box) }
             content.addArrangedSubview(p)
             football = p
+        } else if let o = st.own {
+            let h = OwnHeader()
+            h.onName = { [weak self] v in self?.act(["op": "own.name", "value": v]) }
+            h.onPreset = { [weak self] p in
+                UISelectionFeedbackGenerator().selectionChanged()
+                self?.view.endEditing(true)
+                self?.act(["op": "own.preset", "value": p])
+            }
+            h.onFocus = { [weak self] box in self?.reveal(box) }
+            content.addArrangedSubview(h)
+            ownHeader = h
+            for (n, x) in (o.exercises ?? []).enumerated() {
+                let i = x.i ?? n
+                let card = SlotCard(bw: false, sets: x.reps?.count ?? 0, keys: keys, controls: true)
+                card.onWeight = { [weak self] v in self?.act(["op": "weight", "i": i, "value": v]) }
+                card.onRep = { [weak self] set, v in self?.act(["op": "rep", "i": i, "set": set, "value": v]) }
+                card.onFocus = { [weak self] box in self?.reveal(box) }
+                card.onMore = { [weak self] in self?.act(["op": "own.sets", "i": i, "delta": 1]) }
+                card.onLess = { [weak self] in self?.act(["op": "own.sets", "i": i, "delta": -1]) }
+                card.onRemove = { [weak self] in self?.removeOwn(i) }
+                content.addArrangedSubview(card)
+                cards.append(card)
+            }
+            content.addArrangedSubview(addButton)
+            let t = OwnTimeCard(keys: keys)
+            t.onMinutes = { [weak self] v in self?.act(["op": "own.minutes", "value": v]) }
+            t.onEffort = { [weak self] v in self?.act(["op": "effort", "value": v]) }
+            t.onFocus = { [weak self] box in self?.reveal(box) }
+            content.addArrangedSubview(t)
+            ownTime = t
+            let n = NotesPanel(caption: "Saved with the workout", withExtra: false)
+            n.onNotes = { [weak self] v in self?.act(["op": "notes", "value": v]) }
+            n.onFocus = { [weak self] box in self?.reveal(box) }
+            content.addArrangedSubview(n)
+            notes = n
+            content.setCustomSpacing(18, after: h)
+            content.setCustomSpacing(22, after: addButton)
         } else if let s = st.session {
             let h = SessionHeader()
             h.toggleShort = { [weak self] in self?.act(["op": "short"]) }
@@ -260,6 +340,11 @@ final class TrainScreen: Holder {
                 card.onWeight = { [weak self] v in self?.act(["op": "weight", "i": i, "value": v]) }
                 card.onRep = { [weak self] set, v in self?.act(["op": "rep", "i": i, "set": set, "value": v]) }
                 card.onSwap = { [weak self] name in self?.act(["op": "swap", "i": i, "name": name]) }
+                card.onAny = { [weak self] in
+                    self?.pickExercise(title: "Swap for today") { name in
+                        self?.act(["op": "swap", "i": i, "name": name])
+                    }
+                }
                 card.onFocus = { [weak self] box in self?.reveal(box) }
                 content.addArrangedSubview(card)
                 cards.append(card)
@@ -276,6 +361,10 @@ final class TrainScreen: Holder {
         content.addArrangedSubview(debrief)
         content.addArrangedSubview(status)
         if let last = content.arrangedSubviews.dropLast(3).last { content.setCustomSpacing(20, after: last) }
+        if st.own != nil {
+            content.addArrangedSubview(startOver)
+            content.setCustomSpacing(28, after: status)
+        }
     }
 
     /// Everything that changes without changing the shape: text, typed values, states.
@@ -289,6 +378,18 @@ final class TrainScreen: Holder {
                 if !quiet, card.done, !was { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
             }
             notes?.update(notes: s.notes ?? "", extra: s.extra ?? "")
+        }
+        if let o = st.own {
+            lastOwn = o
+            ownHeader?.update(o)
+            for (card, x) in zip(cards, o.exercises ?? []) {
+                let was = card.done
+                card.update(TrainScreen.slot(x))
+                if !quiet, card.done, !was { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+            }
+            ownTime?.update(o)
+            notes?.update(notes: o.notes ?? "", extra: "")
+            startOver.isHidden = !(o.clear ?? false)
         }
         drawSave(st.save)
         debrief.update(st.debrief)
@@ -331,7 +432,25 @@ final class TrainScreen: Holder {
 
     /// The boxes in order down the screen, for the keyboard's Next.
     private var fields: [UITextField] {
-        cards.filter { !$0.isHidden }.flatMap { $0.fields }
+        cards.filter { !$0.isHidden }.flatMap { $0.fields } + (ownTime.map { [$0.minutes.field] } ?? [])
+    }
+
+    /// − and + on the keyboard's bar: reps by one, kilograms by 2.5, minutes by five. An
+    /// empty box starts from its hint (a rep target's first number), else from one step.
+    private func step(_ dir: Double) {
+        guard let f = fields.first(where: { $0.isFirstResponder }) else { return }
+        let size: Double = f.keyboardType == .decimalPad ? 2.5 : f === ownTime?.minutes.field ? 5 : 1
+        var v: Double
+        if let n = Double((f.text ?? "").replacingOccurrences(of: ",", with: ".")) {
+            v = n + dir * size
+        } else {
+            let hint = f.attributedPlaceholder?.string ?? f.placeholder ?? ""
+            v = Double(String(hint.prefix(while: { $0.isNumber }))) ?? size
+        }
+        v = max(0, v)
+        f.text = v == v.rounded() ? String(Int(v)) : String(v)
+        f.sendActions(for: .editingChanged)
+        UISelectionFeedbackGenerator().selectionChanged()
     }
 
     private func nextField() {
@@ -341,6 +460,69 @@ final class TrainScreen: Holder {
             return
         }
         all[i + 1].becomeFirstResponder()
+    }
+
+    // MARK: The own workout and the picker
+
+    /// An own workout's exercise as a slot card draws it.
+    private static func slot(_ x: TrainOwnExercise) -> TrainSlot {
+        var s = TrainSlot()
+        s.i = x.i
+        s.kick = "Own"
+        s.name = x.name
+        s.last = x.last
+        s.swapped = (x.last ?? "").isEmpty ? "New: not in the log yet. Leave kg empty for bodyweight." : nil
+        s.weight = x.weight
+        s.reps = x.reps
+        s.done = x.done
+        s.hint = "–"
+        return s
+    }
+
+    /// Takes an exercise out; asks first, as Strong does, once a set is typed in it.
+    private func removeOwn(_ i: Int) {
+        let x = lastOwn?.exercises?.first(where: { $0.i == i })
+        guard (x?.reps ?? []).contains(where: { !$0.isEmpty }) else {
+            act(["op": "own.remove", "i": i])
+            return
+        }
+        let alert = UIAlertController(title: "Remove exercise?",
+                                      message: "This takes \(x?.name ?? "it") and the sets typed in it out of the workout.",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Remove", style: .destructive) { [weak self] _ in
+            self?.act(["op": "own.remove", "i": i])
+        })
+        present(alert, animated: true)
+    }
+
+    private func confirmStartOver() {
+        view.endEditing(true)
+        let alert = UIAlertController(title: "Start over?",
+                                      message: "This clears the name, the exercises, the time, the effort and the notes.",
+                                      preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: "Start over", style: .destructive) { [weak self] _ in
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            self?.act(["op": "own.clear"])
+        })
+        present(alert, animated: true)
+    }
+
+    /// Any exercise: the picker (ExercisePicker.swift), with the page's list.
+    private func pickExercise(title: String, then picked: @escaping (String) -> Void) {
+        guard presentedViewController == nil else { return }
+        view.endEditing(true)
+        Task {
+            let data = await page.trainExercises()
+            let list = data.flatMap { try? JSONDecoder().decode([TrainExercise].self, from: $0) } ?? []
+            let picker = ExercisePicker(title: title, exercises: list, picked: picked)
+            let nav = UINavigationController(rootViewController: picker)
+            nav.navigationBar.tintColor = Style.accent
+            nav.modalPresentationStyle = .pageSheet
+            nav.sheetPresentationController?.prefersGrabberVisible = true
+            present(nav, animated: true)
+        }
     }
 
     /// Scrolls the box being typed in clear of the keyboard, once the keyboard is up.

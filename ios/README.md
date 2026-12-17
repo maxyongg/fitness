@@ -36,6 +36,16 @@ after the one-off setup below.
   sheet) and for a state it can't read. **The trade-off:** what the Train screen *says*
   still changes with the page, but how it is *laid out* is now Swift, so a layout change
   there needs a build. A field the page adds is ignored until a build draws it.
+- **Any exercise, and the own workout** (build 13 on): every slot's ⇄ menu ends in "Any
+  exercise…", the app's picker (`ExercisePicker.swift`: the page's list from
+  `window.matchdayTrain.exercises()`, searchable, and a typed name not in it can be
+  added). The Own tab (a workout he builds: a class, the gym with others) is drawn by the
+  app too, with the same picker for "+ Add exercise". The app says it can draw Own with
+  `native: ["train", "own"]`; build 12 says only `"train"`, and the page then shows its
+  own Own view in place of the native screen. Some of the look is from Strong's workout
+  screen (his recording, 2026-12-17): the ··· menu on an exercise, a full-width "+ Add
+  set", a confirm before an exercise with sets typed in it is removed, set boxes that turn
+  green once filled, and − and + on the keyboard bar (reps by 1, kg by 2.5, minutes by 5).
 - **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
   numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
   them) for the native screens and the title bars.
@@ -63,7 +73,8 @@ Files: `project.yml` (XcodeGen spec; the `.xcodeproj` is generated, not committe
 saved copy, `window.matchdayApp`, the Train state and actions), `Bridge.swift` (the ops
 the page can call), `Health.swift` (HealthKit reads), `Keychain.swift`; the Train screen
 is `Train.swift` (the screen), `TrainViews.swift` (its cards), `TrainState.swift` (the
-page's state as Swift types) and `Style.swift` (the page's colours and faces). The workflow is `.github/workflows/ios.yml`; Claude can't edit
+page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.swift`
+(the page's colours and faces). The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -107,6 +118,15 @@ page's state as Swift types) and `Style.swift` (the page's colours and faces). T
   his screenshot (regular width puts the tabs in a rail), not something seen, so check
   it in landscape. The web view's alert() and confirm() now show as system alerts; before
   this, confirm() answered no in the app ("debrief before the watch data is in?").
+  **On his phone 2026-12-17.** The compact override changed nothing in landscape on the
+  Duo's inner screen: the + and cog still stacked in a column, the tabs still a rail. It
+  is gone again in build 13.
+- **Build 13** (2026-12-17): any exercise and the own workout (How it works), and the +
+  and cog as one title-bar item holding a row (`Shell.barButtons`), so the bar has one
+  item to lay out, not two to stack. That is another try at landscape, not something
+  seen: check it there. The tabs' rail in landscape is iOS's own and was left alone.
+  The page side (the History, Progress and Sleep pages' top spacing, the swaps, Own) went
+  live with no build.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

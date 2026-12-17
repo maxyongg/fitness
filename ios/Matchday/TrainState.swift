@@ -11,6 +11,7 @@ struct TrainState: Decodable, Equatable {
     var tabs: [TrainTab]?
     var session: TrainSession?
     var football: TrainFootball?
+    var own: TrainOwn?
     var save: TrainSave?
     var debrief: TrainDebrief?
     var toast: TrainToast?
@@ -67,7 +68,10 @@ struct TrainSlot: Decodable, Equatable {
     var weight: String?
     var reps: [String]?
     var hint: String?
+    /// The slot's own choices: its exercise (an anchor has only that), its alternatives, and
+    /// today's swap. `free`: today's swap is none of them (build 13).
     var options: [TrainOption]?
+    var free: Bool?
 }
 
 struct TrainReview: Decodable, Equatable {
@@ -139,4 +143,36 @@ struct TrainToast: Decodable, Equatable {
     var id: Int?
     var text: String?
     var kind: String?
+}
+
+/// The own workout (build 13): a session he builds himself, a class or the gym with others.
+struct TrainOwn: Decodable, Equatable {
+    var meta: String?
+    var name: String?
+    var presets: [String]?
+    var text: String?
+    var exercises: [TrainOwnExercise]?
+    var logged: String?
+    var of: String?
+    var minutes: String?
+    var effort: Int?
+    var read: String?
+    var notes: String?
+    /// There is something to start over from.
+    var clear: Bool?
+}
+
+struct TrainOwnExercise: Decodable, Equatable {
+    var i: Int?
+    var name: String?
+    var last: String?
+    var weight: String?
+    var reps: [String]?
+    var done: Bool?
+}
+
+/// One exercise in the picker: what `window.matchdayTrain.exercises()` lists.
+struct TrainExercise: Decodable, Equatable {
+    var name: String?
+    var seen: String?
 }

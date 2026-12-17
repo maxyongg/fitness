@@ -15,7 +15,8 @@ import WebKit
 /// number, whether Health can be read, the token and PIN saved in the Keychain, and `call(op, args)`,
 /// the bridge to the app (Bridge.swift), and `chrome`: the app draws the title and tab bars
 /// (Shell.swift), so the page hides its own. `native` lists the screens the app draws
-/// itself (build 12: "train", Train.swift), each with the page as its engine.
+/// itself (build 12: "train", Train.swift; build 13: "own", the own workout there), each
+/// with the page as its engine.
 @MainActor
 final class Page: NSObject {
     static let address = URL(string: "https://maxyongg.github.io/fitness/")!
@@ -119,7 +120,7 @@ final class Page: NSObject {
               build: "\(Page.build)",
               health: \(Health.available),
               chrome: true,
-              native: ["train"],
+              native: ["train", "own"],
               saved: \(json),
               call: function (op, args) {
                 return window.webkit.messageHandlers.matchday.postMessage(Object.assign({ op: op }, args || {}));
@@ -150,6 +151,12 @@ final class Page: NSObject {
         guard let body = try? JSONSerialization.data(withJSONObject: action),
               let args = String(data: body, encoding: .utf8) else { return nil }
         return await json("window.matchdayTrain ? JSON.stringify(window.matchdayTrain.act(\(args))) : ''")
+    }
+
+    /// Every exercise the page knows (the log, the history, the programme), newest first, for
+    /// the picker: [{name, seen}].
+    func trainExercises() async -> Data? {
+        await json("window.matchdayTrain && window.matchdayTrain.exercises ? JSON.stringify(window.matchdayTrain.exercises()) : ''")
     }
 
     /// Runs a script that returns a string; nil for an empty one, an error or anything else.
