@@ -1079,6 +1079,8 @@ var DOW = { upper_a: 1, upper_b: 4, upper_c: 6, lower: 0 };
 var SHORT_DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var SHORT_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var DRAFT_TTL = 16 * 3600 * 1000;
+/* When the set rows went live: a draft saved before then is the old shape (restoreDraft). */
+var SET_ROWS_SINCE = Date.UTC(2026, 11, 17, 10, 10);
 var EFFORT_WORDS = ["", "very easy", "easy", "moderate", "somewhat hard", "hard", "hard", "very hard", "very hard", "near max", "max"];
 
 var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
@@ -2652,10 +2654,12 @@ function restoreDraft(sid) {
   var d = null;
   try { d = JSON.parse(localStorage.getItem(draftKey(sid)) || "null"); } catch (e) {}
   if (!d || !d.v || Date.now() - d.t > DRAFT_TTL) return;
-  /* A draft from before the set rows (2026-12-17): one weight a slot, and reps typed
-     meant a set done. */
-  var keys = Object.keys(d.v), old = !keys.some(function(k) { return /^d-/.test(k); });
-  keys.forEach(function(k) {
+  /* What's typed goes back as typed, and only a tick is a tick. Only a draft saved before
+     the set rows went live (10:10 UTC, 2026-12-17) is the old shape: one weight a slot, and
+     reps typed meant a set done. Telling it by "no tick in it" ticked every typed row of a
+     new draft with none ticked yet (his recording of build 16, 2026-12-17). */
+  var old = !(d.t >= SET_ROWS_SINCE);
+  Object.keys(d.v).forEach(function(k) {
     if (k === "effort") { fbEffort = d.v.effort; return; }
     if (k === "played") { fbPlayed = d.v.played; return; }
     if (k === "short") { shortOn = !!d.v.short; return; }
