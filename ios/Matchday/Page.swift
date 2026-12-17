@@ -137,9 +137,27 @@ final class Page: NSObject {
         scripts.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 
-    /// Has the page show one of its views (index.html's view-<id>), as its own nav did.
-    func show(view: String) {
-        run("window.matchdayChrome && window.matchdayChrome.show(\"\(view)\")")
+    /// Has the page show one of its views (index.html's view-<id>), as its own nav did,
+    /// and returns once the page has drawn it (two animation frames), or after half a
+    /// second if it can't say. The tab keeps a still over the web view until then (build
+    /// 18): moved into a tab, the web view went on showing its last view for a frame or
+    /// two, the page's own Train when leaving Train.
+    func show(view: String) async {
+        let script = """
+            if (window.matchdayChrome) window.matchdayChrome.show(v);
+            await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); });
+            return true;
+            """
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            let once = Once { done.resume() }
+            webView.callAsyncJavaScript(script, arguments: ["v": view], in: nil, in: .page) { _ in
+                Task { @MainActor in once.fire() }
+            }
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(500))
+                once.fire()
+            }
+        }
     }
 
     func run(_ script: String) {
@@ -281,5 +299,19 @@ extension Page: WKNavigationDelegate, WKUIDelegate {
     /// rather than a blank screen.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         if let shown { webView.loadHTMLString(shown, baseURL: Page.address) } else { showOffline() }
+    }
+}
+
+/// Runs its action the first time it fires: a continuation resumed by whichever comes first.
+@MainActor
+final class Once {
+    private var action: (() -> Void)?
+
+    init(_ action: @escaping () -> Void) { self.action = action }
+
+    func fire() {
+        let a = action
+        action = nil
+        a?()
     }
 }

@@ -122,12 +122,22 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
     /// The page view on screen: Import while its sheet is open, else the selected tab's.
     private var current: Holder { importing ?? holders[selectedIndex] }
 
+    /// Moves the web view into a screen and has the page show that screen's view. The
+    /// screen it leaves keeps a still of it, and the screen it joins keeps its own still
+    /// (or a blank) over it until the page has drawn the view (build 18).
     private func attach(to holder: Holder) {
-        holder.hold(page.webView)
-        page.show(view: holder.pageView)
+        let web = page.webView
+        if let from = holders.first(where: { $0 !== holder && $0.isViewLoaded && web.superview === $0.view }) {
+            from.leaveSnapshot(of: web)
+        }
+        let cover = holder.hold(web)
+        Task {
+            await page.show(view: holder.pageView)
+            holder.uncover(cover)
+        }
     }
 
-    private func showCurrent() { page.show(view: current.pageView) }
+    private func showCurrent() { Task { await page.show(view: current.pageView) } }
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         attach(to: holders[selectedIndex])
@@ -167,7 +177,6 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
 
     @objc private func openImport() {
         guard presentedViewController == nil else { return }
-        holders[selectedIndex].leaveSnapshot(of: page.webView)
         let holder = Holder(pageView: "import")
         holder.navigationItem.title = "IMPORT"
         holder.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .close, target: self,
@@ -212,12 +221,16 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
 }
 
 /// One screen's place for the web view: a tab's, or the Import sheet's. While the web view
-/// is elsewhere (under the Import sheet) it shows a still of the page instead of a blank.
-/// TrainScreen is one with the app's own Train drawn over it.
+/// is elsewhere (under the Import sheet, or in another tab) it shows a still of the page
+/// instead of a blank. When the web view comes back, the still stays over it until the
+/// page has drawn this screen's view: the web view would otherwise show the last screen's
+/// for a frame or two (build 18). TrainScreen is one with the app's own Train drawn over it.
 class Holder: UIViewController {
     /// The page's view id for this screen (index.html's view-<id>).
     let pageView: String
     private var still: UIView?
+    /// Counts the web view's arrivals, so a late uncover from an earlier one does nothing.
+    private var arrivals = 0
 
     init(pageView: String) {
         self.pageView = pageView
@@ -231,10 +244,19 @@ class Holder: UIViewController {
         view.backgroundColor = UIColor(named: "Ground")
     }
 
-    func hold(_ web: WKWebView) {
-        still?.removeFromSuperview()
-        still = nil
-        guard web.superview !== view else { return }
+    /// Takes the web view, under this screen's still (a blank on its first visit). Returns
+    /// the arrival to pass to `uncover` once the page has drawn this screen's view.
+    @discardableResult
+    func hold(_ web: WKWebView) -> Int {
+        arrivals += 1
+        guard web.superview !== view else { return arrivals }
+        if still == nil {
+            let blank = UIView(frame: view.bounds)
+            blank.backgroundColor = view.backgroundColor
+            blank.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            view.addSubview(blank)
+            still = blank
+        }
         web.removeFromSuperview()
         web.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(web)
@@ -244,10 +266,25 @@ class Holder: UIViewController {
             web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
+        if let still { view.bringSubviewToFront(still) }
+        return arrivals
     }
 
+    /// The page has drawn this screen's view: the still fades off the web view.
+    func uncover(_ arrival: Int) {
+        guard arrival == arrivals, let s = still else { return }
+        still = nil
+        UIView.animate(withDuration: 0.12, delay: 0, options: [.allowUserInteraction]) {
+            s.alpha = 0
+        } completion: { _ in
+            s.removeFromSuperview()
+        }
+    }
+
+    /// The web view is leaving: a still of it stays here.
     func leaveSnapshot(of web: WKWebView) {
         guard web.superview === view, let snap = web.snapshotView(afterScreenUpdates: false) else { return }
+        still?.removeFromSuperview()
         snap.frame = view.bounds
         snap.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(snap)

@@ -85,6 +85,21 @@ after the one-off setup below.
   `saveSettings()`). The app says it has them with `"rest"` and `"settings"` in `native`.
   The page has the same design, with the ··· gone there too and Out for today in its swap
   sheet, so build 13 has it, in the page's own sheets.
+- **The Duo's wide screen and tab switches** (build 18; his screenshots of 1.1 on the
+  Duo's inner screen, "previously it was more duo oriented", and a recording of a flash
+  on leaving Train, 2026-12-17). From 760pt wide (the Duo unfolded on its side, a large
+  iPhone on its side) Train is two panes: the session's header and an outline of its
+  exercises (sets ticked, a tick when done, a tap scrolls to the card) down the left, the
+  cards down the right, as the page's own Train had it before Train went native
+  (`TrainScreen.place()`, `Outline` in `TrainViews.swift`); football stays one panel. On
+  the page, Info and Progress's muscles go two columns from 760px. **The flash:** one
+  web view serves every tab, and moved into a tab it showed its last view (the page's
+  own Train, leaving Train) for a frame or two before the page switched. Each tab now
+  keeps a still of itself when the web view leaves, and holds it (a blank on a first
+  visit) over the web view until the page has drawn that tab's view (`Page.show(view:)`
+  waits two animation frames, at most half a second; `Holder.hold`/`uncover`). For the
+  still to match, each page view keeps its scroll place (`switchView`); tapping the tab
+  that's up goes to its top.
 - **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
   numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
   them) for the native screens and the title bars.
@@ -183,10 +198,17 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
   kind's sheet at half height, "Any exercise…" growing it to full; the cog's sheet saving
   the rest timer; the bar under the sessions filling.
 - **Build 17, version 1.1** (2026-12-17; his ask: "push down the newest build at v1.1").
+  **On his phone 2026-12-17.**
   The app is as build 16; the version is what's new. His recording of 16 showed set rows
   with reps typed and no tick coming back ticked after a tab switch, + Add set or a
   delete: the page read a draft with no tick in it as one from before the set rows. A page
   fix (`restoreDraft`, by the draft's time), so build 13 and 16 have it too.
+- **Build 18** (2026-12-17): the Duo's two panes and the tab-switch flash (How it works).
+  With it, a page fix any build has: the Info page's Wed Rest row was drawn as the rest
+  timer's floating bar (the timer's class was `rest`, the row's too; the timer's is
+  `restbar` now). Check on the Duo's inner screen on its side: Train in two panes, the
+  outline's tap, typing in a set with the keyboard up; then switching tabs, from Train
+  above all, with no flash; History's place kept after a trip to another tab.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
@@ -424,6 +446,36 @@ where it is felt and rarely changes, and the logic stays in the page.
    extension) with its own signing. Asked 2026-12-17, not yet answered.
 5. **Parked:** native widgets, Control Center controls, App Intents and a Watch app. The
    Claude-app widget (`widget/claude/`, 2026-12-15) covers the Home Screen for now.
+6. **Earmarked for a later release: the data out of public view** (discussed 2026-12-17,
+   his call: "let's not do that right now but earmark it"). The repo is public, so
+   `log.md`, `data/` (heart rate, sleep) and `debriefs/` are readable by anyone. The plan
+   that came out of it:
+   - **Make `fitness` private, and put the page and the app's code in a new public repo
+     with no data** (`matchday`, say). This repo is the one to make private because its
+     history holds every past log; moving files out would leave them readable in old
+     commits. Private repos cost nothing; what would cost is hosting Pages from a private
+     repo (a paid plan, and the site would still be public, data included) and the Mac
+     builds on a private repo's Actions allowance (17 builds on 2026-12-17 alone; once
+     it runs out every job on the repo stops, Drain inbox and Watch upload included). The
+     data jobs themselves used about 100 Linux minutes a month (measured 2026-12-17).
+   - The data, docs, scripts, the nightly re-prescription and Claude sessions stay here,
+     unchanged. The page moves to `maxyongg.github.io/matchday/`: one build for
+     `Page.address`; the token, PIN, drafts and rest setting carry over (same origin).
+     The page reads `rx.json` through the token like the other files.
+   - His part: create the repo, copy in `ios.yml` (Claude can't touch `.github/`),
+     re-add the four App Store secrets, turn on Pages. Order: new site and build first,
+     installed, then `fitness` private, or the app goes dark in between.
+   - The Claude-app widget reads `state.json` with no login and would go blank: native
+     widgets (5) would replace it, which moves them up. A token made for public repos
+     only would need replacing.
+   - **Not this:** the phone or iCloud holding the data. The trainer is Claude reading
+     the repo (these sessions, the nightly re-prescription); with the data on the phone,
+     either a copy goes back to a repo anyway or the programming moves into the app
+     (`review.py`, `represcribe.py`, the picker, the routine rewritten). That only pays
+     if others are to use the app, which is a much larger project (a plan built per
+     person, programming per person, someone paying for each person's AI use, sign-in,
+     App Review with HealthKit), undecided. Apple's rule 5.1.3(ii) (no personal health
+     information in iCloud) matters there, not on TestFlight.
 
 A commit that only changes docs under `ios/` should carry `[skip ci]`; otherwise the
 push builds and uploads a TestFlight build.

@@ -34,6 +34,20 @@ final class TrainScreen: Holder {
     private var toastBottom: NSLayoutConstraint?
     private let refresher = UIRefreshControl()
     private let restBar = RestBar()
+    /// Wide screens (build 18: the Duo unfolded on its side, any iPhone on its side): the
+    /// session's header and its exercises as a list in a pane down the left, the cards down
+    /// the right, as the page's own Train had it before Train went native (5825b1e).
+    private let side = UIScrollView()
+    private let sideContent = Style.stack(.vertical, 22)
+    private let sideRule = UIView()
+    private let outline = Outline()
+    /// The cards' lane: the whole width, or right of the side pane.
+    private let lane = UILayoutGuide()
+    private var narrowLayout: [NSLayoutConstraint] = []
+    private var wideLayout: [NSLayoutConstraint] = []
+    private var wide = false
+    /// As the page's own two panes: narrower, each pane would be narrower than a phone.
+    private static let wideFrom: CGFloat = 760
 
     private var header: SessionHeader?
     /// A view a slot, in order: a SlotCard, or a RemovedCard for one out for today.
@@ -97,28 +111,68 @@ final class TrainScreen: Holder {
         overlay.addSubview(bar)
         overlay.addSubview(scroll)
         scroll.addSubview(content)
-        for v in [bar, scroll, content] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false }
+        side.alwaysBounceVertical = true
+        side.keyboardDismissMode = .interactive
+        side.contentInsetAdjustmentBehavior = .automatic
+        side.isHidden = true
+        sideRule.backgroundColor = Style.rule
+        sideRule.isHidden = true
+        overlay.addSubview(side)
+        overlay.addSubview(sideRule)
+        side.addSubview(sideContent)
+        overlay.addLayoutGuide(lane)
+        for v in [bar, scroll, content, side, sideContent, sideRule] as [UIView] { v.translatesAutoresizingMaskIntoConstraints = false }
 
         overlay.keyboardLayoutGuide.usesBottomSafeArea = false
         let guide = overlay.safeAreaLayoutGuide
-        let fullWidth = content.widthAnchor.constraint(equalTo: guide.widthAnchor, constant: -32)
+        let fullWidth = content.widthAnchor.constraint(equalTo: lane.widthAnchor, constant: -32)
         fullWidth.priority = .defaultHigh
+        let sideShare = side.widthAnchor.constraint(equalTo: guide.widthAnchor, multiplier: 0.38)
+        sideShare.priority = .defaultHigh
         NSLayoutConstraint.activate([
             bar.topAnchor.constraint(equalTo: guide.topAnchor),
             bar.leadingAnchor.constraint(equalTo: overlay.leadingAnchor),
             bar.trailingAnchor.constraint(equalTo: overlay.trailingAnchor),
             scroll.topAnchor.constraint(equalTo: bar.bottomAnchor),
-            scroll.leadingAnchor.constraint(equalTo: overlay.leadingAnchor),
             scroll.trailingAnchor.constraint(equalTo: overlay.trailingAnchor),
             scroll.bottomAnchor.constraint(equalTo: overlay.keyboardLayoutGuide.topAnchor),
             scroll.contentLayoutGuide.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor),
+            lane.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            lane.bottomAnchor.constraint(equalTo: overlay.bottomAnchor),
+            lane.trailingAnchor.constraint(equalTo: guide.trailingAnchor),
             content.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 18),
             content.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -28),
-            content.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+            content.centerXAnchor.constraint(equalTo: lane.centerXAnchor),
             content.widthAnchor.constraint(lessThanOrEqualToConstant: 720),
-            content.leadingAnchor.constraint(greaterThanOrEqualTo: guide.leadingAnchor, constant: 16),
+            content.leadingAnchor.constraint(greaterThanOrEqualTo: lane.leadingAnchor, constant: 16),
             fullWidth,
+            // The side pane, shown only on a wide screen.
+            side.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            side.bottomAnchor.constraint(equalTo: overlay.keyboardLayoutGuide.topAnchor),
+            side.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
+            side.widthAnchor.constraint(lessThanOrEqualToConstant: 420),
+            side.widthAnchor.constraint(greaterThanOrEqualToConstant: 290),
+            sideShare,
+            side.contentLayoutGuide.widthAnchor.constraint(equalTo: side.frameLayoutGuide.widthAnchor),
+            sideContent.topAnchor.constraint(equalTo: side.contentLayoutGuide.topAnchor, constant: 18),
+            sideContent.bottomAnchor.constraint(equalTo: side.contentLayoutGuide.bottomAnchor, constant: -28),
+            sideContent.leadingAnchor.constraint(equalTo: side.frameLayoutGuide.leadingAnchor, constant: 16),
+            sideContent.trailingAnchor.constraint(equalTo: side.frameLayoutGuide.trailingAnchor, constant: -16),
+            sideRule.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            sideRule.bottomAnchor.constraint(equalTo: overlay.bottomAnchor),
+            sideRule.leadingAnchor.constraint(equalTo: side.trailingAnchor),
+            sideRule.widthAnchor.constraint(equalToConstant: 0.5),
         ])
+        narrowLayout = [
+            scroll.leadingAnchor.constraint(equalTo: overlay.leadingAnchor),
+            lane.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
+        ]
+        wideLayout = [
+            scroll.leadingAnchor.constraint(equalTo: side.trailingAnchor),
+            lane.leadingAnchor.constraint(equalTo: side.trailingAnchor),
+        ]
+        NSLayoutConstraint.activate(narrowLayout)
+        outline.onPick = { [weak self] n in self?.scrollTo(n) }
 
         bar.picked = { [weak self] id in
             UISelectionFeedbackGenerator().selectionChanged()
@@ -215,10 +269,55 @@ final class TrainScreen: Holder {
         refresh()
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        place()
+    }
+
+    /// One pane or two, by the width, and the header where it belongs: atop the cards, or
+    /// atop the side pane with the outline under it. Football is one panel: one pane.
+    private func place() {
+        let width = view.bounds.width - view.safeAreaInsets.left - view.safeAreaInsets.right
+        let lead: UIView?
+        if let h = header { lead = h } else { lead = ownHeader }
+        let on = width >= TrainScreen.wideFrom && lead != nil
+        if on != wide {
+            wide = on
+            NSLayoutConstraint.deactivate(on ? narrowLayout : wideLayout)
+            NSLayoutConstraint.activate(on ? wideLayout : narrowLayout)
+            side.isHidden = !on
+            sideRule.isHidden = !on
+        }
+        header?.side = on
+        guard let lead else { return }
+        if on, lead.superview !== sideContent {
+            sideContent.insertArrangedSubview(lead, at: 0)
+            sideContent.addArrangedSubview(outline)
+        } else if !on, lead.superview !== content {
+            outline.removeFromSuperview()
+            content.insertArrangedSubview(lead, at: 0)
+            content.setCustomSpacing(18, after: lead)
+        }
+    }
+
+    /// The outline's tap: the cards scroll to that slot's.
+    private func scrollTo(_ n: Int) {
+        guard slotViews.indices.contains(n) else { return }
+        UISelectionFeedbackGenerator().selectionChanged()
+        view.layoutIfNeeded()
+        let card = slotViews[n]
+        let y = card.convert(card.bounds, to: scroll).minY - 12
+        let top = -scroll.adjustedContentInset.top
+        let bottom = max(top, scroll.contentSize.height - scroll.bounds.height + scroll.adjustedContentInset.bottom)
+        scroll.setContentOffset(CGPoint(x: 0, y: max(top, min(y, bottom))), animated: true)
+    }
+
     // The web view comes and goes under this screen; this screen stays on top of it.
-    override func hold(_ web: WKWebView) {
-        super.hold(web)
+    @discardableResult
+    override func hold(_ web: WKWebView) -> Int {
+        let arrival = super.hold(web)
         view.bringSubviewToFront(overlay)
+        return arrival
     }
 
     override func leaveSnapshot(of web: WKWebView) {
@@ -329,6 +428,7 @@ final class TrainScreen: Holder {
 
     private func rebuild(_ st: TrainState) {
         content.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        sideContent.arrangedSubviews.forEach { $0.removeFromSuperview() }
         header = nil
         slotViews = []
         notes = nil
@@ -403,6 +503,7 @@ final class TrainScreen: Holder {
             content.addArrangedSubview(startOver)
             content.setCustomSpacing(28, after: status)
         }
+        place()
     }
 
     /// Everything that changes without changing the shape: text, typed values, states.
@@ -411,11 +512,13 @@ final class TrainScreen: Holder {
         if let s = st.session {
             header?.update(s)
             fillSlots(s.exercises ?? [], quiet: quiet)
+            outline.update(s.exercises ?? [])
             notes?.update(notes: s.notes ?? "", extra: s.extra ?? "")
         }
         if let o = st.own {
             ownHeader?.update(o)
             fillSlots(o.exercises ?? [], quiet: quiet)
+            outline.update(o.exercises ?? [])
             ownTime?.update(o)
             notes?.update(notes: o.notes ?? "", extra: "")
             startOver.isHidden = !(o.clear ?? false)
@@ -599,10 +702,11 @@ final class TrainScreen: Holder {
         Task {
             try? await Task.sleep(for: .milliseconds(350))
             guard box.window != nil else { return }
-            var r = box.convert(box.bounds, to: scroll).insetBy(dx: 0, dy: -24)
+            let holder = box.isDescendant(of: side) ? side : scroll
+            var r = box.convert(box.bounds, to: holder).insetBy(dx: 0, dy: -24)
             // Clear of the rest bar too, which rides on the keyboard.
             if restBar.showing { r.size.height += restBar.bounds.height + 12 }
-            scroll.scrollRectToVisible(r, animated: true)
+            holder.scrollRectToVisible(r, animated: true)
         }
     }
 }

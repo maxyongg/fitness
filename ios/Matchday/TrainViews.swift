@@ -172,6 +172,16 @@ final class SessionHeader: UIView {
     private let stats = Style.label(Style.body(15), Style.ink2, lines: 1)
     private let short = UIButton(type: .system)
     private var briefOpen = false
+    /// Down the side pane on a wide screen (build 18): the brief whole, with no More, and
+    /// the tiles one above the other.
+    var side = false {
+        didSet {
+            guard side != oldValue else { return }
+            tiles.axis = side ? .vertical : .horizontal
+            brief.numberOfLines = side || briefOpen ? 0 : 2
+            setNeedsLayout()
+        }
+    }
     /// The tile open under the tiles: "coach", "ready" or "".
     private var open = ""
     private var shortOn = false
@@ -316,8 +326,8 @@ final class SessionHeader: UIView {
     /// More only when the brief runs past its two lines.
     override func layoutSubviews() {
         super.layoutSubviews()
-        var need = briefOpen
-        if !need, !brief.isHidden, let t = brief.attributedText, brief.bounds.width > 0 {
+        var need = briefOpen && !side
+        if !need, !side, !brief.isHidden, let t = brief.attributedText, brief.bounds.width > 0 {
             let full = t.boundingRect(with: CGSize(width: brief.bounds.width, height: .greatestFiniteMagnitude),
                                       options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).height
             need = full > Style.body(16).lineHeight * 1.4 * 2 + 4
@@ -1780,4 +1790,107 @@ final class DebriefCard: CardView {
             return l
         }
     }
+}
+
+/// The session as a list, down the side pane on a wide screen (build 18): each exercise
+/// with its sets ticked of its sets, and a tick once it's done; one out for today is
+/// struck through. A tap scrolls the cards to it.
+final class Outline: UIView {
+    /// The slot's place among the cards.
+    var onPick: (Int) -> Void = { _ in }
+    private let rows = Style.stack(.vertical, 0)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        let head = Style.label(Style.mono(11), Style.ink3, lines: 1)
+        head.attributedText = Style.caps("Exercises", Style.mono(11), Style.ink3)
+        let box = UIView()
+        box.backgroundColor = Style.surface
+        box.layer.cornerRadius = 12
+        box.layer.cornerCurve = .continuous
+        box.clipsToBounds = true
+        box.addSubview(rows)
+        rows.pin(to: box)
+        let col = Style.stack(.vertical, 8, [head, box])
+        addSubview(col)
+        col.pin(to: self)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func update(_ xs: [TrainSlot]) {
+        isHidden = xs.isEmpty
+        while rows.arrangedSubviews.count > xs.count { rows.arrangedSubviews.last?.removeFromSuperview() }
+        while rows.arrangedSubviews.count < xs.count {
+            let n = rows.arrangedSubviews.count
+            let row = OutlineRow()
+            row.addAction(UIAction { [weak self] _ in self?.onPick(n) }, for: .touchUpInside)
+            rows.addArrangedSubview(row)
+        }
+        for (n, (row, x)) in zip(rows.arrangedSubviews, xs).enumerated() {
+            (row as? OutlineRow)?.update(x, first: n == 0)
+        }
+    }
+}
+
+/// One exercise in the outline: its number, name, and sets ticked or a tick.
+final class OutlineRow: UIControl {
+    private let number = Style.label(Style.display(17), Style.ink3, lines: 1)
+    private let name = Style.label(Style.body(15), Style.ink, lines: 2)
+    private let count = Style.label(Style.mono(12), Style.ink3, lines: 1)
+    private let check = UIImageView(image: UIImage(systemName: "checkmark.circle.fill"))
+    private let line = UIView()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        number.textAlignment = .center
+        number.widthAnchor.constraint(equalToConstant: 22).isActive = true
+        number.setContentHuggingPriority(.required, for: .horizontal)
+        for v in [count, check] as [UIView] {
+            v.setContentHuggingPriority(.required, for: .horizontal)
+            v.setContentCompressionResistancePriority(.required, for: .horizontal)
+        }
+        check.tintColor = Style.accent
+        check.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
+        let row = Style.stack(.horizontal, 10, [number, name, count, check])
+        row.alignment = .center
+        row.isUserInteractionEnabled = false
+        addSubview(row)
+        row.pin(to: self, inset: UIEdgeInsets(top: 10, left: 12, bottom: 10, right: 14))
+        heightAnchor.constraint(greaterThanOrEqualToConstant: 46).isActive = true
+        line.backgroundColor = Style.rule
+        line.isUserInteractionEnabled = false
+        addSubview(line)
+        line.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            line.topAnchor.constraint(equalTo: topAnchor),
+            line.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 12),
+            line.trailingAnchor.constraint(equalTo: trailingAnchor),
+            line.heightAnchor.constraint(equalToConstant: 0.5),
+        ])
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func update(_ x: TrainSlot, first: Bool) {
+        line.isHidden = first
+        number.text = "\(x.no ?? ((x.i ?? 0) + 1))"
+        let out = x.removed == true
+        let done = !out && x.done == true
+        name.attributedText = NSAttributedString(string: x.name ?? "", attributes: [
+            .font: Style.body(15, done ? .regular : .medium),
+            .foregroundColor: out || done ? Style.ink3 : Style.ink,
+            .strikethroughStyle: out ? NSUnderlineStyle.single.rawValue : 0])
+        let sets = x.sets ?? []
+        let ticked = sets.filter { $0.done == true }.count
+        count.text = out ? "Out" : "\(ticked)/\(sets.count)"
+        count.textColor = ticked > 0 && !done ? Style.accent : Style.ink3
+        count.isHidden = done
+        check.isHidden = !done
+        accessibilityLabel = (x.name ?? "") + (out ? ", out for today" : done ? ", done" : ", \(ticked) of \(sets.count) sets")
+    }
+
+    override var isHighlighted: Bool { didSet { backgroundColor = isHighlighted ? Style.surface2 : .clear } }
 }
