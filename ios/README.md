@@ -299,7 +299,10 @@ colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The
   against his usual share, and tiles for HRV, resting and sleeping heart rate and time
   awake with his usual (the Sleep tab's: the median of up to 28 nights before, from 14).
   Neither size was seen here: each lays out side by side when the widget is much wider
-  than tall, else one under the other. Check both on the Duo's inner screen.
+  than tall, else one under the other. Check both on the Duo's inner screen. **Uploaded
+  2026-12-17** on the third try: twice GitHub found no `xcode-27` Mac in 15 minutes ("The
+  job was not acquired by Runner of type hosted even after multiple attempts") and
+  cancelled it; a re-run (Actions → the run → Re-run failed jobs) keeps the build number.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
