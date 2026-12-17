@@ -3,10 +3,10 @@
 Drain inbox JSON files into log.md and update state.json.
 
 Handles the mechanical transcription so a Claude session can skip
-re-reading plan.md, index.html and the full log. Run it, read
+re-reading plan.md, rx.json and the full log. Run it, read
 state.json and the stdout summary, then decide what to programme.
 
-Does NOT modify index.html or plan.md — prescriptions are still
+Does NOT modify rx.json or plan.md — prescriptions are still
 a Claude decision, not automation.
 """
 
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 INBOX = os.path.join(ROOT, "inbox")
 LOG = os.path.join(ROOT, "log.md")
 STATE = os.path.join(ROOT, "state.json")
-INDEX = os.path.join(ROOT, "index.html")
+RX_FILE = os.path.join(ROOT, "rx.json")
 
 SESSION_NAMES = {
     "upper_a": "Upper A",
@@ -216,104 +216,43 @@ def append_to_log(entry_text):
     return "appended"
 
 
-def _js_object_to_json(src):
-    """Convert a JS object literal to JSON text.
-
-    Handles bare keys (including numeric ones), single- or double-quoted
-    strings, trailing commas and comments. String-aware: colons, commas and
-    braces inside strings are left alone, so a prescription line like
-    "09-20 · 0:30, 0:30" survives intact.
-    """
-    out = []
-    i, n = 0, len(src)
-    while i < n:
-        c = src[i]
-        if c in "\"'":
-            j = i + 1
-            body = []
-            while j < n and src[j] != c:
-                if src[j] == "\\" and j + 1 < n:
-                    esc = src[j + 1]
-                    body.append("'" if esc == "'" else src[j:j + 2])
-                    j += 2
-                    continue
-                body.append('\\"' if src[j] == '"' else src[j])
-                j += 1
-            out.append('"' + "".join(body) + '"')
-            i = j + 1
-            continue
-        if src.startswith("//", i):
-            j = src.find("\n", i)
-            i = n if j == -1 else j
-            continue
-        if src.startswith("/*", i):
-            j = src.find("*/", i + 2)
-            i = n if j == -1 else j + 2
-            continue
-        if c.isalnum() or c in "_$":
-            j = i
-            while j < n and (src[j].isalnum() or src[j] in "_$."):
-                j += 1
-            word = src[i:j]
-            k = j
-            while k < n and src[k] in " \t\r\n":
-                k += 1
-            out.append('"' + word + '"' if k < n and src[k] == ":" else word)
-            i = j
-            continue
-        if c == ",":
-            k = i + 1
-            while k < n and src[k] in " \t\r\n":
-                k += 1
-            if k < n and src[k] in "}]":
-                i += 1
-                continue
-        out.append(c)
-        i += 1
-    return "".join(out)
-
-
-def _object_span(text, start):
-    """Index just past the brace that closes the object opening at `start`."""
-    depth = 0
-    i = start
-    quote = None
-    while i < len(text):
-        c = text[i]
-        if quote:
-            if c == "\\":
-                i += 2
-                continue
-            if c == quote:
-                quote = None
-        elif c in "\"'":
-            quote = c
-        elif c == "{":
-            depth += 1
-        elif c == "}":
-            depth -= 1
-            if depth == 0:
-                return i + 1
-        i += 1
-    return len(text)
-
-
 def load_rx():
-    with open(INDEX, "r") as f:
-        html = f.read()
-
-    match = re.search(r"var RX\s*=\s*\{", html)
-    if not match:
-        return None
-
-    start = match.end() - 1
-    js_obj = html[start:_object_span(html, start)]
-
+    """The prescriptions: rx.json, which the page renders and the re-prescription edits."""
     try:
-        return json.loads(_js_object_to_json(js_obj))
-    except json.JSONDecodeError as e:
-        print(f"Could not parse RX in index.html: {e}", file=sys.stderr)
+        with open(RX_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"Could not read rx.json: {e}", file=sys.stderr)
         return None
+
+
+def dump_rx(rx):
+    """rx.json's layout: one key per line, except lists of plain values and small objects
+    of plain values (the schedule, a football slot), which stay on one line. Long strings
+    stay whole on their line, so an edit can find them. represcribe.py finish rewrites the
+    file this way, so a hand edit's layout never matters."""
+    def plain(v):
+        return not isinstance(v, (dict, list))
+
+    def one(v):
+        return json.dumps(v, ensure_ascii=False, separators=(", ", ": "))
+
+    def out(v, pad):
+        inner = pad + "  "
+        if isinstance(v, dict):
+            if not v:
+                return "{}"
+            if all(plain(x) for x in v.values()) and len(one(v)) <= 130 and len(v) <= 8:
+                return one(v)
+            rows = [f"{inner}{json.dumps(k, ensure_ascii=False)}: {out(x, inner)}" for k, x in v.items()]
+            return "{\n" + ",\n".join(rows) + "\n" + pad + "}"
+        if isinstance(v, list):
+            if all(plain(x) for x in v):
+                return one(v)
+            return "[\n" + ",\n".join(inner + out(x, inner) for x in v) + "\n" + pad + "]"
+        return json.dumps(v, ensure_ascii=False)
+
+    return out(rx, "") + "\n"
 
 
 def build_state(data, rx):

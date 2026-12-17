@@ -14,8 +14,9 @@ him.
   `docs/incidents.md`.
 - `log.md` from the entry named in `RX.after` to the end. Re-prescribe from every
   session in that range. Use Grep to find the line; never read the whole file.
-- The `RX` object in `index.html`: from the line `var RX = {` to the line `};`.
-  Nothing else in that file.
+- `rx.json`: the prescriptions the page renders, called `RX` throughout (`RX.after`,
+  `RX.sessions.upper_b`). The whole file is RX. They moved out of `index.html` on
+  2026-12-17; don't read or edit `index.html`.
 - The newest files in `debriefs/`, his replies included. What he tells the debrief
   about his body is evidence the log can't hold.
 - Never read `data/*.csv`.
@@ -98,17 +99,18 @@ You can't ask him anything. So anything that needs his decision becomes the ques
 
 ## Mechanics
 
-- Edit only `index.html` (inside `RX`), `plan.md` and `log.md`. Then
+- Edit only `rx.json`, `plan.md` and `log.md`. Then
   `python3 represcribe.py finish` checks your edits and rebuilds `state.json`. Whatever
   started you runs it, then commits. It rejects the whole run if any of these happen:
-  - `RX` stops parsing, or `RX.after` isn't "{{latest}}".
-  - A file other than `index.html`, `plan.md` or `log.md` changes.
-  - Anything in `index.html` outside `RX` changes.
+  - `rx.json` stops parsing as JSON, or `RX.after` isn't "{{latest}}".
+  - A file other than `rx.json`, `plan.md` or `log.md` changes.
   - A line is removed from `log.md`.
   - An anchor's exercise changes.
   - A FLAT slot has no `call`, or a session's `short` names a slot that doesn't exist.
-- `RX` format: bare keys and double-quoted strings, with no double quotes inside a
-  string. Match the surrounding style.
+- `rx.json` is JSON: keys and strings in double quotes, a double quote inside a string
+  written `\"`, no trailing commas. It has to parse; its layout doesn't matter, because
+  `finish` rewrites it. Each slot's fields sit one per line, so an Edit can find them.
+- `finish` stages `rx.json`, `plan.md`, `log.md` and `state.json` itself.
 - Skip the `CLAUDE.md` steps that tell you to drain the inbox or reply to him. The
   Drain Action and the page cover them.
 - End with two sentences on what you changed. They go to the run's log.

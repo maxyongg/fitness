@@ -212,7 +212,7 @@ One-time setup, all from the phone:
 name: Re-prescribe
 
 # After Drain inbox writes a session into log.md, Claude re-prescribes: the slots that
-# session touched and the whole next session, in RX (index.html) and plan.md. The logic,
+# session touched and the whole next session, in rx.json and plan.md. The logic,
 # prompt, model and spend cap live in represcribe.py and docs/represcribe-prompt.md, so
 # this file rarely needs to change. Needs the ANTHROPIC_API_KEY repo secret.
 
@@ -266,7 +266,7 @@ jobs:
           subject=$(python3 represcribe.py finish)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html plan.md log.md state.json
+          git add rx.json plan.md log.md state.json
           git diff --cached --quiet && exit 0
           git commit -m "$subject"
           # The page and the drain also push to main; rebase onto them and retry.

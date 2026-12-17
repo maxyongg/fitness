@@ -6,7 +6,7 @@ the writing and pushing.
 
 `plan.md` prescribes each session: every slot carries an exercise, a working load, a rep
 target and the reason for it, all derived from `log.md` and the Strong exports. A phone
-page on GitHub Pages (`index.html`) renders the prescriptions and saves sessions to
+page on GitHub Pages (`index.html`) renders the prescriptions (`rx.json`) and saves sessions to
 `inbox/` via the GitHub API; a Claude session drains those into `log.md` and pushes.
 
 If you are Claude, read `CLAUDE.md` first and stop there. This file is for humans.
@@ -23,7 +23,8 @@ If you are Claude, read `CLAUDE.md` first and stop there. This file is for human
 | `docs/calisthenics.md` | The beginner calisthenics skill route. |
 | `analyse.py` | Re-runs the full analysis on a Strong CSV export. |
 | `data/` | Strong exports, and `health.json`: Apple Watch workout summaries, sent by an iPhone shortcut after each workout (`watch.py`) or imported from the Health app on the Import tab. Read them through `analyse.py` and `health.py`, not directly. |
-| `index.html` | The phone page, served by GitHub Pages. Prescriptions live in the `RX` object. |
+| `rx.json` | The prescriptions the page renders and the re-prescription edits. |
+| `index.html` | The phone page, served by GitHub Pages. |
 | `inbox/` | Sessions saved from the phone page (JSON). Drained into `log.md`, then deleted. Empty at rest. |
 | `screenshots/` | Optional. |
 | `ui/matchday.html` | Old artifact-hosted phone page. Superseded by `index.html`. |

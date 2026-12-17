@@ -11,12 +11,14 @@ Re-prescribe after a session saved from the phone page, with nobody in the loop.
 In use: a Claude Code routine on his Claude plan, 22:00 SGT on Mon/Thu/Sat/Sun. It runs
 `pending`, and if a session is waiting, works through `prompt` itself, then runs
 `finish`, then commits and pushes. The routine's own instructions are in
-docs/workflows.md.
+docs/workflows.md. They predate rx.json (2026-12-17) and `git add` index.html, not
+rx.json, so `finish` stages what it checked itself.
 
 Not in use: the Re-prescribe Action in docs/github-actions-setup.md. It runs
 `pending`, `run`, `finish` after every drain and bills API credits (~$1 a session).
 
-"Pending" means the newest session in log.md is not the one RX.after names. A failed
+The prescriptions are rx.json (RX); the page renders it. "Pending" means the newest
+session in log.md is not the one RX.after names. A failed
 run leaves RX.after behind, so the next run tries again.
 """
 
@@ -33,7 +35,7 @@ import review
 
 ROOT = drain.ROOT
 LOG = drain.LOG
-INDEX = drain.INDEX
+RX_FILE = drain.RX_FILE
 STATE = drain.STATE
 PROMPT = os.path.join(ROOT, "docs", "represcribe-prompt.md")
 
@@ -41,7 +43,7 @@ MODEL = "claude-opus-5"
 EFFORT = "high"
 BUDGET_USD = "3"          # hard stop per run; a normal run costs well under this
 TOOLS = ["Read", "Edit", "Glob", "Grep"]  # `run` only: no shell, the workflow commits
-EDITABLE = {"index.html", "plan.md", "log.md"}
+EDITABLE = {"rx.json", "plan.md", "log.md"}
 REBUILT = {"state.json"}  # finish writes it, so a second finish must not reject it
 
 HEADER = re.compile(r"^## (\d{4}-\d{2}-\d{2}) · \w+ · (.+?)\s*$", re.M)
@@ -57,22 +59,12 @@ def git(*args):
                           capture_output=True, text=True).stdout
 
 
-def rx_span(html):
-    m = re.search(r"var RX\s*=\s*\{", html)
-    if not m:
-        return None
-    start = m.end() - 1
-    return start, drain._object_span(html, start)
-
-
-def parse_rx(html):
-    span = rx_span(html)
-    if not span:
-        return None
+def parse_rx(text):
     try:
-        return json.loads(drain._js_object_to_json(html[span[0]:span[1]]))
+        rx = json.loads(text)
     except json.JSONDecodeError:
         return None
+    return rx if isinstance(rx, dict) and isinstance(rx.get("sessions"), dict) else None
 
 
 def latest_session():
@@ -107,7 +99,7 @@ def check_calls(rx):
 
 def cmd_pending():
     latest = latest_session()
-    after = (parse_rx(read(INDEX)) or {}).get("after")
+    after = (drain.load_rx() or {}).get("after")
     pending = bool(latest) and latest != after
     print(f"newest session: {latest} · RX.after: {after}", file=sys.stderr)
     print(f"pending={'true' if pending else 'false'}")
@@ -115,8 +107,9 @@ def cmd_pending():
 
 def filled_prompt():
     latest = latest_session()
-    after = (parse_rx(read(INDEX)) or {}).get("after") or "not set — start from the newest entry"
-    log, rx = review.read_log(LOG), parse_rx(read(INDEX))
+    rx = drain.load_rx()
+    after = (rx or {}).get("after") or "not set — start from the newest entry"
+    log = review.read_log(LOG)
     sid, when = review.next_after(log, latest[:10], rx)
     prompt = read(PROMPT)
     for key, value in {
@@ -153,11 +146,12 @@ def cmd_run():
 def cmd_finish():
     errors = []
     latest = latest_session()
-    old_html, new_html = git("show", "HEAD:index.html"), read(INDEX)
-    old_rx, new_rx = parse_rx(old_html), parse_rx(new_html)
+    old_rx, new_rx = parse_rx(git("show", "HEAD:rx.json")), parse_rx(read(RX_FILE))
 
-    if not new_rx:
-        errors.append("RX in index.html no longer parses")
+    if not old_rx:
+        errors.append("HEAD has no readable rx.json to check against")
+    elif not new_rx:
+        errors.append("rx.json no longer parses as JSON (or lost `sessions`)")
     else:
         if new_rx.get("after") != latest:
             errors.append(f"RX.after is {new_rx.get('after')!r}, expected {latest!r}")
@@ -175,10 +169,6 @@ def cmd_finish():
     if stray:
         errors.append("changed files it may not touch: " + ", ".join(stray))
 
-    (os_, oe), (ns, ne) = rx_span(old_html), rx_span(new_html) or (0, 0)
-    if old_html[:os_] != new_html[:ns] or old_html[oe:] != new_html[ne:]:
-        errors.append("index.html changed outside RX")
-
     numstat = git("diff", "--numstat", "HEAD", "--", "log.md").split()
     if numstat and numstat[1] != "0":
         errors.append(f"{numstat[1]} line(s) removed from log.md")
@@ -188,10 +178,14 @@ def cmd_finish():
             print(f"::error::{e}", file=sys.stderr)
         sys.exit(1)
 
+    with open(RX_FILE, "w", encoding="utf-8") as f:   # its layout, whatever the edit did to it
+        f.write(drain.dump_rx(new_rx))
     state = json.loads(read(STATE)) if os.path.exists(STATE) else {}
     drain.apply_rx(state, new_rx)
     drain.refresh_review(state, new_rx)
     drain.write_state(state)
+    # Staged here because the routine's own `git add` names index.html, not rx.json.
+    git("add", "--", *sorted(EDITABLE | REBUILT))
     print(f"rx: re-prescribe after {latest}")
 
 

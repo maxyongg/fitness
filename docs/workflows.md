@@ -90,7 +90,10 @@ same night also turned up a bug in `represcribe.py finish`: running it a second 
 rejected the `state.json` its first run had written. That is fixed.
 
 To change what it does, change `docs/represcribe-prompt.md` or `represcribe.py`; the
-routine reads both fresh each run.
+routine reads both fresh each run. Its step 6 still names `index.html`, from before the
+prescriptions moved to `rx.json` (2026-12-17); `finish` stages `rx.json`, `plan.md`,
+`log.md` and `state.json` itself, so the commit carries them either way. Checked by
+running the routine's steps against a copy of the repo that day.
 
 ### Manual draining procedure
 
@@ -108,12 +111,13 @@ that finds unprocessed files in `inbox/`).
 
 ### Re-prescribing after a drain
 
-The page is static HTML on GitHub Pages. Prescriptions only move when you move them.
+The prescriptions are `rx.json` (`RX`), which the page on GitHub Pages renders and
+re-reads on every open. They only move when you move them. (Until 2026-12-17 they were
+the `RX` object inside `index.html`; older notes and commits say so.)
 
 **Two passes, and the second is the one that matters.**
 
-**Pass 1 — the session he just did.** Update its exercise data in the `RX` object in
-`index.html` so the loads and rep expectations reflect what happened.
+**Pass 1 — the session he just did.** Update its exercise data in `rx.json` so the loads and rep expectations reflect what happened.
 
 **Pass 2 — the session he does next.** Work out which it is from the weekly template
 (Mon Upper A / Thu Upper B / Sat Upper C / Sun Lower), then make that whole session
@@ -121,7 +125,7 @@ current. **This is the one he opens at the gym.** An Upper B that ends badly
 should change the Upper C that follows; carrying a finding across sessions is
 the job.
 
-For every slot you touch, update both `plan.md` and the `RX` object in `index.html`:
+For every slot you touch, update both `plan.md` and `rx.json`:
 
 - **Load** — moves only when a progression rule fires or something says come down.
   Write the reason into `plan.md`.
@@ -147,17 +151,19 @@ For every slot you touch, update both `plan.md` and the `RX` object in `index.ht
 - **Which session is next** is the one he's owed, not the weekday's: `python3 review.py
   --next`, the same rule the page and the widget run (`plan.md`, "When life interferes").
 
-Keep `RX` in its current shape: bare keys, double-quoted strings. `drain.py` parses it
-and `prescribe.py` rewrites `asof:` by regex.
+`rx.json` is JSON and has to stay parseable: `drain.py`, `review.py`, `watch.py`, the page
+and `represcribe.py` all read it. `represcribe.py finish` rewrites its layout
+(`drain.dump_rx`), so a hand edit's whitespace doesn't matter; the page and the scripts
+never parse `index.html` for it any more.
 
 Anchors keep their exercise always; only their numbers move.
 
-Commit both files to `main` and push.
+Commit `rx.json` and `plan.md` to `main` and push.
 
 ## Keeping the page in step with the programme
 
-`plan.md` is the source for the programme. Change it and you must also update the `RX`
-object in `index.html` and push to `main`, or the page goes quietly stale.
+`plan.md` is the source for the programme. Change it and you must also update
+`rx.json` and push to `main`, or the page goes quietly stale.
 
 ## When the repo is not reachable
 

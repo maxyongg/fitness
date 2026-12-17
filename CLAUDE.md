@@ -47,7 +47,7 @@ question. He is open to movements he has never done, provided they earn a slot �
 ## Every session
 
 - **Logging mode:** read this file and `state.json`. That is the whole briefing — do not
-  read `plan.md`, `index.html` or the full `log.md` unless you need to programme. Its
+  read `plan.md`, `rx.json` or the full `log.md` unless you need to programme. Its
   last key, `review`, is the load review for the page; `flags` and `next_session` above
   it are enough for logging.
 - **Programming mode: also `plan.md`, `docs/goals.md`, tail of `log.md`, and the
@@ -88,8 +88,8 @@ handle now, an inbox file you drain when you next see it.
    2026-09-17). `python3 review.py --next` prints it: the page's rule, not just the
    weekday (`plan.md`, "When life interferes"). Every slot the load review calls flat
    gets a `call` (`docs/workflows.md`). An Upper B that ends badly — a missed band, a note about how
-   something felt — should change the Upper C that follows it; that is the whole point. Update the `RX` object in
-   `index.html`, bump `RX.asof`, commit to `main` and push.
+   something felt — should change the Upper C that follows it; that is the whole point. Update `rx.json` (the
+   prescriptions, called `RX`; out of `index.html` since 2026-12-17), bump `RX.asof`, commit to `main` and push.
    **The page is static HTML on GitHub Pages — the prescriptions only move when you
    move them.** Set `RX.after` to the session ("YYYY-MM-DD Name") and write `RX.note`.
    The page shows both, and the Re-prescribe Action uses `RX.after` to tell what is
@@ -192,7 +192,7 @@ findings into mush, don't over-apologise, don't explain the basics. He isn't a b
 | `drain.py` | Transcribes inbox JSON → `log.md`, updates `state.json`. Run it, don't hand-parse. |
 | `represcribe.py` | Unattended re-prescription after a phone save: `pending` / `prompt` / `finish`. Used by the training-night routine (`docs/workflows.md`). The brief is `docs/represcribe-prompt.md`. |
 | `prescribe.py` | Retired no-op. It bumped `RX.asof` without re-prescribing. `drain.yml` still calls it. |
-| `state.json` | Compact briefing: last session, next session, all slot prescriptions, and at the end the load review. Read this instead of `plan.md` + `index.html` in logging mode. |
+| `state.json` | Compact briefing: last session, next session, all slot prescriptions, and at the end the load review. Read this instead of `plan.md` + `rx.json` in logging mode. |
 | `review.py` | The load review (each slot against its own history: moving, holding, flat, new; top of band) and the picker (which session he's owed next). Feeds `state.json`, the nightly brief and the page. `python3 review.py`, `--next`. |
 | `analyse.py` | Full analysis of a Strong export. Monthly, not per session. |
 | `history.py` | Strong export → `data/history.json` (everything before `log.md` begins), the full history the Progress tab reads. Rerun when a new export lands. |
@@ -201,7 +201,8 @@ findings into mush, don't over-apologise, don't explain the basics. He isn't a b
 | `data/` | Strong CSV exports, `history.json` built from them, `health.json` (Apple Watch workout summaries, from the shortcut via `watch.py` and the Import tab's Health export), `hr/` (each watch workout's heart-rate curve, `YYYY-MM.json`, and each night's stages, heart rate and HRV readings for the page's Sleep tab, `sleep-YYYY-MM.json`). Never read any of them directly. |
 | `inbox/` | Sessions saved from the phone page (JSON). Drain with `python3 drain.py`, then delete. Empty at rest. |
 | `debriefs/` | One JSON per debrief: the session (with its watch workout as `logged.watch` when he wore it), the Worker's debrief, and any follow-up conversation. Written by the phone page. Read in programming mode; never edit. |
-| `index.html` | The phone page, served by GitHub Pages. Prescriptions live in the `RX` object. The Progress tab (muscle map, records) is computed in the browser from `log.md` plus `data/history.json`; when a movement is introduced, add it to `MUSCLES` or it shows as unmapped. The Sleep tab reads `data/health.json`'s nights and `data/hr/sleep-*.json`. |
+| `rx.json` | The prescriptions (`RX`): every slot's exercise, load, reps, `last`/`do`/`why`/`call`, each session's `brief` and `short`, `RX.after`, `RX.note`, the schedule and the football slots. The page renders it; re-prescribing edits it; `drain.py`, `review.py`, `watch.py` and `represcribe.py` read it. JSON; `represcribe.py finish` rewrites its layout. |
+| `index.html` | The phone page, served by GitHub Pages. Renders `rx.json`, which it re-reads on every open. The Progress tab (muscle map, records) is computed in the browser from `log.md` plus `data/history.json`; when a movement is introduced, add it to `MUSCLES` or it shows as unmapped. The Sleep tab reads `data/health.json`'s nights and `data/hr/sleep-*.json`. |
 | `widget/claude/` | The iPhone home/lock-screen widget: the Claude-app widget (2026-12-15; it replaced the Scriptable one), artifact "Matchday" at https://claude.ai/artifact/A6e5zVXZr5SzgqyFtkcoes. The artifact is the live copy; this folder is a mirror. Change it only with the iphone-widget-builder skill. It reads only `state.json` from `main` (`slots`, `last_done`, `last_session`, `rx_after`: keep those keys), so re-prescribing needs no extra step. The weekly template and football nights are constants in `widget.js`. |
 | `ios/` | The Matchday iPhone app (2026-12-16): the live page in a full-screen web view, saved for offline, origin kept as github.io so localStorage, the GitHub API and the Worker work as in Safari. Page changes (re-prescriptions included) need no new build. The page sees `window.matchdayApp` there; from build 8 its bridge reads Health for "Send watch data" and keeps the token in the Keychain. From build 11 the app draws the tab bar and title bars and the page hides its own (`html.chrome`). Built and sent to TestFlight by `.github/workflows/ios.yml` (Claude can't edit `.github/`: draft a change for him to paste in). Setup, status and next builds: `ios/README.md`. |
 | `worker/` | Cloudflare Worker for instant debriefs. Setup: `docs/cloudflare-worker-setup.md`. |
