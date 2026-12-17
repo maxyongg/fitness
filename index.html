@@ -244,11 +244,21 @@ button.kick svg { width: 13px; height: 13px; flex: none; }
 .st-h span:nth-child(1), .st-h span:nth-child(3), .st-h span:nth-child(4) { text-align: center; }
 .st-h span:last-child { display: grid; place-items: center; }
 .st-h svg { width: 13px; height: 13px; }
-.st-r { padding: 3px 4px; margin-top: 2px; border-radius: 10px; }
-.st-r.done { background: var(--accent-soft); }
+.st-w { position: relative; margin-top: 2px; border-radius: 10px; overflow: hidden; }
+/* Swiped left, a set shows Delete (as in Strong); the row itself is opaque over it. */
+.st-del { position: absolute; top: 0; right: 0; bottom: 0; width: 84px; appearance: none; border: 0; cursor: pointer;
+  background: var(--red); color: #fff; font-family: var(--font-m); font-size: 11px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; visibility: hidden; }
+.st-w.swiping .st-del, .st-w.open .st-del { visibility: visible; }
+.st-r { position: relative; padding: 3px 4px; border-radius: 10px; background: var(--surface); transition: transform .18s ease; }
+.st-w.open .st-r { transform: translateX(-84px); }
+.st-r.done { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface); }
 .st-n { font-family: var(--font-m); font-size: 13px; font-weight: 600; color: var(--ink-2); text-align: center; }
 .st-p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-m);
-  font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums;
+  appearance: none; border: 0; background: none; padding: 0; height: 40px; text-align: left; cursor: pointer; }
+.st-p:disabled { cursor: default; }
+.st-p:not(:disabled):active { color: var(--ink); }
 .st-r input { width: 100%; height: 40px; padding: 0 2px; border: 1px solid var(--rule-2); border-radius: 8px;
   background: var(--ground); color: var(--ink); text-align: center; font-family: var(--font-m); font-size: 16px;
   font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -526,6 +536,14 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
   transform: translateY(105%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s;
   padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .sheet.show { transform: translateY(0); visibility: visible; transition: transform .25s ease; }
+/* Its own scroll stays its own: the page under it doesn't move (2026-12-17). */
+.sheet { overscroll-behavior: contain; }
+html.sheet-open, html.sheet-open body { overflow: hidden; }
+/* The ··· menu: actions only; Swap shows the list. */
+#rotate-sheet.menu .sheet-search, #rotate-sheet.menu #ex-list { display: none; }
+.sheet-opt.off { opacity: .4; pointer-events: none; }
+.sheet-opt.x .so-name { color: var(--red); }
+.sheet-opt .so-go { margin-left: auto; color: var(--ink-3); font-size: 18px; }
 /* settings: anchored to the top so the keyboard never covers the fields */
 .sheet.dialog { bottom: auto; top: calc(env(safe-area-inset-top) + 56px); left: 12px; right: 12px;
   border-radius: 18px; padding: 8px 0 12px; transform: translateY(-12px); opacity: 0;
@@ -663,6 +681,11 @@ html.chrome body { padding-top: env(safe-area-inset-top);
 /* Room under the title bar: the first thing on each page tab (the Sessions/Debriefs
    switch, the programme's line) sat flush against it (2026-12-17). */
 html.chrome .view:not(#view-train) > .wrap { padding-top: 22px; }
+/* A sheet floats above the app's tab bar, not under it (2026-12-17). */
+html.chrome .sheet:not(.dialog) { bottom: calc(env(safe-area-inset-bottom) + 6px); left: 8px; right: 8px;
+  border-radius: 18px; padding-bottom: 8px; transform: translateY(calc(100% + 140px));
+  max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 40px); }
+html.chrome .sheet.show:not(.dialog) { transform: translateY(0); }
 @media (min-width: 760px) {
   html.chrome #view-train #main > .brief {
     max-height: calc(100vh - env(safe-area-inset-top) - 64px - env(safe-area-inset-bottom) - 28px); }
@@ -1660,10 +1683,15 @@ function bandOf(reps) {
    8 under a 72.5kg prescription reads 5, 5, 5, and 17, 17, 17 at 8kg reads 18s. AMRAP: last
    time's reps. Anything else (a swap, an addition, an own workout): last time as it was. */
 function hintRows(info) {
-  var prev = info.prev ? info.prev.sets : [], rows = [], ex = info.ex;
+  var prev = info.prev ? info.prev.sets.slice() : [], rows = [], ex = info.ex;
   var prog = !!ex && !info.swapped, band = prog ? bandOf(ex.reps) : null;
   var load = function(st) { return st.kg || 0; };
   var top = prev.reduce(function(m, st) { return Math.max(m, load(st)); }, prev.length ? -1e9 : 0);
+  /* A lighter set ahead of the rest, beyond the prescribed count, was a warm-up the log
+     didn't mark (24kg × 10 before 30kg × 12, 10, 8): it isn't set 1's last time. */
+  if (prog && top > 0) {
+    for (var extra = prev.length - ex.sets; extra > 0 && prev.length > 1 && load(prev[0]) < top; extra--) prev.shift();
+  }
   var P = prog && !info.bw && ex.load ? ex.load : top;
   for (var k = 0; k < info.n; k++) {
     var p = prev[k], kg = P ? String(P) : "", reps = "";
@@ -1677,7 +1705,8 @@ function hintRows(info) {
     } else {
       reps = k ? rows[k - 1].reps : String(band.lo);
     }
-    rows.push({ kg: kg, reps: reps, prev: p ? fmtPrev(p) : "" });
+    rows.push({ kg: kg, reps: reps, prev: p ? fmtPrev(p) : "",
+      pk: p && !p.secs && load(p) ? String(load(p)) : "", pr: p && !p.secs ? String(p.reps) : "" });
   }
   return rows;
 }
@@ -1699,7 +1728,7 @@ function exCard(info, no) {
   }
   var ex = info.ex, prog = !!ex && !info.swapped;
   var kick = ex
-    ? '<button class="kick" onclick="openSlotSheet(' + i + ')">' + esc(info.kick) + ICON_SWAP + '</button>'
+    ? '<button class="kick" onclick="openSlotSheet(' + i + ',true)">' + esc(info.kick) + ICON_SWAP + '</button>'
     : '<span class="kick">' + esc(info.kick) + '</span>';
   var tgt = "";
   if (ex) {
@@ -1809,14 +1838,16 @@ function setTable(info) {
     + '<span>' + ICON_CHECK + '</span></div>';
   info.rows.forEach(function(r, k) {
     var id = i + '-' + k;
-    h += '<div class="st-r" id="r-' + id + '"><span class="st-n">' + (k + 1) + '</span>'
-      + '<span class="st-p" id="p-' + id + '">' + esc(r.prev || "–") + '</span>'
+    h += '<div class="st-w"><button class="st-del" onclick="deleteSet(' + i + ',' + k + ')">Delete</button>'
+      + '<div class="st-r" id="r-' + id + '"><span class="st-n">' + (k + 1) + '</span>'
+      + '<button class="st-p" id="p-' + id + '" onclick="fillPrev(' + i + ',' + k + ')"' + (r.pr ? '' : ' disabled')
+      + ' aria-label="Last time: ' + esc(r.prev || "none") + '">' + esc(r.prev || "–") + '</button>'
       + '<input type="number" class="wt-in" id="w-' + id + '" data-k="w-' + id + '" inputmode="decimal" step="any"'
       + ' placeholder="' + esc(r.kg || (info.bw ? "BW" : "–")) + '" aria-label="Set ' + (k + 1) + ' ' + unit + '">'
       + '<input type="number" class="set-in" data-ex="' + i + '" id="s-' + id + '" data-k="s-' + id + '" inputmode="numeric"'
       + ' placeholder="' + esc(r.reps || (info.amrap ? "max" : "–")) + '" aria-label="Set ' + (k + 1) + ' reps">'
       + '<button class="tick" id="d-' + id + '" data-k="d-' + id + '" value="" onclick="tickSet(' + i + ',' + k + ')"'
-      + ' aria-label="Set ' + (k + 1) + ' done">' + ICON_CHECK + '</button></div>';
+      + ' aria-label="Set ' + (k + 1) + ' done">' + ICON_CHECK + '</button></div></div>';
   });
   return h + '</div><button class="add-set" onclick="changeSets(' + i + ',1)"' + (info.n >= 10 ? " disabled" : "") + '>+ Add set</button>';
 }
@@ -1843,6 +1874,66 @@ function tickSet(i, k) {
   saveDraft();
 }
 
+/* Last time's set into this row (a tap on Previous, as in Strong); the tick still commits. */
+function fillPrev(i, k) {
+  var r = slotInfo(i).rows[k];
+  if (!r || !r.pr) return;
+  var w = document.getElementById("w-" + i + "-" + k), s = document.getElementById("s-" + i + "-" + k);
+  if (w) w.value = r.pk;
+  if (s) s.value = r.pr;
+  refreshProgress();
+  saveDraft();
+}
+
+/* One set out, the ones under it moving up (Delete, after a swipe). The last set stays. */
+function deleteSet(i, k) {
+  var n = setCount(i);
+  if (n <= 1 || k >= n) return;
+  if (cur === "own") {
+    return ownChange(function() { var x = own.exercises[i]; if (x && x.sets.length > 1) x.sets.splice(k, 1); });
+  }
+  for (var j = k; j < n - 1; j++) ["w-", "s-", "d-"].forEach(function(p) {
+    var a = document.getElementById(p + i + "-" + j), b = document.getElementById(p + i + "-" + (j + 1));
+    if (a && b) a.value = b.value;
+  });
+  changeSets(i, -1);
+}
+
+/* Swipe a set left for Delete; a tap anywhere else puts it back. */
+(function() {
+  var sx = 0, sy = 0, row = null, dx = 0, moving = false;
+  document.addEventListener("touchstart", function(e) {
+    if (e.target.closest && e.target.closest(".st-del")) return;
+    var r = e.target.closest ? e.target.closest(".st-r") : null;
+    document.querySelectorAll(".st-w.open").forEach(function(w) { if (!r || w !== r.parentNode) w.classList.remove("open"); });
+    row = r; dx = 0; moving = false;
+    if (r) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+  }, { passive: true });
+  document.addEventListener("touchmove", function(e) {
+    if (!row) return;
+    var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (!moving) {
+      if (Math.abs(x) < 10 && Math.abs(y) < 10) return;
+      if (Math.abs(x) < Math.abs(y) * 1.5) { row = null; return; }
+      moving = true;
+      row.parentNode.classList.add("swiping");
+    }
+    var base = row.parentNode.classList.contains("open") ? -84 : 0;
+    dx = Math.max(-120, Math.min(0, base + x));
+    row.style.transition = "none";
+    row.style.transform = "translateX(" + dx + "px)";
+  }, { passive: true });
+  document.addEventListener("touchend", function() {
+    if (!row) return;
+    var w = row.parentNode;
+    row.style.transition = "";
+    row.style.transform = "";
+    w.classList.toggle("open", moving ? dx < -42 : false);
+    w.classList.remove("swiping");
+    row = null;
+  });
+})();
+
 /* The placeholders and last time's sets again, in place, once the log has come in. */
 function refreshHints() {
   if (!started || !cur || cur === "football") return;
@@ -1852,7 +1943,7 @@ function refreshHints() {
       var id = i + "-" + k, w = document.getElementById("w-" + id), s = document.getElementById("s-" + id), p = document.getElementById("p-" + id);
       if (w && r.kg) w.placeholder = r.kg;
       if (s && r.reps) s.placeholder = r.reps;
-      if (p) p.textContent = r.prev || "–";
+      if (p) { p.textContent = r.prev || "–"; p.disabled = !r.pr; }
     });
   });
 }
@@ -2194,6 +2285,8 @@ function ownClear(ask) {
 
 function openAddSheet() {
   rotateTarget = { mode: "add" };
+  document.getElementById("rotate-sheet").classList.remove("menu");
+  document.documentElement.classList.add("sheet-open");
   document.getElementById("rotate-kick").textContent = cur === "own" ? "Own workout" : "Today only";
   document.getElementById("rotate-title").textContent = "Add exercise";
   document.getElementById("rotate-opts").innerHTML = "";
@@ -2305,26 +2398,38 @@ function rotateOptions(sid, idx) {
 
 /* One exercise's sheet, from its ⇄ or its ···: a set more or fewer, out for today, and
    what to swap it for (a programme slot's own choices first, then anything). */
-function openSlotSheet(idx) {
+function openSlotSheet(idx, swap) {
   var info = slotInfo(idx), prog = !!info.ex, n = info.n;
+  var sheet = document.getElementById("rotate-sheet");
   rotateTarget = { mode: "swap", sid: cur, idx: idx };
-  document.getElementById("rotate-kick").textContent = cur === "own" ? "Own workout" : "Today only";
+  sheet.classList.toggle("menu", !swap);
+  document.getElementById("rotate-kick").textContent = swap ? (prog ? "Swap for today" : "Replace") : cur === "own" ? "Own workout" : "Today only";
   document.getElementById("rotate-title").textContent = info.name;
-  document.getElementById("ex-search-h").textContent = prog ? "Or any exercise" : "Swap for any exercise";
+  document.getElementById("ex-search-h").textContent = prog ? "Or any exercise" : "Any exercise";
   document.getElementById("ex-search").value = "";
-  renderExList();
-  document.getElementById("rotate-opts").innerHTML = '<div class="sheet-acts">'
-    + '<button onclick="sheetAct(1)"' + (n >= 10 ? " disabled" : "") + '>+ Set</button>'
-    + '<button onclick="sheetAct(-1)"' + (n <= 1 ? " disabled" : "") + '>− Set</button>'
-    + '<button class="x" onclick="sheetAct(0)">' + (prog ? "Out for today" : "Remove") + '</button></div>'
-    + (prog ? rotateOptions(cur, idx).map(function(o, i) {
+  var row = function(label, act, cls, go) {
+    return '<div class="sheet-opt' + (cls ? " " + cls : "") + '" onclick="' + act + '"><span class="so-name">' + label + '</span>'
+      + (go ? '<span class="so-go">›</span>' : '') + '</div>';
+  };
+  if (swap) {
+    renderExList();
+    document.getElementById("rotate-opts").innerHTML = prog ? rotateOptions(cur, idx).map(function(o, i) {
       return '<div class="sheet-opt" onclick="pickRotate(' + i + ')">'
         + '<span class="so-name">' + esc(o.name) + (o.seen ? '<small>' + esc(o.seen) + '</small>' : '') + '</span>'
         + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
         + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
-    }).join("") : "");
+    }).join("") : "";
+  } else {
+    document.getElementById("rotate-opts").innerHTML =
+      row("Add a set", "sheetAct(1)", n >= 10 ? "off" : "")
+      + row("Remove the last set", "sheetAct(-1)", n <= 1 ? "off" : "")
+      + row(prog ? "Swap exercise" : "Replace exercise", "openSlotSheet(" + idx + ",true)", "", true)
+      + row(prog ? "Out for today" : "Remove exercise", "sheetAct(0)", "x");
+  }
+  document.documentElement.classList.add("sheet-open");
   document.getElementById("rotate-bg").classList.add("show");
-  document.getElementById("rotate-sheet").classList.add("show");
+  sheet.classList.add("show");
+  sheet.scrollTop = 0;
 }
 
 function sheetAct(d) {
@@ -2338,6 +2443,7 @@ function closeRotateSheet() {
   document.getElementById("ex-search").blur();
   document.getElementById("rotate-bg").classList.remove("show");
   document.getElementById("rotate-sheet").classList.remove("show");
+  document.documentElement.classList.remove("sheet-open");
   rotateTarget = null;
 }
 
@@ -5899,7 +6005,7 @@ function trainState() {
   var st = {
     /* Only an app that draws the set rows (build 14 on: "sets") draws Train; before that
        the page's own Train shows in it. */
-    v: 3, native: TRAIN_NATIVE && started && nativeHas("sets"), modal: pageModal(),
+    v: 3, native: TRAIN_NATIVE && started && nativeHas("sets2"), modal: pageModal(),
     status: started ? rxStatus() : "", cur: cur || "", tabs: [], session: null, football: null, own: null,
     save: { text: btn.textContent, enabled: !btn.disabled,
       look: /saving/.test(btn.className) ? "saving" : /error/.test(btn.className) ? "error" : "" },
@@ -5965,7 +6071,7 @@ function slotState(i, no) {
     sets: info.rows.map(function(row, k) {
       var id = i + "-" + k;
       return { kg: elValue("w-" + id), kgHint: row.kg || (info.bw ? "BW" : ""), reps: elValue("s-" + id),
-        repsHint: row.reps || (info.amrap ? "max" : ""), prev: row.prev, done: !!elValue("d-" + id) };
+        repsHint: row.reps || (info.amrap ? "max" : ""), prev: row.prev, fill: !!row.pr, done: !!elValue("d-" + id) };
     }),
     options: ex ? rotateOptions(cur, i) : []
   };
@@ -6043,6 +6149,8 @@ function trainAct(a) {
     case "kg": set("w-" + a.i + "-" + a.set, a.value); break;
     case "rep": set("s-" + a.i + "-" + a.set, a.value); break;
     case "tick": tickSet(+a.i, +a.set); break;
+    case "prev": fillPrev(+a.i, +a.set); break;          /* last time's set into the row */
+    case "delset": deleteSet(+a.i, +a.set); break;       /* one set out, the rest move up */
     /* today's shape: sets, out, back, added, swapped (any slot, the own workout's too) */
     case "sets": changeSets(+a.i, +a.delta); break;
     case "remove": removeSlot(+a.i, true); break;
