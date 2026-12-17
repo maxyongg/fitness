@@ -54,7 +54,11 @@ page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow
   Added in **build 9** (2026-12-17), the first build with the bridge: compiled, signed
   and uploaded, and installed on his phone. He couldn't find Send watch data (it was only
   on History, Football, the debrief card and the sleep card's Update), so the Import tab
-  now leads with it in the app. Health reading not yet tried on the phone.
+  now leads with it in the app. **Health reading confirmed 2026-12-17** (15:11): three
+  workouts saved as Apple's records, replacing the shortcut's guesses, whose ends ran 3–8
+  minutes late (56 not 63 min, 104 not 107, 73 not 76) and whose type was just
+  "Workout"; three nights matched the shortcut's within a minute. Shortcut kept as a
+  fallback until a lift and a match have each gone through the app.
 - **Build 10** hides the status bar in landscape (the Duo's inner screen put it over the
   date and cog) and tells the page its build number. Build numbers are run numbers, so "build 8"
   elsewhere in this file means the bridge build, which is 9 in TestFlight. Not yet confirmed on his phone. On first open of
