@@ -214,9 +214,25 @@ Signing & Capabilities, and Product → Archive → Distribute App.
 
 ## Next builds
 
-- The GitHub token in the Keychain instead of the page's localStorage.
+**Open question (2026-12-17):** Max asked whether to rebuild the app fully native
+instead of the page in a web view. Recommended, not yet decided: native where it is
+felt, through a JavaScript bridge from the page to the app, and native screens one at a
+time only where the page still feels webby, starting with Train. A native screen first
+needs `RX` moved out of `index.html` into a data file that the page, the app,
+`drain.py`, `represcribe.py`, `review.py`, `watch.py` and the nightly brief all read.
+A full rewrite is about 4,900 lines of page (6 tabs) and rewires the nightly
+re-prescription.
+
+The bridge, in order:
+
 - HealthKit: read the watch's workouts, heart rate and sleep directly, replacing the
-  upload shortcut. (The App ID then needs the HealthKit capability, and the archive
-  must carry its entitlement.)
-- A rest timer as a Live Activity (Lock Screen and Dynamic Island).
-- Native widgets, App Intents and a Watch app (step 3 of the plan).
+  upload shortcut. (The App ID then needs the HealthKit capability, and the ad-hoc
+  archive must carry the entitlement for the cloud-signed export to keep it: check the
+  uploaded build's entitlements.)
+- A rest timer as a Live Activity (Lock Screen and Dynamic Island), and haptics.
+- The GitHub token in the Keychain instead of the page's localStorage.
+- Native widgets, Control Center controls, App Intents and a Watch app (step 3 of the
+  plan).
+
+A commit that only changes docs under `ios/` should carry `[skip ci]`; otherwise the
+push builds and uploads a TestFlight build.
