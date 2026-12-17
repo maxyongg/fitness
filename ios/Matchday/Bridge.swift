@@ -10,6 +10,7 @@ import WebKit
 ///   health.category {type, from, to}         → [[start ms, end ms, value]]
 ///   keychain.set    {key, value}             → true  (key: pat or pin)
 ///   train.changed   {}                       → true  (build 12: the app's Train reads the page again)
+///   settings.open   {}                       → true  (build 16: the app's settings sheet, not the page's)
 /// An op this build doesn't have rejects with a message saying so.
 @MainActor
 final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
@@ -18,6 +19,8 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
     var keychainChanged: @MainActor () -> Void = {}
     /// Something on the page's Train changed: the app's Train screen reads it again.
     var trainChanged: @MainActor () -> Void = {}
+    /// The page asked for its settings: the app's own sheet (build 16).
+    var openSettings: @MainActor () -> Void = {}
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) async -> (Any?, String?) {
@@ -49,6 +52,9 @@ final class Bridge: NSObject, WKScriptMessageHandlerWithReply {
                 return (true, nil)
             case "train.changed":
                 trainChanged()
+                return (true, nil)
+            case "settings.open":
+                openSettings()
                 return (true, nil)
             default:
                 return (nil, "This build of the app has no \(op). A newer build may.")

@@ -66,6 +66,7 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
             self?.train?.refresh()
         }
         page.trainChanged = { [weak self] in self?.train?.refresh() }
+        page.openSettings = { [weak self] in self?.openSettings() }
         attach(to: holders[0])
     }
 
@@ -132,7 +133,37 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         attach(to: holders[selectedIndex])
     }
 
-    @objc private func openSettings() { page.run("openSettings()") }
+    /// Settings (build 16): the app's own sheet, over whatever is up (Import, say), with
+    /// the page's values; the page keeps them. A saved page from before build 16 has no
+    /// settings() and still opens its own sheet.
+    @objc private func openSettings() {
+        Task { await presentSettings() }
+    }
+
+    private func presentSettings() async {
+        var top: UIViewController = self
+        while let up = top.presentedViewController { top = up }
+        if ((top as? UINavigationController)?.viewControllers.first) is SettingsSheet { return }
+        guard let data = await page.settings(), let now = try? JSONDecoder().decode(PageSettings.self, from: data) else {
+            page.run("window.matchdayTrain && window.matchdayTrain.settings ? 0 : typeof openSettings === 'function' && openSettings()")
+            return
+        }
+        let sheet = SettingsSheet(now) { [weak self] pat, pin, rest in
+            guard let self else { return }
+            Task {
+                guard await self.page.saveSettings(pat: pat, pin: pin, rest: rest) else {
+                    let alert = UIAlertController(title: "Settings not saved", message: "The page didn’t take them. Try again once it has loaded.", preferredStyle: .alert)
+                    alert.addAction(UIAlertAction(title: "OK", style: .default))
+                    var top: UIViewController = self
+                    while let up = top.presentedViewController { top = up }
+                    top.present(alert, animated: true)
+                    return
+                }
+                self.train?.refresh()
+            }
+        }
+        SettingsSheet.present(sheet, from: top)
+    }
 
     @objc private func openImport() {
         guard presentedViewController == nil else { return }

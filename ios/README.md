@@ -64,6 +64,27 @@ after the one-off setup below.
   app's tab bar, and holds the page still while it's open. The page now asks for
   `"sets2"`, so **build 14 shows the page's Train too**: its native rows have neither
   gesture.
+- **Train's design and native pop-ups** (build 16 on; his picks A–E from the design
+  proposal, and "change all the pop up boxes to actual pop up boxes … no longer a need
+  for the three dots menu", 2026-12-17). The session header is the title, two lines of
+  the brief (More), two tiles (the coach's note, last night) and one line of sets and
+  minutes; a bar under the sessions fills as sets are ticked. An exercise card is its
+  name, its target and today's line, then the sets; Why and Last time are a tap away. A
+  finished exercise folds to one line ("30 × 12, 11, 10") a moment after its last tick,
+  and a tap opens it again (ops `fold`, `unfold`). A tick starts the rest timer: a bar
+  above the tab bar with −15, +15 and Skip, green when it's up, and a notification if the
+  phone is locked (asked for at the first tick). The page keeps the rest's end time
+  (`state().rest`; ops `rest.add`, `rest.skip`), so the page and the app agree; its
+  length is in Settings, default 1:45 (his choice), Off turns it off. **No ··· any
+  more**: a tap on the exercise's kind ("Anchor ⇄", "Added ⇄") opens a system sheet
+  (`SlotSheet.swift`, half height, dragged up for more) with the slot's own choices, "Any
+  exercise…" (the picker, pushed in the same sheet) and Out for today; sets are + Add
+  set and a swipe. Settings is a system sheet too (`SettingsSheet.swift`: the rest timer,
+  the token, the PIN), from the cog or from the page's own links to it (op
+  `settings.open`); the page still keeps the values (`matchdayTrain.settings()`,
+  `saveSettings()`). The app says it has them with `"rest"` and `"settings"` in `native`.
+  The page has the same design, with the ··· gone there too and Out for today in its swap
+  sheet, so build 13 has it, in the page's own sheets.
 - **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
   numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
   them) for the native screens and the title bars.
@@ -92,7 +113,8 @@ saved copy, `window.matchdayApp`, the Train state and actions), `Bridge.swift` (
 the page can call), `Health.swift` (HealthKit reads), `Keychain.swift`; the Train screen
 is `Train.swift` (the screen), `TrainViews.swift` (its cards), `TrainState.swift` (the
 page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.swift`
-(the page's colours and faces). The workflow is `.github/workflows/ios.yml`; Claude can't edit
+(the page's colours and faces), `SlotSheet.swift` (an exercise's sheet),
+`SettingsSheet.swift` and `Rest.swift` (the rest bar and its notification). The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -153,6 +175,13 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
   build 13: the ··· sheet scrolled the page under it and ran under the tab bar, and a
   set couldn't be taken out. Check: a sideways swipe on a set, and that an up-and-down
   drag starting on one still scrolls.
+- **Build 16** (2026-12-17): Train's design A–E, the rest timer and native pop-ups (How it
+  works). He goes from 13 straight to 16. The page went first: build 13 shows the page's
+  Train with the new design, and its own sheets. Check: the rest bar after a tick, over
+  the keyboard while typing; the notification with the phone locked (the permission
+  prompt comes at the first tick); a finished exercise folding and opening again; the
+  kind's sheet at half height, "Any exercise…" growing it to full; the cog's sheet saving
+  the rest timer; the bar under the sessions filling.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

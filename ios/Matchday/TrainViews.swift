@@ -7,9 +7,13 @@ import UIKit
 // MARK: - Session bar
 
 /// The sessions across the top, as the page's tabs: name, day, and a dot on the one he's owed.
+/// Under them (build 16), a bar of today's sets ticked, in sight wherever he has scrolled.
 final class SessionBar: UIView {
     var picked: (String) -> Void = { _ in }
     private let row = Style.stack(.horizontal, 0)
+    private let track = UIView()
+    private let fill = UIView()
+    private var fillWidth: NSLayoutConstraint?
     private var ids: [String] = []
     private var buttons: [SessionButton] = []
 
@@ -19,16 +23,29 @@ final class SessionBar: UIView {
         row.distribution = .fillEqually
         let line = UIView()
         line.backgroundColor = Style.rule
+        track.backgroundColor = Style.surface2
+        fill.backgroundColor = Style.accent
         addSubview(row)
+        addSubview(track)
+        track.addSubview(fill)
         addSubview(line)
-        row.translatesAutoresizingMaskIntoConstraints = false
-        line.translatesAutoresizingMaskIntoConstraints = false
+        for v in [row, line, track, fill] { v.translatesAutoresizingMaskIntoConstraints = false }
+        let width = fill.widthAnchor.constraint(equalToConstant: 0)
+        fillWidth = width
         NSLayoutConstraint.activate([
             row.topAnchor.constraint(equalTo: topAnchor),
-            row.bottomAnchor.constraint(equalTo: bottomAnchor),
             row.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor),
             row.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor),
             row.heightAnchor.constraint(equalToConstant: 54),
+            track.topAnchor.constraint(equalTo: row.bottomAnchor),
+            track.leadingAnchor.constraint(equalTo: leadingAnchor),
+            track.trailingAnchor.constraint(equalTo: trailingAnchor),
+            track.heightAnchor.constraint(equalToConstant: 3),
+            track.bottomAnchor.constraint(equalTo: bottomAnchor),
+            fill.topAnchor.constraint(equalTo: track.topAnchor),
+            fill.bottomAnchor.constraint(equalTo: track.bottomAnchor),
+            fill.leadingAnchor.constraint(equalTo: track.leadingAnchor),
+            width,
             line.leadingAnchor.constraint(equalTo: leadingAnchor),
             line.trailingAnchor.constraint(equalTo: trailingAnchor),
             line.bottomAnchor.constraint(equalTo: bottomAnchor),
@@ -37,6 +54,28 @@ final class SessionBar: UIView {
     }
 
     required init?(coder: NSCoder) { return nil }
+
+    private var fraction: CGFloat?
+
+    /// Sets ticked of today's; nil (football) shows no bar.
+    func setProgress(_ f: CGFloat?, animated: Bool) {
+        fraction = f.map { max(0, min(1, $0)) }
+        track.backgroundColor = fraction == nil ? .clear : Style.surface2
+        let draw = { self.layoutProgress() }
+        if animated { UIView.animate(withDuration: 0.3, delay: 0, options: [.curveEaseOut, .allowUserInteraction], animations: draw) }
+        else { draw() }
+    }
+
+    private func layoutProgress() {
+        fillWidth?.constant = bounds.width * (fraction ?? 0)
+        layoutIfNeeded()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let w = bounds.width * (fraction ?? 0)
+        if fillWidth?.constant != w { fillWidth?.constant = w }
+    }
 
     func update(_ tabs: [TrainTab], current: String) {
         let next = tabs.map { $0.id ?? "" }
@@ -114,42 +153,74 @@ final class SessionButton: UIControl {
 
 // MARK: - Header
 
-/// The top of a lift: day, name, the brief, the coach's note, last night's sleep, the
-/// counts and the short-version switch.
+/// The top of a lift (build 16): day, name, the brief in two lines with More, then Coach
+/// and Last night as two tiles, each opening its whole text under them, and one line of
+/// counts with the short-version switch. The gym wants the sets on screen, not the
+/// paragraph.
 final class SessionHeader: UIView {
     var toggleShort: () -> Void = {}
     let ready = ReadyCard()
     private let meta = Style.label(Style.mono(11), Style.ink3, lines: 1)
     private let title = Style.label(Style.display(44), Style.ink)
-    private let brief = Style.label(Style.body(16), Style.ink2)
+    private let brief = Style.label(Style.body(16), Style.ink2, lines: 2)
+    private let more = UIButton(type: .system)
+    private let moreRow = UIView()
+    private let coachTile = Tile()
+    private let readyTile = Tile()
+    private let tiles = Style.stack(.horizontal, 8)
     private let coach = SideNote(label: "Coach", color: Style.accent)
-    private let stats = Style.label(Style.mono(11), Style.ink3, lines: 1)
-    private let logged = Style.label(Style.mono(11), Style.ink3, lines: 1)
-    private let short = UIButton(type: .custom)
+    private let stats = Style.label(Style.body(15), Style.ink2, lines: 1)
+    private let short = UIButton(type: .system)
+    private var briefOpen = false
+    /// The tile open under the tiles: "coach", "ready" or "".
+    private var open = ""
+    private var shortOn = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        logged.textAlignment = .right
-        logged.setContentHuggingPriority(.required, for: .horizontal)
-        logged.setContentCompressionResistancePriority(.required, for: .horizontal)
-        let counts = Style.stack(.horizontal, 8, [stats, logged])
-        short.layer.cornerRadius = 10
-        short.layer.cornerCurve = .continuous
-        short.layer.borderWidth = 1
-        short.heightAnchor.constraint(equalToConstant: 44).isActive = true
-        short.addAction(UIAction { [weak self] _ in self?.toggleShort() }, for: .touchUpInside)
-        let col = Style.stack(.vertical, 10, [meta, title, brief, coach, ready, counts, short])
+        more.contentHorizontalAlignment = .leading
+        more.addAction(UIAction { [weak self] _ in self?.toggleBrief() }, for: .touchUpInside)
+        moreRow.addSubview(more)
+        more.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            more.leadingAnchor.constraint(equalTo: moreRow.leadingAnchor),
+            more.topAnchor.constraint(equalTo: moreRow.topAnchor),
+            more.bottomAnchor.constraint(equalTo: moreRow.bottomAnchor),
+            more.heightAnchor.constraint(equalToConstant: 30),
+        ])
+        drawMore()
+
+        coachTile.addAction(UIAction { [weak self] _ in self?.toggle("coach") }, for: .touchUpInside)
+        readyTile.addAction(UIAction { [weak self] _ in self?.toggle("ready") }, for: .touchUpInside)
+        tiles.distribution = .fillEqually
+        tiles.alignment = .fill
+        tiles.addArrangedSubview(coachTile)
+        tiles.addArrangedSubview(readyTile)
+        coach.isHidden = true
+        ready.isHidden = true
+
+        short.setContentHuggingPriority(.required, for: .horizontal)
+        short.setContentCompressionResistancePriority(.required, for: .horizontal)
+        short.addAction(UIAction { [weak self] _ in
+            UISelectionFeedbackGenerator().selectionChanged()
+            self?.toggleShort()
+        }, for: .touchUpInside)
+        let counts = Style.stack(.horizontal, 8, [stats, short])
+        counts.alignment = .center
+
+        let col = Style.stack(.vertical, 10, [meta, title, brief, moreRow, tiles, coach, ready, counts])
         col.setCustomSpacing(0, after: meta)
         col.setCustomSpacing(4, after: title)
-        col.setCustomSpacing(16, after: brief)
+        col.setCustomSpacing(0, after: brief)
+        col.setCustomSpacing(12, after: moreRow)
+        col.setCustomSpacing(8, after: tiles)
+        col.setCustomSpacing(12, after: coach)
+        col.setCustomSpacing(12, after: ready)
         addSubview(col)
-        col.pin(to: self, inset: UIEdgeInsets(top: 4, left: 0, bottom: 8, right: 0))
-        registerForTraitChanges([UITraitUserInterfaceStyle.self], action: #selector(recolour))
+        col.pin(to: self, inset: UIEdgeInsets(top: 4, left: 0, bottom: 4, right: 0))
     }
 
     required init?(coder: NSCoder) { return nil }
-
-    private var shortOn = false
 
     func update(_ s: TrainSession) {
         let m = NSMutableAttributedString(attributedString: Style.caps(s.meta ?? "", Style.mono(11), Style.ink3))
@@ -162,34 +233,142 @@ final class SessionHeader: UIView {
             .font: Style.display(44), .foregroundColor: Style.ink, .kern: 0.4])
         brief.attributedText = Style.text(s.brief ?? "", Style.body(16), Style.ink2)
         brief.isHidden = (s.brief ?? "").isEmpty
-        coach.set(s.note ?? "")
-        coach.isHidden = (s.note ?? "").isEmpty
-        ready.update(s.ready)
-        ready.isHidden = s.ready == nil
+        setNeedsLayout()
 
-        let counts = NSMutableAttributedString()
-        for (n, word) in [(s.slots, "slots"), (s.sets, "sets"), (s.mins, "min")] {
-            guard let n, !n.isEmpty else { continue }
-            if counts.length > 0 { counts.append(NSAttributedString(string: "   ")) }
-            counts.append(NSAttributedString(string: n, attributes: [.font: Style.mono(15, .semibold), .foregroundColor: Style.ink]))
-            counts.append(Style.caps(" " + word, Style.mono(11), Style.ink3))
+        // The tiles: the coach's note, and last night in a few words.
+        let note = s.note ?? ""
+        coachTile.isHidden = note.isEmpty
+        coachTile.set(title: "Coach", text: NSAttributedString(string: note, attributes: [
+            .font: Style.body(14), .foregroundColor: Style.ink]))
+        coach.set(note)
+        if let r = s.ready {
+            let sum = s.readySum?.text ?? ""
+            let t = NSMutableAttributedString()
+            let parts = sum.components(separatedBy: " · ")
+            for (k, part) in parts.enumerated() {
+                if k > 0 { t.append(NSAttributedString(string: " · ", attributes: [.font: Style.body(14), .foregroundColor: Style.ink3])) }
+                let lead = k == 0 && part.hasPrefix("HRV")
+                let colour = lead ? (s.readySum?.off == true ? Style.amber : Style.accent) : Style.ink
+                t.append(NSAttributedString(string: part, attributes: [.font: Style.body(14, lead ? .semibold : .regular), .foregroundColor: colour]))
+            }
+            readyTile.set(title: r.title ?? "Last night", text: t)
+            readyTile.isHidden = false
+        } else {
+            readyTile.isHidden = true
         }
-        stats.attributedText = counts
-        let done = NSMutableAttributedString(string: s.logged ?? "0", attributes: [
-            .font: Style.mono(15, .semibold), .foregroundColor: Style.accent])
-        done.append(NSAttributedString(string: "/" + (s.of ?? ""), attributes: [.font: Style.mono(13), .foregroundColor: Style.ink3]))
-        done.append(Style.caps(" logged", Style.mono(11), Style.ink3))
-        logged.attributedText = done
+        ready.update(s.ready)
+        tiles.isHidden = coachTile.isHidden && readyTile.isHidden
+        if (open == "coach" && coachTile.isHidden) || (open == "ready" && readyTile.isHidden) { open = "" }
+        drawOpen()
 
+        // "5 of 17 sets   ~45 min", and the short version on the right.
+        let c = NSMutableAttributedString()
+        let num: (String) -> NSAttributedString = { NSAttributedString(string: $0, attributes: [
+            .font: Style.body(15, .semibold), .foregroundColor: Style.ink]) }
+        let word: (String) -> NSAttributedString = { NSAttributedString(string: $0, attributes: [
+            .font: Style.body(15), .foregroundColor: Style.ink2]) }
+        c.append(num(s.logged ?? "0"))
+        c.append(word(" of "))
+        c.append(num(s.of ?? ""))
+        c.append(word(" sets"))
+        if let mins = s.mins, !mins.isEmpty {
+            c.append(word("     "))
+            c.append(num(mins))
+            c.append(word(" min"))
+        }
+        stats.attributedText = c
         short.isHidden = s.short == nil
         shortOn = s.short?.on ?? false
-        short.setAttributedTitle(Style.caps(s.short?.label ?? "", Style.mono(12, .medium), shortOn ? Style.accent : Style.ink2), for: .normal)
-        recolour()
+        short.setAttributedTitle(NSAttributedString(string: s.short?.label ?? "", attributes: [
+            .font: Style.body(15, .semibold), .foregroundColor: shortOn ? Style.amber : Style.ink2]), for: .normal)
     }
 
-    @objc private func recolour() {
-        short.backgroundColor = shortOn ? Style.accentSoft : .clear
-        short.layer.borderColor = (shortOn ? Style.accent : Style.rule2).resolvedColor(with: traitCollection).cgColor
+    private func toggle(_ which: String) {
+        UISelectionFeedbackGenerator().selectionChanged()
+        open = open == which ? "" : which
+        UIView.animate(withDuration: 0.25, delay: 0, options: [.curveEaseInOut, .allowUserInteraction]) {
+            self.drawOpen()
+            self.window?.layoutIfNeeded()
+        }
+    }
+
+    private func drawOpen() {
+        coachTile.isSelected = open == "coach"
+        readyTile.isSelected = open == "ready"
+        if coach.isHidden != (open != "coach") { coach.isHidden = open != "coach" }
+        if ready.isHidden != (open != "ready") { ready.isHidden = open != "ready" }
+    }
+
+    private func toggleBrief() {
+        briefOpen.toggle()
+        UIView.animate(withDuration: 0.25, delay: 0, options: [.curveEaseInOut, .allowUserInteraction]) {
+            self.brief.numberOfLines = self.briefOpen ? 0 : 2
+            self.drawMore()
+            self.window?.layoutIfNeeded()
+        }
+    }
+
+    private func drawMore() {
+        more.setAttributedTitle(NSAttributedString(string: briefOpen ? "Less" : "More", attributes: [
+            .font: Style.body(15, .semibold), .foregroundColor: Style.accent]), for: .normal)
+    }
+
+    /// More only when the brief runs past its two lines.
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        var need = briefOpen
+        if !need, !brief.isHidden, let t = brief.attributedText, brief.bounds.width > 0 {
+            let full = t.boundingRect(with: CGSize(width: brief.bounds.width, height: .greatestFiniteMagnitude),
+                                      options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).height
+            need = full > Style.body(16).lineHeight * 1.4 * 2 + 4
+        }
+        if moreRow.isHidden == need { moreRow.isHidden = !need }
+    }
+}
+
+/// One of the header's tiles: a small title and two lines; selected while its text is open.
+final class Tile: UIControl {
+    private let head = Style.label(Style.body(12, .semibold), Style.ink3, lines: 1)
+    private let text = Style.label(Style.body(14), Style.ink, lines: 2)
+    private let chevron = UIImageView(image: UIImage(systemName: "chevron.right"))
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = Style.surface
+        layer.cornerRadius = 12
+        layer.cornerCurve = .continuous
+        chevron.tintColor = Style.ink3
+        chevron.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold)
+        chevron.setContentHuggingPriority(.required, for: .horizontal)
+        chevron.setContentCompressionResistancePriority(.required, for: .horizontal)
+        let top = Style.stack(.horizontal, 4, [head, chevron])
+        top.alignment = .center
+        let col = Style.stack(.vertical, 2, [top, text, UIView()])
+        col.isUserInteractionEnabled = false
+        addSubview(col)
+        col.pin(to: self, inset: UIEdgeInsets(top: 9, left: 11, bottom: 9, right: 10))
+        heightAnchor.constraint(greaterThanOrEqualToConstant: 58).isActive = true
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        registerForTraitChanges([UITraitUserInterfaceStyle.self], action: #selector(drawEdge))
+        drawEdge()
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func set(title: String, text t: NSAttributedString) {
+        head.text = title
+        text.attributedText = t
+        accessibilityLabel = title + ", " + t.string
+    }
+
+    override var isSelected: Bool { didSet { drawEdge() } }
+    override var isHighlighted: Bool { didSet { alpha = isHighlighted ? 0.6 : 1 } }
+
+    @objc private func drawEdge() {
+        layer.borderWidth = isSelected ? 1.5 : 0
+        layer.borderColor = Style.accent.resolvedColor(with: traitCollection).cgColor
+        chevron.transform = isSelected ? CGAffineTransform(rotationAngle: .pi / 2) : .identity
     }
 }
 
@@ -293,10 +472,12 @@ extension UILabel {
 
 // MARK: - Slot card
 
-/// One slot, as Strong draws an exercise (build 14): its number and kind, what to do, last
-/// time as dated rows, the review, then a row per set (previous, kg, reps, tick) and
-/// "+ Add set". The ··· menu holds a set more or fewer, the swaps, and taking it out for
-/// today. The numbers in grey are the page's pre-fill; the tick takes them.
+/// One slot (build 16, gym-first): its number and kind, the name, the target, today's line,
+/// then a row per set (previous, kg, reps, tick) and "+ Add set". Why and last time are a
+/// tap away; the Previous column has last time's sets already. The kind (Anchor ⇄,
+/// Added, Own) opens the slot's sheet: its swaps, any exercise, out for today. No ···: a set
+/// is added under the rows and swiped out. Finished, it folds to one line of what was
+/// done; a tap opens it, a tap on its number folds it again.
 final class SlotCard: CardView {
     var onKg: (Int, String) -> Void = { _, _ in }
     var onRep: (Int, String) -> Void = { _, _ in }
@@ -305,69 +486,88 @@ final class SlotCard: CardView {
     var onPrev: (Int) -> Void = { _ in }
     var onDelete: (Int) -> Void = { _ in }
     var onSets: (Int) -> Void = { _ in }
-    var onSwap: (String) -> Void = { _ in }
-    /// "Any exercise…": the app's picker.
-    var onAny: () -> Void = {}
-    var onRemove: () -> Void = {}
+    /// The kind tapped: the slot's sheet (SlotSheet.swift).
+    var onKind: () -> Void = {}
+    var onFold: () -> Void = {}
+    var onUnfold: () -> Void = {}
     var onFocus: (UIView) -> Void = { _ in }
     /// The boxes in order, kg then reps a row, for the keyboard's Next.
     private(set) var fields: [UITextField] = []
     private(set) var done = false
+    private(set) var folded = false
     /// A set in it is ticked: taking it out asks first.
     private(set) var ticked = false
     private(set) var exerciseName = ""
+    /// What the slot's sheet offers, from the last state.
+    private(set) var slot: TrainSlot?
 
+    private let body = Style.stack(.vertical, 8)
+    private let foldRow = FoldRow()
     private let number = Style.label(Style.display(24), Style.ink2, lines: 1)
     private let check = UIImageView(image: UIImage(systemName: "checkmark"))
+    private let numberTap = UIView()
     private let kick = UIButton(type: .custom)
-    private let target = Style.label(Style.mono(13), Style.ink2, lines: 1)
-    private let more = UIButton(type: .system)
-    private let name = Style.label(Style.display(26), Style.ink)
+    private let name = Style.label(Style.display(27), Style.ink)
+    private let target = Style.label(Style.body(15), Style.ink2)
     private let swapped = Style.label(Style.body(13), Style.amber)
     private let today = Style.label(Style.body(16), Style.ink)
-    private let history = HistoryBlock()
+    private let whyButton = PeekButton(title: "Why")
+    private let lastButton = PeekButton(title: "Last time")
+    private let peekRow = Style.stack(.horizontal, 18)
     private let why = Style.label(Style.body(14), Style.ink2)
+    private let history = HistoryBlock()
     private let chip = Chip()
     private let reviewLine = Style.label(Style.body(13), Style.ink2)
+    private let lastPanel = Style.stack(.vertical, 8)
     private let call = SideNote(label: "Call", color: Style.amber)
-    private let unitHead = Style.label(Style.mono(9.5, .medium), Style.ink3, lines: 1)
+    private let unitHead = Style.label(Style.body(12, .semibold), Style.ink3, lines: 1)
     private let addSet = UIButton(type: .custom)
     private var rows: [SetRow] = []
     private var reviewRow = UIView()
     private var whyOpen = false
+    private var lastOpen = false
+    private var hasHistory = false
 
     init(sets count: Int, keys: UIView?) {
         super.init(frame: .zero)
+        layer.cornerRadius = 16
         check.tintColor = Style.accent
         check.contentMode = .scaleAspectFit
         check.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 13, weight: .bold)
         check.isHidden = true
         number.setContentHuggingPriority(.required, for: .horizontal)
         check.setContentHuggingPriority(.required, for: .horizontal)
+        let numberRow = Style.stack(.horizontal, 3, [number, check])
+        numberRow.alignment = .center
+        numberRow.isUserInteractionEnabled = false
+        numberTap.addSubview(numberRow)
+        numberRow.pin(to: numberTap)
+        numberTap.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(numberTapped)))
+        numberTap.setContentHuggingPriority(.required, for: .horizontal)
 
         kick.contentHorizontalAlignment = .leading
-        kick.showsMenuAsPrimaryAction = true
-        target.textAlignment = .right
-        target.setContentCompressionResistancePriority(.required, for: .horizontal)
-        more.setImage(UIImage(systemName: "ellipsis"), for: .normal)
-        more.setPreferredSymbolConfiguration(UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold), forImageIn: .normal)
-        more.tintColor = Style.ink2
-        more.accessibilityLabel = "Exercise options"
-        more.showsMenuAsPrimaryAction = true
-        more.setContentHuggingPriority(.required, for: .horizontal)
-        more.widthAnchor.constraint(equalToConstant: 34).isActive = true
-        let top = Style.stack(.horizontal, 8, [number, check, kick, target, more])
+        kick.addAction(UIAction { [weak self] _ in
+            UISelectionFeedbackGenerator().selectionChanged()
+            self?.onKind()
+        }, for: .touchUpInside)
+        kick.heightAnchor.constraint(equalToConstant: 32).isActive = true
+        let top = Style.stack(.horizontal, 10, [numberTap, kick, UIView()])
         top.alignment = .center
-        top.setCustomSpacing(3, after: number)
-        top.setCustomSpacing(10, after: check)
 
-        history.onWhy = { [weak self] in self?.toggleWhy() }
+        whyButton.addAction(UIAction { [weak self] _ in self?.togglePeek(why: true) }, for: .touchUpInside)
+        lastButton.addAction(UIAction { [weak self] _ in self?.togglePeek(why: false) }, for: .touchUpInside)
+        peekRow.addArrangedSubview(whyButton)
+        peekRow.addArrangedSubview(lastButton)
+        peekRow.addArrangedSubview(UIView())
         why.isHidden = true
 
         chip.setContentHuggingPriority(.required, for: .horizontal)
         let review = Style.stack(.horizontal, 8, [chip, reviewLine])
         review.alignment = .firstBaseline
         reviewRow = review
+        lastPanel.addArrangedSubview(history)
+        lastPanel.addArrangedSubview(review)
+        lastPanel.isHidden = true
 
         // The set table: its heads, then a row a set.
         let head = Style.stack(.horizontal, 6, [
@@ -381,8 +581,8 @@ final class SlotCard: CardView {
         unitHead.widthAnchor.constraint(equalToConstant: SetRow.kgWidth).isActive = true
         head.isLayoutMarginsRelativeArrangement = true
         head.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 3)
-        let table = Style.stack(.vertical, 3, [head])
-        table.setCustomSpacing(5, after: head)
+        let table = Style.stack(.vertical, 4, [head])
+        table.setCustomSpacing(4, after: head)
         for k in 0..<count {
             let row = SetRow(number: k + 1, keys: keys)
             row.onKg = { [weak self] v in self?.onKg(k, v) }
@@ -398,32 +598,49 @@ final class SlotCard: CardView {
             table.addArrangedSubview(row)
         }
 
-        addSet.backgroundColor = Style.surface2
-        addSet.layer.cornerRadius = 8
-        addSet.layer.cornerCurve = .continuous
-        addSet.setAttributedTitle(Style.caps("+ Add set", Style.mono(11, .medium), Style.ink2), for: .normal)
-        addSet.setAttributedTitle(Style.caps("Ten sets", Style.mono(11, .medium), Style.ink3), for: .disabled)
+        addSet.setAttributedTitle(NSAttributedString(string: "+ Add set", attributes: [
+            .font: Style.body(15, .semibold), .foregroundColor: Style.accent]), for: .normal)
+        addSet.setAttributedTitle(NSAttributedString(string: "Ten sets", attributes: [
+            .font: Style.body(15, .semibold), .foregroundColor: Style.ink3]), for: .disabled)
         addSet.isEnabled = count < 10
-        addSet.heightAnchor.constraint(equalToConstant: 34).isActive = true
+        addSet.heightAnchor.constraint(equalToConstant: 40).isActive = true
         addSet.addAction(UIAction { [weak self] _ in
             UISelectionFeedbackGenerator().selectionChanged()
             self?.onSets(1)
         }, for: .touchUpInside)
 
-        let main = Style.stack(.vertical, 8, [top, name, swapped, today, history, why, review, call, table, addSet])
-        main.setCustomSpacing(2, after: top)
-        main.setCustomSpacing(12, after: call)
-        main.setCustomSpacing(12, after: review)
-        main.setCustomSpacing(6, after: table)
+        for v in [top, name, target, swapped, today, peekRow, why, lastPanel, call, table, addSet] as [UIView] {
+            body.addArrangedSubview(v)
+        }
+        body.setCustomSpacing(2, after: top)
+        body.setCustomSpacing(2, after: name)
+        body.setCustomSpacing(10, after: target)
+        body.setCustomSpacing(2, after: today)
+        body.setCustomSpacing(12, after: peekRow)
+        body.setCustomSpacing(12, after: why)
+        body.setCustomSpacing(12, after: lastPanel)
+        body.setCustomSpacing(12, after: call)
+        body.setCustomSpacing(4, after: table)
+
+        foldRow.isHidden = true
+        foldRow.addAction(UIAction { [weak self] _ in
+            UISelectionFeedbackGenerator().selectionChanged()
+            self?.onUnfold()
+        }, for: .touchUpInside)
+
+        let main = Style.stack(.vertical, 0, [foldRow, body])
         addSubview(main)
-        main.pin(to: self, inset: UIEdgeInsets(top: 12, left: 14, bottom: 14, right: 10))
+        main.pin(to: self)
+        body.isLayoutMarginsRelativeArrangement = true
+        body.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 14, bottom: 8, trailing: 10)
+        registerForTraitChanges([UITraitUserInterfaceStyle.self], action: #selector(drawEdge))
     }
 
     required init?(coder: NSCoder) { return nil }
 
     private static func head(_ text: String, width: CGFloat?, center: Bool) -> UILabel {
-        let l = Style.label(Style.mono(9.5, .medium), Style.ink3, lines: 1)
-        l.attributedText = Style.caps(text, Style.mono(9.5, .medium), Style.ink3)
+        let l = Style.label(Style.body(12, .semibold), Style.ink3, lines: 1)
+        l.text = text
         l.textAlignment = center ? .center : .left
         if let width { l.widthAnchor.constraint(equalToConstant: width).isActive = true }
         else { l.setContentHuggingPriority(.defaultLow, for: .horizontal) }
@@ -434,57 +651,51 @@ final class SlotCard: CardView {
         let i = UIImageView(image: UIImage(systemName: "checkmark"))
         i.tintColor = Style.ink3
         i.contentMode = .center
-        i.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 10, weight: .bold)
+        i.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 11, weight: .bold)
         i.widthAnchor.constraint(equalToConstant: SetRow.tickWidth).isActive = true
         return i
     }
 
-    func update(_ x: TrainSlot) {
+    func update(_ x: TrainSlot, animated: Bool = false) {
+        slot = x
         isHidden = x.hidden ?? false
         exerciseName = x.name ?? ""
         number.text = "\(x.no ?? ((x.i ?? 0) + 1))"
         done = x.done ?? false
         check.isHidden = !done
-        number.textColor = done ? Style.accent : Style.ink2
-        border = done ? Style.accent : Style.rule
+        number.textColor = done ? Style.accent : x.anchor == true ? Style.ink : Style.ink2
         let sets = x.sets ?? []
         ticked = sets.contains { $0.done == true }
+        drawEdge()
 
-        // The kick: a programme slot's swaps (its own choices, then any exercise); an added
-        // or own exercise just says so.
-        let options = x.options ?? []
-        let swappable = !options.isEmpty
-        let kickText = NSMutableAttributedString(attributedString: Style.caps(
-            x.kick ?? "", Style.mono(11, .semibold), x.anchor == true ? Style.accent : Style.ink3, kern: 1.3))
-        if swappable {
-            kickText.append(NSAttributedString(string: "  ⇄", attributes: [.font: Style.mono(12, .semibold), .foregroundColor: Style.accent]))
-            kick.menu = UIMenu(title: "Swap for today", children: swapItems(options))
-        } else {
-            kick.menu = nil
-        }
-        kick.isUserInteractionEnabled = swappable
+        // The kind, and ⇄: its sheet has the swaps (or a replacement) and out for today.
+        let kickText = NSMutableAttributedString(string: x.kick ?? "", attributes: [
+            .font: Style.body(14, .semibold), .foregroundColor: x.anchor == true ? Style.accent : Style.ink3])
+        kickText.append(NSAttributedString(string: "  ⇄", attributes: [.font: Style.body(14, .semibold), .foregroundColor: Style.accent]))
         kick.setAttributedTitle(kickText, for: .normal)
-        more.menu = moreMenu(x, count: sets.count, options: options)
+        kick.accessibilityLabel = (x.kick ?? "") + ". Swap, or take it out"
 
-        let t = NSMutableAttributedString(string: x.target ?? "", attributes: [.font: Style.mono(13, .semibold), .foregroundColor: Style.ink])
+        name.attributedText = NSAttributedString(string: x.name ?? "", attributes: [.font: Style.display(27), .foregroundColor: Style.ink])
+        let t = NSMutableAttributedString(string: x.target ?? "", attributes: [.font: Style.body(15, .semibold), .foregroundColor: Style.ink])
         if let scheme = x.scheme, !scheme.isEmpty {
-            t.append(NSAttributedString(string: " · " + scheme, attributes: [.font: Style.mono(13), .foregroundColor: Style.ink2]))
+            t.append(NSAttributedString(string: " · " + scheme.replacingOccurrences(of: "×", with: " × "),
+                                        attributes: [.font: Style.body(15), .foregroundColor: Style.ink2]))
         }
         if let total = x.total, !total.isEmpty {
-            t.append(NSAttributedString(string: "  " + total, attributes: [.font: Style.mono(13, .semibold), .foregroundColor: Style.accent]))
+            t.append(NSAttributedString(string: "   " + total, attributes: [.font: Style.body(15, .semibold), .foregroundColor: Style.accent]))
         }
         target.attributedText = t
-
-        name.attributedText = NSAttributedString(string: x.name ?? "", attributes: [.font: Style.display(26), .foregroundColor: Style.ink])
+        target.isHidden = t.length == 0
         swapped.text = x.swapped
         swapped.isHidden = (x.swapped ?? "").isEmpty
         today.attributedText = Style.text(x.today ?? "", Style.body(16), Style.ink, lineHeight: 1.35)
         today.isHidden = (x.today ?? "").isEmpty
+
         let hasWhy = !(x.why ?? "").isEmpty
-        history.update(x.history ?? [], why: hasWhy, whyOpen: whyOpen)
-        history.isHidden = (x.history ?? []).isEmpty && !hasWhy
+        hasHistory = !(x.history ?? []).isEmpty || x.review != nil
         why.attributedText = Style.text(x.why ?? "", Style.body(14), Style.ink2, lineHeight: 1.35)
-        why.isHidden = !whyOpen || !hasWhy
+        history.update(x.history ?? [])
+        history.isHidden = (x.history ?? []).isEmpty
         if let r = x.review {
             chip.set(r.word ?? "", status: r.status ?? "", top: r.top ?? false)
             reviewLine.attributedText = Style.text(r.line ?? "", Style.body(13), Style.ink2, lineHeight: 1.3)
@@ -492,53 +703,71 @@ final class SlotCard: CardView {
         } else {
             reviewRow.isHidden = true
         }
+        whyButton.isHidden = !hasWhy
+        lastButton.isHidden = !hasHistory
+        peekRow.isHidden = !hasWhy && !hasHistory
+        if !hasWhy { whyOpen = false }
+        if !hasHistory { lastOpen = false }
+        drawPeek()
         call.set(x.call ?? "", size: 14)
         call.isHidden = (x.call ?? "").isEmpty
 
-        unitHead.attributedText = Style.caps(x.unit ?? "kg", Style.mono(9.5, .medium), Style.ink3)
+        unitHead.text = x.unit ?? "kg"
         for (k, row) in rows.enumerated() where k < sets.count { row.update(sets[k]) }
         addSet.isEnabled = rows.count < 10
+
+        foldRow.set(name: x.name ?? "", summary: x.summary ?? "")
+        setFolded(x.folded ?? false, animated: animated)
     }
 
-    private func swapItems(_ options: [TrainOption]) -> [UIMenuElement] {
-        let choices: [UIMenuElement] = options.map { o in
-            let name = o.name ?? ""
-            let tags: [String?] = [o.prescribed == true ? "Prescribed" : nil, o.seen]
-            let sub = tags.compactMap { $0 }.filter { !$0.isEmpty }
-            return UIAction(title: name, subtitle: sub.isEmpty ? nil : sub.joined(separator: " · "),
-                            state: o.active == true ? .on : .off) { [weak self] _ in self?.onSwap(name) }
+    private func setFolded(_ f: Bool, animated: Bool) {
+        guard f != folded else { return }
+        folded = f
+        if f { endEditing(true) }
+        let change = {
+            self.body.isHidden = f
+            self.body.alpha = f ? 0 : 1
+            self.foldRow.isHidden = !f
+            self.foldRow.alpha = f ? 1 : 0
+            self.drawEdge()
         }
-        let anything = UIAction(title: "Any exercise…", subtitle: "Search everything you've logged, or add one",
-                                image: UIImage(systemName: "magnifyingglass")) { [weak self] _ in self?.onAny() }
-        return [
-            UIMenu(title: "", options: .displayInline, children: choices),
-            UIMenu(title: "", options: .displayInline, children: [anything]),
-        ]
-    }
-
-    /// Strong's ···: sets, swap, out.
-    private func moreMenu(_ x: TrainSlot, count: Int, options: [TrainOption]) -> UIMenu {
-        let sets: [UIMenuElement] = [
-            UIAction(title: "Add a set", image: UIImage(systemName: "plus"),
-                     attributes: count < 10 ? [] : [.disabled]) { [weak self] _ in self?.onSets(1) },
-            UIAction(title: "Remove the last set", image: UIImage(systemName: "minus"),
-                     attributes: count > 1 ? [] : [.disabled]) { [weak self] _ in self?.onSets(-1) },
-        ]
-        let swap: UIMenuElement
-        if options.isEmpty {
-            swap = UIAction(title: "Replace exercise…", image: UIImage(systemName: "arrow.left.arrow.right")) { [weak self] _ in self?.onAny() }
+        if animated, window != nil {
+            UIView.animate(withDuration: 0.3, delay: 0, usingSpringWithDamping: 0.9, initialSpringVelocity: 0,
+                           options: [.allowUserInteraction]) {
+                change()
+                self.window?.layoutIfNeeded()
+            }
         } else {
-            swap = UIMenu(title: "Swap for today", image: UIImage(systemName: "arrow.left.arrow.right"), children: swapItems(options))
+            change()
         }
-        let leave = x.own == true || x.added == true
-        let out = UIAction(title: leave ? "Remove exercise" : "Out for today",
-                           image: UIImage(systemName: leave ? "trash" : "minus.circle"),
-                           attributes: .destructive) { [weak self] _ in self?.onRemove() }
-        return UIMenu(children: [
-            UIMenu(title: "", options: .displayInline, children: sets),
-            UIMenu(title: "", options: .displayInline, children: [swap]),
-            UIMenu(title: "", options: .displayInline, children: [out]),
-        ])
+    }
+
+    /// Light: no edge, as the page's; dark keeps a faint one. Done and open: green.
+    @objc private func drawEdge() {
+        let dark = traitCollection.userInterfaceStyle == .dark
+        border = done && !folded ? Style.accent : dark ? Style.rule : .clear
+    }
+
+    @objc private func numberTapped() {
+        guard done, !folded else { return }
+        UISelectionFeedbackGenerator().selectionChanged()
+        onFold()
+    }
+
+    private func togglePeek(why w: Bool) {
+        UISelectionFeedbackGenerator().selectionChanged()
+        if w { whyOpen.toggle() } else { lastOpen.toggle() }
+        UIView.animate(withDuration: 0.25, delay: 0, options: [.curveEaseInOut, .allowUserInteraction]) {
+            self.drawPeek()
+            self.window?.layoutIfNeeded()
+        }
+    }
+
+    private func drawPeek() {
+        whyButton.setOpen(whyOpen)
+        lastButton.setOpen(lastOpen)
+        if why.isHidden == whyOpen { why.isHidden = !whyOpen }
+        if lastPanel.isHidden == lastOpen { lastPanel.isHidden = !lastOpen }
     }
 
     /// A tick with nothing to take (no reps typed, no grey number) types the reps instead.
@@ -553,12 +782,86 @@ final class SlotCard: CardView {
         else { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
         onTick(k)
     }
+}
 
-    private func toggleWhy() {
-        whyOpen.toggle()
-        why.isHidden = !whyOpen
-        history.setWhy(open: whyOpen)
+/// "Why ›", "Last time ›": a small button whose chevron turns down while its text is open.
+final class PeekButton: UIButton {
+    private let label: String
+
+    init(title: String) {
+        label = title
+        super.init(frame: .zero)
+        var c = UIButton.Configuration.plain()
+        c.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0)
+        c.imagePlacement = .trailing
+        c.imagePadding = 4
+        c.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 10, weight: .bold)
+        configuration = c
+        setContentHuggingPriority(.required, for: .horizontal)
+        setOpen(false)
     }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func setOpen(_ open: Bool) {
+        guard var c = configuration else { return }
+        let colour = open ? Style.ink : Style.ink3
+        c.attributedTitle = AttributedString(label, attributes: AttributeContainer([
+            .font: Style.body(14, .semibold), .foregroundColor: colour]))
+        c.image = UIImage(systemName: open ? "chevron.down" : "chevron.right")
+        c.baseForegroundColor = colour
+        configuration = c
+        accessibilityTraits = open ? [.button, .selected] : [.button]
+    }
+}
+
+/// A finished exercise folded: a green tick, its name, and what was done.
+final class FoldRow: UIControl {
+    private let name = Style.label(Style.body(16, .semibold), Style.ink, lines: 1)
+    private let summary = Style.label(Style.mono(13), Style.ink2, lines: 1)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        let box = UIView()
+        box.backgroundColor = Style.accent
+        box.layer.cornerRadius = 7
+        box.layer.cornerCurve = .continuous
+        let tick = UIImageView(image: UIImage(systemName: "checkmark"))
+        tick.tintColor = Style.accentInk
+        tick.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 12, weight: .bold)
+        box.addSubview(tick)
+        tick.translatesAutoresizingMaskIntoConstraints = false
+        box.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            box.widthAnchor.constraint(equalToConstant: 26),
+            box.heightAnchor.constraint(equalToConstant: 26),
+            tick.centerXAnchor.constraint(equalTo: box.centerXAnchor),
+            tick.centerYAnchor.constraint(equalTo: box.centerYAnchor),
+        ])
+        name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        summary.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
+        summary.setContentHuggingPriority(.required, for: .horizontal)
+        summary.textAlignment = .right
+        let row = Style.stack(.horizontal, 10, [box, name, summary])
+        row.alignment = .center
+        row.isUserInteractionEnabled = false
+        addSubview(row)
+        row.pin(to: self, inset: UIEdgeInsets(top: 14, left: 14, bottom: 14, right: 14))
+        summary.widthAnchor.constraint(lessThanOrEqualTo: row.widthAnchor, multiplier: 0.55).isActive = true
+        isAccessibilityElement = true
+        accessibilityTraits = .button
+        accessibilityHint = "Opens it"
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    func set(name n: String, summary s: String) {
+        name.text = n
+        summary.text = s
+        accessibilityLabel = n + ", done" + (s.isEmpty ? "" : ": " + s)
+    }
+
+    override var isHighlighted: Bool { didSet { alpha = isHighlighted ? 0.6 : 1 } }
 }
 
 /// A slot out for today: its number, its name struck through, and Put back.
@@ -600,11 +903,10 @@ final class RemovedCard: CardView {
 }
 
 /// Last time, as the page draws it: a row a date, the loads in bold, an arrow between a
-/// day's loads, an aside under its row. Three rows, then "N more".
+/// day's loads, an aside under its row. Three rows, then "N more". Behind "Last time ›"
+/// (build 16), so it has no heading of its own.
 final class HistoryBlock: UIView {
-    var onWhy: () -> Void = {}
     private let rowsStack = Style.stack(.vertical, 0)
-    private let whyButton = UIButton(type: .custom)
     private let moreButton = UIButton(type: .custom)
     private var moreRow = UIView()
     private var shown: [TrainHistoryRow] = []
@@ -613,32 +915,19 @@ final class HistoryBlock: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        let label = Style.label(Style.mono(9.5, .medium), Style.ink3, lines: 1)
-        label.attributedText = Style.caps("Last time", Style.mono(9.5, .medium), Style.ink3)
-        whyButton.setContentHuggingPriority(.required, for: .horizontal)
-        whyButton.addAction(UIAction { [weak self] _ in self?.onWhy() }, for: .touchUpInside)
-        setWhy(open: false)
-        let head = Style.stack(.horizontal, 8, [label, UIView(), whyButton])
-        head.alignment = .center
         moreButton.contentHorizontalAlignment = .leading
         moreButton.addAction(UIAction { [weak self] _ in self?.toggleMore() }, for: .touchUpInside)
         let indent = UIView()
         indent.widthAnchor.constraint(equalToConstant: 58).isActive = true
         moreRow = Style.stack(.horizontal, 0, [indent, moreButton])
-        let all = Style.stack(.vertical, 2, [head, rowsStack, moreRow])
+        let all = Style.stack(.vertical, 2, [rowsStack, moreRow])
         addSubview(all)
         all.pin(to: self)
     }
 
     required init?(coder: NSCoder) { return nil }
 
-    func setWhy(open: Bool) {
-        whyButton.setAttributedTitle(Style.caps(open ? "Hide" : "Why", Style.mono(10, .semibold), Style.ink3), for: .normal)
-    }
-
-    func update(_ rows: [TrainHistoryRow], why: Bool, whyOpen: Bool) {
-        whyButton.isHidden = !why
-        setWhy(open: whyOpen)
+    func update(_ rows: [TrainHistoryRow]) {
         guard rows != shown else { return }
         shown = rows
         rowsStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
@@ -655,7 +944,8 @@ final class HistoryBlock: UIView {
         for (k, v) in rowsStack.arrangedSubviews.enumerated() { v.isHidden = !open && k >= HistoryBlock.shownRows }
         let extra = shown.count - HistoryBlock.shownRows
         moreRow.isHidden = extra <= 0
-        moreButton.setAttributedTitle(Style.caps(open ? "Fewer" : "\(max(extra, 0)) more", Style.mono(10, .medium), Style.ink3), for: .normal)
+        moreButton.setAttributedTitle(NSAttributedString(string: open ? "Fewer" : "\(max(extra, 0)) more", attributes: [
+            .font: Style.body(13, .semibold), .foregroundColor: Style.ink3]), for: .normal)
     }
 
     private static func row(_ r: TrainHistoryRow, first: Bool) -> UIView {
@@ -701,7 +991,7 @@ final class HistoryBlock: UIView {
 final class SetRow: UIView {
     static let kgWidth: CGFloat = 70
     static let repsWidth: CGFloat = 56
-    static let tickWidth: CGFloat = 44
+    static let tickWidth: CGFloat = 48
     static let deleteWidth: CGFloat = 84
     var onKg: (String) -> Void = { _ in }
     var onRep: (String) -> Void = { _ in }
@@ -776,10 +1066,10 @@ final class SetRow: UIView {
         kg.widthAnchor.constraint(equalToConstant: SetRow.kgWidth).isActive = true
         reps.widthAnchor.constraint(equalToConstant: SetRow.repsWidth).isActive = true
 
-        tickButton.layer.cornerRadius = 9
+        tickButton.layer.cornerRadius = 10
         tickButton.layer.cornerCurve = .continuous
         tickButton.setImage(UIImage(systemName: "checkmark"), for: .normal)
-        tickButton.setPreferredSymbolConfiguration(UIImage.SymbolConfiguration(pointSize: 15, weight: .bold), forImageIn: .normal)
+        tickButton.setPreferredSymbolConfiguration(UIImage.SymbolConfiguration(pointSize: 17, weight: .bold), forImageIn: .normal)
         tickButton.accessibilityLabel = "Set \(n) done"
         tickButton.widthAnchor.constraint(equalToConstant: SetRow.tickWidth).isActive = true
         tickButton.addAction(UIAction { [weak self] _ in self?.onTick() }, for: .touchUpInside)
@@ -788,7 +1078,7 @@ final class SetRow: UIView {
         row.alignment = .fill
         content.addSubview(row)
         row.pin(to: content, inset: UIEdgeInsets(top: 3, left: 0, bottom: 3, right: 3))
-        heightAnchor.constraint(equalToConstant: 46).isActive = true
+        heightAnchor.constraint(equalToConstant: 48).isActive = true
 
         addGestureRecognizer(pan)
         closeTap.isEnabled = false
@@ -812,7 +1102,7 @@ final class SetRow: UIView {
     private func draw() {
         tint.backgroundColor = isDone ? Style.accentSoft : .clear
         tickButton.backgroundColor = isDone ? Style.accent : Style.surface2
-        tickButton.tintColor = isDone ? Style.accentInk : Style.ink2
+        tickButton.tintColor = isDone ? Style.accentInk : Style.ink3
         tickButton.accessibilityTraits = isDone ? [.button, .selected] : [.button]
     }
 
@@ -860,8 +1150,8 @@ final class SetRow: UIView {
     }
 }
 
-/// A number box in a set row. Its grey placeholder is the page's pre-fill; in a ticked row
-/// it sheds its box, as Strong's do.
+/// A number box in a set row: filled, no edge (build 16). Its grey placeholder is the
+/// page's pre-fill; in a ticked row it sheds its box, as Strong's do.
 final class SetBox: CardView {
     let field = UITextField()
     private var hint = ""
@@ -869,8 +1159,8 @@ final class SetBox: CardView {
     init(decimal: Bool) {
         super.init(frame: .zero)
         layer.cornerRadius = 8
-        backgroundColor = Style.ground
-        border = Style.rule2
+        backgroundColor = Style.surface2
+        border = .clear
         field.font = Style.mono(16, .semibold)
         field.textColor = Style.ink
         field.textAlignment = .center
@@ -897,8 +1187,7 @@ final class SetBox: CardView {
         if !field.isFirstResponder, field.text != value { field.text = value }
         field.attributedPlaceholder = NSAttributedString(string: h, attributes: [
             .font: Style.mono(h.count > 4 ? 12 : 16), .foregroundColor: Style.ink3])
-        backgroundColor = done ? .clear : Style.ground
-        border = done ? .clear : Style.rule2
+        backgroundColor = done ? .clear : Style.surface2
     }
 }
 

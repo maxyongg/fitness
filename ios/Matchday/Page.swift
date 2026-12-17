@@ -17,8 +17,9 @@ import WebKit
 /// (Shell.swift), so the page hides its own. `native` lists the screens the app draws
 /// itself (build 12: "train", Train.swift; build 13: "own", the own workout there; build
 /// 14: "sets", a row a set with a tick; build 15: "sets2", a tap on Previous and a swipe to
-/// delete a set, and the page draws Train itself without it), each
-/// with the page as its engine.
+/// delete a set, and the page draws Train itself without it; build 16: "rest", the rest
+/// timer's bar and its alert, and "settings", the settings sheet), each with the page as
+/// its engine.
 @MainActor
 final class Page: NSObject {
     static let address = URL(string: "https://maxyongg.github.io/fitness/")!
@@ -41,6 +42,8 @@ final class Page: NSObject {
     var loaded: @MainActor () -> Void = {}
     /// The page's Train changed (the bridge's train.changed).
     var trainChanged: @MainActor () -> Void = {}
+    /// The page asked for its settings (its own links to them, as well as the cog).
+    var openSettings: @MainActor () -> Void = {}
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -52,6 +55,7 @@ final class Page: NSObject {
         installScript()
         bridge.keychainChanged = { [weak self] in self?.installScript() }
         bridge.trainChanged = { [weak self] in self?.trainChanged() }
+        bridge.openSettings = { [weak self] in self?.openSettings() }
         let ground = UIColor(named: "Ground") ?? .black
         webView.isOpaque = false
         webView.backgroundColor = ground
@@ -122,7 +126,7 @@ final class Page: NSObject {
               build: "\(Page.build)",
               health: \(Health.available),
               chrome: true,
-              native: ["train", "own", "sets", "sets2"],
+              native: ["train", "own", "sets", "sets2", "rest", "settings"],
               saved: \(json),
               call: function (op, args) {
                 return window.webkit.messageHandlers.matchday.postMessage(Object.assign({ op: op }, args || {}));
@@ -159,6 +163,22 @@ final class Page: NSObject {
     /// the picker: [{name, seen}].
     func trainExercises() async -> Data? {
         await json("window.matchdayTrain && window.matchdayTrain.exercises ? JSON.stringify(window.matchdayTrain.exercises()) : ''")
+    }
+
+    /// The settings as the page has them (build 16): {pat, pin, rest, choices}.
+    func settings() async -> Data? {
+        await json("window.matchdayTrain && window.matchdayTrain.settings ? JSON.stringify(window.matchdayTrain.settings()) : ''")
+    }
+
+    /// Saves the settings sheet's values on the page, which keeps them (and hands the token
+    /// and PIN to the Keychain, as its own sheet does). False if the page couldn't.
+    func saveSettings(pat: String, pin: String, rest: Int?) async -> Bool {
+        var v: [String: Any] = ["pat": pat, "pin": pin]
+        if let rest { v["rest"] = rest }
+        guard let body = try? JSONSerialization.data(withJSONObject: v),
+              let args = String(data: body, encoding: .utf8) else { return false }
+        let out = await json("window.matchdayTrain && window.matchdayTrain.saveSettings ? String(window.matchdayTrain.saveSettings(\(args))) : ''")
+        return out.flatMap { String(data: $0, encoding: .utf8) } == "true"
     }
 
     /// Runs a script that returns a string; nil for an empty one, an error or anything else.

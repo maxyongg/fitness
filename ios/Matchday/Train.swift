@@ -12,6 +12,11 @@ import WebKit
 /// screen with no build. The page says when anything changed ("train.changed", through the
 /// bridge) and this screen reads the state again.
 ///
+/// Build 16: a tap on an exercise's kind opens its own sheet (SlotSheet.swift: swaps, any
+/// exercise, out for today; the ··· went), a finished exercise folds to a line, the bar under
+/// the sessions fills as sets are ticked, and a tick starts the rest timer (Rest.swift), whose
+/// time the page keeps.
+///
 /// This screen steps aside, and the page's Train shows, when the page says so
 /// (`native: false`: TRAIN_NATIVE in index.html, the switch that needs no build), while the
 /// page has a sheet of its own up (settings), and before the page has loaded.
@@ -26,7 +31,9 @@ final class TrainScreen: Holder {
     private let debrief = DebriefCard()
     private let status = Style.label(Style.mono(11), Style.ink3)
     private let toastLabel = UILabel()
+    private var toastBottom: NSLayoutConstraint?
     private let refresher = UIRefreshControl()
+    private let restBar = RestBar()
 
     private var header: SessionHeader?
     /// A view a slot, in order: a SlotCard, or a RemovedCard for one out for today.
@@ -164,12 +171,43 @@ final class TrainScreen: Holder {
         toastLabel.alpha = 0
         overlay.addSubview(toastLabel)
         toastLabel.translatesAutoresizingMaskIntoConstraints = false
+        let toastBottom = toastLabel.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -12)
+        self.toastBottom = toastBottom
         NSLayoutConstraint.activate([
             toastLabel.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
-            toastLabel.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -12),
+            toastBottom,
             toastLabel.widthAnchor.constraint(lessThanOrEqualTo: guide.widthAnchor, constant: -48),
             toastLabel.heightAnchor.constraint(greaterThanOrEqualToConstant: 36),
         ])
+
+        // The rest timer floats over the bottom of the list, and over the keyboard while a
+        // set is being typed.
+        overlay.addSubview(restBar)
+        restBar.translatesAutoresizingMaskIntoConstraints = false
+        let restWide = restBar.widthAnchor.constraint(equalTo: guide.widthAnchor, constant: -20)
+        restWide.priority = .defaultHigh
+        let restLow = restBar.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -10)
+        restLow.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            restBar.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+            restBar.widthAnchor.constraint(lessThanOrEqualToConstant: 620),
+            restWide,
+            restLow,
+            restBar.bottomAnchor.constraint(lessThanOrEqualTo: guide.bottomAnchor, constant: -10),
+            restBar.bottomAnchor.constraint(lessThanOrEqualTo: overlay.keyboardLayoutGuide.topAnchor, constant: -8),
+        ])
+        restBar.onAdd = { [weak self] d in self?.act(["op": "rest.add", "delta": d]) }
+        restBar.onSkip = { [weak self] in self?.act(["op": "rest.skip"]) }
+        restBar.shownChanged = { [weak self] on in self?.makeRoom(on) }
+    }
+
+    /// The rest bar came or went: the list scrolls clear of it, and a toast sits above it.
+    private func makeRoom(_ on: Bool) {
+        view.layoutIfNeeded()
+        let h = on ? restBar.bounds.height + 20 : 0
+        scroll.contentInset.bottom = h
+        scroll.verticalScrollIndicatorInsets.bottom = h
+        toastBottom?.constant = on ? -(restBar.bounds.height + 22) : -12
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -241,6 +279,9 @@ final class TrainScreen: Holder {
 
         bar.update(st.tabs ?? [], current: st.cur ?? "")
         let next = shapeOf(st)
+        bar.setProgress(progress(st), animated: next.split(separator: "|").first == shape.split(separator: "|").first)
+        restBar.update(st.rest)
+        RestAlarm.set(st.rest)
         if next != shape {
             let sameSession = next.split(separator: "|").first == shape.split(separator: "|").first
             let y = scroll.contentOffset.y
@@ -264,6 +305,14 @@ final class TrainScreen: Holder {
             scroll.scrollRectToVisible(card.convert(card.bounds, to: scroll).insetBy(dx: 0, dy: -16), animated: true)
         }
         showToast(st.toast)
+    }
+
+    /// Sets ticked of today's, for the bar under the sessions; none for football.
+    private func progress(_ st: TrainState) -> CGFloat? {
+        guard st.football == nil else { return nil }
+        let (done, of) = st.own.map { ($0.logged, $0.of) } ?? (st.session?.logged, st.session?.of)
+        guard let total = Double(of ?? ""), total > 0 else { return 0 }
+        return CGFloat((Double(done ?? "") ?? 0) / total)
     }
 
     /// The slots and their set rows: a set added, a slot out or back, an exercise added.
@@ -382,7 +431,7 @@ final class TrainScreen: Holder {
         for (v, x) in zip(slotViews, xs) {
             if let card = v as? SlotCard {
                 let was = card.done
-                card.update(x)
+                card.update(x, animated: !quiet)
                 if !quiet, card.done, !was { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
             } else if let r = v as? RemovedCard {
                 r.update(x)
@@ -399,20 +448,18 @@ final class TrainScreen: Holder {
             return r
         }
         let card = SlotCard(sets: x.sets?.count ?? 0, keys: keys)
-        let swaps = !(x.options ?? []).isEmpty
         card.onKg = { [weak self] set, v in self?.act(["op": "kg", "i": i, "set": set, "value": v]) }
         card.onRep = { [weak self] set, v in self?.act(["op": "rep", "i": i, "set": set, "value": v]) }
         card.onTick = { [weak self] set in self?.act(["op": "tick", "i": i, "set": set]) }
         card.onPrev = { [weak self] set in self?.act(["op": "prev", "i": i, "set": set]) }
         card.onDelete = { [weak self] set in self?.act(["op": "delset", "i": i, "set": set]) }
         card.onSets = { [weak self] d in self?.act(["op": "sets", "i": i, "delta": d]) }
-        card.onSwap = { [weak self] name in self?.act(["op": "swap", "i": i, "name": name]) }
-        card.onAny = { [weak self] in
-            self?.pickExercise(title: swaps ? "Swap for today" : "Replace exercise") { name in
-                self?.act(["op": "swap", "i": i, "name": name])
-            }
+        card.onKind = { [weak self, weak card] in self?.openSheet(i, card: card) }
+        card.onFold = { [weak self] in self?.act(["op": "fold", "i": i]) }
+        card.onUnfold = { [weak self] in
+            UISelectionFeedbackGenerator().selectionChanged()
+            self?.act(["op": "unfold", "i": i])
         }
-        card.onRemove = { [weak self, weak card] in self?.remove(i, card: card) }
         card.onFocus = { [weak self] box in self?.reveal(box) }
         return card
     }
@@ -452,7 +499,7 @@ final class TrainScreen: Holder {
 
     /// The boxes in order down the screen, for the keyboard's Next.
     private var fields: [UITextField] {
-        cards.filter { !$0.isHidden }.flatMap { $0.fields } + (ownTime.map { [$0.minutes.field] } ?? [])
+        cards.filter { !$0.isHidden && !$0.folded }.flatMap { $0.fields } + (ownTime.map { [$0.minutes.field] } ?? [])
     }
 
     /// − and + on the keyboard's bar: reps by one, kilograms by 2.5, minutes by five. An
@@ -517,14 +564,28 @@ final class TrainScreen: Holder {
         present(alert, animated: true)
     }
 
+    /// The exercise's sheet (SlotSheet.swift): its swaps, any exercise, out for today.
+    private func openSheet(_ i: Int, card: SlotCard?) {
+        guard presentedViewController == nil, let slot = card?.slot else { return }
+        view.endEditing(true)
+        UISelectionFeedbackGenerator().selectionChanged()
+        let sheet = SlotSheet(slot: slot, exercises: { [weak self] in await self?.exerciseList() ?? [] },
+                              swap: { [weak self] name in self?.act(["op": "swap", "i": i, "name": name]) },
+                              remove: { [weak self, weak card] in self?.remove(i, card: card) })
+        SlotSheet.present(sheet, from: self)
+    }
+
+    private func exerciseList() async -> [TrainExercise] {
+        let data = await page.trainExercises()
+        return data.flatMap { try? JSONDecoder().decode([TrainExercise].self, from: $0) } ?? []
+    }
+
     /// Any exercise: the picker (ExercisePicker.swift), with the page's list.
     private func pickExercise(title: String, then picked: @escaping (String) -> Void) {
         guard presentedViewController == nil else { return }
         view.endEditing(true)
         Task {
-            let data = await page.trainExercises()
-            let list = data.flatMap { try? JSONDecoder().decode([TrainExercise].self, from: $0) } ?? []
-            let picker = ExercisePicker(title: title, exercises: list, picked: picked)
+            let picker = ExercisePicker(title: title, exercises: await exerciseList(), picked: picked)
             let nav = UINavigationController(rootViewController: picker)
             nav.navigationBar.tintColor = Style.accent
             nav.modalPresentationStyle = .pageSheet
@@ -538,7 +599,9 @@ final class TrainScreen: Holder {
         Task {
             try? await Task.sleep(for: .milliseconds(350))
             guard box.window != nil else { return }
-            let r = box.convert(box.bounds, to: scroll).insetBy(dx: 0, dy: -24)
+            var r = box.convert(box.bounds, to: scroll).insetBy(dx: 0, dy: -24)
+            // Clear of the rest bar too, which rides on the keyboard.
+            if restBar.showing { r.size.height += restBar.bounds.height + 12 }
             scroll.scrollRectToVisible(r, animated: true)
         }
     }

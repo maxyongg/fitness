@@ -18,6 +18,15 @@ struct TrainState: Decodable, Equatable {
     var save: TrainSave?
     var debrief: TrainDebrief?
     var toast: TrainToast?
+    /// The rest timer, running or just up (build 16).
+    var rest: TrainRest?
+}
+
+/// A rest after a tick: when it ends (epoch ms), how long it is in all, and after what.
+struct TrainRest: Decodable, Equatable {
+    var end: Double?
+    var secs: Int?
+    var label: String?
 }
 
 struct TrainTab: Decodable, Equatable {
@@ -40,9 +49,16 @@ struct TrainSession: Decodable, Equatable {
     var of: String?
     var short: TrainShort?
     var ready: TrainReady?
+    /// Last night in a few words, for its tile (build 16): "HRV 97 · 7h42".
+    var readySum: TrainReadySum?
     var exercises: [TrainSlot]?
     var notes: String?
     var extra: String?
+}
+
+struct TrainReadySum: Decodable, Equatable {
+    var text: String?
+    var off: Bool?
 }
 
 struct TrainShort: Decodable, Equatable {
@@ -79,6 +95,9 @@ struct TrainSlot: Decodable, Equatable {
     var review: TrainReview?
     var hidden: Bool?
     var done: Bool?
+    /// Finished and folded to a line (build 16); `summary` is what was done, "30 × 12, 11, 10".
+    var folded: Bool?
+    var summary: String?
     /// "kg", or "+kg" for a bodyweight exercise's added load.
     var unit: String?
     var sets: [TrainSet]?

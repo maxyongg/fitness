@@ -26,9 +26,6 @@ final class ExercisePicker: UITableViewController, UISearchResultsUpdating {
         super.viewDidLoad()
         tableView.backgroundColor = Style.ground
         tableView.keyboardDismissMode = .onDrag
-        navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .cancel, primaryAction: UIAction { [weak self] _ in
-            self?.dismiss(animated: true)
-        })
         search.searchResultsUpdater = self
         search.obscuresBackgroundDuringPresentation = false
         search.searchBar.placeholder = "Search, or type a new one"
@@ -37,6 +34,16 @@ final class ExercisePicker: UITableViewController, UISearchResultsUpdating {
         navigationItem.searchController = search
         navigationItem.hidesSearchBarWhenScrolling = false
         definesPresentationContext = true
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // Cancel only as a sheet's first screen; pushed from a slot's sheet it has Back.
+        if navigationController?.viewControllers.first === self, navigationItem.leftBarButtonItem == nil {
+            navigationItem.leftBarButtonItem = UIBarButtonItem(systemItem: .cancel, primaryAction: UIAction { [weak self] _ in
+                self?.dismiss(animated: true)
+            })
+        }
     }
 
     override func viewDidAppear(_ animated: Bool) {
