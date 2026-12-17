@@ -36,6 +36,10 @@
 	<!-- Shown on the Health permission sheet, the first time "Send watch data" reads Health. -->
 	<key>NSHealthShareUsageDescription</key>
 	<string>Matchday reads your watch's workouts, heart rate and sleep, so your training log, debriefs and sleep page can see them.</string>
+	<!-- Required by App Store Connect's upload check for any app with HealthKit, even one
+	     that never writes (build 8 was refused without it). Matchday only reads. -->
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Matchday doesn't write anything to Health. It only reads your watch's workouts, heart rate and sleep.</string>
 	<!-- Only HTTPS, which is exempt: TestFlight then asks no export-compliance question. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
