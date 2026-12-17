@@ -42,6 +42,7 @@ struct StateFile: Decodable {
         var reps: String?
         var load: Double?
         var unit: String?
+        var type: String?
     }
     struct Last: Decodable {
         var date: String?
@@ -52,6 +53,18 @@ struct StateFile: Decodable {
     var last_done: [String: String]?
     var last_session: Last?
     var rx_after: String?
+}
+
+/// state.json's load review (review.py), read on its own so that a field it adds or
+/// changes can only cost the XL widget its "last time" lines, never the session.
+struct ReviewFile: Decodable {
+    struct Entry: Decodable {
+        var slot: Int?
+        var name: String?
+        /// Newest first: "12-12 30kg × 12, 10, 8".
+        var last: [String]?
+    }
+    var review: [String: [Entry]]?
 }
 
 // MARK: - data/health.json's nights and data/hr/sleep-YYYY-MM.json's timelines

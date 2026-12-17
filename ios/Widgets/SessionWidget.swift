@@ -13,7 +13,7 @@ struct SessionWidget: Widget {
         }
         .configurationDisplayName("Next session")
         .description("The session you’re owed next, with each lift’s load.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge,
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge,
                             .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
 }
@@ -41,7 +41,8 @@ struct SessionTimeline: TimelineProvider {
     /// Now, and the times the plan can change with no new file: midnight, and the end of
     /// tonight's match.
     private func entries(_ now: Date) async -> [SessionEntry] {
-        let state = Store.decode(StateFile.self, await Store.get("state.json"))
+        let data = await Store.get("state.json")
+        let state = Store.decode(StateFile.self, data), review = Store.decode(ReviewFile.self, data)
         let cal = Calendar.current
         var times = [now]
         if let midnight = cal.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0, second: 1), matchingPolicy: .nextTime) {
@@ -51,7 +52,7 @@ struct SessionTimeline: TimelineProvider {
            Plan.ball[cal.component(.weekday, from: now) - 1] != nil {
             times.append(ten)
         }
-        return times.sorted().map { SessionEntry(date: $0, plan: Plan(state, now: $0)) }
+        return times.sorted().map { SessionEntry(date: $0, plan: Plan(state, review: review, now: $0)) }
     }
 }
 
@@ -67,6 +68,7 @@ struct SessionView: View {
             case .accessoryRectangular: rectangular(p)
             case .systemSmall: small(p)
             case .systemMedium: medium(p)
+            case .systemExtraLarge: xl(p)
             default: large(p)
             }
         } else {
@@ -236,5 +238,111 @@ struct SessionView: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    // MARK: XL (build 23, the size he uses)
+
+    /// The session, this week, and every lift with what he did last time. Side by side when
+    /// the widget is wide (as on an iPad), one under the other when it isn't.
+    private func xl(_ p: Plan) -> some View {
+        GeometryReader { g in
+            if g.size.width > g.size.height * 1.3 {
+                HStack(alignment: .top, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        head(p, size: 40)
+                        note(p)
+                        Spacer(minLength: 10)
+                        Week(plan: p).frame(height: 64)
+                    }
+                    .frame(width: g.size.width * 0.4, alignment: .leading)
+                    liftsXL(p)
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        head(p, size: 40)
+                        note(p)
+                    }
+                    Week(plan: p).frame(height: 64)
+                    liftsXL(p)
+                }
+            }
+        }
+    }
+
+    /// With last time under each lift if they all fit, else without.
+    private func liftsXL(_ p: Plan) -> some View {
+        ViewThatFits(in: .vertical) {
+            liftList(p, last: true)
+            liftList(p, last: false)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func liftList(_ p: Plan, last: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(p.lifts.enumerated()), id: \.offset) { i, l in
+                if i > 0 { Rectangle().fill(Look.ink3.opacity(0.25)).frame(height: 0.5) }
+                VStack(alignment: .leading, spacing: 2) {
+                    row(l, size: 14)
+                    if last, let t = l.last {
+                        Text(t)
+                            .font(Look.mono(10))
+                            .foregroundStyle(Look.ink3)
+                            .lineLimit(1)
+                            .padding(.leading, 14 * 4.6 + 8)
+                    }
+                }
+                .padding(.vertical, last ? 6 : 8)
+            }
+        }
+    }
+}
+
+/// This week, Monday first, as the Claude-app widget has it: each day's lift or match, a
+/// tick on a lift done this week, the planned day lit, today outlined.
+struct Week: View {
+    let plan: Plan
+
+    var body: some View {
+        let monday = plan.today - Plan.off(Plan.weekday(plan.today))
+        HStack(spacing: 5) {
+            ForEach(0..<7, id: \.self) { i in
+                cell(monday + i, monday: monday)
+            }
+        }
+    }
+
+    private func cell(_ x: Int, monday: Int) -> some View {
+        let wd = Plan.weekday(x), next = x == plan.day, past = x < plan.today
+        let lift: String? = next ? plan.sid : Plan.onDay[wd]
+        let ball = lift == nil ? Plan.ball[wd] : nil
+        let did = lift.map { !next && (plan.done[$0] ?? Int.min) >= monday } ?? false
+        let tag = lift.map { Plan.tags[$0] ?? "" } ?? ball.map { Plan.side($0.kind) } ?? "–"
+        let ink = next ? Look.ground : (past && !did ? Look.ink3 : Look.ink)
+        return VStack(spacing: 2) {
+            Text(Plan.say(x, "EEEEE"))
+                .font(Look.mono(10))
+                .foregroundStyle(next ? Look.ground : Look.ink3)
+            Text(Plan.say(x, "d"))
+                .font(Look.display(18))
+                .foregroundStyle(ink)
+            Spacer(minLength: 0)
+            if did {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Look.accent)
+                    .widgetAccentable()
+            } else {
+                Text(tag)
+                    .font(Look.mono(11, .semibold))
+                    .foregroundStyle(ink)
+            }
+        }
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(next ? Look.accent : Look.surface2))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .stroke(x == plan.today ? Look.ink : Color.clear, lineWidth: 1.5))
     }
 }

@@ -9,6 +9,8 @@ struct Plan {
         var name: String
         var load: String
         var sets: String
+        /// Last time, from the load review: "12 Dec · 30kg × 12, 10, 8".
+        var last: String?
     }
     struct Match {
         var inDays: Int
@@ -30,12 +32,17 @@ struct Plan {
     var date: String
     var lifts: [Lift]
     var match: Match?
+    /// For the week (XL): today, the planned day, and the day each lift was last done.
+    var today: Int
+    var day: Int
+    var done: [String: Int]
     /// The last session is logged but tonight's review hasn't moved the loads yet.
     var pending: Bool
 
     static let order = ["upper_a", "upper_b", "upper_c", "lower"]
     static let names = ["upper_a": "Upper A", "upper_b": "Upper B", "upper_c": "Upper C", "lower": "Lower"]
     static let shorts = ["upper_a": "Up A", "upper_b": "Up B", "upper_c": "Up C", "lower": "Legs"]
+    static let tags = ["upper_a": "A", "upper_b": "B", "upper_c": "C", "lower": "L"]
     /// Weekday of each lift, 0 Sunday.
     static let liftDay = ["upper_a": 1, "upper_b": 4, "upper_c": 6, "lower": 0]
     static let onDay = [1: "upper_a", 4: "upper_b", 6: "upper_c", 0: "lower"]
@@ -102,7 +109,7 @@ struct Plan {
             }.first
     }
 
-    init?(_ s: StateFile?, now: Date) {
+    init?(_ s: StateFile?, review: ReviewFile? = nil, now: Date) {
         guard let s, let slots = s.slots else { return nil }
         let today = Plan.today(now)
         var done: [String: Int] = [:]
@@ -129,10 +136,19 @@ struct Plan {
         inDays = ahead
         when = ahead == 0 ? "Today" : ahead == 1 ? "Tomorrow" : Plan.say(day, "EEE")
         date = Plan.say(day, "EEE d MMM")
-        lifts = (slots[sid] ?? []).compactMap { (e: StateFile.Slot) -> Lift? in
-            guard let n = e.name, !n.isEmpty else { return nil }
-            return Lift(name: Plan.shortName(n), load: Plan.loadOf(e), sets: Plan.setsOf(e))
+        let reviewed = review?.review?[sid] ?? []
+        var lifts: [Lift] = []
+        for (i, e) in (slots[sid] ?? []).enumerated() {
+            guard let n = e.name, !n.isEmpty else { continue }
+            let r = reviewed.first(where: { $0.slot == i + 1 && $0.name == n }) ?? reviewed.first(where: { $0.name == n })
+            let lastText: String? = r?.last?.first
+            lifts.append(Lift(name: Plan.shortName(n), load: Plan.loadOf(e), sets: Plan.setsOf(e),
+                              last: lastText.map { Plan.lastLine($0) }))
         }
+        self.lifts = lifts
+        self.today = today
+        self.day = day
+        self.done = done
         let hour = Calendar.current.component(.hour, from: now)
         var match: Match?
         for k in 0..<8 {
@@ -183,6 +199,18 @@ struct Plan {
         }
         return "\(e.sets ?? 0) × " + out
     }
+
+    /// "12-12 30kg × 12, 10, 8" → "12 Dec · 30kg × 12, 10, 8".
+    static func lastLine(_ t: String) -> String {
+        let parts = t.split(separator: " ", maxSplits: 1).map(String.init)
+        let md = parts.first?.split(separator: "-").compactMap { Int($0) } ?? []
+        guard parts.count == 2, md.count == 2, (1...12).contains(md[0]) else { return t }
+        let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        return "\(md[1]) \(months[md[0] - 1]) · " + parts[1]
+    }
+
+    /// "7-a-side" → "7s".
+    static func side(_ kind: String) -> String { String(kind.prefix(1)) + "s" }
 
     /// "8–10pm".
     static func hours(_ m: Match) -> String {

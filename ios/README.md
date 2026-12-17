@@ -132,7 +132,7 @@ after the one-off setup below.
   roadmap: "native widgets for workouts and sleep"). A widget extension, `Widgets/`,
   SwiftUI as WidgetKit requires (the app stays UIKit), its own App ID
   `com.maxyongg.matchday.widgets` with no capabilities. **Next session** (small, medium,
-  large; Lock Screen rectangle, circle, line): the session he's owed, by the picker's rule
+  large, extra large from build 23; Lock Screen rectangle, circle, line): the session he's owed, by the picker's rule
   ported from the Claude-app widget (`Widgets/Plan.swift`), each lift's load and sets ×
   reps from `state.json`, the match tonight or tomorrow, "New loads after 10pm" while a
   logged session waits on the review. **Last night** (the same sizes): time asleep, bed to
@@ -288,6 +288,18 @@ colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The
   again. Check: add both widgets (long-press the Home Screen → Edit → Add Widget →
   Matchday), and the Lock Screen ones; a tick with the phone then locked shows the rest
   counting down, and "Rest’s up" at the end; a tap on each widget opens its tab.
+- **Build 23, version 1.3** (2026-12-17; his ask: "an XL widget, that's the size i'll be
+  using"): both widgets in the extra-large size. **Next session XL**: the session and the
+  line under it, this week (Monday first: each day's lift or match, a tick on a lift done
+  this week, the planned day lit, today outlined, as the Claude-app widget), and every
+  lift with last time under it ("12 Dec · 30kg × 12, 10, 8", the newest of state.json's
+  `review` lines, read apart from the rest so a change there can't blank the widget;
+  without the lines when they don't all fit). **Last night XL**: time asleep and his
+  usual, the stages over time with the hours along the bottom, each stage's share
+  against his usual share, and tiles for HRV, resting and sleeping heart rate and time
+  awake with his usual (the Sleep tab's: the median of up to 28 nights before, from 14).
+  Neither size was seen here: each lays out side by side when the widget is much wider
+  than tall, else one under the other. Check both on the Duo's inner screen.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
