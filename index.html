@@ -3256,9 +3256,15 @@ function healthShown() {
      start, end and type, where watch.py has to find the workout in the readings, and only
      the summary and the 15-second curve leave the phone.
    - Nights go up as an upload in the shortcut's format (inbox/watch-*-app.txt) holding the
-     heart rate inside each sleep only, so watch.py reads them as it always has.
+     heart rate inside each sleep only, so watch.py reads them as it always has. Each night
+     goes once, and again only when it changed (sendNights).
    It reads the last APP_DAYS days each time. Re-sending is harmless: a workout already in
-   data/health.json as it is costs no commit, and a night replaces its earlier reading.   */
+   data/health.json as it is costs no commit, and a night replaces its earlier reading.
+   From build 19 (1.2, window.matchdayApp.sync) the app also sends with the app closed
+   (ios/Matchday/Sync.swift): Health wakes it when the watch hands over a workout or a
+   night, and it uploads them itself, workouts as Apple's records for watch.py. In front,
+   it leaves workouts to this page and calls matchdayWatchNew() to read now, and the
+   nights are always the app's (health.nights), so one list says what has gone up.   */
 var APP_DAYS = 3, APP_NIGHT_GAP = 2 * 3600e3;   /* watch.py's NIGHT_GAP_H */
 var HKQ = "HKQuantityTypeIdentifier";
 var appReading = false;
@@ -3309,6 +3315,7 @@ async function readWatchInApp(opts) {
     return null;
   }
   appReading = false;
+  if (appReadAgain) { appReadAgain = false; setTimeout(function() { readWatchInApp({ quiet: true }); }, 0); }
   if (saved) healthShown();
   /* The nights come back through watch.py in about a minute: watch for them. */
   if (nights) {
@@ -3333,6 +3340,16 @@ document.addEventListener("visibilitychange", function() {
   if (document.visibilityState === "visible") autoReadWatch();
 });
 
+/* Build 19: Health has something new while the app is in front (Sync.swift). Read it now,
+   whatever APP_AUTO_EVERY says, or straight after the read under way. */
+var appReadAgain = false;
+window.matchdayWatchNew = function() {
+  if (!started || !appHealth() || !getToken()) return;
+  if (appReading) { appReadAgain = true; return; }
+  appAutoAt = Date.now();
+  readWatchInApp({ quiet: true });
+};
+
 /* After a lift is saved in the app: read Health every APP_WAIT_EVERY for APP_WAIT_FOR and
    start the debrief by itself once this session's workout is in. Stops if the debrief was
    asked for by hand meanwhile, or another session took its place. */
@@ -3352,39 +3369,71 @@ async function waitForWatchInApp(data) {
   }
 }
 
-/* The nights in the shortcut's upload format (watch.py, read_all): every sleep sample in
-   [from, to] as Apple wrote it, the watch's heart rate across each sleep (in bed included),
-   and the resting heart rate and HRV readings. Returns how many sleeps went up. */
-async function sendNights(app, from, to) {
-  var sleep = await app.call("health.category", { type: "HKCategoryTypeIdentifierSleepAnalysis", from: from, to: to });
-  if (!sleep.length) return 0;
+/* The nights in the shortcut's upload format (watch.py, read_all), each night sent once and
+   again only when something in it changed: every sleep sample of the night as Apple wrote it,
+   the watch's heart rate and the HRV readings across it (in bed included), and Apple's resting
+   heart rate for the day it ended, which often arrives later in the day (watch.py keeps it).
+   Until 2026-12-17 this compared the whole upload, with the HRV and resting heart rate of
+   the last three days in it: as readings slid in and out of that window, an unchanged night
+   went up again at almost every read (ten times that day).
+   Sleep is read from a day before `from`, so a night across that edge comes whole, and only
+   nights that end after `from` count. From build 19 the app does this itself (Sync.swift,
+   the same rules) for the page and in the background; this is the older builds' way.
+   Returns how many nights went up. */
+var NIGHTS_SENT_KEY = "matchday_nights_sent2", NIGHTS_KEEP_DAYS = 10;
+
+function nightSpans(sleep, from) {
   var spans = [];
   sleep.slice().sort(function(a, b) { return a[0] - b[0]; }).forEach(function(s) {
     var last = spans[spans.length - 1];
-    if (last && s[0] - last[1] <= APP_NIGHT_GAP) last[1] = Math.max(last[1], s[1]);
-    else spans.push([s[0], s[1]]);
+    if (last && s[0] - last.end <= APP_NIGHT_GAP) { last.end = Math.max(last.end, s[1]); last.samples.push(s); }
+    else spans.push({ start: s[0], end: s[1], samples: [s] });
   });
-  var hr = [];
-  for (var i = 0; i < spans.length; i++)
-    hr = hr.concat(await app.call("health.quantity", { type: HKQ + "HeartRate", unit: "count/min",
-      from: spans[i][0], to: spans[i][1], watch: true }));
-  var rhr = await app.call("health.quantity", { type: HKQ + "RestingHeartRate", unit: "count/min", from: from, to: to });
-  var hrv = await app.call("health.quantity", { type: HKQ + "HeartRateVariabilitySDNN", unit: "ms", from: from, to: to });
+  return spans.filter(function(n) { return n.end >= from; });
+}
+
+/* What says a night changed: its samples, how many heart-rate and HRV readings it has, and
+   the day's resting heart rate. Counts and whole numbers only, so the app works it out the same. */
+function nightDigest(n) {
+  return [n.samples.length, Math.round(n.samples.reduce(function(m, s) { return Math.max(m, s[1]); }, 0)),
+    n.hr.length, n.hrv.length, n.rhr.length ? Math.round(n.rhr[n.rhr.length - 1][1] * 10) : "-"].join("|");
+}
+
+function dayStart(ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
+async function sendNights(app, from, to) {
+  if (app.sync) return await app.call("health.nights", { from: from, to: to });
+  var sleep = await app.call("health.category", { type: "HKCategoryTypeIdentifierSleepAnalysis", from: from - 864e5, to: to });
+  var spans = nightSpans(sleep, from);
+  if (!spans.length) return 0;
+  var sent = {};
+  try { sent = JSON.parse(localStorage.getItem(NIGHTS_SENT_KEY) || "{}"); } catch (e) {}
+  var fresh = [];
+  for (var i = 0; i < spans.length; i++) {
+    var n = spans[i], day = dayStart(n.end);
+    n.hr = await app.call("health.quantity", { type: HKQ + "HeartRate", unit: "count/min", from: n.start, to: n.end, watch: true });
+    n.hrv = await app.call("health.quantity", { type: HKQ + "HeartRateVariabilitySDNN", unit: "ms", from: n.start, to: n.end });
+    n.rhr = await app.call("health.quantity", { type: HKQ + "RestingHeartRate", unit: "count/min", from: day, to: day + 864e5 });
+    n.digest = nightDigest(n);
+    if (sent[String(n.start)] !== n.digest) fresh.push(n);
+  }
+  if (!fresh.length) return 0;
+  var all = function(k) { return [].concat.apply([], fresh.map(function(n) { return n[k]; })); };
+  var hr = all("hr"), hrv = all("hrv"), rhr = all("rhr"), samples = all("samples");
   var L = ["matchday-watch 1", "sent: " + isoLocal(to)];
   var num = function(v) { return String(Math.round(v * 10) / 10); };
   var put = function(label, rows, col, fmt) { L.push(label + ":"); rows.forEach(function(r) { L.push(fmt(r[col])); }); };
   put("hr", hr, 1, num); put("times", hr, 0, isoLocal);
-  put("sleep", sleep, 2, String); put("sleep start", sleep, 0, isoLocal); put("sleep end", sleep, 1, isoLocal);
+  put("sleep", samples, 2, String); put("sleep start", samples, 0, isoLocal); put("sleep end", samples, 1, isoLocal);
   put("rhr", rhr, 1, num); put("rhr times", rhr, 0, isoLocal);
   put("hrv", hrv, 1, num); put("hrv times", hrv, 0, isoLocal);
-  /* The same nights as last time (everything but the sent: line): nothing to send. */
-  var body = L.slice(2).join("\n");
-  try { if (localStorage.getItem("matchday_nights_sent") === body) return 0; } catch (e) {}
   var at = isoLocal(to);
   await ghPut("inbox/watch-" + at.slice(0, 10).replace(/-/g, "") + "-" + at.slice(11, 19).replace(/:/g, "") + "-app.txt",
     L.join("\n") + "\n", "watch upload (app)");
-  try { localStorage.setItem("matchday_nights_sent", body); } catch (e) {}
-  return spans.length;
+  fresh.forEach(function(n) { sent[String(n.start)] = n.digest; });
+  Object.keys(sent).forEach(function(k) { if (+k < to - NIGHTS_KEEP_DAYS * 864e5) delete sent[k]; });
+  try { localStorage.setItem(NIGHTS_SENT_KEY, JSON.stringify(sent)); localStorage.removeItem("matchday_nights_sent"); } catch (e) {}
+  return fresh.length;
 }
 
 /* Epoch ms → "2026-12-17T07:03:05+08:00", this phone's time with its offset. */
