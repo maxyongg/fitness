@@ -82,6 +82,10 @@
 		<string>IBMPlexMono-Medium.ttf</string>
 		<string>IBMPlexMono-SemiBold.ttf</string>
 	</array>
+	<!-- Build 22: the rest timer on the Lock Screen and in the Dynamic Island (Rest.swift,
+	     Widgets/RestLive.swift). -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchScreen</key>

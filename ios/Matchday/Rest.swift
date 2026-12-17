@@ -1,3 +1,4 @@
+import ActivityKit
 import UIKit
 import UserNotifications
 
@@ -214,6 +215,44 @@ enum RestAlarm {
             content.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: left, repeats: false)
             try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
+    }
+}
+
+/// The rest on the Lock Screen and in the Dynamic Island (build 22): a Live Activity from
+/// the tick to the end of the rest, drawn by the widget extension (Widgets/RestLive.swift).
+/// It counts down by itself, so nothing needs to run while the app is away: once the rest
+/// is over it says "Rest’s up" until the app is open again and the page lets the rest go,
+/// or the next tick moves it on to the next rest. Off in Settings → Matchday → Live
+/// Activities, or with the rest timer off.
+@MainActor
+enum RestLive {
+    private static var shownEnd: Double?
+
+    static func set(_ r: TrainRest?) {
+        let end = r?.end
+        guard end != shownEnd else { return }
+        shownEnd = end
+        guard let end, let secs = r?.secs, secs > 0 else { return stop() }
+        let ends = Date(timeIntervalSince1970: end / 1000)
+        guard ends.timeIntervalSinceNow > 1 else { return stop() }
+        let state = RestAttributes.ContentState(starts: ends.addingTimeInterval(-Double(secs)), ends: ends,
+                                                label: r?.label ?? "")
+        let content = ActivityContent(state: state, staleDate: ends)
+        let running = Activity<RestAttributes>.activities.filter { $0.activityState == .active }
+        if let now = running.first {
+            Task { await now.update(content) }
+            for extra in running.dropFirst() { Task { await extra.end(nil, dismissalPolicy: .immediate) } }
+            return
+        }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        _ = try? Activity.request(attributes: RestAttributes(), content: content, pushType: nil)
+    }
+
+    /// Every one of them, a leftover from before a relaunch too.
+    static func stop() {
+        for a in Activity<RestAttributes>.activities {
+            Task { await a.end(nil, dismissalPolicy: .immediate) }
         }
     }
 }

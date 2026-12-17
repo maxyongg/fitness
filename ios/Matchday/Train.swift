@@ -388,6 +388,7 @@ final class TrainScreen: Holder {
         bar.setProgress(progress(st), animated: next.split(separator: "|").first == shape.split(separator: "|").first)
         restBar.update(st.rest)
         RestAlarm.set(st.rest)
+        RestLive.set(st.rest)
         if next != shape {
             let sameSession = next.split(separator: "|").first == shape.split(separator: "|").first
             let y = scroll.contentOffset.y

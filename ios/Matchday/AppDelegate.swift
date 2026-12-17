@@ -1,4 +1,5 @@
 import UIKit
+import WidgetKit
 
 // Plain UIKit, no SwiftUI. Build 5 hosted the web view in SwiftUI, and every tap crashed
 // on iOS 27.3 inside UIKit's gesture handling
@@ -37,10 +38,28 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         self.page = page
         self.window = window
+        open(connectionOptions.urlContexts)
     }
 
     /// At launch and whenever the app comes back to the front.
     func sceneDidBecomeActive(_ scene: UIScene) {
         page?.becameActive()
+    }
+
+    /// Going away: the widgets read the repo again (build 22), as a session saved or a
+    /// night sent may have moved it.
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        open(URLContexts)
+    }
+
+    /// matchday://sleep and matchday://train, from the widgets (build 22). A bare
+    /// matchday:// (the upload shortcut's way back) only brings the app to the front.
+    private func open(_ contexts: Set<UIOpenURLContext>) {
+        guard let url = contexts.first?.url, url.scheme == "matchday", let view = url.host, !view.isEmpty else { return }
+        (window?.rootViewController as? Shell)?.open(view: view)
     }
 }

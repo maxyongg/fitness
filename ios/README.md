@@ -128,6 +128,25 @@ after the one-off setup below.
   why not) and any type Health refused to deliver. Untested here: no Claude session can
   run the app, so what iOS actually does is read from that log and from "watch upload
   (background)" commits.
+- **Widgets and the rest timer on the Lock Screen** (build 22, version 1.3; his ask on the
+  roadmap: "native widgets for workouts and sleep"). A widget extension, `Widgets/`,
+  SwiftUI as WidgetKit requires (the app stays UIKit), its own App ID
+  `com.maxyongg.matchday.widgets` with no capabilities. **Next session** (small, medium,
+  large; Lock Screen rectangle, circle, line): the session he's owed, by the picker's rule
+  ported from the Claude-app widget (`Widgets/Plan.swift`), each lift's load and sets ×
+  reps from `state.json`, the match tonight or tomorrow, "New loads after 10pm" while a
+  logged session waits on the review. **Last night** (the same sizes): time asleep, bed to
+  up, the stages as a bar or, from medium up, over time (`data/hr/sleep-YYYY-MM.json`),
+  HRV and resting heart rate, from `data/health.json`'s nights; a night that isn't last
+  night's says which it is ("Tue night"). Both read main on raw.githubusercontent.com with
+  no login, as the Claude-app widget does, and keep the last good copy for no signal; the
+  app asks them to read again each time it goes to the background. A tap opens Train or
+  Sleep (`matchday://train`, `matchday://sleep`). **Rest timer**: a Live Activity
+  (`Shared/RestActivity.swift`, `Rest.swift`'s `RestLive`, `Widgets/RestLive.swift`) from
+  a tick to the end of the rest, moved by −15/+15, ended by Skip or once the app is open
+  after the rest; it counts down by itself and shows "Rest’s up" when it's over. If the
+  repo goes private (Next builds 6), the widgets need the token: a keychain group shared
+  with the app.
 - **"Send watch data" reads Health directly** (build 8 on): no trip to Shortcuts, and it
   works whenever the app is open. Workouts arrive as Apple's own records (exact start, end
   and type) through the Import tab's code; nights go up in the shortcut's format for
@@ -151,7 +170,10 @@ is `Train.swift` (the screen), `TrainViews.swift` (its cards), `TrainState.swift
 page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.swift`
 (the page's colours and faces), `SlotSheet.swift` (an exercise's sheet),
 `SettingsSheet.swift` and `Rest.swift` (the rest bar and its notification), `Sync.swift` (build 19:
-sends the watch's workouts and nights when Health wakes the app). The workflow is `.github/workflows/ios.yml`; Claude can't edit
+sends the watch's workouts and nights when Health wakes the app). `Widgets/` (build 22): the
+widget extension (`Widgets.swift` the bundle, `SessionWidget.swift`, `SleepWidget.swift`,
+`RestLive.swift`, `Plan.swift` the picker, `Store.swift` the reads, `Look.swift` the
+colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -256,7 +278,14 @@ sends the watch's workouts and nights when Health wakes the app). The workflow i
   Own is out of the session bar and under the title bar's + (a menu: Own workout, which
   opens Train on it, from History's + too; Import), and the bar has 8 points either side.
   Check: the five fit with Football's "TUE·FRI" whole; + → Own workout from History.
-  Next in 1.3: native widgets (Next builds 4 and 5).
+  **Uploaded 2026-12-17.**
+- **Build 22, version 1.3** (2026-12-17): the widgets and the rest timer's Live Activity
+  (How it works). The first build with a second target: if the export fails on
+  `com.maxyongg.matchday.widgets` (no App ID, no profile), register it by hand as in
+  Setup step 3 (description `Matchday Widgets`, no capabilities) and run the workflow
+  again. Check: add both widgets (long-press the Home Screen → Edit → Add Widget →
+  Matchday), and the Lock Screen ones; a tick with the phone then locked shows the rest
+  counting down, and "Rest’s up" at the end; a tap on each widget opens its tab.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
@@ -488,12 +517,12 @@ where it is felt and rarely changes, and the logic stays in the page.
    Next candidates, if one still feels webby once Train has been used for a while:
    History (a list, rarely changes), then Sleep. Progress (the muscle map) stays the
    page's.
-4. **Open: the rest timer.** A rest timer as a Live Activity (Lock Screen, Dynamic Island)
-   and haptics only if he times his rests: nothing in `plan.md`, the log or the debriefs
-   gives a rest in seconds or minutes, and a Live Activity needs a second target (a widget
-   extension) with its own signing. Asked 2026-12-17, not yet answered.
-5. **Parked:** native widgets, Control Center controls, App Intents and a Watch app. The
-   Claude-app widget (`widget/claude/`, 2026-12-15) covers the Home Screen for now.
+4. **The rest timer: done.** On Train from build 16 (his ask, default 1:45), on the Lock
+   Screen and in the Dynamic Island from build 22.
+5. **Native widgets: build 22** (version 1.3). The Claude-app widget (`widget/claude/`,
+   2026-12-15) still works beside them. Still parked: Control Center controls, App
+   Intents (−15/+15 and Skip on the Live Activity itself would need one, run in the app)
+   and a Watch app.
 6. **Earmarked for a later release: the data out of public view** (discussed 2026-12-17,
    his call: "let's not do that right now but earmark it"). The repo is public, so
    `log.md`, `data/` (heart rate, sleep) and `debriefs/` are readable by anyone. The plan

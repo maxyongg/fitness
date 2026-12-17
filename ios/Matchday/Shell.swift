@@ -184,6 +184,16 @@ final class Shell: UITabBarController, UITabBarControllerDelegate, UIAdaptivePre
         SettingsSheet.present(sheet, from: top)
     }
 
+    /// A tab by its page view ("train", "sleep"), from a widget's tap (build 22). Over an
+    /// open sheet it does nothing: Import or Settings stays where he left it.
+    func open(view: String) {
+        guard presentedViewController == nil, let i = holders.firstIndex(where: { $0.pageView == view }) else { return }
+        if selectedIndex != i {
+            selectedIndex = i
+            attach(to: holders[i])
+        }
+    }
+
     /// The own workout (build 21; it was the last of Train's sessions): Train, on it. From
     /// History's + too.
     private func startOwn() {

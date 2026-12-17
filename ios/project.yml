@@ -5,7 +5,7 @@ options:
   developmentLanguage: en
 settings:
   base:
-    MARKETING_VERSION: "1.3"   # 1.1 from build 17 (his ask, 2026-12-17); 1.2 from build 19, background import; 1.3 from build 21
+    MARKETING_VERSION: "1.3"   # 1.1 from build 17 (his ask, 2026-12-17); 1.2 from build 19, background import; 1.3 from build 21, widgets in build 22
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
 targets:
@@ -20,6 +20,10 @@ targets:
       # reasons in it (build 20; build 19 used UserDefaults without one).
       - path: Matchday/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # The rest timer's Live Activity, which the app starts and the widgets draw (build 22).
+      - path: Shared
+    dependencies:
+      - target: MatchdayWidgets
     settings:
       base:
         PRODUCT_NAME: Matchday
@@ -30,3 +34,24 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
     scheme: {}
+  # The widgets and the rest timer's Live Activity (build 22, version 1.3): SwiftUI, in an
+  # extension inside the app. Its own App ID, com.maxyongg.matchday.widgets, which the
+  # export's automatic signing registers; no capabilities, so nothing to tick.
+  MatchdayWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Widgets
+        excludes: ["Info.plist"]
+      - path: Shared
+      - path: Matchday/Fonts
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: MatchdayWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.maxyongg.matchday.widgets
+        INFOPLIST_FILE: Widgets/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
