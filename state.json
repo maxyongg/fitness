@@ -167,7 +167,7 @@
         "type": "rotate",
         "sets": 3,
         "reps": "10-12",
-        "load": 13.75,
+        "load": 15,
         "unit": "kg",
         "alts": [
           "Single Arm Cable Chest Fly",
@@ -326,8 +326,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-14",
-  "rx_after": "2026-12-14 Upper A",
+  "rx_asof": "2026-12-17",
+  "rx_after": "2026-12-17 Upper B",
   "flags": [
     "Pull-up: top set 12, total 32"
   ],

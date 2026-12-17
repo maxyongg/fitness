@@ -243,7 +243,7 @@ pull-ups lead and the row follows.
 | 3 | **Anchor** | Iso-Lateral Row (Machine), both arms | 3 × 8–10 | **45kg** from 12-17 (42.5kg × 10 ×3 on 12-10 fired the rule) |
 | 4 | Rotate — vertical pull | **Straight Arm Pulldown** · Lat Pulldown · Alternate Single-Arm Lat Pulldown · Underhand Pulldown | 3 × 8–12 | **17.5kg**, his load (10, 11, 11 on 12-03, 12, 12, 11 on 12-10); 12s ×3 twice earn 21kg (the stack has no 20) |
 | 5 | Rotate — push compound | **Triceps Dip**, weighted · bodyweight | 3 × 8–12 | **+10kg** from 11-19 |
-| 6 | Rotate — chest isolation | **Cable Crossover** · Single Arm Cable Chest Fly · Decline Chest Press · Chest Fly · Incline Chest Press | 3 × 10–12 | **13.75kg** from 12-03 (10s ×3 on 12-03, 12s ×3 on 12-10; again earns 15kg) |
+| 6 | Rotate — chest isolation | **Cable Crossover** · Single Arm Cable Chest Fly · Decline Chest Press · Chest Fly · Incline Chest Press | 3 × 10–12 | **15kg** from 12-24 (13.75kg × 12 ×3 on 12-10 and 12-17 fired the rule) |
 | 7 | Rotate — biceps | **Bicep Curl (Cable)** · Bicep Curl (Barbell) · Preacher Curl · Hammer Curl · Incline Curl | 3 × 8–10 | **11.25kg** (10s ×3 on 12-03, top of band once; again earns 12.5kg) |
 
 **AMRAP−2 on pull-ups**, not AMRAP. This is the second pull-up session of the week —
@@ -326,6 +326,15 @@ Dips +10 × 10 ×3 again, holds. Crossover 13.75 × 12 ×3, top of band once; ag
 the call at 11.25kg, and whether it was his pick or a taken station is asked in `RX.note`;
 if his pick, the barbell becomes the call at 30kg. Sleep 6h57, HRV 89, didn't show.
 Upper C 12-12 (the morning after the 9-a-side) unchanged.
+
+**2026-12-17.** No deadlift, as decided. Pull-ups from slot 1, BW × 12, 10, 10, the best
+Thursday at bodyweight (32 reps). Row 45 × 8, 8, 8, the first run at 45kg, in band: holds,
+10s earn 47.5kg. Straight-arm pulldown 17.5 × 12, 12, 10 and dips +10 × 12, 12, 10: both
+at the top on two sets, the third is the gap, both hold. **Crossover 13.75 × 12 ×3 for the
+second Thursday running: the rule fired, 15kg from 12-24.** Cable curl 11.25 × 8, 10, 10,
+in band, holds; he went back to the cable after 12-10's barbell, so the cable stays the
+call and that question is dropped. Sleep 7h42, HRV 97. Upper C 12-19 (the morning after
+the 9-a-side) unchanged; its brief carries Thursday.
 
 **Second run, 2026-10-01. Pain(R) 6/10, the highest reading in the log.** He saved it
 from Strong as "B - Pull". The import matched exercise names only, so it logged and
