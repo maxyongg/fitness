@@ -8,8 +8,10 @@ after the one-off setup below.
 
 - The app shows the live page (https://maxyongg.github.io/fitness/) in a web view. It
   saves a copy each time, so it opens instantly and offline; when you come back to it, it
-  checks for a newer page (a re-prescription) and swaps it in. It waits if you are
-  typing, and sets you have typed survive anyway (the page keeps a draft).
+  checks for a newer page and swaps it in. It waits if you are typing, and sets you have
+  typed survive anyway (the page keeps a draft). Re-prescriptions are `rx.json` since
+  2026-12-17, not the page: the page keeps its last copy and re-reads it each time it
+  comes to the front, so a new prescription arrives without a new page.
 - **Page changes need no new build.** Re-prescriptions, page fixes and new tabs arrive
   in the app like in Safari. A new build is only for changes in this folder.
 - Links that leave the page (GitHub, Shortcuts) open in their own app.
@@ -299,6 +301,11 @@ where it is felt and rarely changes, and the logic stays in the page.
    with Train. Before the first one, `RX` moves out of `index.html` into a data file that
    the page, the app, `drain.py`, `represcribe.py`, `review.py`, `watch.py` and the
    nightly brief all read (the nightly routine would then edit a small JSON file).
+   **Done 2026-12-17: `rx.json`.** The routine's steps were run against a copy of the repo
+   before it went live (pending, prompt, edits, `finish`, its own `git add`, commit), and
+   `finish` refuses an `index.html` edit, broken JSON, a changed anchor and a flat slot
+   with no `call`. Its stored step 6 still says `git add index.html …`; `finish` stages
+   `rx.json` itself.
 4. **Open: the rest timer.** A rest timer as a Live Activity (Lock Screen, Dynamic Island)
    and haptics only if he times his rests: nothing in `plan.md`, the log or the debriefs
    gives a rest in seconds or minutes, and a Live Activity needs a second target (a widget
