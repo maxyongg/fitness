@@ -13,6 +13,18 @@ after the one-off setup below.
 - **Page changes need no new build.** Re-prescriptions, page fixes and new tabs arrive
   in the app like in Safari. A new build is only for changes in this folder.
 - Links that leave the page (GitHub, Shortcuts) open in their own app.
+- **Native chrome** (build 11 on, `Shell.swift`): the system tab bar (Train, History,
+  Progress, Sleep, Info) and a title bar on each tab, with the cog, and a + on Train and
+  History that opens Import as a sheet. There is one web view; it moves into the tab on
+  screen and the page is told which view to show (`window.matchdayChrome.show`). With
+  `window.matchdayApp.chrome` set the page hides its own header, bottom nav and big
+  titles (`html.chrome` in `index.html`) and sits between the bars by
+  env(safe-area-inset-*), which now include them. Every screen's content is still the
+  page, so it still changes without a build.
+- **The watch is read by itself** (page change, 2026-12-17): when the app opens or comes
+  back to the front (at most every 10 minutes), and after a lift is saved, every 30 s for
+  4 minutes until that session's workout is in, then the debrief starts on its own. A
+  read commits only what is new; unchanged nights aren't sent again.
 - **"Send watch data" reads Health directly** (build 8 on): no trip to Shortcuts, and it
   works whenever the app is open. Workouts arrive as Apple's own records (exact start, end
   and type) through the Import tab's code; nights go up in the shortcut's format for
@@ -60,7 +72,9 @@ page can call), `Health.swift` (HealthKit reads), `Keychain.swift`. The workflow
   "Workout"; three nights matched the shortcut's within a minute. Shortcut kept as a
   fallback until a lift and a match have each gone through the app.
 - **Build 10** hides the status bar in landscape (the Duo's inner screen put it over the
-  date and cog) and tells the page its build number. Build numbers are run numbers, so "build 8"
+  date and cog) and tells the page its build number.
+- **Build 11** is the native chrome: tab bar, title bars, Import as a + sheet (Shell.swift,
+  replacing PageController). Not yet confirmed on his phone. Build numbers are run numbers, so "build 8"
   elsewhere in this file means the bridge build, which is 9 in TestFlight. Not yet confirmed on his phone. On first open of
   "Send watch data", iOS should show the Health permission sheet: if it doesn't and the
   page says the entitlement is missing, the cloud signing dropped HealthKit (Next builds,
@@ -275,15 +289,21 @@ where it is felt and rarely changes, and the logic stays in the page.
    phone shows it (no permission sheet; the page reports the error). Then check the
    uploaded build's entitlements, and ask Max to add a step to the workflow that prints
    them (`codesign -d --entitlements - <the .app in the archive>`).
-2. **Native feel.** Screens one at a time where the page still feels webby, starting with
-   Train. Before the first one, `RX` moves out of `index.html` into a data file that the
-   page, the app, `drain.py`, `represcribe.py`, `review.py`, `watch.py` and the nightly
-   brief all read (the nightly routine would then edit a small JSON file, not the page).
-3. **Open: the rest timer.** A rest timer as a Live Activity (Lock Screen, Dynamic Island)
+2. **Native feel, first the chrome (build 11, decided 2026-12-17).** The system tab bar
+   and title bars around the page, ahead of any native screen: the tab bar is what makes
+   an app read as native, and this needs no change to `RX` or the nightly routine. Six
+   page views, five tabs: Import is a + in the title bar that opens a sheet (his call).
+   Inline titles, not large ones: a large title collapsing on scroll would change the
+   page's top inset as it scrolls.
+3. **Then native screens, only where the chrome still leaves one feeling webby**, starting
+   with Train. Before the first one, `RX` moves out of `index.html` into a data file that
+   the page, the app, `drain.py`, `represcribe.py`, `review.py`, `watch.py` and the
+   nightly brief all read (the nightly routine would then edit a small JSON file).
+4. **Open: the rest timer.** A rest timer as a Live Activity (Lock Screen, Dynamic Island)
    and haptics only if he times his rests: nothing in `plan.md`, the log or the debriefs
    gives a rest in seconds or minutes, and a Live Activity needs a second target (a widget
    extension) with its own signing. Asked 2026-12-17, not yet answered.
-4. **Parked:** native widgets, Control Center controls, App Intents and a Watch app. The
+5. **Parked:** native widgets, Control Center controls, App Intents and a Watch app. The
    Claude-app widget (`widget/claude/`, 2026-12-15) covers the Home Screen for now.
 
 A commit that only changes docs under `ios/` should carry `[skip ci]`; otherwise the

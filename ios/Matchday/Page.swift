@@ -12,7 +12,8 @@ import WebKit
 ///
 /// The page sees `window.matchdayApp` before its own script runs: the version and build
 /// number, whether Health can be read, the token and PIN saved in the Keychain, and `call(op, args)`,
-/// the bridge to the app (Bridge.swift).
+/// the bridge to the app (Bridge.swift), and `chrome`: the app draws the title and tab bars
+/// (Shell.swift), so the page hides its own.
 @MainActor
 final class Page: NSObject {
     static let address = URL(string: "https://maxyongg.github.io/fitness/")!
@@ -31,6 +32,8 @@ final class Page: NSObject {
     private var etag: String?
     private var lastCheck = Date.distantPast
     private var checking = false
+    /// Each time a page has loaded: Shell tells it which view is on screen.
+    var loaded: @MainActor () -> Void = {}
 
     override init() {
         let config = WKWebViewConfiguration()
@@ -110,6 +113,7 @@ final class Page: NSObject {
               version: "\(Page.version)",
               build: "\(Page.build)",
               health: \(Health.available),
+              chrome: true,
               saved: \(json),
               call: function (op, args) {
                 return window.webkit.messageHandlers.matchday.postMessage(Object.assign({ op: op }, args || {}));
@@ -118,6 +122,15 @@ final class Page: NSObject {
             """
         scripts.removeAllUserScripts()
         scripts.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
+
+    /// Has the page show one of its views (index.html's view-<id>), as its own nav did.
+    func show(view: String) {
+        run("window.matchdayChrome && window.matchdayChrome.show(\"\(view)\")")
+    }
+
+    func run(_ script: String) {
+        webView.evaluateJavaScript(script, completionHandler: nil)
     }
 
     private func show(_ html: String) {
@@ -174,6 +187,10 @@ extension Page: WKNavigationDelegate, WKUIDelegate {
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let url = navigationAction.request.url { UIApplication.shared.open(url) }
         return nil
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        loaded()
     }
 
     /// iOS ended the page's process (memory, while in the background): show it again
