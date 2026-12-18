@@ -337,7 +337,8 @@ colours and faces and `Paint`, `Refresh.swift` the ↻, `Info.plist`); `Shared/`
   up from 44, last time shows under the name from 58). Last night: the same type, the
   usual beside bed-to-up, tiles as see-through wells, the stages in one colour by
   opacity on a clear screen (deep solid, awake faintest). Check: the week reads on the
-  clear Home Screen, ↻ spins and reloads, a tap elsewhere still opens Train or Sleep.
+  clear Home Screen, ↻ spins and reloads, a tap elsewhere still opens Train or Sleep. **Uploaded
+  2026-12-18**, compiled first time.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
