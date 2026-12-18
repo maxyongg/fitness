@@ -13,8 +13,7 @@ struct SessionWidget: Widget {
         }
         .configurationDisplayName("Next session")
         .description("The session you’re owed next, with each lift’s load.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge,
-                            .accessoryRectangular, .accessoryCircular, .accessoryInline])
+        .supportedFamilies(Sizes.all)
     }
 }
 
@@ -68,8 +67,9 @@ struct SessionView: View {
             case .accessoryRectangular: rectangular(p)
             case .systemSmall: small(p)
             case .systemMedium: medium(p)
-            case .systemExtraLarge: xl(p)
-            default: large(p)
+            case .systemLarge: large(p)
+            // XL: the iPad's, and from iOS 27 the iPhone's (Sizes.all).
+            default: xl(p)
             }
         } else {
             waiting
@@ -258,42 +258,47 @@ struct SessionView: View {
                     liftsXL(p)
                 }
             } else {
-                VStack(alignment: .leading, spacing: 12) {
+                // Upright: on an iPhone's XL (a Home Screen page) bigger, with the lifts
+                // spread down the height.
+                let big = g.size.height > 480
+                VStack(alignment: .leading, spacing: big ? 16 : 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        head(p, size: 40)
+                        head(p, size: big ? 48 : 40)
                         note(p)
                     }
-                    Week(plan: p).frame(height: 64)
-                    liftsXL(p)
+                    Week(plan: p).frame(height: big ? 76 : 64)
+                    liftsXL(p, big: big)
                 }
             }
         }
     }
 
     /// With last time under each lift if they all fit, else without.
-    private func liftsXL(_ p: Plan) -> some View {
+    private func liftsXL(_ p: Plan, big: Bool = false) -> some View {
         ViewThatFits(in: .vertical) {
-            liftList(p, last: true)
-            liftList(p, last: false)
+            liftList(p, last: true, big: big)
+            liftList(p, last: false, big: big)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func liftList(_ p: Plan, last: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+    private func liftList(_ p: Plan, last: Bool, big: Bool) -> some View {
+        let size: CGFloat = big ? 16 : 14
+        return VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(p.lifts.enumerated()), id: \.offset) { i, l in
                 if i > 0 { Rectangle().fill(Look.ink3.opacity(0.25)).frame(height: 0.5) }
-                VStack(alignment: .leading, spacing: 2) {
-                    row(l, size: 14)
+                VStack(alignment: .leading, spacing: big ? 4 : 2) {
+                    row(l, size: size)
                     if last, let t = l.last {
                         Text(t)
-                            .font(Look.mono(10))
+                            .font(Look.mono(big ? 11 : 10))
                             .foregroundStyle(Look.ink3)
                             .lineLimit(1)
-                            .padding(.leading, 14 * 4.6 + 8)
+                            .padding(.leading, size * 4.6 + 8)
                     }
                 }
                 .padding(.vertical, last ? 6 : 8)
+                .frame(maxHeight: big ? CGFloat.infinity : nil)
             }
         }
     }

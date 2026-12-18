@@ -303,6 +303,15 @@ colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The
   2026-12-17** on the third try: twice GitHub found no `xcode-27` Mac in 15 minutes ("The
   job was not acquired by Runner of type hosted even after multiple attempts") and
   cancelled it; a re-run (Actions → the run → Re-run failed jobs) keeps the build number.
+  **On his phone 2026-12-18: no XL offered, only S, M, L.** `.systemExtraLarge` is the
+  iPad's size; an iPhone never shows it.
+- **Build 24, version 1.3** (2026-12-18): the iPhone's XL. iOS 27 gave the iPhone an
+  extra-large widget of its own, `.systemExtraLargePortrait` (4×6, most of a Home Screen
+  page; read from reports of it, not Apple's page, which this network can't reach), so
+  both widgets now offer it (`Sizes.all` in `Widgets.swift`, behind iOS 27.2, the SDK the
+  runner builds with) and draw their XL view for it. Upright and over 480 points tall,
+  Next session goes bigger and spreads the lifts down the page; Last night's chart takes
+  the height. Check: the XL in the gallery, and how both fill the page.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

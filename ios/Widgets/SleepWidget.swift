@@ -13,8 +13,7 @@ struct SleepWidget: Widget {
         }
         .configurationDisplayName("Last night")
         .description("How long you slept, and the stages, from your watch.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge,
-                            .accessoryRectangular, .accessoryCircular, .accessoryInline])
+        .supportedFamilies(Sizes.all)
     }
 }
 
@@ -122,8 +121,9 @@ struct SleepView: View {
             case .accessoryRectangular: rectangular(n)
             case .systemSmall: small(n)
             case .systemMedium: medium(n)
-            case .systemExtraLarge: xl(n)
-            default: large(n)
+            case .systemLarge: large(n)
+            // XL: the iPad's, and from iOS 27 the iPhone's (Sizes.all).
+            default: xl(n)
             }
         } else {
             VStack(alignment: .leading, spacing: 4) {
