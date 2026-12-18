@@ -3,7 +3,8 @@ import WidgetKit
 
 /// Last night (build 22): time asleep, bed to up, the stages, HRV and resting heart rate,
 /// as the app's Sleep tab has them, from data/health.json; the medium and large ones draw
-/// the night's stages over time from data/hr/sleep-YYYY-MM.json. A tap opens Sleep.
+/// the night's stages over time from data/hr/sleep-YYYY-MM.json. A tap opens Sleep. From
+/// build 25 in the session widget's look: the system font, see-through tiles, and a ↻.
 struct SleepWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "sleep", provider: SleepTimeline()) { entry in
@@ -112,6 +113,9 @@ struct SleepTimeline: TimelineProvider {
 struct SleepView: View {
     let entry: SleepEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var mode
+
+    var paint: Paint { Paint(mode) }
 
     var body: some View {
         if let n = entry.night {
@@ -126,10 +130,11 @@ struct SleepView: View {
             default: xl(n)
             }
         } else {
-            VStack(alignment: .leading, spacing: 4) {
-                Image(systemName: "moon.zzz")
-                Text("Last night").font(.headline)
-                Text("No nights yet").font(.caption).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 2) {
+                Image(systemName: "moon.zzz.fill").font(.system(size: 24)).foregroundStyle(paint.accent)
+                Spacer(minLength: 0)
+                Text("Last night").font(.system(size: 15)).foregroundStyle(paint.ink2)
+                Text("No nights yet").font(.system(size: 20, weight: .bold)).foregroundStyle(paint.ink)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
@@ -138,23 +143,25 @@ struct SleepView: View {
     // MARK: Words
 
     /// "7h 12m".
-    private func dur(_ m: Double?) -> String {
+    func dur(_ m: Double?) -> String {
         let t = Int((m ?? 0).rounded())
         return t >= 60 ? "\(t / 60)h \(String(format: "%02d", t % 60))m" : "\(t)m"
     }
 
     /// "Last night" for the night that ended this morning, else "Tue night" (dated by the
     /// morning it ended, so the night before that day).
-    private func which(_ n: Night) -> String {
+    func which(_ n: Night) -> String {
         guard let d = Plan.day(n.date) else { return "Last night" }
         let today = Plan.today(entry.date)
         if d == today { return "Last night" }
         return Plan.say(d - 1, "EEE") + " night"
     }
 
-    private func stage(_ n: Night, _ k: String) -> Double {
+    func stage(_ n: Night, _ k: String) -> Double {
         k == "awake" ? (n.awake ?? 0) : (n.stages?[k] ?? 0)
     }
+
+    func stageName(_ k: String) -> String { k == "rem" ? "REM" : k.capitalized }
 
     private func vitals(_ n: Night) -> String {
         var out: [String] = []
@@ -196,46 +203,59 @@ struct SleepView: View {
 
     // MARK: Home Screen
 
-    private func hero(_ n: Night, size: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Caps(which(n), color: which(n) == "Last night" ? Look.accent : Look.amber)
-            Text(dur(n.asleep))
-                .font(Look.display(size))
-                .foregroundStyle(Look.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .widgetAccentable()
-            Text((n.start ?? "") + " → " + (n.end ?? ""))
-                .font(Look.mono(11))
-                .foregroundStyle(Look.ink2)
-                .lineLimit(1)
+    /// Which night, the time asleep, bed to up (and his usual, on the XL), and ↻ at the
+    /// right on the bigger sizes.
+    func hero(_ n: Night, size: CGFloat, refresh: Bool = false, usual: Bool = false) -> some View {
+        let minor: CGFloat = size >= 30 ? 15 : 13
+        var span = (n.start ?? "") + " → " + (n.end ?? "")
+        if usual, let u = entry.usual?.asleep { span += " · usual " + dur(u) }
+        return HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(which(n))
+                    .font(.system(size: minor))
+                    .foregroundStyle(which(n) == "Last night" ? paint.ink2 : paint.amber)
+                Text(dur(n.asleep))
+                    .font(.system(size: size, weight: .bold).monospacedDigit())
+                    .foregroundStyle(paint.ink)
+                    .minimumScaleFactor(0.7)
+                    .widgetAccentable()
+                Text(span)
+                    .font(.system(size: minor).monospacedDigit())
+                    .foregroundStyle(paint.ink2)
+                    .minimumScaleFactor(0.8)
+            }
+            .lineLimit(1)
+            if refresh {
+                Spacer(minLength: 0)
+                RefreshButton(paint: paint).padding(.top, -4).padding(.trailing, -6)
+            }
         }
     }
 
     /// Deep, core, REM and awake as one bar, each its share of the night.
-    private func bar(_ n: Night) -> some View {
+    func bar(_ n: Night) -> some View {
         let parts = ["deep", "core", "rem", "awake"].map { ($0, stage(n, $0)) }.filter { $0.1 > 0 }
         let whole = max(1, parts.reduce(0) { $0 + $1.1 })
         return GeometryReader { g in
             HStack(spacing: 2) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { _, part in
-                    RoundedRectangle(cornerRadius: 2)
-                        .fill(Look.stage(part.0))
+                    RoundedRectangle(cornerRadius: 3)
+                        .fill(paint.stage(part.0))
                         .frame(width: max(2, (g.size.width - CGFloat(parts.count - 1) * 2) * CGFloat(part.1 / whole)))
                 }
             }
         }
-        .frame(height: 6)
+        .frame(height: 8)
     }
 
-    private func key(_ n: Night) -> some View {
+    private func key(_ n: Night, _ stages: [String] = ["deep", "core", "rem", "awake"], size: CGFloat = 12) -> some View {
         HStack(spacing: 10) {
-            ForEach(["deep", "core", "rem", "awake"], id: \.self) { k in
+            ForEach(stages, id: \.self) { k in
                 HStack(spacing: 4) {
-                    Circle().fill(Look.stage(k)).frame(width: 6, height: 6)
-                    Text((k == "rem" ? "REM" : k.capitalized) + " " + dur(stage(n, k)))
-                        .font(Look.mono(10))
-                        .foregroundStyle(Look.ink2)
+                    Circle().fill(paint.stage(k)).frame(width: 7, height: 7)
+                    Text(stageName(k) + " " + dur(stage(n, k)))
+                        .font(.system(size: size).monospacedDigit())
+                        .foregroundStyle(paint.ink2)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
@@ -245,10 +265,10 @@ struct SleepView: View {
 
     private func small(_ n: Night) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            hero(n, size: 34)
+            hero(n, size: 28)
             Spacer(minLength: 0)
             bar(n)
-            Text(vitals(n)).font(Look.mono(10)).foregroundStyle(Look.ink3).lineLimit(1)
+            Text(vitals(n)).font(.system(size: 12)).foregroundStyle(paint.ink3).lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -256,28 +276,20 @@ struct SleepView: View {
     private func medium(_ n: Night) -> some View {
         HStack(alignment: .top, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
-                hero(n, size: 32)
+                hero(n, size: 28)
                 Spacer(minLength: 0)
-                Text(vitals(n)).font(Look.mono(10)).foregroundStyle(Look.ink3).lineLimit(1)
+                Text(vitals(n)).font(.system(size: 12)).foregroundStyle(paint.ink3).lineLimit(1)
             }
-            .frame(width: 112, alignment: .leading)
+            .frame(width: 118, alignment: .leading)
             VStack(alignment: .leading, spacing: 6) {
                 if entry.spans.isEmpty {
                     Spacer(minLength: 0)
                     bar(n)
                     Spacer(minLength: 0)
                 } else {
-                    Stages(spans: entry.spans)
+                    Stages(spans: entry.spans, paint: paint)
                 }
-                HStack(spacing: 8) {
-                    ForEach(["deep", "rem", "awake"], id: \.self) { k in
-                        Text((k == "rem" ? "REM" : k.capitalized) + " " + dur(stage(n, k)))
-                            .font(Look.mono(9))
-                            .foregroundStyle(Look.stage(k))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    }
-                }
+                key(n, ["deep", "rem", "awake"], size: 11)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -285,10 +297,12 @@ struct SleepView: View {
 
     private func large(_ n: Night) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            hero(n, size: 44)
-            if entry.spans.isEmpty { bar(n) } else { Stages(spans: entry.spans, base: entry.base).frame(maxHeight: .infinity) }
+            hero(n, size: 34, refresh: true, usual: true)
+            if entry.spans.isEmpty { bar(n) } else {
+                Stages(spans: entry.spans, paint: paint, base: entry.base).frame(maxHeight: .infinity)
+            }
             key(n)
-            Text(vitals(n)).font(Look.mono(11)).foregroundStyle(Look.ink3).lineLimit(1)
+            Text(vitals(n)).font(.system(size: 13)).foregroundStyle(paint.ink3).lineLimit(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -305,24 +319,22 @@ extension SleepView {
         GeometryReader { g in
             if g.size.width > g.size.height * 1.3 {
                 HStack(alignment: .top, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        hero(n, size: 48)
-                        usualLine
+                    VStack(alignment: .leading, spacing: 10) {
+                        hero(n, size: 34, usual: true)
                         Spacer(minLength: 8)
                         tiles(n)
                     }
-                    .frame(width: g.size.width * 0.36, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 10) {
+                    .frame(width: g.size.width * 0.4, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack { Spacer(minLength: 0); RefreshButton(paint: paint).padding(.top, -4).padding(.trailing, -6) }
+                            .frame(height: 24)
                         chartXL(n)
                         stageRows(n)
                     }
                 }
             } else {
-                VStack(alignment: .leading, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        hero(n, size: 48)
-                        usualLine
-                    }
+                VStack(alignment: .leading, spacing: 14) {
+                    hero(n, size: 34, refresh: true, usual: true)
                     chartXL(n)
                     stageRows(n)
                     tiles(n)
@@ -332,58 +344,55 @@ extension SleepView {
     }
 
     @ViewBuilder
-    private var usualLine: some View {
-        if let u = entry.usual?.asleep {
-            Text("usual " + dur(u)).font(Look.mono(11)).foregroundStyle(Look.ink3).lineLimit(1)
-        }
-    }
-
-    @ViewBuilder
     private func chartXL(_ n: Night) -> some View {
         if entry.spans.isEmpty {
             bar(n)
         } else {
-            Stages(spans: entry.spans, base: entry.base).frame(maxHeight: .infinity)
+            Stages(spans: entry.spans, paint: paint, base: entry.base).frame(maxHeight: .infinity)
         }
     }
 
-    private func whole(_ n: Night, _ k: String) -> Double {
-        k == "awake" ? (n.asleep ?? 0) + (n.awake ?? 0) : (n.asleep ?? 0)
+    private func share(_ n: Night, _ k: String) -> Double {
+        let whole = k == "awake" ? (n.asleep ?? 0) + (n.awake ?? 0) : (n.asleep ?? 0)
+        return whole > 0 ? min(1, stage(n, k) / whole) : 0
     }
 
     /// Each stage: its minutes, its share as a bar, and a mark at his usual share.
     private func stageRows(_ n: Night) -> some View {
-        VStack(spacing: 5) {
+        VStack(spacing: 8) {
             ForEach(["deep", "core", "rem", "awake"], id: \.self) { k in
-                let v = stage(n, k), w = whole(n, k)
-                let share = w > 0 ? min(1, v / w) : 0
-                HStack(spacing: 8) {
-                    Circle().fill(Look.stage(k)).frame(width: 7, height: 7)
-                    Text(k == "rem" ? "REM" : k.capitalized)
-                        .font(Look.mono(10))
-                        .foregroundStyle(Look.ink2)
-                        .frame(width: 40, alignment: .leading)
-                    GeometryReader { g in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(Look.surface2)
-                            Capsule().fill(Look.stage(k)).frame(width: max(3, g.size.width * CGFloat(share)))
-                            if let u = entry.usual?.share[k] {
-                                Rectangle().fill(Look.ink)
-                                    .frame(width: 1.5, height: 10)
-                                    .offset(x: g.size.width * CGFloat(min(1, u)) - 0.75)
-                            }
-                        }
-                    }
-                    .frame(height: 6)
-                    Text(dur(v) + (k == "awake" ? "" : " · \(Int((share * 100).rounded()))%"))
-                        .font(Look.mono(10))
-                        .foregroundStyle(Look.ink2)
-                        .lineLimit(1)
-                        .frame(width: 80, alignment: .trailing)
-                }
-                .frame(height: 12)
+                stageRow(n, k)
             }
         }
+    }
+
+    private func stageRow(_ n: Night, _ k: String) -> some View {
+        let part = share(n, k)
+        return HStack(spacing: 8) {
+            Circle().fill(paint.stage(k)).frame(width: 8, height: 8)
+            Text(stageName(k))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(paint.ink)
+                .frame(width: 48, alignment: .leading)
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(paint.well)
+                    Capsule().fill(paint.stage(k)).frame(width: max(4, g.size.width * CGFloat(part)))
+                    if let u = entry.usual?.share[k] {
+                        Rectangle().fill(paint.ink)
+                            .frame(width: 2, height: 12)
+                            .offset(x: g.size.width * CGFloat(min(1, u)) - 1)
+                    }
+                }
+            }
+            .frame(height: 8)
+            Text(dur(stage(n, k)) + (k == "awake" ? "" : " · \(Int((part * 100).rounded()))%"))
+                .font(.system(size: 13).monospacedDigit())
+                .foregroundStyle(paint.ink2)
+                .lineLimit(1)
+                .frame(width: 92, alignment: .trailing)
+        }
+        .frame(height: 14)
     }
 
     private func tiles(_ n: Night) -> some View {
@@ -402,21 +411,20 @@ extension SleepView {
     }
 
     private func tile(_ label: String, _ value: String?, _ usual: String?) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Caps(label, size: 9)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.system(size: 13)).foregroundStyle(paint.ink2)
             Text(value ?? "—")
-                .font(Look.display(22))
-                .foregroundStyle(Look.ink)
-                .lineLimit(1)
+                .font(.system(size: 22, weight: .bold).monospacedDigit())
+                .foregroundStyle(paint.ink)
                 .minimumScaleFactor(0.7)
             Text(usual.map { "usual " + $0 } ?? " ")
-                .font(Look.mono(9))
-                .foregroundStyle(Look.ink3)
-                .lineLimit(1)
+                .font(.system(size: 12).monospacedDigit())
+                .foregroundStyle(paint.ink3)
         }
-        .padding(8)
+        .lineLimit(1)
+        .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Look.surface2))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(paint.well))
     }
 }
 
@@ -424,6 +432,7 @@ extension SleepView {
 /// awake at the top and deep at the bottom.
 struct Stages: View {
     let spans: [Span]
+    let paint: Paint
     /// The timeline's start as minutes into the day: with it, the hours along the bottom.
     var base: Int? = nil
     static let lanes = ["awake", "rem", "core", "deep"]
@@ -444,10 +453,11 @@ struct Stages: View {
                     var mark = Path()
                     mark.move(to: CGPoint(x: x, y: 0))
                     mark.addLine(to: CGPoint(x: x, y: size.height - labelH))
-                    ctx.stroke(mark, with: .color(Look.ink3.opacity(0.2)), lineWidth: 0.5)
+                    ctx.stroke(mark, with: .color(paint.rule), lineWidth: 0.5)
                     if x > 16 && x < size.width - 16 {
                         let hour = Int((start + m).truncatingRemainder(dividingBy: 1440)) / 60
-                        ctx.draw(Text(String(format: "%02d:00", hour)).font(Look.mono(9)).foregroundColor(Look.ink3),
+                        ctx.draw(Text(String(format: "%02d:00", hour)).font(.system(size: 10).monospacedDigit())
+                                    .foregroundColor(paint.ink3),
                                  at: CGPoint(x: x, y: size.height - labelH / 2), anchor: .center)
                     }
                     m += step
@@ -458,7 +468,7 @@ struct Stages: View {
                 var line = Path()
                 line.move(to: CGPoint(x: 0, y: y))
                 line.addLine(to: CGPoint(x: size.width, y: y))
-                ctx.stroke(line, with: .color(Look.ink3.opacity(0.25)), lineWidth: 0.5)
+                ctx.stroke(line, with: .color(paint.rule), lineWidth: 0.5)
             }
             for s in spans {
                 // "asleep" (no stage written) sits with core.
@@ -466,7 +476,7 @@ struct Stages: View {
                 let x = CGFloat((s.from - first) / (last - first)) * size.width
                 let w = max(1, CGFloat((s.to - s.from) / (last - first)) * size.width)
                 let r = CGRect(x: x, y: CGFloat(lane) * laneH + 1, width: w, height: laneH - 2)
-                ctx.fill(Path(roundedRect: r, cornerRadius: 2), with: .color(Look.stage(s.stage)))
+                ctx.fill(Path(roundedRect: r, cornerRadius: 2), with: .color(paint.stage(s.stage)))
             }
         }
         .frame(minHeight: 44)

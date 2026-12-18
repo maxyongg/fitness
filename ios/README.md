@@ -146,7 +146,14 @@ after the one-off setup below.
   a tick to the end of the rest, moved by −15/+15, ended by Skip or once the app is open
   after the rest; it counts down by itself and shows "Rest’s up" when it's over. If the
   repo goes private (Next builds 6), the widgets need the token: a keychain group shared
-  with the app.
+  with the app. **The look, from build 25**, is the Claude-app widget's, his pick: the
+  system font in sentence case ("Tomorrow, 19 Dec", "Upper C" in bold), each load on a
+  chip, "This week" as cells, rows spread down the height, a ↻ at the top right
+  (`Refresh.swift`: an App Intent that does nothing, after which iOS reads the widget
+  again). Colours go through `Paint` (`Look.swift`): the app's in full colour, and on a
+  tinted or clear Home Screen, where iOS keeps only each thing's opacity and paints it
+  all one colour, see-through fills under solid text. Solid fills there come out as
+  blank blocks, as build 24's week did.
 - **"Send watch data" reads Health directly** (build 8 on): no trip to Shortcuts, and it
   works whenever the app is open. Workouts arrive as Apple's own records (exact start, end
   and type) through the Import tab's code; nights go up in the shortcut's format for
@@ -173,7 +180,7 @@ page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.s
 sends the watch's workouts and nights when Health wakes the app). `Widgets/` (build 22): the
 widget extension (`Widgets.swift` the bundle, `SessionWidget.swift`, `SleepWidget.swift`,
 `RestLive.swift`, `Plan.swift` the picker, `Store.swift` the reads, `Look.swift` the
-colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The workflow is `.github/workflows/ios.yml`; Claude can't edit
+colours and faces and `Paint`, `Refresh.swift` the ↻, `Info.plist`); `Shared/` holds what both targets compile. The workflow is `.github/workflows/ios.yml`; Claude can't edit
 `.github/`, so a change to it is drafted for Max to paste in.
 
 ## Status
@@ -315,7 +322,22 @@ colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The
   2026-12-18**; the compile proves the SDK has the size. His word on seeing no XL in 23:
   "the xl size i'm talking about is for iphone duo specifically i believe". Reports say
   the iPad's XL shows on the Duo's inner screen in landscape, as on an iPad, and the 4×6
-  on any iPhone on iOS 27; 24 offers both, so look in both orientations.
+  on any iPhone on iOS 27; 24 offers both, so look in both orientations. **On his phone
+  2026-12-18: the XL shows** (Next session: Tomorrow Upper C, football tonight, right),
+  but the week was seven blank white blocks, and he sent the Claude-app widget's XL
+  beside it: "the widget claude did for the first iteration xl widget on webapp, which i
+  think is nicer".
+- **Build 25, version 1.3** (2026-12-18): both widgets in the Claude-app widget's look,
+  and the blank week fixed (How it works, "The look"). His Home Screen is the clear one,
+  so the widgets draw in one colour there: the cells, chips and tiles are now
+  see-through with solid text on them. Next session: the day, the session in bold, the
+  match or "New loads after 10pm" with an icon, ↻; on the XL "This week" (a tick on a
+  lift done, ⚽ and 7s/9s on football nights, the day he's owed lit, today outlined);
+  then every lift, each with an even share of the height (up to 64 points; the type goes
+  up from 44, last time shows under the name from 58). Last night: the same type, the
+  usual beside bed-to-up, tiles as see-through wells, the stages in one colour by
+  opacity on a clear screen (deep solid, awake faintest). Check: the week reads on the
+  clear Home Screen, ↻ spins and reloads, a tap elsewhere still opens Train or Sleep.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

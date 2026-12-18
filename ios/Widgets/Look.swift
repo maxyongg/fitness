@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WidgetKit
 
 /// The app's colours and faces (Matchday/Style.swift), for the widgets. The fonts are the
 /// app's files, packed into this extension too (project.yml, Info.plist's UIAppFonts).
@@ -69,5 +70,38 @@ struct Caps: View {
             .foregroundStyle(color)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
+    }
+}
+
+/// The widgets' colours for the way iOS is drawing them (build 25). In full colour, the
+/// app's. On a tinted or clear Home Screen, and on the Lock Screen, iOS keeps only how
+/// opaque each thing is and paints it all one colour: there a fill has to be see-through
+/// and the text on it solid, or both come out as one blank block (build 24's week).
+struct Paint {
+    let full: Bool
+
+    init(_ mode: WidgetRenderingMode) { full = mode == .fullColor }
+
+    var ink: Color { full ? Look.ink : Color.primary }
+    var ink2: Color { full ? Look.ink2 : Color.primary.opacity(0.7) }
+    var ink3: Color { full ? Look.ink3 : Color.primary.opacity(0.45) }
+    var accent: Color { full ? Look.accent : Color.primary }
+    var amber: Color { full ? Look.amber : Color.primary }
+    /// A day's cell, a load's chip, a tile.
+    var well: Color { full ? Look.surface2 : Color.primary.opacity(0.12) }
+    /// The day he's owed, and what's written on it.
+    var lit: Color { full ? Look.accent : Color.primary.opacity(0.32) }
+    var onLit: Color { full ? Look.ground : Color.primary }
+    var rule: Color { full ? Look.ink3.opacity(0.25) : Color.primary.opacity(0.2) }
+
+    /// A sleep stage: its colour, or in one colour deep the most solid and awake the least.
+    func stage(_ s: String) -> Color {
+        if full { return Look.stage(s) }
+        switch s {
+        case "awake": return Color.primary.opacity(0.3)
+        case "rem": return Color.primary.opacity(0.55)
+        case "deep": return Color.primary
+        default: return Color.primary.opacity(0.78)
+        }
     }
 }

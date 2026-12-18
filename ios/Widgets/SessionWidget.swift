@@ -2,8 +2,10 @@ import SwiftUI
 import WidgetKit
 
 /// The session he's owed next (build 22): its name and day, and each lift's load and
-/// sets × reps, as the app's Train has them. On the Home Screen (small, medium, large) and
-/// the Lock Screen. A tap opens the app on Train.
+/// sets × reps, as the app's Train has them. On the Home Screen (small to extra large) and
+/// the Lock Screen. A tap opens the app on Train. From build 25 it looks like the
+/// Claude-app widget (widget/claude/), his pick of the two: the system font in sentence
+/// case, each load on a chip, this week as cells, and a ↻ to read it again.
 struct SessionWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "session", provider: SessionTimeline()) { entry in
@@ -58,6 +60,9 @@ struct SessionTimeline: TimelineProvider {
 struct SessionView: View {
     let entry: SessionEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var mode
+
+    private var paint: Paint { Paint(mode) }
 
     var body: some View {
         if let p = entry.plan {
@@ -67,9 +72,9 @@ struct SessionView: View {
             case .accessoryRectangular: rectangular(p)
             case .systemSmall: small(p)
             case .systemMedium: medium(p)
-            case .systemLarge: large(p)
+            case .systemLarge: whole(p, week: false)
             // XL: the iPad's, and from iOS 27 the iPhone's (Sizes.all).
-            default: xl(p)
+            default: whole(p, week: true)
             }
         } else {
             waiting
@@ -77,10 +82,11 @@ struct SessionView: View {
     }
 
     private var waiting: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Image(systemName: "dumbbell")
-            Text("Next session").font(.headline)
-            Text("Loading").font(.caption).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 2) {
+            Image(systemName: "dumbbell.fill").font(.system(size: 24)).foregroundStyle(paint.accent)
+            Spacer(minLength: 0)
+            Text("Next session").font(.system(size: 15)).foregroundStyle(paint.ink2)
+            Text("Loading").font(.system(size: 22, weight: .bold)).foregroundStyle(paint.ink)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
@@ -137,184 +143,198 @@ struct SessionView: View {
 
     // MARK: Home Screen
 
-    /// The day and the session, and a line under it: loads waiting on tonight's review, or
-    /// the next match.
-    private func head(_ p: Plan, size: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Caps(p.inDays < 2 ? p.when + " · " + Plan.say(Plan.today(entry.date) + p.inDays, "d MMM") : p.date,
-                 color: p.inDays == 0 ? Look.accent : Look.ink3)
-            Text(p.name.uppercased())
-                .font(Look.display(size))
-                .foregroundStyle(Look.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .widgetAccentable()
-        }
+    /// "Tomorrow, 19 Dec"; further off, "Saturday, 20 Dec".
+    private func label(_ p: Plan) -> String {
+        p.inDays < 2 ? p.when + ", " + Plan.say(p.day, "d MMM") : Plan.say(p.day, "EEEE, d MMM")
+    }
+
+    /// The line under the session: loads waiting on tonight's review, else the next match.
+    private func info(_ p: Plan) -> (icon: String, text: String, warn: Bool)? {
+        if p.pending { return ("arrow.triangle.2.circlepath", "New loads after 10pm", true) }
+        guard let m = p.match else { return nil }
+        let at = m.inDays == 0 ? "Tonight" : m.inDays == 1 ? "Tomorrow" : Plan.say(m.day, "EEE")
+        return ("soccerball", at + " " + Plan.hours(m), false)
     }
 
     @ViewBuilder
-    private func note(_ p: Plan) -> some View {
-        if p.pending {
-            Label("New loads after 10pm", systemImage: "arrow.triangle.2.circlepath")
-                .font(.system(size: 11)).foregroundStyle(Look.amber).lineLimit(1)
-        } else if let m = p.match, m.inDays < 2 {
-            Label((m.inDays == 0 ? "Tonight " : "Tomorrow ") + Plan.hours(m), systemImage: "soccerball")
-                .font(.system(size: 11)).foregroundStyle(Look.ink2).lineLimit(1)
+    private func infoLine(_ p: Plan) -> some View {
+        if let i = info(p) {
+            HStack(spacing: 6) {
+                Image(systemName: i.icon)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(i.warn ? paint.amber : paint.accent)
+                Text(i.text).font(.system(size: 15)).foregroundStyle(paint.ink2)
+            }
+            .lineLimit(1)
         }
     }
 
-    private func row(_ l: Plan.Lift, sets: Bool = true, size: CGFloat = 13) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(l.load)
-                .font(Look.mono(size - 1, .semibold))
-                .foregroundStyle(Look.accent)
-                .frame(width: size * 4.6, alignment: .leading)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .widgetAccentable()
-            Text(l.name)
-                .font(.system(size: size, weight: .semibold))
-                .foregroundStyle(Look.ink)
-                .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if sets {
-                Text(l.sets)
-                    .font(Look.mono(size - 2))
-                    .foregroundStyle(Look.ink3)
+    /// The day, the session, the line under it, and ↻ at the right.
+    private func top(_ p: Plan) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label(p)).font(.system(size: 15)).foregroundStyle(paint.ink2).lineLimit(1)
+                Text(p.name)
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(paint.ink)
                     .lineLimit(1)
-                    .fixedSize()
+                    .minimumScaleFactor(0.7)
+                    .widgetAccentable()
+                infoLine(p)
             }
+            Spacer(minLength: 0)
+            RefreshButton(paint: paint).padding(.top, -4).padding(.trailing, -6)
         }
     }
 
-    private func more(_ p: Plan, shown: Int) -> some View {
-        Group {
-            if p.lifts.count > shown {
-                Text("+\(p.lifts.count - shown) more").font(Look.mono(10)).foregroundStyle(Look.ink3)
+    /// A load on its chip, the width fixed so the names line up.
+    private func chip(_ load: String, size: CGFloat, width: CGFloat, height: CGFloat) -> some View {
+        Text(load)
+            .font(.system(size: size, weight: .bold).monospacedDigit())
+            .foregroundStyle(paint.accent)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 4)
+            .widgetAccentable()
+            .frame(width: width, height: height)
+            .background(RoundedRectangle(cornerRadius: height * 0.3, style: .continuous).fill(paint.well))
+    }
+
+    /// A lift on one line: the load on its chip, the name, sets × reps at the right edge;
+    /// last time under the name when there's room for it.
+    private func line(_ l: Plan.Lift, size: CGFloat, last: Bool, two: Bool) -> some View {
+        HStack(spacing: 10) {
+            chip(l.load, size: size, width: size * 5.8, height: size * 2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(l.name)
+                    .font(.system(size: size, weight: .semibold))
+                    .foregroundStyle(paint.ink)
+                    .lineLimit(two && !last ? 2 : 1)
+                    .minimumScaleFactor(0.85)
+                if last, let t = l.last {
+                    Text(t)
+                        .font(.system(size: size - 2))
+                        .foregroundStyle(paint.ink3)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Text(l.sets)
+                .font(.system(size: size))
+                .foregroundStyle(paint.ink2)
+                .lineLimit(1)
+                .fixedSize()
         }
     }
 
     private func small(_ p: Plan) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            head(p, size: 28)
-            Spacer(minLength: 0)
-            ForEach(Array(p.lifts.prefix(3).enumerated()), id: \.offset) { _, l in
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(l.name).font(.system(size: 12, weight: .semibold)).foregroundStyle(Look.ink).lineLimit(1)
-                    Text(l.load + "  " + l.sets).font(Look.mono(10)).foregroundStyle(Look.ink2).lineLimit(1)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func medium(_ p: Plan) -> some View {
-        VStack(alignment: .leading, spacing: 7) {
-            HStack(alignment: .lastTextBaseline) {
-                head(p, size: 26)
-                Spacer(minLength: 8)
-                note(p)
-            }
-            Spacer(minLength: 0)
-            ForEach(Array(p.lifts.prefix(4).enumerated()), id: \.offset) { _, l in row(l, size: 12) }
-            more(p, shown: 4)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func large(_ p: Plan) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            head(p, size: 34)
-            note(p).padding(.top, 2)
-            Spacer(minLength: 10)
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(p.lifts.prefix(8).enumerated()), id: \.offset) { i, l in
-                    if i > 0 { Rectangle().fill(Look.ink3.opacity(0.25)).frame(height: 0.5) }
-                    row(l, size: 14).padding(.vertical, 8)
+            Text(p.when).font(.system(size: 13)).foregroundStyle(paint.ink2)
+            Text(p.name)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(paint.ink)
+                .minimumScaleFactor(0.7)
+                .widgetAccentable()
+            Spacer(minLength: 6)
+            VStack(alignment: .leading, spacing: 5) {
+                ForEach(Array(p.lifts.prefix(3).enumerated()), id: \.offset) { _, l in
+                    HStack(spacing: 6) {
+                        chip(l.load, size: 11, width: 48, height: 20)
+                        Text(l.name)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(paint.ink)
+                            .minimumScaleFactor(0.8)
+                    }
                 }
             }
-            more(p, shown: 8)
-            Spacer(minLength: 0)
         }
+        .lineLimit(1)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    // MARK: XL (build 23, the size he uses)
-
-    /// The session, this week, and every lift with what he did last time. Side by side when
-    /// the widget is wide (as on an iPad), one under the other when it isn't.
-    private func xl(_ p: Plan) -> some View {
+    /// The session on one line with ↻, then as many lifts as fit.
+    private func medium(_ p: Plan) -> some View {
         GeometryReader { g in
-            if g.size.width > g.size.height * 1.3 {
-                HStack(alignment: .top, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        head(p, size: 40)
-                        note(p)
-                        Spacer(minLength: 10)
-                        Week(plan: p).frame(height: 64)
+            let fit = max(1, min(p.lifts.count, Int((g.size.height - 32) / 26)))
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .center, spacing: 6) {
+                    Text(p.name)
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(paint.ink)
+                        .widgetAccentable()
+                    Text(p.when).font(.system(size: 15)).foregroundStyle(paint.ink2)
+                    Spacer(minLength: 0)
+                    RefreshButton(paint: paint).padding(.vertical, -6).padding(.trailing, -6)
+                }
+                .lineLimit(1)
+                VStack(spacing: 0) {
+                    ForEach(Array(p.lifts.prefix(fit).enumerated()), id: \.offset) { _, l in
+                        line(l, size: 12, last: false, two: false).frame(maxHeight: .infinity)
                     }
-                    .frame(width: g.size.width * 0.4, alignment: .leading)
-                    liftsXL(p)
+                }
+            }
+        }
+    }
+
+    /// Large and XL: the session, this week (XL), then every lift, spread down the height.
+    /// Side by side when the widget is much wider than tall (an iPad's XL, the Duo open on
+    /// its side), else one under the other.
+    private func whole(_ p: Plan, week: Bool) -> some View {
+        GeometryReader { g in
+            if week && g.size.width > g.size.height * 1.3 {
+                HStack(alignment: .top, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        top(p)
+                        Spacer(minLength: 0)
+                        Week(plan: p, paint: paint).frame(height: min(150, g.size.height * 0.6))
+                    }
+                    .frame(width: g.size.width * 0.42)
+                    lifts(p, height: g.size.height)
                 }
             } else {
-                // Upright: on an iPhone's XL (a Home Screen page) bigger, with the lifts
-                // spread down the height.
-                let big = g.size.height > 480
-                VStack(alignment: .leading, spacing: big ? 16 : 12) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        head(p, size: big ? 48 : 40)
-                        note(p)
-                    }
-                    Week(plan: p).frame(height: big ? 76 : 64)
-                    liftsXL(p, big: big)
+                let weekH: CGFloat = week ? min(150, max(124, g.size.height * 0.26)) : 0
+                VStack(alignment: .leading, spacing: 10) {
+                    top(p)
+                    if week { Week(plan: p, paint: paint).frame(height: weekH) }
+                    lifts(p, height: g.size.height - 94 - (week ? weekH + 10 : 0))
                 }
             }
         }
     }
 
-    /// With last time under each lift if they all fit, else without.
-    private func liftsXL(_ p: Plan, big: Bool = false) -> some View {
-        ViewThatFits(in: .vertical) {
-            liftList(p, last: true, big: big)
-            liftList(p, last: false, big: big)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func liftList(_ p: Plan, last: Bool, big: Bool) -> some View {
-        let size: CGFloat = big ? 16 : 14
-        return VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(p.lifts.enumerated()), id: \.offset) { i, l in
-                if i > 0 { Rectangle().fill(Look.ink3.opacity(0.25)).frame(height: 0.5) }
-                VStack(alignment: .leading, spacing: big ? 4 : 2) {
-                    row(l, size: size)
-                    if last, let t = l.last {
-                        Text(t)
-                            .font(Look.mono(big ? 11 : 10))
-                            .foregroundStyle(Look.ink3)
-                            .lineLimit(1)
-                            .padding(.leading, size * 4.6 + 8)
-                    }
-                }
-                .padding(.vertical, last ? 6 : 8)
-                .frame(maxHeight: big ? CGFloat.infinity : nil)
+    /// Each lift gets an even share of the height, up to 64 points: bigger type from 44,
+    /// and last time under the name from 58.
+    private func lifts(_ p: Plan, height: CGFloat) -> some View {
+        let h = min(64, height / CGFloat(max(p.lifts.count, 1)))
+        let size: CGFloat = h >= 44 ? 15 : 13
+        let last = h >= 58
+        return VStack(spacing: 0) {
+            ForEach(Array(p.lifts.enumerated()), id: \.offset) { _, l in
+                line(l, size: size, last: last, two: h >= 40).frame(height: max(h, 1))
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 
 /// This week, Monday first, as the Claude-app widget has it: each day's lift or match, a
-/// tick on a lift done this week, the planned day lit, today outlined.
+/// tick on a lift done this week, the day he's owed lit, today outlined. See-through cells,
+/// so they read on a clear Home Screen too (Paint).
 struct Week: View {
     let plan: Plan
+    let paint: Paint
 
     var body: some View {
         let monday = plan.today - Plan.off(Plan.weekday(plan.today))
-        HStack(spacing: 5) {
-            ForEach(0..<7, id: \.self) { i in
-                cell(monday + i, monday: monday)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("This week").font(.system(size: 15)).foregroundStyle(paint.ink2).lineLimit(1)
+            HStack(spacing: 6) {
+                ForEach(0..<7, id: \.self) { i in
+                    cell(monday + i, monday: monday)
+                }
             }
+            .frame(maxHeight: .infinity)
         }
     }
 
@@ -324,30 +344,35 @@ struct Week: View {
         let ball = lift == nil ? Plan.ball[wd] : nil
         let did = lift.map { !next && (plan.done[$0] ?? Int.min) >= monday } ?? false
         let tag = lift.map { Plan.tags[$0] ?? "" } ?? ball.map { Plan.side($0.kind) } ?? "–"
-        let ink = next ? Look.ground : (past && !did ? Look.ink3 : Look.ink)
-        return VStack(spacing: 2) {
+        let fg = next ? paint.onLit : paint.ink
+        return VStack(spacing: 4) {
             Text(Plan.say(x, "EEEEE"))
-                .font(Look.mono(10))
-                .foregroundStyle(next ? Look.ground : Look.ink3)
+                .font(.system(size: 13))
+                .foregroundStyle(next ? paint.onLit : paint.ink2)
             Text(Plan.say(x, "d"))
-                .font(Look.display(18))
-                .foregroundStyle(ink)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(fg)
             Spacer(minLength: 0)
             if did {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(Look.accent)
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(paint.accent)
                     .widgetAccentable()
-            } else {
-                Text(tag)
-                    .font(Look.mono(11, .semibold))
-                    .foregroundStyle(ink)
+            } else if ball != nil {
+                Image(systemName: "soccerball")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(past ? paint.ink3 : paint.ink2)
             }
+            Text(tag)
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(past && !did ? paint.ink3 : fg)
         }
-        .padding(.vertical, 6)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .padding(.vertical, 10)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(next ? Look.accent : Look.surface2))
-        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-            .stroke(x == plan.today ? Look.ink : Color.clear, lineWidth: 1.5))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(next ? paint.lit : paint.well))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .strokeBorder(x == plan.today ? paint.ink : Color.clear, lineWidth: 2))
     }
 }
