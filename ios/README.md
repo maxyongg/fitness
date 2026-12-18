@@ -311,7 +311,11 @@ colours and faces, `Info.plist`); `Shared/` holds what both targets compile. The
   both widgets now offer it (`Sizes.all` in `Widgets.swift`, behind iOS 27.2, the SDK the
   runner builds with) and draw their XL view for it. Upright and over 480 points tall,
   Next session goes bigger and spreads the lifts down the page; Last night's chart takes
-  the height. Check: the XL in the gallery, and how both fill the page.
+  the height. Check: the XL in the gallery, and how both fill the page. **Uploaded
+  2026-12-18**; the compile proves the SDK has the size. His word on seeing no XL in 23:
+  "the xl size i'm talking about is for iphone duo specifically i believe". Reports say
+  the iPad's XL shows on the Duo's inner screen in landscape, as on an iPad, and the 4×6
+  on any iPhone on iOS 27; 24 offers both, so look in both orientations.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
