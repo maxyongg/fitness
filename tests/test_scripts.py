@@ -282,7 +282,19 @@ def represcribed(repo, latest, **change):
     return r
 
 
+def caught_up(repo):
+    """RX.after on the newest lift in the copied log, as after a night's re-prescription.
+    The live repo is behind from a save until 22:00, and so is its copy."""
+    log = (repo / "log.md").read_text(encoding="utf-8")
+    lifts = [h for h in re.findall(r"^## (\d{4}-\d{2}-\d{2}) · \w+ · (.+?)\s*$", log, re.M)
+             if h[1] != "Football" and not h[1].startswith("Own:")]
+    r = rx(repo)
+    r["after"] = " ".join(lifts[-1])
+    (repo / "rx.json").write_text(json.dumps(r, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def test_pending_after_a_drain(repo):
+    caught_up(repo)
     assert "pending=false" in run(repo, "represcribe.py", "pending").stdout
     drained(repo)
     assert "pending=true" in run(repo, "represcribe.py", "pending").stdout
