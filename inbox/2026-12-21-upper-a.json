@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-21",
+  "session": "Upper A",
+  "session_id": "upper_a",
+  "exercises": [
+    {
+      "name": "Incline Bench Press (Barbell)",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 40
+        },
+        {
+          "reps": 5,
+          "weight": 72.5
+        },
+        {
+          "reps": 5,
+          "weight": 72.5
+        },
+        {
+          "reps": 5,
+          "weight": 72.5
+        },
+        {
+          "reps": 10,
+          "weight": 50
+        }
+      ],
+      "weight": 72.5
+    },
+    {
+      "name": "Pull Up",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 11
+        },
+        {
+          "reps": 7,
+          "weight": 11
+        },
+        {
+          "reps": 5,
+          "weight": 11
+        }
+      ],
+      "weight": 0,
+      "bodyweight": true
+    },
+    {
+      "name": "Chest Fly",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 67.5
+        },
+        {
+          "reps": 12,
+          "weight": 67.5
+        },
+        {
+          "reps": 12,
+          "weight": 67.5
+        }
+      ],
+      "weight": 67.5
+    },
+    {
+      "name": "Reverse Fly (Machine)",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 47.5
+        },
+        {
+          "reps": 12,
+          "weight": 47.5
+        },
+        {
+          "reps": 12,
+          "weight": 47.5
+        }
+      ],
+      "weight": 47.5
+    },
+    {
+      "name": "Lateral Raise",
+      "sets": [
+        {
+          "reps": 17,
+          "weight": 7
+        },
+        {
+          "reps": 17,
+          "weight": 7
+        },
+        {
+          "reps": 15,
+          "weight": 7
+        }
+      ],
+      "weight": 7
+    },
+    {
+      "name": "One Handed Triceps Pull",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 12.5
+        },
+        {
+          "reps": 10,
+          "weight": 12.5
+        },
+        {
+          "reps": 12,
+          "weight": 10
+        }
+      ],
+      "weight": 12.5
+    }
+  ],
+  "notes": "superset chest fly / reverse fly and lateral raise / triceps pull",
+  "extra": ""
+}
