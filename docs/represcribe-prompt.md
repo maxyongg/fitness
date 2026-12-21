@@ -29,6 +29,9 @@ him.
   re-prescribe from or a reading on a programme lift. `RX.after` never names one.
 - An entry marked `short version` was the page's flat-day session: the slots left out
   weren't skipped, so don't read them as missing.
+- A `superset: A + B` line (from 2026-12-21) names exercises done back to back, with the
+  rest only after each round. A set that drops there is the short rest, not a stall: in
+  `plan.md`'s words, the third set stops counting toward the pin.
 
 ## The load review
 

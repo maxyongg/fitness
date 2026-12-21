@@ -313,11 +313,14 @@ function formatSession(s) {
   }
   if (s.notes && s.notes !== "Imported from Strong") lines.push("Note: " + s.notes);
 
-  let lastGroup = 0;
+  // Every exercise in a superset carries its number, so the pairs read (2026-12-21: the
+  // page makes them now, not only Strong imports; before, only the first was marked).
   for (const ex of s.exercises) {
-    const ss = ex.supersetGroup && ex.supersetGroup !== lastGroup ? " [superset]" : "";
-    lastGroup = ex.supersetGroup || 0;
+    const ss = ex.supersetGroup ? " [superset " + ex.supersetGroup + "]" : "";
     lines.push("- " + ex.name + ss + " — " + formatSets(ex) + (ex.notes ? " (" + ex.notes + ")" : ""));
+  }
+  if (s.exercises.some((ex) => ex.supersetGroup)) {
+    lines.push("Supersets: the exercises with the same [superset n] were done back to back, round by round, resting after each round, not between them.");
   }
   if (s.extra) lines.push("Extra (unprescribed work): " + s.extra);
   return lines.join("\n");

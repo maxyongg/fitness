@@ -137,6 +137,38 @@ felt good
     assert git(repo, "status", "--porcelain", "rx.json", "plan.md") == ""
 
 
+def test_drain_writes_supersets(repo):
+    """The page's supersets (2026-12-21) go into the log as one line each, under the note,
+    and the exercise lines stay as they were, so every parser still reads them."""
+    date = next_date(newest_log_date(repo), 0)
+    data = upper_a(date)
+    data["exercises"].insert(3, {"name": "Reverse Fly (Machine)", "weight": 47.5,
+                                 "sets": [{"weight": 47.5, "reps": 12}] * 3})
+    data["exercises"][2]["supersetGroup"] = 1
+    data["exercises"][3]["supersetGroup"] = 1
+    data["exercises"][4]["supersetGroup"] = 2   # a superset of one: nothing to write
+    inbox(repo, f"{date}-upper-a.json", data)
+    r = run(repo, "drain.py")
+    assert "Superset: Chest Fly + Reverse Fly (Machine)" in r.stdout
+
+    log = (repo / "log.md").read_text(encoding="utf-8")
+    assert f"""## {date} · Mon · Upper A
+note: felt good
+superset: Chest Fly + Reverse Fly (Machine)
+- Incline Bench Press (Barbell) — 50kg × 10 (warm-up), 72.5kg × 8, 7, 6, 50kg × 10""" in log
+    assert "- Chest Fly — 67.5kg × 12, 12, 12\n- Reverse Fly (Machine) — 47.5kg × 12, 12, 12\n" in log
+    assert state(repo)["last_session"]["supersets"] == [["Chest Fly", "Reverse Fly (Machine)"]]
+    # The load review still reads all five exercises of the session.
+    sys.path.insert(0, str(repo))
+    try:
+        import review as rv
+        entry = [e for e in rv.parse_log(log) if e["date"] == date][0]
+    finally:
+        sys.path.remove(str(repo))
+        sys.modules.pop("review", None)
+    assert len(entry["exs"]) == 5
+
+
 def test_state_json_review_comes_last(repo):
     """CLAUDE.md's logging mode reads state.json down to its `review` key: everything a logging
     session needs has to sit above it."""

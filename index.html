@@ -159,6 +159,14 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .slot-n svg { width: 14px; height: 14px; display: none; }
 .slot.done .slot-n { color: var(--accent); }
 .slot.done .slot-n svg { display: block; }
+/* A superset (2026-12-21): an accent edge down its exercises, held close together. */
+.slots .slot.ss:not(.removed) { border-left: 3px solid var(--accent); }
+.slot.ss-first, .slot.ss-mid { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+.slot.ss-mid, .slot.ss-last { border-top-left-radius: 5px; border-top-right-radius: 5px; margin-top: -6px; }
+.ss-k { margin-left: auto; font-family: var(--font-m); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); white-space: nowrap; }
+.sheet-sub { padding: 14px 20px 6px; border-top: 1px solid var(--rule); font-family: var(--font-m); font-size: 10px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 /* Taken out for today: a line, and the way back. */
 .slot.removed { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: none;
   border-style: dashed; }
@@ -1749,24 +1757,138 @@ function renderReview() {
 var ADDED = 100;
 var plan = blankPlan();
 
-function blankPlan() { return { removed: {}, added: [], nsets: {} }; }
+function blankPlan() { return { removed: {}, added: [], nsets: {}, ss: [] }; }
 
 function draftPlan(sid) {
   var d = null;
   try { d = JSON.parse(localStorage.getItem(draftKey(sid)) || "null"); } catch (e) {}
   var p = d && d.v && d.v.plan && Date.now() - d.t <= DRAFT_TTL ? d.v.plan : null;
-  return p ? { removed: p.removed || {}, added: p.added || [], nsets: p.nsets || {} } : blankPlan();
+  return p ? { removed: p.removed || {}, added: p.added || [], nsets: p.nsets || {}, ss: p.ss || [] } : blankPlan();
 }
 
 function planUsed() {
-  return Object.keys(plan.removed).length || plan.added.length || Object.keys(plan.nsets).length;
+  return Object.keys(plan.removed).length || plan.added.length || Object.keys(plan.nsets).length || plan.ss.length;
 }
 
-/* The slots on screen, in order: the programme's, then today's additions (own: its list). */
-function slotIds() {
+/* The slots in the programme's order, then today's additions (own: its list). */
+function baseIds() {
   if (cur === "own") return own.exercises.map(function(x, i) { return i; });
   return RX.sessions[cur].exercises.map(function(ex, i) { return i; })
     .concat(plan.added.map(function(a) { return ADDED + a.id; }));
+}
+
+/* The slots on screen, in order: as baseIds(), with each superset together where its
+   first exercise is. */
+function slotIds() {
+  var base = baseIds(), out = [], seen = {};
+  base.forEach(function(i) {
+    if (seen[i]) return;
+    var g = ssOf(i);
+    (g ? base.filter(function(j) { return g.indexOf(j) !== -1; }) : [i]).forEach(function(j) {
+      if (!seen[j]) { seen[j] = true; out.push(j); }
+    });
+  });
+  return out;
+}
+
+/* ---- supersets (2026-12-21) ----
+
+   Exercises done back to back, round by round, with the rest after the round (his ask,
+   2026-12-21: until then he noted them by hand). Made from an exercise's sheet, "Superset
+   with…", for today only, as a swap to anything is: kept in the session's draft (plan.ss)
+   or with the own workout (own.ss), each a list of slot ids. On screen and in the save
+   they sit together, in the programme's order, where the first of them is. A tick starts
+   the rest only once every exercise in it has that round's set ticked. Saved as each
+   exercise's `supersetGroup`, as the Import tab saves Strong's; drain.py writes a
+   `superset:` line into the log, so a set cut short by the short rest reads as that. */
+function ssList() { return cur === "own" ? (own && own.ss) || [] : plan.ss || []; }
+
+function ssOf(i) {
+  var l = ssList();
+  for (var g = 0; g < l.length; g++) if (l[g].indexOf(i) !== -1) return l[g];
+  return null;
+}
+
+/* The superset without slot i; one left on its own is no superset. */
+function ssWithout(list, i) {
+  return (list || []).map(function(g) { return g.filter(function(j) { return j !== i; }); })
+    .filter(function(g) { return g.length > 1; });
+}
+
+function slotName(i) {
+  if (cur === "own") return own.exercises[i] ? own.exercises[i].name : "";
+  if (i >= ADDED) { var a = addedOf(i); return a ? a.name : ""; }
+  return getActiveName(cur, i);
+}
+
+/* Slots i and j into one superset: one joins the other's, two become one, or the two
+   start one. */
+function ssLink(i, j) {
+  var ids = baseIds();
+  if (i === j || ids.indexOf(i) === -1 || ids.indexOf(j) === -1 || isRemoved(i) || isRemoved(j)) return;
+  ssChange(function(list) {
+    var of = function(x) { return list.filter(function(g) { return g.indexOf(x) !== -1; })[0] || null; };
+    var gi = of(i), gj = of(j);
+    if (gi && gi === gj) return list;
+    if (gi && gj) { list = list.filter(function(g) { return g !== gj; }); gj.forEach(function(x) { gi.push(x); }); }
+    else if (gi) gi.push(j);
+    else if (gj) gj.push(i);
+    else list.push([i, j]);
+    return list;
+  });
+}
+
+function ssUnlink(i) { if (ssOf(i)) ssChange(function(list) { return ssWithout(list, i); }); }
+
+function ssChange(fn) {
+  var copy = function(l) { return (l || []).map(function(g) { return g.slice(); }); };
+  if (cur === "own") return ownChange(function() { own.ss = fn(copy(own.ss)); });
+  saveDraft();
+  plan.ss = fn(copy(plan.ss));
+  saveDraft();
+  rerender();
+}
+
+/* The round is done: every other exercise in the superset has set k ticked, or has no
+   set k, or isn't on today's sheet. Until then a tick starts no rest. */
+function ssRoundDone(i, k) {
+  var g = ssOf(i);
+  return !g || g.every(function(j) {
+    return j === i || isRemoved(j) || !inShort(j) || k >= setCount(j) || !!elValue("d-" + j + "-" + k);
+  });
+}
+
+/* Slot i's superset, for its card, the app and its sheet: where it sits in it, who with,
+   and every other exercise on today's sheet it could be done with. */
+function ssState(i) {
+  var all = slotIds(), ids = all.filter(function(j) { return !isRemoved(j) && inShort(j); }), g = ssOf(i);
+  var out = { pos: "", label: "", group: 0, options: ids.filter(function(j) { return j !== i; }).map(function(j) {
+    return { i: j, no: all.indexOf(j) + 1, name: slotName(j), on: !!g && g.indexOf(j) !== -1 };
+  }) };
+  if (!g) return out;
+  var live = ids.filter(function(j) { return g.indexOf(j) !== -1; }), at = live.indexOf(i);
+  if (at === -1 || live.length < 2) return out;
+  out.pos = at === 0 ? "first" : at === live.length - 1 ? "last" : "mid";
+  out.label = "Superset with " + live.filter(function(j) { return j !== i; }).map(slotName).join(" + ");
+  out.group = ssList().indexOf(g) + 1;
+  return out;
+}
+
+/* supersetGroup on the saved exercises: 1, 2… in the order they appear, for a superset
+   with two or more of them saved. */
+function ssMark(list) {
+  var seen = [];
+  list.forEach(function(e) {
+    if (!e.ss) return;
+    var count = list.filter(function(x) { return x.ss === e.ss; }).length;
+    if (count > 1) {
+      var at = seen.indexOf(e.ss);
+      if (at === -1) { seen.push(e.ss); at = seen.length - 1; }
+      e.supersetGroup = at + 1;
+    }
+  });
+  list.forEach(function(e) { delete e.ss; });
+  return list;
 }
 
 function addedOf(i) { return plan.added.filter(function(a) { return ADDED + a.id === i; })[0] || null; }
@@ -1880,7 +2002,7 @@ function exCard(info, no) {
       + '<span class="rm-t"><s>' + esc(info.name) + '</s> · out for today</span>'
       + '<button onclick="restoreSlot(' + i + ')">Put back</button></article>';
   }
-  var ex = info.ex, prog = !!ex && !info.swapped;
+  var ex = info.ex, prog = !!ex && !info.swapped, ss = ssState(i);
   /* The kind opens the slot's sheet: its swaps, any exercise, out for today. No ··· (2026-12-17). */
   var kick = '<button class="kick" onclick="openSlotSheet(' + i + ')" aria-label="' + esc(info.kick)
     + ': swap or take out">' + esc(info.kick) + ICON_SWAP + '</button>';
@@ -1892,11 +2014,12 @@ function exCard(info, no) {
   }
   /* Gym-first (2026-12-17): name, target, today's line, then the sets. Why and last time
      are a tap away; the Previous column has last time's sets already. */
-  var h = '<article class="slot ' + (info.anchor ? "anchor" : "rotate") + '" id="slot-' + i + '"' + (info.bw ? ' data-bw="1"' : '') + '>'
+  var h = '<article class="slot ' + (info.anchor ? "anchor" : "rotate") + (ss.pos ? " ss ss-" + ss.pos : "") + '" id="slot-' + i + '"' + (info.bw ? ' data-bw="1"' : '') + '>'
     + '<button class="fold-row" onclick="unfoldSlot(' + i + ')" aria-label="' + esc(info.name) + ', done. Open it">'
     + '<span class="ck">' + ICON_CHECK + '</span><span class="n">' + esc(info.name) + '</span><span class="r" id="fr-' + i + '"></span></button>'
     + '<div class="slot-body">'
-    + '<div class="slot-top"><button class="slot-n" onclick="foldSlot(' + i + ')" tabindex="-1">' + no + ICON_CHECK + '</button>' + kick + '</div>'
+    + '<div class="slot-top"><button class="slot-n" onclick="foldSlot(' + i + ')" tabindex="-1">' + no + ICON_CHECK + '</button>' + kick
+    + (ss.pos ? '<span class="ss-k" title="' + esc(ss.label) + '">Superset</span>' : '') + '</div>'
     + '<h2 class="ex">' + esc(info.name) + '</h2>' + tgt;
   if (info.swapped) {
     h += '<div class="swapped" id="sw-' + i + '">Swapped from ' + esc(ex.name) + (info.free ? ' for today' : '') + '</div>';
@@ -2029,7 +2152,10 @@ function tickSet(i, k) {
   }
   refreshProgress();
   saveDraft();
-  if (d.value) restStart(i, k);
+  if (d.value) {
+    /* In a superset the rest is after the round: a set mid-round ends any rest running. */
+    if (ssRoundDone(i, k)) restStart(i, k); else restStop();
+  }
   else if (rest && rest.i === i && rest.k === k) restStop();   /* a tick taken back: its rest goes too */
 }
 
@@ -2116,7 +2242,10 @@ function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(s
 function restStart(i, k) {
   var secs = restSecs();
   if (!secs || (progOf > 0 && progLogged >= progOf)) return restStop();
-  rest = { end: Date.now() + secs * 1000, secs: secs, i: i, k: k, label: "After set " + (k + 1) + " · " + slotInfo(i).name };
+  var g = ssOf(i), label = g ? "After round " + (k + 1) + " · " + slotIds().filter(function(j) {
+    return g.indexOf(j) !== -1 && !isRemoved(j);
+  }).map(slotName).join(" + ") : "After set " + (k + 1) + " · " + slotInfo(i).name;
+  rest = { end: Date.now() + secs * 1000, secs: secs, i: i, k: k, label: label };
   restKeep();
   restDraw();
 }
@@ -2339,6 +2468,7 @@ function removeSlot(i, sure) {
   for (var k = 0; k < setCount(i); k++) clearSet(i, k);
   if (i >= ADDED) plan.added = plan.added.filter(function(a) { return ADDED + a.id !== i; });
   else plan.removed[i] = true;
+  plan.ss = ssWithout(plan.ss, i);
   saveDraft();
   rerender();
 }
@@ -2547,7 +2677,7 @@ function renderOwn() {
     + '<p class="brief-text">' + esc(OWN_TEXT) + '</p>'
     + '<div class="stats"><span><b>' + own.exercises.length + '</b> exercises</span>'
     + '<span><b id="prog">0</b> of <b id="st-of">' + total + '</b> sets</span></div></section>';
-  h += '<div class="slots">' + own.exercises.map(function(x, i) { return exCard(slotInfo(i), i + 1); }).join("") + '</div>'
+  h += '<div class="slots">' + slotIds().map(function(i, n) { return exCard(slotInfo(i), n + 1); }).join("") + '</div>'
     + '<button class="btn btn-ghost own-add" onclick="openAddSheet()">+ Add exercise</button>';
   h += '<div class="sec">Time and effort</div><div class="block">'
     + '<div class="own-min"><label class="kg"><input type="number" id="own-min" inputmode="numeric" placeholder="–" value="'
@@ -2593,7 +2723,11 @@ function ownRemove(i, sure) {
   if (!x) return;
   ownSync();
   if (!sure && x.sets.some(function(st) { return st.done; }) && !confirm("Remove " + x.name + "? Its ticked sets go with it.")) return;
-  ownChange(function() { own.exercises.splice(i, 1); });
+  ownChange(function() {
+    own.exercises.splice(i, 1);
+    /* the ones after it move up a place, in its supersets too */
+    own.ss = ssWithout(own.ss, i).map(function(g) { return g.map(function(j) { return j > i ? j - 1 : j; }); });
+  });
 }
 function ownSets(i, d) {
   ownChange(function() {
@@ -2629,10 +2763,11 @@ function openAddSheet() {
 function collectOwn() {
   ownSync();
   var exercises = [];
-  own.exercises.forEach(function(x, i) {
-    var sets = tickedSets(i);
-    if (sets.length) exercises.push(entryOf(x.name, sets, slotInfo(i).bw));
+  slotIds().forEach(function(i) {
+    var sets = tickedSets(i), e;
+    if (sets.length) { e = entryOf(own.exercises[i].name, sets, slotInfo(i).bw); e.ss = ssOf(i); exercises.push(e); }
   });
+  ssMark(exercises);
   var name = (own.name || "").trim(), min = parseInt(own.minutes) || 0, eff = own.effort || null;
   return {
     date: isoDate(new Date()),
@@ -2746,6 +2881,7 @@ function openSlotSheet(idx) {
       + (o.prescribed ? '<span class="so-tag">Prescribed</span>' : '')
       + '<span class="so-check">' + (o.active ? "✓" : "") + '</span></div>';
   }).join("") : "")
+    + ssSheetRows(idx)
     + '<div class="sheet-opt x" onclick="sheetAct(0)"><span class="so-name">' + (prog ? "Out for today" : "Remove exercise") + '</span></div>';
   document.documentElement.classList.add("sheet-open");
   document.getElementById("rotate-bg").classList.add("show");
@@ -2753,6 +2889,29 @@ function openSlotSheet(idx) {
   sheet.scrollTop = 0;
   var t = rotateTarget;
   setTimeout(function() { if (rotateTarget === t) renderExList(); }, 360);
+}
+
+/* The sheet's supersets: every other exercise on today's sheet, ticked if in this one's;
+   a tap adds it, or takes a ticked one out. Then leaving it, when in one. */
+function ssSheetRows(idx) {
+  var ss = ssState(idx);
+  if (!ss.options.length) return "";
+  return '<div class="sheet-sub">Superset with</div>' + ss.options.map(function(o) {
+    return '<div class="sheet-opt" onclick="sheetSS(' + o.i + ')"><span class="so-name">' + esc(o.name)
+      + (o.on ? '<small>In this superset · tap to take it out</small>' : '') + '</span>'
+      + '<span class="so-check">' + (o.on ? "✓" : "") + '</span></div>';
+  }).join("")
+    + (ss.pos ? '<div class="sheet-opt" onclick="sheetSS(-1)"><span class="so-name">Leave the superset</span></div>' : '');
+}
+
+function sheetSS(j) {
+  var t = rotateTarget;
+  closeRotateSheet();
+  if (!t || t.mode !== "swap") return;
+  var g = ssOf(t.idx);
+  if (j < 0) ssUnlink(t.idx);
+  else if (g && g.indexOf(j) !== -1) ssUnlink(j);
+  else ssLink(t.idx, j);
 }
 
 function sheetAct(d) {
@@ -2953,8 +3112,9 @@ function collectData() {
   slotIds().forEach(function(i) {
     if (isRemoved(i) || !inShort(i)) return;
     var sets = tickedSets(i);
-    if (sets.length) { var info = slotInfo(i); exercises.push(entryOf(info.name, sets, info.bw)); }
+    if (sets.length) { var info = slotInfo(i), e = entryOf(info.name, sets, info.bw); e.ss = ssOf(i); exercises.push(e); }
   });
+  ssMark(exercises);
 
   var data = {
     date: isoDate(new Date()),
@@ -6476,7 +6636,10 @@ function slotState(i, no) {
       return { kg: elValue("w-" + id), kgHint: row.kg || (info.bw ? "BW" : ""), reps: elValue("s-" + id),
         repsHint: row.reps || (info.amrap ? "max" : ""), prev: row.prev, fill: !!row.pr, done: !!elValue("d-" + id) };
     }),
-    options: ex ? rotateOptions(cur, i) : []
+    options: ex ? rotateOptions(cur, i) : [],
+    /* Its superset (2026-12-21): `pos` first, mid or last ("" for none), `label` who with,
+       `options` every other exercise on today's sheet, `on` those in it already. */
+    superset: info.removed ? null : ssState(i)
   };
 }
 
@@ -6562,6 +6725,9 @@ function trainAct(a) {
     case "sets": changeSets(+a.i, +a.delta); break;
     case "remove": removeSlot(+a.i, true); break;
     case "restore": if (cur !== "own") restoreSlot(+a.i); break;
+    /* supersets (2026-12-21): slot `with` joins slot i's, and slot i leaves its own */
+    case "superset": if (cur === "own" || RX.sessions[cur]) ssLink(+a.i, +a["with"]); break;
+    case "unsuperset": if (cur === "own" || RX.sessions[cur]) ssUnlink(+a.i); break;
     case "add": if (a.name) { if (cur === "own") ownAdd(String(a.name)); else if (RX.sessions[cur]) sessAdd(String(a.name)); } break;
     case "notes": set("notes", a.value); break;
     case "extra": set("extra", a.value); break;

@@ -38,6 +38,16 @@ named by him and marked `Own:`. Minutes, effort and load appear when he gave the
 They count as training done, but they are off the programme: the load review, the
 next-session picker and the nightly re-prescription leave them out, like football.
 
+Supersets made in the page (from 2026-12-21) get one line each under the note, naming the
+exercises done back to back, round by round, with the rest after the round. The exercise
+lines don't change:
+
+```
+superset: Chest Fly + Reverse Fly (Machine)
+```
+
+Earlier supersets are only in the notes ("superset chest fly / reverse fly").
+
 Exercises are listed in the order they were performed. That ordering is data in this
 project, not formatting — do not sort or regroup it.
 

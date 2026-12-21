@@ -108,6 +108,7 @@ def to_log_entry(data):
         notes_parts.append("short version")
     if notes_parts:
         lines.append(" | ".join(notes_parts))
+    lines.extend(f"superset: {' + '.join(names)}" for names in supersets(data))
 
     for ex in data.get("exercises", []):
         line = format_exercise(ex)
@@ -118,6 +119,20 @@ def to_log_entry(data):
         lines.append(f"- Extra: {extra}")
 
     return "\n".join(lines)
+
+
+def supersets(data):
+    """The exercises done as supersets, each a list of names in the order done: those
+    saved with the same `supersetGroup` (the phone page from 2026-12-21, and the Import
+    tab's Strong sessions). In the log, one `superset: A + B` line each, under the note:
+    done back to back, round by round, with the rest after the round, so a set that drops
+    there is the short rest, not a stall."""
+    groups = {}
+    for ex in data.get("exercises", []):
+        g = ex.get("supersetGroup")
+        if g:
+            groups.setdefault(g, []).append(ex["name"])
+    return [names for names in groups.values() if len(names) > 1]
 
 
 def format_exercise(ex):
@@ -275,6 +290,8 @@ def build_state(data, rx):
         "name": data.get("session", ""),
         "exercise_count": len(data.get("exercises", [])),
     }
+    if supersets(data):
+        state["last_session"]["supersets"] = supersets(data)
 
     top_sets = []
     for ex in data.get("exercises", []):
@@ -379,6 +396,8 @@ def build_editorial(data, state):
     lines = []
     lines.append(f"Session: {data['date']} {data.get('session', '')}")
     lines.append(f"Exercises: {len(data.get('exercises', []))}")
+    for names in supersets(data):
+        lines.append(f"Superset: {' + '.join(names)}")
 
     nxt = state.get("next_session", {})
     lines.append(f"Next: {nxt.get('name', '?')} ({nxt.get('expected_date', '?')})")
