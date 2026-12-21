@@ -103,6 +103,19 @@ after the one-off setup below.
   waits two animation frames, at most half a second; `Holder.hold`/`uncover`). For the
   still to match, each page view keeps its scroll place (`switchView`); tapping the tab
   that's up goes to its top.
+- **Supersets** (build 26; his ask, 2026-12-21: "need to add capability on the logger to
+  create supersets", the day he noted two by hand). An exercise's sheet has "Superset
+  with…", a list of the session's other exercises pushed in the same sheet (ticked if in
+  its superset; a tap adds one, or takes a ticked one out), and "Leave the superset" when
+  in one. The page keeps them, for that session only, in the draft (`plan.ss`, the own
+  workout's `own.ss`), and sits each one's cards together in the programme's order where
+  the first of them is. A card in one has "SUPERSET" at the top right and an accent edge
+  down its left (the outline's row too), 4 points from its partner. A tick starts the rest
+  only once every exercise in it has that round's set ticked; a tick mid-round ends any
+  rest running. Saved as each exercise's `supersetGroup`; `drain.py` writes a `superset:`
+  line into the log. Ops `superset {i, with}` and `unsuperset {i}`; each slot's state has
+  `superset` (`pos`, `label`, `options`). Builds before 26 draw no way to make one, but
+  show a superset's cards together and follow the rest rule (both are the page's).
 - **Fonts:** the page's Barlow Condensed (headings, titles) and IBM Plex Mono (labels,
   numbers) are bundled (`Matchday/Fonts/`, SIL Open Font Licence, the licences beside
   them) for the native screens and the title bars.
@@ -176,7 +189,8 @@ the page can call), `Health.swift` (HealthKit reads), `Keychain.swift`; the Trai
 is `Train.swift` (the screen), `TrainViews.swift` (its cards), `TrainState.swift` (the
 page's state as Swift types), `ExercisePicker.swift` (any exercise) and `Style.swift`
 (the page's colours and faces), `SlotSheet.swift` (an exercise's sheet),
-`SettingsSheet.swift` and `Rest.swift` (the rest bar and its notification), `Sync.swift` (build 19:
+`SettingsSheet.swift` and `Rest.swift` (the rest bar and its notification; `SlotSheet.swift`
+also holds `SupersetPicker`, build 26), `Sync.swift` (build 19:
 sends the watch's workouts and nights when Health wakes the app). `Widgets/` (build 22): the
 widget extension (`Widgets.swift` the bundle, `SessionWidget.swift`, `SleepWidget.swift`,
 `RestLive.swift`, `Plan.swift` the picker, `Store.swift` the reads, `Look.swift` the
@@ -339,6 +353,12 @@ colours and faces and `Paint`, `Refresh.swift` the ↻, `Info.plist`); `Shared/`
   opacity on a clear screen (deep solid, awake faintest). Check: the week reads on the
   clear Home Screen, ↻ spins and reloads, a tap elsewhere still opens Train or Sleep. **Uploaded
   2026-12-18**, compiled first time.
+- **Build 26, version 1.3** (2026-12-21): supersets (How it works). The page side went
+  first and works in Safari and any build. Not compiled here (no Claude session can run
+  Xcode): if the run fails, the log names the line. Check: on Upper A, Chest Fly's kind →
+  Superset with… → Reverse Fly; the two sit together with the edge and SUPERSET; a tick on
+  the fly's set 1 starts no rest, the reverse fly's does ("After round 1 · …"); Leave the
+  superset parts them; the saved session's log entry has the `superset:` line.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.

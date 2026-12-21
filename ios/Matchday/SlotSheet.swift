@@ -4,6 +4,8 @@ import UIKit
 /// the page's own sheet. The slot's own choices (its exercise, its alternatives, today's
 /// swap, the one on today ticked), then any exercise (the picker, pushed in the same sheet),
 /// then out for today. An added or own exercise has no choices: replace it, or remove it.
+/// Build 26: "Superset with…" (a list of the other exercises, pushed in the same sheet) and,
+/// in one, leaving it.
 /// A system sheet, half height to start, dragged up for more or down to close.
 @MainActor
 final class SlotSheet: UITableViewController {
@@ -12,16 +14,27 @@ final class SlotSheet: UITableViewController {
     private let exercises: () async -> [TrainExercise]
     private let swap: (String) -> Void
     private let remove: () -> Void
+    /// Supersets (build 26): the other exercises it could be done with, one picked from
+    /// them (added, or taken out if in it already), and leaving its own.
+    private let partners: [TrainSupersetOption]
+    private let join: (TrainSupersetOption) -> Void
+    private let leave: () -> Void
 
     init(slot: TrainSlot, exercises: @escaping () async -> [TrainExercise],
-         swap: @escaping (String) -> Void, remove: @escaping () -> Void) {
+         swap: @escaping (String) -> Void, remove: @escaping () -> Void,
+         join: @escaping (TrainSupersetOption) -> Void = { _ in }, leave: @escaping () -> Void = {}) {
         self.slot = slot
         options = (slot.options ?? []).filter { !($0.name ?? "").isEmpty }
+        partners = (slot.superset?.options ?? []).filter { $0.i != nil && !($0.name ?? "").isEmpty }
         self.exercises = exercises
         self.swap = swap
         self.remove = remove
+        self.join = join
+        self.leave = leave
         super.init(style: .insetGrouped)
     }
+
+    private var inSuperset: Bool { !(slot.superset?.pos ?? "").isEmpty }
 
     required init?(coder: NSCoder) { return nil }
 
@@ -58,14 +71,21 @@ final class SlotSheet: UITableViewController {
         }
     }
 
-    // Sections: the slot's choices (if any), any exercise, out.
-    private enum Part { case choices, any, out }
-    private var parts: [Part] { (options.isEmpty ? [] : [.choices]) + [.any, .out] }
+    // Sections: the slot's choices (if any), any exercise, supersets (if there's another
+    // exercise today), out.
+    private enum Part { case choices, any, superset, out }
+    private var parts: [Part] {
+        (options.isEmpty ? [] : [.choices]) + [.any] + (partners.isEmpty ? [] : [.superset]) + [.out]
+    }
 
     override func numberOfSections(in tableView: UITableView) -> Int { parts.count }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        parts[section] == .choices ? options.count : 1
+        switch parts[section] {
+        case .choices: return options.count
+        case .superset: return inSuperset ? 2 : 1
+        default: return 1
+        }
     }
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
@@ -75,6 +95,9 @@ final class SlotSheet: UITableViewController {
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         switch parts[section] {
         case .choices: return "For today. A choice that sticks stays chosen next time; anything else is today's only."
+        case .superset:
+            let how = "Back to back, round by round: the rest starts once the round is done. For today only."
+            return inSuperset ? (slot.superset?.label ?? "In a superset") + ". " + how : how
         case .out: return leaves ? nil : "Off today’s sheet, with a way to put it back. The programme doesn’t change."
         default: return nil
         }
@@ -104,6 +127,21 @@ final class SlotSheet: UITableViewController {
             c.imageProperties.tintColor = Style.accent
             cell.contentConfiguration = c
             cell.accessoryType = .disclosureIndicator
+        case .superset:
+            var c = cell.defaultContentConfiguration()
+            let first = indexPath.row == 0
+            c.text = first ? "Superset with…" : "Leave the superset"
+            c.textProperties.font = Style.body(17)
+            c.textProperties.color = Style.ink
+            if first {
+                c.secondaryText = "Do it back to back with another exercise today"
+                c.secondaryTextProperties.color = Style.ink3
+            }
+            c.image = UIImage(systemName: first ? "link" : "link.badge.minus")
+                ?? UIImage(systemName: first ? "link" : "minus.circle")
+            c.imageProperties.tintColor = Style.accent
+            cell.contentConfiguration = c
+            cell.accessoryType = first ? .disclosureIndicator : .none
         case .out:
             var c = cell.defaultContentConfiguration()
             c.text = leaves ? "Remove exercise" : "Out for today"
@@ -128,6 +166,11 @@ final class SlotSheet: UITableViewController {
             dismiss(animated: true) { swap(name) }
         case .any:
             Task { await openPicker() }
+        case .superset:
+            if indexPath.row == 0 { return openPartners() }
+            UISelectionFeedbackGenerator().selectionChanged()
+            let leave = self.leave
+            dismiss(animated: true) { leave() }
         case .out:
             let remove = self.remove
             dismiss(animated: true) { remove() }
@@ -144,6 +187,19 @@ final class SlotSheet: UITableViewController {
         navigationController?.pushViewController(picker, animated: true)
     }
 
+    /// "Superset with…": the other exercises, in this sheet.
+    private func openPartners() {
+        let list = SupersetPicker(options: partners) { [weak self] o in
+            guard let self else { return }
+            let join = self.join
+            self.dismiss(animated: true) { join(o) }
+        }
+        if let sheet = navigationController?.sheetPresentationController {
+            sheet.animateChanges { sheet.selectedDetentIdentifier = .large }
+        }
+        navigationController?.pushViewController(list, animated: true)
+    }
+
     /// As a sheet: half height, a grabber, dragged up for more.
     static func present(_ sheet: SlotSheet, from host: UIViewController) {
         let nav = UINavigationController(rootViewController: sheet)
@@ -156,5 +212,61 @@ final class SlotSheet: UITableViewController {
             s.preferredCornerRadius = 22
         }
         host.present(nav, animated: true)
+    }
+}
+
+/// "Superset with…" (build 26): every other exercise on today's sheet, in order, ticked if
+/// in this one's superset already. A tap adds it, or takes a ticked one out.
+@MainActor
+final class SupersetPicker: UITableViewController {
+    private let options: [TrainSupersetOption]
+    private let picked: (TrainSupersetOption) -> Void
+
+    init(options: [TrainSupersetOption], picked: @escaping (TrainSupersetOption) -> Void) {
+        self.options = options
+        self.picked = picked
+        super.init(style: .insetGrouped)
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        title = "Superset with"
+        tableView.backgroundColor = Style.ground
+    }
+
+    override func numberOfSections(in tableView: UITableView) -> Int { 1 }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { options.count }
+
+    override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
+        "The two sit together on the sheet, and the rest timer waits until both have that round’s set ticked."
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let o = options[indexPath.row]
+        let on = o.on ?? false
+        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundColor = Style.surface
+        var c = cell.defaultContentConfiguration()
+        c.text = o.name
+        c.textProperties.font = Style.display(21, semibold: true)
+        c.textProperties.color = Style.ink
+        if on {
+            c.secondaryText = "In this superset · tap to take it out"
+            c.secondaryTextProperties.font = Style.body(13)
+            c.secondaryTextProperties.color = Style.ink3
+        }
+        cell.contentConfiguration = c
+        cell.accessoryType = on ? .checkmark : .none
+        cell.tintColor = Style.accent
+        return cell
+    }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        UISelectionFeedbackGenerator().selectionChanged()
+        picked(options[indexPath.row])
     }
 }

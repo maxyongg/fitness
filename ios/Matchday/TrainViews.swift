@@ -522,6 +522,9 @@ final class SlotCard: CardView {
     private let check = UIImageView(image: UIImage(systemName: "checkmark"))
     private let numberTap = UIView()
     private let kick = UIButton(type: .custom)
+    /// In a superset (build 26): "SUPERSET" at the top right, and an accent edge down the left.
+    private let ssTag = Style.label(Style.mono(10), Style.accent, lines: 1)
+    private let ssEdge = UIView()
     private let name = Style.label(Style.display(27), Style.ink)
     private let target = Style.label(Style.body(15), Style.ink2)
     private let swapped = Style.label(Style.body(13), Style.amber)
@@ -566,7 +569,11 @@ final class SlotCard: CardView {
             self?.onKind()
         }, for: .touchUpInside)
         kick.heightAnchor.constraint(equalToConstant: 32).isActive = true
-        let top = Style.stack(.horizontal, 10, [numberTap, kick, UIView()])
+        ssTag.attributedText = Style.caps("Superset", Style.mono(10), Style.accent, kern: 1.2)
+        ssTag.setContentHuggingPriority(.required, for: .horizontal)
+        ssTag.setContentCompressionResistancePriority(.required, for: .horizontal)
+        ssTag.isHidden = true
+        let top = Style.stack(.horizontal, 10, [numberTap, kick, UIView(), ssTag])
         top.alignment = .center
 
         whyButton.addAction(UIAction { [weak self] _ in self?.togglePeek(why: true) }, for: .touchUpInside)
@@ -648,6 +655,20 @@ final class SlotCard: CardView {
         main.pin(to: self)
         body.isLayoutMarginsRelativeArrangement = true
         body.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 12, leading: 14, bottom: 8, trailing: 10)
+
+        // The superset's edge, clipped to the card's rounded corners.
+        clipsToBounds = true
+        ssEdge.backgroundColor = Style.accent
+        ssEdge.isHidden = true
+        ssEdge.isUserInteractionEnabled = false
+        addSubview(ssEdge)
+        ssEdge.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            ssEdge.topAnchor.constraint(equalTo: topAnchor),
+            ssEdge.bottomAnchor.constraint(equalTo: bottomAnchor),
+            ssEdge.leadingAnchor.constraint(equalTo: leadingAnchor),
+            ssEdge.widthAnchor.constraint(equalToConstant: 3),
+        ])
         registerForTraitChanges([UITraitUserInterfaceStyle.self], action: #selector(drawEdge))
     }
 
@@ -688,7 +709,11 @@ final class SlotCard: CardView {
             .font: Style.body(14, .semibold), .foregroundColor: x.anchor == true ? Style.accent : Style.ink3])
         kickText.append(NSAttributedString(string: "  ⇄", attributes: [.font: Style.body(14, .semibold), .foregroundColor: Style.accent]))
         kick.setAttributedTitle(kickText, for: .normal)
-        kick.accessibilityLabel = (x.kick ?? "") + ". Swap, or take it out"
+        kick.accessibilityLabel = (x.kick ?? "") + ". Swap, superset, or take it out"
+        let inSuperset = !(x.superset?.pos ?? "").isEmpty
+        ssTag.isHidden = !inSuperset
+        ssTag.accessibilityLabel = x.superset?.label
+        ssEdge.isHidden = !inSuperset
 
         name.attributedText = NSAttributedString(string: x.name ?? "", attributes: [.font: Style.display(27), .foregroundColor: Style.ink])
         let t = NSMutableAttributedString(string: x.target ?? "", attributes: [.font: Style.body(15, .semibold), .foregroundColor: Style.ink])
@@ -1845,6 +1870,8 @@ final class OutlineRow: UIControl {
     private let count = Style.label(Style.mono(12), Style.ink3, lines: 1)
     private let check = UIImageView(image: UIImage(systemName: "checkmark.circle.fill"))
     private let line = UIView()
+    /// In a superset (build 26): an accent edge, as on its card.
+    private let ssEdge = UIView()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -1873,6 +1900,17 @@ final class OutlineRow: UIControl {
             line.trailingAnchor.constraint(equalTo: trailingAnchor),
             line.heightAnchor.constraint(equalToConstant: 0.5),
         ])
+        ssEdge.backgroundColor = Style.accent
+        ssEdge.isUserInteractionEnabled = false
+        ssEdge.isHidden = true
+        addSubview(ssEdge)
+        ssEdge.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            ssEdge.topAnchor.constraint(equalTo: topAnchor),
+            ssEdge.bottomAnchor.constraint(equalTo: bottomAnchor),
+            ssEdge.leadingAnchor.constraint(equalTo: leadingAnchor),
+            ssEdge.widthAnchor.constraint(equalToConstant: 3),
+        ])
         isAccessibilityElement = true
         accessibilityTraits = .button
     }
@@ -1894,7 +1932,10 @@ final class OutlineRow: UIControl {
         count.textColor = ticked > 0 && !done ? Style.accent : Style.ink3
         count.isHidden = done
         check.isHidden = !done
-        accessibilityLabel = (x.name ?? "") + (out ? ", out for today" : done ? ", done" : ", \(ticked) of \(sets.count) sets")
+        ssEdge.isHidden = (x.superset?.pos ?? "").isEmpty
+        var said = (x.name ?? "") + (out ? ", out for today" : done ? ", done" : ", \(ticked) of \(sets.count) sets")
+        if !ssEdge.isHidden { said += ", in a superset" }
+        accessibilityLabel = said
     }
 
     override var isHighlighted: Bool { didSet { backgroundColor = isHighlighted ? Style.surface2 : .clear } }

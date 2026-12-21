@@ -101,6 +101,27 @@ struct TrainSlot: Decodable, Equatable {
     /// "kg", or "+kg" for a bodyweight exercise's added load.
     var unit: String?
     var sets: [TrainSet]?
+    /// Its superset (build 26); none for a slot out for today.
+    var superset: TrainSuperset?
+}
+
+/// Exercises done back to back, round by round, with the rest after the round (build 26,
+/// his ask 2026-12-21). For today only; the page keeps them and sits them together.
+struct TrainSuperset: Decodable, Equatable {
+    /// "first", "mid" or "last" in its superset; empty when it's in none.
+    var pos: String?
+    /// "Superset with Reverse Fly (Machine)".
+    var label: String?
+    var group: Int?
+    /// Every other exercise on today's sheet it could be done with; `on`, in its superset.
+    var options: [TrainSupersetOption]?
+}
+
+struct TrainSupersetOption: Decodable, Equatable {
+    var i: Int?
+    var no: Int?
+    var name: String?
+    var on: Bool?
 }
 
 /// A set row: what's typed, the grey numbers a tick takes, last time's set, and the tick.

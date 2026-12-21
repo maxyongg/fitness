@@ -425,8 +425,9 @@ final class TrainScreen: Holder {
     /// The slots and their set rows: a set added, a slot out or back, an exercise added.
     private func shapeOf(_ st: TrainState) -> String {
         if st.football != nil { return (st.cur ?? "") + "|football" }
+        // A superset made or left changes where its cards sit and how close (build 26).
         let key: (TrainSlot) -> String = { x in
-            "\(x.i ?? -1)" + (x.removed == true ? "x" : ":\(x.sets?.count ?? 0)")
+            "\(x.i ?? -1)" + (x.removed == true ? "x" : ":\(x.sets?.count ?? 0)") + (x.superset?.pos ?? "")
         }
         if let o = st.own { return "own|" + (o.exercises ?? []).map(key).joined(separator: ",") }
         return (st.cur ?? "") + "|" + (st.session?.exercises ?? []).map(key).joined(separator: ",")
@@ -468,6 +469,7 @@ final class TrainScreen: Holder {
                 content.addArrangedSubview(v)
                 slotViews.append(v)
             }
+            joinSupersets(o.exercises ?? [])
             content.addArrangedSubview(addButton)
             let t = OwnTimeCard(keys: keys)
             t.onMinutes = { [weak self] v in self?.act(["op": "own.minutes", "value": v]) }
@@ -493,6 +495,7 @@ final class TrainScreen: Holder {
                 content.addArrangedSubview(v)
                 slotViews.append(v)
             }
+            joinSupersets(s.exercises ?? [])
             content.addArrangedSubview(addButton)
             content.setCustomSpacing(22, after: addButton)
             let n = NotesPanel()
@@ -512,6 +515,14 @@ final class TrainScreen: Holder {
             content.setCustomSpacing(28, after: status)
         }
         place()
+    }
+
+    /// A superset's cards sit close together (build 26), as on the page.
+    private func joinSupersets(_ xs: [TrainSlot]) {
+        for (v, x) in zip(slotViews, xs) {
+            let pos = x.superset?.pos ?? ""
+            if pos == "first" || pos == "mid" { content.setCustomSpacing(4, after: v) }
+        }
     }
 
     /// Everything that changes without changing the shape: text, typed values, states.
@@ -675,14 +686,21 @@ final class TrainScreen: Holder {
         present(alert, animated: true)
     }
 
-    /// The exercise's sheet (SlotSheet.swift): its swaps, any exercise, out for today.
+    /// The exercise's sheet (SlotSheet.swift): its swaps, any exercise, its superset, out for
+    /// today. A partner picked joins this one's superset, or leaves it if in it already.
     private func openSheet(_ i: Int, card: SlotCard?) {
         guard presentedViewController == nil, let slot = card?.slot else { return }
         view.endEditing(true)
         UISelectionFeedbackGenerator().selectionChanged()
         let sheet = SlotSheet(slot: slot, exercises: { [weak self] in await self?.exerciseList() ?? [] },
                               swap: { [weak self] name in self?.act(["op": "swap", "i": i, "name": name]) },
-                              remove: { [weak self, weak card] in self?.remove(i, card: card) })
+                              remove: { [weak self, weak card] in self?.remove(i, card: card) },
+                              join: { [weak self] o in
+                                  guard let j = o.i else { return }
+                                  if o.on == true { self?.act(["op": "unsuperset", "i": j]) }
+                                  else { self?.act(["op": "superset", "i": i, "with": j]) }
+                              },
+                              leave: { [weak self] in self?.act(["op": "unsuperset", "i": i]) })
         SlotSheet.present(sheet, from: self)
     }
 
