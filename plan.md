@@ -99,7 +99,7 @@ The push-heavy upper day. Incline bench leads.
 |---|---|---|---|---|
 | 1 | **Anchor** | Incline Bench Press (Barbell) | 3 working × 5–8, then a back-off for reps | **72.5kg** from 12-21 (70 × 8, 8, 8 on 12-14 fired the rule; 70kg from 11-16, his pick) |
 | 2 | **Anchor** | Pull Up | 3 × AMRAP | **+11kg** from 12-14 (his pick; +10kg from 11-16, +5kg from 09-28) |
-| 3 | Rotate — chest isolation | **Chest Fly** · Cable Crossover · Incline Chest Press | 3 × 10–12, straight sets | **67.5kg** from 11-23 (ran it unaware: 12, 10, 10) |
+| 3 | Rotate — chest isolation | **Chest Fly** · Cable Crossover · Incline Chest Press | 3 × 10–12 (superset with slot 4 fine: 12s ×3 on 12-21) | **67.5kg** from 11-23 (ran it unaware: 12, 10, 10); 12s ×3 once more earns the next pin |
 | 4 | Rotate — rear delt | **Reverse Fly (Machine)** · Face Pull · ★ Bent-Over Rear-Delt Raise | 3 × 8–12 | **47.5kg** from 11-16 (his pick) |
 | 5 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 15–20, last set to failure (11-16) | **8kg** |
 | 6 | Rotate — triceps | **One Handed Triceps Pull** · Triceps Extension · ★ Skullcrusher | 3 × 10–12 | **12.5kg** from 11-30 (12s ×3 on 11-16 and 11-23) |
@@ -173,6 +173,15 @@ straight sets**, not a swap (the crossover is Thursday's chest isolation); if he
 superset, the third set stops counting toward the pin. Reverse fly a best, holds. Lateral
 raise 17s ×3 again, holds. Triceps pull 12.5 × 12, then 10kg × 12, 12: holds. Upper B 12-17
 unchanged.
+
+**2026-12-21.** 6h42, HRV 134. Supersetted fly/reverse fly and lateral raise/triceps pull.
+**Incline 72.5 × 5, 5, 5**, first run at the pin, in band: holds (70kg started at 5s too).
+Pull-ups +11 × 8, 7, 5, a best: hold. **Chest fly 67.5 and reverse fly 47.5 both 12, 12, 12**,
+top of band on every set for the first time, in the superset: so the superset no longer
+costs the third set, the fly's flat call is dropped, and one more such Monday earns each the
+next pin. Lateral raise ran 7kg × 17, 17, 15 (the log doesn't say why; the debrief
+asked): not a reading on 8kg, which stays the load. Triceps pull 12.5 × 12, 10, then 10 × 12:
+best yet, holds. Upper B 12-24 unchanged.
 
 ## Upper B — Thursday (~60 min)
 

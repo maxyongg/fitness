@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-17",
-  "after": "2026-12-17 Upper B",
-  "note": "Thursday: pull-ups 12, 10, 10, the best Thursday yet; crossover made 12s twice at 13.75kg, so it's 15kg next Thursday, and the row, pulldown, dips and curl hold. Still open for Sunday: with the RDL out, run a leg curl in that slot (seated if the gym has one, kneeling if not)?",
+  "asof": "2026-12-21",
+  "after": "2026-12-21 Upper A",
+  "note": "Monday: incline 72.5kg went 5, 5, 5, in band, and the chest fly and reverse fly made 12s on all three even supersetted, so both are one more such Monday from the next pin; Thursday is unchanged, crossover at 15kg. Still open for Sunday: with the RDL out, run a leg curl in that slot (seated if the gym has one, kneeling if not)?",
   "repo": "maxyongg/fitness",
   "workerUrl": "https://matchday-debrief.maxyongg.workers.dev",
   "schedule": {"1": "upper_a", "2": "football", "3": "rest", "4": "upper_b", "5": "football", "6": "upper_c", "0": "lower"},
@@ -24,8 +24,8 @@
           "reps": "5-8",
           "load": 72.5,
           "unit": "kg",
-          "last": "12-14 · 40kg × 10, then 70kg × 8, 8, 8, then 50kg × 10 back-off · 12-07 · 40kg × 10, then 70kg × 8, 8, 6, then 50kg × 12 back-off · 11-30 · 40kg × 10, then 70kg × 7, 7, 6, then 40kg × 12 back-off · 11-23 · 70kg × 6, 6, 6, then 50kg × 12 back-off · 11-16 · 70kg × 5, 5, 5, then 50kg × 10 back-off (felt strong) · 11-12 · 67.5kg × 7, 7, 7, then 50kg × 8 back-off (tired, unfed)",
-          "do": "72.5kg, three working sets in the 5-8 band, then your usual back-off: four sets in all. 70kg went 5s, 6s, 7, 7, 6, 8, 8, 6, then 8, 8, 8 on 12-14: every working set hit 8, so the rule fired. 5s or 6s at 72.5kg are in band; 8s on all three earn 75kg. If the first set is under 5, back to 70kg.",
+          "last": "12-21 · 40kg × 10, then 72.5kg × 5, 5, 5, then 50kg × 10 back-off · 12-14 · 40kg × 10, then 70kg × 8, 8, 8, then 50kg × 10 back-off · 12-07 · 40kg × 10, then 70kg × 8, 8, 6, then 50kg × 12 back-off · 11-30 · 40kg × 10, then 70kg × 7, 7, 6, then 40kg × 12 back-off · 11-23 · 70kg × 6, 6, 6, then 50kg × 12 back-off · 11-16 · 70kg × 5, 5, 5, then 50kg × 10 back-off (felt strong) · 11-12 · 67.5kg × 7, 7, 7, then 50kg × 8 back-off (tired, unfed)",
+          "do": "72.5kg, three working sets in the 5-8 band, then your usual back-off: four sets in all. 5, 5, 5 on 12-21, the first run at 72.5kg and in band, the same start 70kg had on 11-16 (5s, then 6s, 7s, 8s). It holds; 6s next, and 8s on all three earn 75kg. If the first set is under 5, back to 70kg.",
           "why": "The primary press. 67.5kg was earned on 09-28 and gave 7, 7, 7 on 11-12; 70kg on 11-16 was your call on a strong day, and a load you move to in band becomes the load. The design is three working sets and a back-off (4 × 5-8, last set a back-off); the back-off is for reps (your words, 09-28), so it doesn't count against the rule."
         },
         {
@@ -35,8 +35,8 @@
           "reps": "AMRAP-2",
           "load": 0,
           "unit": "BW",
-          "last": "12-14 · +11kg × 8, 7, 4, then BW × 4 (your pick over +10kg) · 12-07 · +10kg × 8, 8, 5, then BW × 3 · 11-30 · +10kg × 8, 7, 5 · 11-23 · +10kg × 8, 7, then BW × 7 · 11-16 · +10kg × 7, 7, then BW × 8 · 11-12 · +5kg × 8, 8, 8 · Thu 10-01 · +8kg × 8, 8, 8",
-          "do": "Slot 2, straight after the press. +11kg, the load you took on 12-14, as many clean reps as you have, three sets; a bodyweight set after is fine. 8, 7, 4 there against 8, 8, 5 at +10kg: the first set held, so the load stays and the third set is the one to build. If the first set is under 6, +10kg.",
+          "last": "12-21 · +11kg × 8, 7, 5 · 12-14 · +11kg × 8, 7, 4, then BW × 4 (your pick over +10kg) · 12-07 · +10kg × 8, 8, 5, then BW × 3 · 11-30 · +10kg × 8, 7, 5 · 11-23 · +10kg × 8, 7, then BW × 7 · 11-16 · +10kg × 7, 7, then BW × 8 · 11-12 · +5kg × 8, 8, 8 · Thu 10-01 · +8kg × 8, 8, 8",
+          "do": "Slot 2, straight after the press. +11kg, as many clean reps as you have, three sets; a bodyweight set after is fine. 8, 7, 4 on 12-14, then 8, 7, 5 on 12-21: a new best, the third set climbing. It holds; the third set is still the one to build. If the first set is under 6, +10kg.",
           "why": "27+ total for five sessions running re-added the 5kg on 09-28; +5kg gave 8, 8, 8 on 11-12 and you took +10kg on 11-16. Slot 2 matters: it gave 24–32 reps for five months, slot 5 gave 13–23."
         },
         {
@@ -48,10 +48,9 @@
           "unit": "kg",
           "slot": "Chest isolation",
           "alts": ["Cable Crossover", "Incline Chest Press"],
-          "last": "12-14 · 67.5kg × 12, 12, then 57.5kg × 12 (superset with the reverse fly, short rest) · 12-07 · 67.5kg × 12, 12, 8 · 11-30 · 67.5kg × 12, 10, 10 · 11-23 · 67.5kg × 12, 10, 10 (you thought it was 65kg) · 11-16 · 65kg × 10, 10, 10 · 11-12 · 65kg × 10, 10, 6 · 10-26 · 65kg × 10, 10, 4, then 57.5kg × 4 (tired, eccentric focus)",
-          "do": "67.5kg, three straight sets of 10–12, slow on the way down, full rest. 12, 12 on the first two sets for the second Monday running (12-07, 12-14); the third is the only gap, and 12-14 it went to 57.5kg because the superset cut the rest. 12s on all three twice earn the next pin. If the first set drops under 10, 65kg.",
-          "why": "Broke a six-session stall at 8 on 09-21, and the third set climbed 4, 6, 10 over three Mondays at 65kg. 11-23 you ran 67.5kg unaware (your answer, debrief) and got the best session yet, which says the load fits; a load you move to in band becomes the load.",
-          "call": "Flat on paper since 11-23, but the first two sets reached 12, 12 on 12-07 and again on 12-14, and both third sets were cut short (8, then a drop to 57.5kg in the superset). Hold 67.5kg as straight sets so the third set reads; no swap, since the cable crossover is Thursday's chest isolation. Trade-off: the superset saved time; if you keep it, the third set stops counting toward the pin."
+          "last": "12-21 · 67.5kg × 12, 12, 12 (superset with the reverse fly) · 12-14 · 67.5kg × 12, 12, then 57.5kg × 12 (superset with the reverse fly, short rest) · 12-07 · 67.5kg × 12, 12, 8 · 11-30 · 67.5kg × 12, 10, 10 · 11-23 · 67.5kg × 12, 10, 10 (you thought it was 65kg) · 11-16 · 65kg × 10, 10, 10 · 11-12 · 65kg × 10, 10, 6 · 10-26 · 65kg × 10, 10, 4, then 57.5kg × 4 (tired, eccentric focus)",
+          "do": "67.5kg, three sets of 10–12, slow on the way down. 12, 12, 12 on 12-21, the top of the band on every set for the first time, and in the superset: so the superset stays fine, as long as the third set holds the load. One more Monday of 12s on all three earns the next pin. If the first set drops under 10, 65kg.",
+          "why": "Broke a six-session stall at 8 on 09-21, and the third set climbed 4, 6, 10 over three Mondays at 65kg. 11-23 you ran 67.5kg unaware (your answer, debrief) and got the best session yet, which says the load fits; a load you move to in band becomes the load."
         },
         {
           "name": "Reverse Fly (Machine)",
@@ -62,8 +61,8 @@
           "unit": "kg",
           "slot": "Rear delt",
           "alts": ["Face Pull", "Bent-Over Rear-Delt Raise"],
-          "last": "12-14 · 47.5kg × 12, 12, then 42.5kg × 12 (superset with the chest fly, short rest) · 12-07 · 47.5kg × 10, 10, 8 · 11-30 · 47.5kg × 8, 8, 8 (worked out with friends, extras here and there; 6h22 sleep) · 11-23 · 47.5kg × 10, 10, 10 · 11-16 · 47.5kg × 10, 10, then 42.5kg × 10 · 11-12 · 42.5kg × 10, 8",
-          "do": "47.5kg, three straight sets of 8–12. 10, 10, 8 on 12-07, then 12, 12 on 12-14 with the third set at 42.5kg in the superset: the top of the band on the first two, a best. 12s on all three at 47.5kg twice earn the next pin. If the first set is under 8, 42.5kg.",
+          "last": "12-21 · 47.5kg × 12, 12, 12 (superset with the chest fly) · 12-14 · 47.5kg × 12, 12, then 42.5kg × 12 (superset with the chest fly, short rest) · 12-07 · 47.5kg × 10, 10, 8 · 11-30 · 47.5kg × 8, 8, 8 (worked out with friends, extras here and there; 6h22 sleep) · 11-23 · 47.5kg × 10, 10, 10 · 11-16 · 47.5kg × 10, 10, then 42.5kg × 10 · 11-12 · 42.5kg × 10, 8",
+          "do": "47.5kg, three sets of 8–12. 12, 12, 12 on 12-21, the top of the band on every set for the first time, supersetted with the fly. One more Monday of 12s on all three earns the next pin. If the first set is under 8, 42.5kg.",
           "why": "The shoulder-press slot, given to rear delts on your PT's advice. You've run the reverse fly here both Mondays (8, 8, 7, then 8, 8, 10), so it's the call. Saturday keeps the face pull, so rear delts get two movements a week."
         },
         {
@@ -73,8 +72,8 @@
           "reps": "15-20",
           "load": 8,
           "unit": "kg",
-          "last": "12-14 · 8kg × 17, 17, 17 · 12-07 · 8kg × 17, 17, 17 · 11-30 · 8kg × 15, 15, 15 · 11-23 · 8kg × 17, 17, 15 (last set to failure) · 11-16 · 8kg × 15, 15, 15 · 11-12 · 7kg × 15, 15, 15 (dumbbell, tired) · 10-26 · 8kg × 15, 15, then 7kg × 15 (eccentric focus) · 09-28 · 8kg × 16, 16, 16",
-          "do": "8kg, three sets: the first two 15–20, the last one to failure with clean reps, and log the number. 17, 17, 17 on 12-07 and again on 12-14: holding, the best yet twice. 18s next, and 20 on all three earns 9kg. 7kg on a tired day is fine.",
+          "last": "12-21 · 7kg × 17, 17, 15 (superset with the triceps pull) · 12-14 · 8kg × 17, 17, 17 · 12-07 · 8kg × 17, 17, 17 · 11-30 · 8kg × 15, 15, 15 · 11-23 · 8kg × 17, 17, 15 (last set to failure) · 11-16 · 8kg × 15, 15, 15 · 11-12 · 7kg × 15, 15, 15 (dumbbell, tired) · 10-26 · 8kg × 15, 15, then 7kg × 15 (eccentric focus) · 09-28 · 8kg × 16, 16, 16",
+          "do": "8kg, three sets: the first two 15–20, the last one to failure with clean reps, and log the number. 17, 17, 17 at 8kg on 12-07 and 12-14; 12-21 ran 7kg × 17, 17, 15 in the superset, a lighter day, not a reading on 8kg. 18s at 8kg next, and 20 on all three earns 9kg. 7kg on a tired day is fine.",
           "why": "The side-delt anchor. 7kg × 20, 20, 20 earned 8kg on 09-11, then eight weeks of 15s and 16s. The failure set on 11-23 broke that: the first two sets went to 17, so 15 was a habit, not the ceiling. The 9kg-for-12–15 fallback is shelved while the reps climb. Saturday's cable raise isn't on this scale."
         },
         {
@@ -86,8 +85,8 @@
           "unit": "kg",
           "slot": "Triceps",
           "alts": ["Triceps Extension", "Skullcrusher"],
-          "last": "12-14 · 12.5kg × 12, then 10kg × 12, 12 · 12-07 · 12.5kg × 10, 10, then 10kg × 10 · 11-30 · 12.5kg × 8, 10, 8 (first run at the pin) · 11-23 · 10kg × 12, 12, 12 · 11-16 · 10kg × 12, 12, 12 · 11-12 · 10kg × 10, 10, 10",
-          "do": "12.5kg, three sets of 10–12. 8, 10, 8, then 10, 10, then a 12 on 12-14, the top of the band on the first set, with the other two at 10kg: it holds; the second and third sets at 12.5kg are the next step. If the first set is under 10, 10kg.",
+          "last": "12-21 · 12.5kg × 12, 10, then 10kg × 12 (superset with the lateral raise) · 12-14 · 12.5kg × 12, then 10kg × 12, 12 · 12-07 · 12.5kg × 10, 10, then 10kg × 10 · 11-30 · 12.5kg × 8, 10, 8 (first run at the pin) · 11-23 · 10kg × 12, 12, 12 · 11-16 · 10kg × 12, 12, 12 · 11-12 · 10kg × 10, 10, 10",
+          "do": "12.5kg, three sets of 10–12. 12 on 12-14, then 12, 10 on 12-21 with the third at 10kg: two sets in band at the pin now, the best yet. It holds; all three at 12.5kg is the next step. If the first set is under 10, 10kg.",
           "why": "You've picked it twice in this slot (09-14, 09-28), and it's moving. The triceps extension stall is from the August export and hasn't been run since."
         }
       ]
@@ -97,7 +96,7 @@
       "day": "Thursday",
       "mins": "~50 min",
       "short": [1, 2, 4],
-      "brief": "Thursday 24 Dec, 24h before Friday's 9-a-side. Deadlift still out, your call: pull-ups lead at bodyweight, 12, 10, 10 on 12-17, the best Thursday yet. Row 45kg for 8s on its first run, 10s earn 47.5kg. Straight-arm pulldown 17.5kg and dips +10kg both made 12, 12, 10: the third set is the gap. Crossover goes to 15kg, 12s twice at 13.75kg. Cable curl 11.25kg for 10s. Eat first. Flat? Pull-ups, the row and dips are the session.",
+      "brief": "Thursday 24 Dec, 24h before Friday's 9-a-side. Monday went well: incline 72.5kg × 5s, pull-ups +11kg × 8, 7, 5, and the fly and reverse fly made 12s on every set. Deadlift still out, your call: pull-ups lead at bodyweight, past 12, 10, 10 if they come. Row 45kg, 10s on all three earn 47.5kg. Straight-arm pulldown 17.5kg and dips +10kg both made 12, 12, 10: the third set is the gap. Crossover up to 15kg, 12s twice at 13.75kg. Cable curl 11.25kg for 10s. Eat first. Flat? Pull-ups, the row and dips are the session.",
       "exercises": [
         {
           "name": "Deadlift (Barbell)",
