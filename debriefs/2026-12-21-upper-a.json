@@ -1,0 +1,238 @@
+{
+  "key": "2026-12-21-upper-a",
+  "date": "2026-12-21",
+  "session": "Upper A",
+  "session_id": "upper_a",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-21T08:15:55.921Z",
+  "logged": {
+    "date": "2026-12-21",
+    "session": "Upper A",
+    "session_id": "upper_a",
+    "exercises": [
+      {
+        "name": "Incline Bench Press (Barbell)",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 40
+          },
+          {
+            "reps": 5,
+            "weight": 72.5
+          },
+          {
+            "reps": 5,
+            "weight": 72.5
+          },
+          {
+            "reps": 5,
+            "weight": 72.5
+          },
+          {
+            "reps": 10,
+            "weight": 50
+          }
+        ],
+        "weight": 72.5
+      },
+      {
+        "name": "Pull Up",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 11
+          },
+          {
+            "reps": 7,
+            "weight": 11
+          },
+          {
+            "reps": 5,
+            "weight": 11
+          }
+        ],
+        "weight": 0,
+        "bodyweight": true
+      },
+      {
+        "name": "Chest Fly",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 67.5
+          },
+          {
+            "reps": 12,
+            "weight": 67.5
+          },
+          {
+            "reps": 12,
+            "weight": 67.5
+          }
+        ],
+        "weight": 67.5
+      },
+      {
+        "name": "Reverse Fly (Machine)",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 47.5
+          },
+          {
+            "reps": 12,
+            "weight": 47.5
+          },
+          {
+            "reps": 12,
+            "weight": 47.5
+          }
+        ],
+        "weight": 47.5
+      },
+      {
+        "name": "Lateral Raise",
+        "sets": [
+          {
+            "reps": 17,
+            "weight": 7
+          },
+          {
+            "reps": 17,
+            "weight": 7
+          },
+          {
+            "reps": 15,
+            "weight": 7
+          }
+        ],
+        "weight": 7
+      },
+      {
+        "name": "One Handed Triceps Pull",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 12.5
+          },
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          }
+        ],
+        "weight": 12.5
+      }
+    ],
+    "notes": "superset chest fly / reverse fly and lateral raise / triceps pull",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-21",
+      "start": "15:24",
+      "end": "16:14",
+      "kind": "lifting",
+      "type": "Traditional Strength Training",
+      "source": "Apple Watch",
+      "min": 50,
+      "kcal": 275,
+      "hr": {
+        "avg": 115,
+        "min": 72,
+        "max": 150,
+        "n": 590,
+        "bins": {
+          "70": 0.2,
+          "80": 1.6,
+          "90": 5.3,
+          "100": 12.3,
+          "110": 11.7,
+          "120": 9.2,
+          "130": 6.4,
+          "140": 2.8,
+          "150": 0.1
+        }
+      },
+      "curve5": {
+        "t0": "15:24",
+        "every": 5,
+        "bpm": [
+          99,
+          102,
+          119,
+          117,
+          120,
+          106,
+          113,
+          119,
+          126,
+          130
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-12-14",
+        "kind": "lifting",
+        "min": 56,
+        "hr": {
+          "avg": 110,
+          "max": 153
+        },
+        "kcal": 272
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "football",
+        "min": 104,
+        "hr": {
+          "avg": 142,
+          "max": 181
+        },
+        "kcal": 948
+      },
+      {
+        "date": "2026-12-17",
+        "kind": "lifting",
+        "min": 73,
+        "hr": {
+          "avg": 92,
+          "max": 137
+        },
+        "kcal": 286
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-21",
+        "start": "02:40",
+        "end": "09:27",
+        "asleep": 402,
+        "awake": 5,
+        "hrv": 134,
+        "hr": 44
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 407,
+        "hrv": 136
+      },
+      "nights_known": 29,
+      "normal": {
+        "asleep": 421,
+        "hrv": 119,
+        "hr": 47
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Incline moved to 72.5kg as planned — 5, 5, 5 on the three working sets, bottom of the 5-8 band, then 50kg×10 back-off. Pull-ups at +11kg went 8, 7, 5, the third set up from 4 last time, first two holding. Chest fly hit 67.5kg×12, 12, 12 for the first time, and reverse fly matched it at 47.5kg×12, 12, 12 — both full clean sweeps despite the superset, where last time the pairing cut the third set to a lighter weight. Triceps pull held at 12.5kg×12, 10, then 10kg×12. Lateral raise dropped to 7kg×17, 17, 15 after two sessions of 8kg×17, 17, 17 — a weight change the log doesn't explain.\n\nHeart rate: 50 minutes, 115 avg, 72-150 bpm, and the five-minute trace climbs through the back half (119, 126, 130 on the last three reads) rather than fading, in line with the superset pace. That's a higher average than either lifting session from last week (110 avg over 56 min on 12-14, 92 avg over 73 min on 12-17), consistent with shorter rests between sets today.\n\nSleep: 6h42 the night before, HRV 134ms — a touch under his 7h01 normal on time but well above his 119ms normal on HRV. Nothing here reads as holding him back, and the session backs that up.\n\nNext session: Upper B, Thu 24 Dec. Pull-ups lead at bodyweight — push past 12, 10, 10. Row at 45kg, aim all three sets to 10 to earn 47.5kg. Straight-arm pulldown and dips both need the third set at 12 to pin the next load. Crossover steps up to 15kg.\n\nQuestion: the lateral raise dropped from 8kg to 7kg today — tired arms from pairing it with the triceps pull, or something else going on?",
+      "at": "2026-12-21T08:15:55.921Z"
+    }
+  ]
+}
