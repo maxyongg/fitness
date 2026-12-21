@@ -358,7 +358,8 @@ colours and faces and `Paint`, `Refresh.swift` the ↻, `Info.plist`); `Shared/`
   Xcode): if the run fails, the log names the line. Check: on Upper A, Chest Fly's kind →
   Superset with… → Reverse Fly; the two sit together with the edge and SUPERSET; a tick on
   the fly's set 1 starts no rest, the reverse fly's does ("After round 1 · …"); Leave the
-  superset parts them; the saved session's log entry has the `superset:` line.
+  superset parts them; the saved session's log entry has the `superset:` line. **Uploaded
+  2026-12-21**, compiled first time.
 - The workflow starts on pushes to `ios/`, on the 2nd of each month, and from Actions →
   ios → Run workflow. A change to the workflow file alone doesn't start it. Every run
   with the secrets set uploads a build; TestFlight gives it to the `Me` group by itself.
