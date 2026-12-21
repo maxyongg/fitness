@@ -1,71 +1,31 @@
-# Draft for .github/workflows/drain.yml (Claude can't edit .github/). Paste this whole file
-# over that one on github.com. What changes: the retired prescribe.py step goes, and the
-# commit no longer stages index.html (the prescriptions moved to rx.json on 2026-12-17;
-# drain.py never touches either). Once it's in, prescribe.py can be deleted.
-name: Drain inbox
+# Draft for a new .github/workflows/test.yml (Claude can't edit .github/): on github.com,
+# Add file → Create new file, name it .github/workflows/test.yml, paste this.
+#
+# Runs tests/ (pytest) whenever a script, the tests or rx.json change on main, and by hand
+# (Actions → tests → Run workflow). drain.py, watch.py, review.py and represcribe.py run
+# with nobody watching and everything goes straight to main, so a broken change shows here
+# as a red run, before a session is stranded by it. The tests copy the repo to a temporary
+# folder and change nothing.
+name: tests
 
 on:
   push:
     branches: [main]
-    paths: ['inbox/*.json']
+    paths: ["*.py", "tests/**", "rx.json"]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-  contents: write
-
-# One drain at a time, each starting from the latest main, so two quick saves
-# can't drain the same inbox file twice.
-concurrency:
-  group: drain
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  drain:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          ref: main
-
-      - name: Check inbox
-        id: check
-        run: |
-          if ls inbox/*.json 1>/dev/null 2>&1; then
-            echo "has_files=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_files=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Run drain.py
-        if: steps.check.outputs.has_files == 'true'
-        run: python3 drain.py
-
-      - name: Commit and push
-        if: steps.check.outputs.has_files == 'true'
-        run: |
-          subject=""
-          count=0
-          for f in inbox/*.json; do
-            date=$(python3 -c "import json; print(json.load(open('$f'))['date'])")
-            session=$(python3 -c "import json; print(json.load(open('$f'))['session'])")
-            if [ $count -eq 0 ]; then
-              subject="log: $date $session"
-            fi
-            count=$((count + 1))
-          done
-          if [ $count -gt 1 ]; then
-            subject="$subject (+$((count - 1)) more)"
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add log.md state.json
-          git rm inbox/*.json
-          git diff --cached --quiet && exit 0
-          git commit -m "$subject"
-          # The page commits debriefs to main while this runs; rebase onto them and retry.
-          for i in 1 2 3 4; do
-            git push && exit 0
-            sleep $((i * 3))
-            git pull --rebase origin main
-          done
-          exit 1
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -q
