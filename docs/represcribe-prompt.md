@@ -10,8 +10,9 @@ him.
 
 ## Read first
 
-- `CLAUDE.md` (already loaded), `state.json`, `plan.md`, `docs/goals.md`,
-  `docs/incidents.md`.
+- `CLAUDE.md` (already loaded), `plan.md`, `docs/goals.md`, `docs/incidents.md`.
+- Not `state.json`: everything in it is here already. Its load review is below, its
+  slots are copies of `rx.json`'s, and `finish` rebuilds it.
 - `log.md` from the entry named in `RX.after` to the end. Re-prescribe from every
   session in that range. Use Grep to find the line; never read the whole file.
 - `rx.json`: the prescriptions the page renders, called `RX` throughout (`RX.after`,

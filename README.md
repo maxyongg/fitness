@@ -26,8 +26,8 @@ If you are Claude, read `CLAUDE.md` first and stop there. This file is for human
 | `rx.json` | The prescriptions the page renders and the re-prescription edits. |
 | `index.html` | The phone page, served by GitHub Pages. |
 | `inbox/` | Sessions saved from the phone page (JSON). Drained into `log.md`, then deleted. Empty at rest. |
+| `tests/` | Checks for the scripts that run unattended: `python3 -m pytest -q`. |
 | `screenshots/` | Optional. |
-| `ui/matchday.html` | Old artifact-hosted phone page. Superseded by `index.html`. |
 
 Run the analysis:
 

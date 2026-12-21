@@ -46,10 +46,13 @@ question. He is open to movements he has never done, provided they earn a slot �
 
 ## Every session
 
-- **Logging mode:** read this file and `state.json`. That is the whole briefing — do not
-  read `plan.md`, `rx.json` or the full `log.md` unless you need to programme. Its
-  last key, `review`, is the load review for the page; `flags` and `next_session` above
-  it are enough for logging.
+- **Logging mode:** read this file and the top of `state.json`, down to its `review` key:
+  `sed '/"review"/q' state.json` (about 7 KB of its 20). That is the whole briefing — do
+  not read `plan.md`, `rx.json` or the full `log.md` unless you need to programme. The
+  last session, the session he's owed, `flags` and every slot's prescription are above
+  that line. The `review` below it is the load review in JSON for the page; for step 3,
+  `python3 review.py --next` prints the session he's owed and the same review in a third
+  of the space.
 - **Programming mode: also `plan.md`, `docs/goals.md`, tail of `log.md`, and the
   recent files in `debriefs/`** — he may have answered the debrief's question or asked
   for a change there. What he tells it about his body is evidence the log can't hold.
@@ -92,7 +95,7 @@ handle now, an inbox file you drain when you next see it.
    prescriptions, called `RX`; out of `index.html` since 2026-12-17), bump `RX.asof`, commit to `main` and push.
    **The page is static HTML on GitHub Pages — the prescriptions only move when you
    move them.** Set `RX.after` to the session ("YYYY-MM-DD Name") and write `RX.note`.
-   The page shows both, and the Re-prescribe Action uses `RX.after` to tell what is
+   The page shows both, and the nightly routine uses `RX.after` to tell what is
    still pending. Procedure in `docs/workflows.md`.
 4. **Reply in two sentences**, flagging only what earns it: whether pull-ups were first
    on pull day, a lift that moved up
@@ -106,7 +109,7 @@ and reads his heart rate too (`logged.watch` in the debrief file),
 (2) the Drain inbox Action runs `drain.py` to commit `log.md` and `state.json`,
 (3) a Claude Code routine on his Claude plan runs at 22:00 SGT on Mon, Thu, Sat and
 Sun, his training days, and does step
-3 below whenever `log.md` is ahead of `RX.after`. The brief is
+3 above whenever `log.md` is ahead of `RX.after`. The brief is
 `docs/represcribe-prompt.md`, and `represcribe.py finish` checks the edits before the
 push. A failed run pushes nothing and leaves `RX.after` behind, so the next run retries.
 Manual sessions (screenshots, questions) still go through a human-initiated Claude
@@ -187,6 +190,7 @@ findings into mush, don't over-apologise, don't explain the basics. He isn't a b
 | | |
 |---|---|
 | `plan.md` | The programme — prescriptions, loads, progression rules. Edit here when it changes. |
+| `docs/plan-history.md` | Dated notes moved out of `plan.md` (the Oct 2026 re-entry week). History, not live rules. |
 | `log.md` | Session log. Append-only, newest at the bottom. |
 | `docs/goals.md` | What the training is *for*. In his words — settled. |
 | `docs/workflows.md` | The occasional jobs — draining, re-prescribing, monthly reconcile. On demand. |
@@ -197,8 +201,8 @@ findings into mush, don't over-apologise, don't explain the basics. He isn't a b
 | `docs/calisthenics.md` | The beginner skill route. On demand. |
 | `drain.py` | Transcribes inbox JSON → `log.md`, updates `state.json`. Run it, don't hand-parse. |
 | `represcribe.py` | Unattended re-prescription after a phone save: `pending` / `prompt` / `finish`. Used by the training-night routine (`docs/workflows.md`). The brief is `docs/represcribe-prompt.md`. |
-| `prescribe.py` | Retired no-op. It bumped `RX.asof` without re-prescribing. `drain.yml` still calls it. |
-| `state.json` | Compact briefing: last session, next session, all slot prescriptions, and at the end the load review. Read this instead of `plan.md` + `rx.json` in logging mode. |
+| `prescribe.py` | Retired no-op. It bumped `RX.asof` without re-prescribing. `drain.yml` still calls it: delete it once he has pasted `docs/workflow-drafts/drain.yml`, never before (the drain would fail). |
+| `state.json` | Compact briefing: last session, next session, all slot prescriptions, and at the end the load review (for the page). In logging mode read it down to `review` instead of `plan.md` + `rx.json`. Written by `drain.py` and `represcribe.py finish`, never by hand. |
 | `review.py` | The load review (each slot against its own history: moving, holding, flat, new; top of band) and the picker (which session he's owed next). Feeds `state.json`, the nightly brief and the page. `python3 review.py`, `--next`. |
 | `analyse.py` | Full analysis of a Strong export. Monthly, not per session. |
 | `history.py` | Strong export → `data/history.json` (everything before `log.md` begins), the full history the Progress tab reads. Rerun when a new export lands. |
@@ -210,7 +214,8 @@ findings into mush, don't over-apologise, don't explain the basics. He isn't a b
 | `rx.json` | The prescriptions (`RX`): every slot's exercise, load, reps, `last`/`do`/`why`/`call`, each session's `brief` and `short`, `RX.after`, `RX.note`, the schedule and the football slots. The page renders it; re-prescribing edits it; `drain.py`, `review.py`, `watch.py` and `represcribe.py` read it. JSON; `represcribe.py finish` rewrites its layout. |
 | `index.html` | The phone page, served by GitHub Pages. Renders `rx.json`, which it re-reads on every open. The Progress tab (muscle map, records) is computed in the browser from `log.md` plus `data/history.json`; when a movement is introduced, add it to `MUSCLES` or it shows as unmapped. The Sleep tab reads `data/health.json`'s nights and `data/hr/sleep-*.json`. Any slot can be swapped for any exercise for that session only (kept in the draft; a swap to the slot's own alternatives still sticks), and the Own tab builds a workout of his own (2026-12-17). Each set is a row, Strong-style: kg and reps pre-filled grey (the rule is in `docs/workflows.md`), a tick commits them and greens the row, a tap on Previous fills the row, a swipe left deletes a set; sets, and whole exercises, can be added or taken out for that session only (2026-12-17). A finished exercise folds to one line, and a tick starts the rest timer (his default 1:45, set in Settings; Off turns it off). |
 | `widget/claude/` | The iPhone home/lock-screen widget: the Claude-app widget (2026-12-15; it replaced the Scriptable one), artifact "Matchday" at https://claude.ai/artifact/A6e5zVXZr5SzgqyFtkcoes. The artifact is the live copy; this folder is a mirror. Change it only with the iphone-widget-builder skill. It reads only `state.json` from `main` (`slots`, `last_done`, `last_session`, `rx_after`: keep those keys), so re-prescribing needs no extra step. The weekly template and football nights are constants in `widget.js`. The app's own widgets (build 22, `ios/Widgets/Plan.swift`) port its picker and read the same keys: a change to the template or the picker goes in both. |
-| `ios/` | The Matchday iPhone app (2026-12-16): the live page in a full-screen web view, saved for offline, origin kept as github.io so localStorage, the GitHub API and the Worker work as in Safari. Page changes (re-prescriptions included) need no new build. The page sees `window.matchdayApp` there; from build 8 its bridge reads Health for "Send watch data" and keeps the token in the Keychain. From build 11 the app draws the tab bar and title bars and the page hides its own (`html.chrome`). From build 12 Train is a native screen with the page as its engine (`window.matchdayTrain`: the page's state in, taps and typing back): what Train says still moves with the page, its layout needs a build, and `TRAIN_NATIVE` in `index.html` falls back to the page's Train with no build. From build 13 the Own tab is native too, with the app's exercise picker; from build 21 (version 1.3) it starts from the title bar's +, not the session bar. From build 16 the pop-ups are system sheets (an exercise's sheet from a tap on its kind, with no ··· menu; Settings) and the rest timer is a native bar with a notification. From build 18, on a wide screen (the Duo unfolded on its side) Train is two panes, the header and an outline of the exercises beside the cards, and Info and Progress go two columns. From build 19 (version 1.2) Health wakes the app when the watch hands over a workout or a night, and it sends them by itself with the app closed (`Sync.swift`, `inbox/watch-*-bg.txt`; its wakes are in the app's Settings, Background import). From build 22 (version 1.3) native widgets, the next session and last night on the Home and Lock Screens, read `state.json` and `data/health.json` from main as the Claude-app widget does (keep their keys), and the rest timer shows on the Lock Screen (`ios/Widgets/`). Earmarked, not started: the data out of public view (`ios/README.md`, Next builds 6). Built and sent to TestFlight by `.github/workflows/ios.yml` (Claude can't edit `.github/`: draft a change for him to paste in). Setup, status and next builds: `ios/README.md`. |
+| `ios/` | The Matchday iPhone app: the live page in a full-screen web view, saved for offline (origin kept as github.io, so localStorage, the GitHub API and the Worker work as in Safari). **Page changes, re-prescriptions included, need no new build.** The page sees `window.matchdayApp` there: its bridge reads Health for "Send watch data" and keeps the token in the Keychain. The app draws the tab bar and title bars (the page hides its own, `html.chrome`), the exercise sheets, Settings and the rest timer. Train and Own are native screens with the page as their engine (`window.matchdayTrain`): what Train says moves with the page, its layout needs a build, and `TRAIN_NATIVE` in `index.html` falls back to the page's Train with no build. Health hands the watch's workouts and nights to the app, which sends them with the app closed (`Sync.swift`, `inbox/watch-*-bg.txt`). Its widgets (`ios/Widgets/`) read `state.json` and `data/health.json` from main, as the Claude-app widget does: keep their keys. Every push to `ios/` on main builds and uploads to TestFlight (`.github/workflows/ios.yml`; Claude can't edit `.github/`: draft a change for him to paste in). Build-by-build history, setup and next builds (the data out of public view is Next builds 6): `ios/README.md`. |
+| `tests/` | `python3 -m pytest -q`: runs `drain.py`, `watch.py`, `review.py` and `represcribe.py` on a temporary copy of the repo (2026-12-21). Run it after changing any of them, before pushing to `main`. |
+| `docs/workflow-drafts/` | Workflow files for him to paste into `.github/workflows/` (Claude can't write there). Delete a draft once it's live. |
 | `worker/` | Cloudflare Worker for instant debriefs. Setup: `docs/cloudflare-worker-setup.md`. |
-| `ui/matchday.html` | Old artifact-hosted page. Superseded by `index.html`. |
 | `README.md` | Orientation for a human landing on the repo. Not for you. |
