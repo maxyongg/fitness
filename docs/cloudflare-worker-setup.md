@@ -57,11 +57,11 @@ stored in your browser's `localStorage` — it never appears in the repo.
    the last 8 weeks, and sends it to the Worker with the session, the `RX` prescriptions
    and your PIN. The Worker calls Claude and the debrief lands on screen, usually within
    10-30 seconds.
-3. **Within ~1 minute:** GitHub Action runs `drain.py` + `prescribe.py`, commits
-   log + state + updated RX.asof, deletes inbox file
+3. **Within ~1 minute:** GitHub Action runs `drain.py`, commits log + state, deletes
+   the inbox file. The prescriptions move that night (re-prescribe routine, `docs/workflows.md`)
 
-The debrief is display-only — it doesn't write to the repo, and it is gone once
-dismissed. The GH Action handles all the repo bookkeeping.
+The page saves the debrief and any follow-up to `debriefs/` (below); the Worker itself
+writes nothing to the repo. The GH Action handles the log and state bookkeeping.
 
 ## What the debrief sees
 

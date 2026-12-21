@@ -3,8 +3,8 @@
 A GitHub Action runs whenever a session JSON lands in `inbox/`. Within a minute
 it runs `drain.py` (transcribes to `log.md`, updates `state.json`), commits, and
 deletes the inbox file. The prescriptions are then updated by a training-night routine
-on his Claude plan (`docs/workflows.md`). No manual intervention needed. (`drain.yml` still calls `prescribe.py`,
-which is now a no-op; drop that line the next time you edit it.)
+on his Claude plan (`docs/workflows.md`). No manual intervention needed. A second Action, `test.yml`, runs the
+checks in `tests/` whenever a script changes (below).
 
 ## Why workflow changes have to be done manually
 
@@ -34,7 +34,7 @@ git push
 
 ## Current YAML
 
-This matches what is deployed on `main` as of 2026-09-23:
+This matches what is deployed on `main` as of 2026-12-21 (the retired `prescribe.py` step is gone):
 
 ```yaml
 name: Drain inbox
@@ -74,10 +74,6 @@ jobs:
         if: steps.check.outputs.has_files == 'true'
         run: python3 drain.py
 
-      - name: Run prescribe.py
-        if: steps.check.outputs.has_files == 'true'
-        run: python3 prescribe.py
-
       - name: Commit and push
         if: steps.check.outputs.has_files == 'true'
         run: |
@@ -97,7 +93,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add log.md state.json index.html
+          git add log.md state.json
           git rm inbox/*.json
           git diff --cached --quiet && exit 0
           git commit -m "$subject"
@@ -113,10 +109,21 @@ jobs:
 ## What happens
 
 1. You save a workout on your phone → JSON lands in `inbox/` on `main`
-2. **Within ~1 minute:** GitHub Action runs `drain.py` + `prescribe.py`,
-   commits `log.md` + `state.json` + `index.html`, deletes inbox file
-3. The Cloudflare Worker handles the instant debrief separately —
+2. **Within ~1 minute:** GitHub Action runs `drain.py`,
+   commits `log.md` + `state.json`, deletes inbox file
+3. **That night at 22:00 SGT** (training days): the re-prescribe routine updates `rx.json`
+   for the next session (`docs/workflows.md`)
+4. The Cloudflare Worker handles the instant debrief separately —
    see `docs/cloudflare-worker-setup.md`
+
+## Tests
+
+`.github/workflows/test.yml` runs `python -m pytest -q` (the checks in `tests/`: `drain.py`,
+`watch.py`, `review.py` and `represcribe.py` on a temporary copy of the repo) on every push to
+`main` that changes a `.py` file, `tests/` or `rx.json`, and from Actions → tests → Run workflow.
+A red run means a script change broke saving, watch uploads, the load review or the nightly
+re-prescription: fix it before the next session is saved. Its source is
+`docs/workflow-drafts/test.yml` until it is live.
 
 ## Deploy Worker
 

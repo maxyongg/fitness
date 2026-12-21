@@ -195,13 +195,12 @@ findings into mush, don't over-apologise, don't explain the basics. He isn't a b
 | `docs/goals.md` | What the training is *for*. In his words — settled. |
 | `docs/workflows.md` | The occasional jobs — draining, re-prescribing, monthly reconcile. On demand. |
 | `docs/cloudflare-worker-setup.md` | Cloudflare Worker deployment and PIN setup. |
-| `docs/github-actions-setup.md` | GitHub Action for automatic drain + prescribe. |
+| `docs/github-actions-setup.md` | The GitHub Actions: automatic drain, tests, Worker deploy. |
 | `docs/findings.md` | What the data supports, what it doesn't, what's open. |
 | `docs/incidents.md` | Past mistakes and the rules that came out of them. |
 | `docs/calisthenics.md` | The beginner skill route. On demand. |
 | `drain.py` | Transcribes inbox JSON → `log.md`, updates `state.json`. Run it, don't hand-parse. |
 | `represcribe.py` | Unattended re-prescription after a phone save: `pending` / `prompt` / `finish`. Used by the training-night routine (`docs/workflows.md`). The brief is `docs/represcribe-prompt.md`. |
-| `prescribe.py` | Retired no-op. It bumped `RX.asof` without re-prescribing. `drain.yml` still calls it: delete it once he has pasted `docs/workflow-drafts/drain.yml`, never before (the drain would fail). |
 | `state.json` | Compact briefing: last session, next session, all slot prescriptions, and at the end the load review (for the page). In logging mode read it down to `review` instead of `plan.md` + `rx.json`. Written by `drain.py` and `represcribe.py finish`, never by hand. |
 | `review.py` | The load review (each slot against its own history: moving, holding, flat, new; top of band) and the picker (which session he's owed next). Feeds `state.json`, the nightly brief and the page. `python3 review.py`, `--next`. |
 | `analyse.py` | Full analysis of a Strong export. Monthly, not per session. |
