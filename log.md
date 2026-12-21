@@ -1068,6 +1068,16 @@ effort: 4/10 | 80 min | load: 320 | 7-a-side, Shelton College, Telok Blangah
      in band, holds. Pulldown 17.5 x 12, 12, 10 and dips +10 x 12, 12, 10: third set the gap,
      hold. Crossover 13.75 x 12 x3 twice: rule fired, 15kg from 12-24. Cable curl 8, 10, 10
      holds; back on the cable, so the barbell question is dropped. Upper C 12-19 unchanged. -->
+
+## 2026-12-21 · Mon · Upper A
+note: superset chest fly / reverse fly and lateral raise / triceps pull
+- Incline Bench Press (Barbell) — 40kg × 10, 72.5kg × 5, 5, 5, 50kg × 10
+- Pull Up — +11kg × 8, 7, 5
+- Chest Fly — 67.5kg × 12, 12, 12
+- Reverse Fly (Machine) — 47.5kg × 12, 12, 12
+- Lateral Raise — 7kg × 17, 17, 15
+- One Handed Triceps Pull — 12.5kg × 12, 10, 10kg × 12
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
