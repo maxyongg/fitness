@@ -122,8 +122,7 @@ jobs:
 `watch.py`, `review.py` and `represcribe.py` on a temporary copy of the repo) on every push to
 `main` that changes a `.py` file, `tests/` or `rx.json`, and from Actions → tests → Run workflow.
 A red run means a script change broke saving, watch uploads, the load review or the nightly
-re-prescription: fix it before the next session is saved. Its source is
-`docs/workflow-drafts/test.yml` until it is live.
+re-prescription: fix it before the next session is saved.
 
 ## Deploy Worker
 
