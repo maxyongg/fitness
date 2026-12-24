@@ -1,54 +1,54 @@
 {
-  "_generated": "2026-12-21T08:14:55",
+  "_generated": "2026-12-24T10:25:04",
   "_by": "drain.py",
   "last_session": {
-    "date": "2026-12-21",
-    "type": "upper_a",
-    "name": "Upper A",
+    "date": "2026-12-24",
+    "type": "upper_b",
+    "name": "Upper B",
     "exercise_count": 6,
     "top_sets": [
       {
-        "name": "Incline Bench Press (Barbell)",
-        "weight": 72.5,
-        "best_reps": 10,
-        "set_count": 5
+        "name": "Pull Up",
+        "weight": "BW",
+        "best_reps": 12,
+        "set_count": 3
       },
       {
-        "name": "Pull Up",
-        "weight": "BW+11",
+        "name": "Iso-Lateral Row (Machine)",
+        "weight": 45,
         "best_reps": 8,
         "set_count": 3
       },
       {
-        "name": "Chest Fly",
-        "weight": 67.5,
+        "name": "Straight Arm Pulldown",
+        "weight": 17.5,
         "best_reps": 12,
         "set_count": 3
       },
       {
-        "name": "Reverse Fly (Machine)",
-        "weight": 47.5,
-        "best_reps": 12,
+        "name": "Triceps Dip",
+        "weight": "BW+10",
+        "best_reps": 10,
         "set_count": 3
       },
       {
-        "name": "Lateral Raise",
-        "weight": 7,
-        "best_reps": 17,
+        "name": "Cable Crossover",
+        "weight": 15,
+        "best_reps": 10,
         "set_count": 3
       },
       {
-        "name": "One Handed Triceps Pull",
-        "weight": 12.5,
-        "best_reps": 12,
+        "name": "Bicep Curl (Cable)",
+        "weight": 11.25,
+        "best_reps": 10,
         "set_count": 3
       }
     ]
   },
   "next_session": {
-    "type": "upper_b",
-    "name": "Upper B",
-    "expected_date": "2026-12-24"
+    "type": "upper_c",
+    "name": "Upper C",
+    "expected_date": "2026-12-26"
   },
   "slots": {
     "upper_a": [
@@ -329,41 +329,31 @@
   "rx_asof": "2026-12-21",
   "rx_after": "2026-12-21 Upper A",
   "flags": [
-    "Pull-up: top set 8, total 20"
+    "Pull-up: top set 12, total 33"
   ],
   "last_done": {
     "upper_a": "2026-12-21",
-    "upper_b": "2026-12-17",
+    "upper_b": "2026-12-24",
     "upper_c": "2026-12-12",
     "lower": "2026-12-11"
-  },
-  "last_football": {
-    "played": true,
-    "format": "7-a-side",
-    "venue": "Shelton College, Telok Blangah",
-    "minutes": 80,
-    "effort": 9,
-    "load": 720,
-    "date": "2026-12-22",
-    "notes": ""
   },
   "review": {
     "upper_a": [
       {"slot":1,"name":"Incline Bench Press (Barbell)","logged_as":"Incline Bench Press (Barbell)","type":"anchor","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-14","text":"70kg × 8, 8, 8"},"last":["12-21 72.5kg × 5, 5, 5","12-14 70kg × 8, 8, 8","12-07 70kg × 8, 8, 6","11-30 70kg × 7, 7, 6"],"readings":11,"line":"1 session since the best, 70kg × 8, 8, 8 (12-14)."},
       {"slot":2,"name":"Pull Up","logged_as":"Pull Up","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-21","text":"+11kg × 8, 7, 5"},"last":["12-21 +11kg × 8, 7, 5","12-14 +11kg × 8, 7, 4","12-07 +10kg × 8, 8, 5","11-30 +10kg × 8, 7, 5"],"readings":9,"line":"New best last time: +11kg × 8, 7, 5 (12-21)."},
-      {"slot":3,"name":"Chest Fly","logged_as":"Chest Fly","type":"rotate","status":"moving","since_best":0,"top_streak":1,"best":{"date":"2026-12-21","text":"67.5kg × 12, 12, 12"},"last":["12-21 67.5kg × 12, 12, 12","12-14 67.5kg × 12, 12","12-07 67.5kg × 12, 12, 8","11-30 67.5kg × 12, 10, 10"],"readings":11,"alts":[{"name":"Cable Crossover","logged_as":"Cable Crossover","date":"2026-12-17","text":"13.75kg × 12, 12, 12"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"New best last time: 67.5kg × 12, 12, 12 (12-21). Top of the band on every set, 1 session running."},
+      {"slot":3,"name":"Chest Fly","logged_as":"Chest Fly","type":"rotate","status":"moving","since_best":0,"top_streak":1,"best":{"date":"2026-12-21","text":"67.5kg × 12, 12, 12"},"last":["12-21 67.5kg × 12, 12, 12","12-14 67.5kg × 12, 12","12-07 67.5kg × 12, 12, 8","11-30 67.5kg × 12, 10, 10"],"readings":11,"alts":[{"name":"Cable Crossover","logged_as":"Cable Crossover","date":"2026-12-24","text":"15kg × 10, 10, 10"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"New best last time: 67.5kg × 12, 12, 12 (12-21). Top of the band on every set, 1 session running."},
       {"slot":4,"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","type":"rotate","status":"moving","since_best":0,"top_streak":1,"best":{"date":"2026-12-21","text":"47.5kg × 12, 12, 12"},"last":["12-21 47.5kg × 12, 12, 12","12-14 47.5kg × 12, 12","12-07 47.5kg × 10, 10, 8","11-30 47.5kg × 8, 8, 8"],"readings":10,"alts":[{"name":"Face Pull","logged_as":"Face Pull (Cable)","date":"2026-12-12","text":"21kg × 12, 12, 12"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"New best last time: 47.5kg × 12, 12, 12 (12-21). Top of the band on every set, 1 session running."},
       {"slot":5,"name":"Lateral Raise","logged_as":"Lateral Raise","type":"anchor","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-12-21","text":"7kg × 17, 17, 15"},"last":["12-21 7kg × 17, 17, 15"],"readings":1,"line":"1 reading so far, too few to call a trend."},
       {"slot":6,"name":"One Handed Triceps Pull","logged_as":"One Handed Triceps Pull","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-14","text":"12.5kg × 12"},"last":["12-21 12.5kg × 12, 10","12-14 12.5kg × 12","12-07 12.5kg × 10, 10","11-30 12.5kg × 8, 10, 8"],"readings":10,"alts":[{"name":"Triceps Extension","date":null,"text":"never logged"},{"name":"Skullcrusher","date":null,"text":"never logged"}],"line":"1 session since the best, 12.5kg × 12 (12-14)."}
     ],
     "upper_b": [
-      {"slot":1,"name":"Deadlift (Barbell)","logged_as":"Deadlift (Barbell)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-26","text":"85kg × 5, 3"},"last":["11-26 85kg × 5, 3","11-19 80kg × 5, 5, 5","11-05 80kg × 5, 5, 5","10-29 80kg × 6, 6"],"readings":6,"not_run":"2026-12-17","line":"New best last time: 85kg × 5, 3 (11-26). Not run 12-17."},
-      {"slot":2,"name":"Pull Up","logged_as":"Pull Up","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-17","text":"BW × 12, 10, 10"},"last":["12-17 BW × 12, 10, 10","12-10 BW × 10, 10, 9","12-03 BW × 9, 9, 8","11-26 BW × 8, 8, 8"],"readings":10,"line":"New best last time: BW × 12, 10, 10 (12-17)."},
-      {"slot":3,"name":"Iso-Lateral Row (Machine)","logged_as":"Iso-Lateral Row (Machine)","type":"anchor","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-10","text":"42.5kg × 10, 10, 10"},"last":["12-17 45kg × 8, 8, 8","12-10 42.5kg × 10, 10, 10","12-03 42.5kg × 9, 9, 9","11-26 42.5kg × 8, 8, 8"],"readings":7,"line":"1 session since the best, 42.5kg × 10, 10, 10 (12-10)."},
-      {"slot":4,"name":"Straight Arm Pulldown","logged_as":"Straight Arm Pulldown","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-10","text":"17.5kg × 12, 12, 11"},"last":["12-17 17.5kg × 12, 12, 10","12-10 17.5kg × 12, 12, 11","12-03 17.5kg × 10, 11, 11","11-26 17.5kg × 10, 10, 10"],"readings":10,"alts":[{"name":"Lat Pulldown","logged_as":"Lat Pulldown (Cable)","date":"2026-09-17","text":"67kg × 8, 10, 7"},{"name":"Single-Arm Lat Pulldown","date":null,"text":"never logged"},{"name":"Underhand Pulldown","date":null,"text":"never logged"}],"line":"1 session since the best, 17.5kg × 12, 12, 11 (12-10)."},
-      {"slot":5,"name":"Triceps Dip","logged_as":"Triceps Dip","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-17","text":"+10kg × 12, 12, 10"},"last":["12-17 +10kg × 12, 12, 10","12-10 +10kg × 10, 10, 10","12-03 +10kg × 10, 10, 10","11-26 BW × 15, 15, 12"],"readings":12,"alts":[{"name":"Weighted Dips","date":null,"text":"never logged"}],"line":"New best last time: +10kg × 12, 12, 10 (12-17)."},
-      {"slot":6,"name":"Cable Crossover","logged_as":"Cable Crossover","type":"rotate","status":"holding","since_best":1,"top_streak":2,"best":{"date":"2026-12-10","text":"13.75kg × 12, 12, 12"},"last":["12-17 13.75kg × 12, 12, 12","12-10 13.75kg × 12, 12, 12","12-03 13.75kg × 10, 10, 10","11-26 12.5kg × 12, 12, 12"],"readings":8,"alts":[{"name":"Single Arm Cable Chest Fly","logged_as":"Single Arm Cable Chest Fly","date":"2026-10-01","text":"6.25kg × 10, 10"},{"name":"Decline Chest Press","logged_as":"Decline Chest Press","date":"2026-09-24","text":"70kg × 10, 8"},{"name":"Chest Fly","logged_as":"Chest Fly","date":"2026-12-21","text":"67.5kg × 12, 12, 12"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"1 session since the best, 13.75kg × 12, 12, 12 (12-10). Top of the band on every set, 2 sessions running."},
-      {"slot":7,"name":"Bicep Curl (Cable)","logged_as":"Bicep Curl (Cable)","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-03","text":"11.25kg × 10, 10, 10"},"last":["12-17 11.25kg × 8, 10, 10","12-03 11.25kg × 10, 10, 10","11-26 11.25kg × 10, 10","11-19 10kg × 10, 10, 10"],"readings":5,"alts":[{"name":"Bicep Curl (Barbell)","logged_as":"Bicep Curl (Barbell)","date":"2026-12-10","text":"30kg × 8, 8"},{"name":"Preacher Curl","logged_as":"Preacher Curl (Barbell)","date":"2026-09-10","text":"30kg × 8, 7"},{"name":"Hammer Curl","logged_as":"Hammer Curl (Dumbbell)","date":"2026-12-12","text":"16kg × 12, 12, 12"},{"name":"Incline Curl","date":null,"text":"never logged"}],"line":"1 session since the best, 11.25kg × 10, 10, 10 (12-03)."}
+      {"slot":1,"name":"Deadlift (Barbell)","logged_as":"Deadlift (Barbell)","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-11-26","text":"85kg × 5, 3"},"last":["11-26 85kg × 5, 3","11-19 80kg × 5, 5, 5","11-05 80kg × 5, 5, 5","10-29 80kg × 6, 6"],"readings":6,"not_run":"2026-12-24","line":"New best last time: 85kg × 5, 3 (11-26). Not run 12-24."},
+      {"slot":2,"name":"Pull Up","logged_as":"Pull Up","type":"anchor","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-24","text":"BW × 12, 11, 10"},"last":["12-24 BW × 12, 11, 10","12-17 BW × 12, 10, 10","12-10 BW × 10, 10, 9","12-03 BW × 9, 9, 8"],"readings":11,"line":"New best last time: BW × 12, 11, 10 (12-24)."},
+      {"slot":3,"name":"Iso-Lateral Row (Machine)","logged_as":"Iso-Lateral Row (Machine)","type":"anchor","status":"holding","since_best":2,"top_streak":0,"best":{"date":"2026-12-10","text":"42.5kg × 10, 10, 10"},"last":["12-24 45kg × 8, 8, 8","12-17 45kg × 8, 8, 8","12-10 42.5kg × 10, 10, 10","12-03 42.5kg × 9, 9, 9"],"readings":8,"line":"2 sessions since the best, 42.5kg × 10, 10, 10 (12-10)."},
+      {"slot":4,"name":"Straight Arm Pulldown","logged_as":"Straight Arm Pulldown","type":"rotate","status":"moving","since_best":0,"top_streak":1,"best":{"date":"2026-12-24","text":"17.5kg × 12, 12, 12"},"last":["12-24 17.5kg × 12, 12, 12","12-17 17.5kg × 12, 12, 10","12-10 17.5kg × 12, 12, 11","12-03 17.5kg × 10, 11, 11"],"readings":11,"alts":[{"name":"Lat Pulldown","logged_as":"Lat Pulldown (Cable)","date":"2026-09-17","text":"67kg × 8, 10, 7"},{"name":"Single-Arm Lat Pulldown","date":null,"text":"never logged"},{"name":"Underhand Pulldown","date":null,"text":"never logged"}],"line":"New best last time: 17.5kg × 12, 12, 12 (12-24). Top of the band on every set, 1 session running."},
+      {"slot":5,"name":"Triceps Dip","logged_as":"Triceps Dip","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-17","text":"+10kg × 12, 12, 10"},"last":["12-24 +10kg × 10, 10, 10","12-17 +10kg × 12, 12, 10","12-10 +10kg × 10, 10, 10","12-03 +10kg × 10, 10, 10"],"readings":13,"alts":[{"name":"Weighted Dips","date":null,"text":"never logged"}],"line":"1 session since the best, +10kg × 12, 12, 10 (12-17)."},
+      {"slot":6,"name":"Cable Crossover","logged_as":"Cable Crossover","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-24","text":"15kg × 10, 10, 10"},"last":["12-24 15kg × 10, 10, 10","12-17 13.75kg × 12, 12, 12","12-10 13.75kg × 12, 12, 12","12-03 13.75kg × 10, 10, 10"],"readings":9,"alts":[{"name":"Single Arm Cable Chest Fly","logged_as":"Single Arm Cable Chest Fly","date":"2026-10-01","text":"6.25kg × 10, 10"},{"name":"Decline Chest Press","logged_as":"Decline Chest Press","date":"2026-09-24","text":"70kg × 10, 8"},{"name":"Chest Fly","logged_as":"Chest Fly","date":"2026-12-21","text":"67.5kg × 12, 12, 12"},{"name":"Incline Chest Press","date":null,"text":"never logged"}],"line":"New best last time: 15kg × 10, 10, 10 (12-24)."},
+      {"slot":7,"name":"Bicep Curl (Cable)","logged_as":"Bicep Curl (Cable)","type":"rotate","status":"holding","since_best":2,"top_streak":1,"best":{"date":"2026-12-03","text":"11.25kg × 10, 10, 10"},"last":["12-24 11.25kg × 10, 10, 10","12-17 11.25kg × 8, 10, 10","12-03 11.25kg × 10, 10, 10","11-26 11.25kg × 10, 10"],"readings":6,"alts":[{"name":"Bicep Curl (Barbell)","logged_as":"Bicep Curl (Barbell)","date":"2026-12-10","text":"30kg × 8, 8"},{"name":"Preacher Curl","logged_as":"Preacher Curl (Barbell)","date":"2026-09-10","text":"30kg × 8, 7"},{"name":"Hammer Curl","logged_as":"Hammer Curl (Dumbbell)","date":"2026-12-12","text":"16kg × 12, 12, 12"},{"name":"Incline Curl","date":null,"text":"never logged"}],"line":"2 sessions since the best, 11.25kg × 10, 10, 10 (12-03). Top of the band on every set, 1 session running."}
     ],
     "upper_c": [
       {"slot":1,"name":"Bench Press (Dumbbell)","logged_as":"Bench Press (Dumbbell)","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-12","text":"30kg × 12, 10, 8"},"last":["12-12 30kg × 12, 10, 8","12-05 30kg × 10, 10, 10","11-21 30kg × 10, 10, 8","11-07 30kg × 8, 8, 8"],"readings":7,"line":"New best last time: 30kg × 12, 10, 8 (12-12)."},
