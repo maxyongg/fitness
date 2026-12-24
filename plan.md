@@ -193,10 +193,10 @@ pull-ups lead and the row follows.
 | 1 | **Anchor** | Deadlift (Barbell) | 3 × 5 | **Out for the time being** (his call, 12-07). On return: 60kg form rebuild, +5kg a session while the 5s stay clean |
 | 2 | **Anchor** | Pull Up | 3 × AMRAP−2 | bodyweight, slot 1 while the deadlift is out |
 | 3 | **Anchor** | Iso-Lateral Row (Machine), both arms | 3 × 8–10 | **45kg** from 12-17 (42.5kg × 10 ×3 on 12-10 fired the rule) |
-| 4 | Rotate — vertical pull | **Straight Arm Pulldown** · Lat Pulldown · Alternate Single-Arm Lat Pulldown · Underhand Pulldown | 3 × 8–12 | **17.5kg**, his load (10, 11, 11 on 12-03, 12, 12, 11 on 12-10); 12s ×3 twice earn 21kg (the stack has no 20) |
+| 4 | Rotate — vertical pull | **Straight Arm Pulldown** · Lat Pulldown · Alternate Single-Arm Lat Pulldown · Underhand Pulldown | 3 × 8–12 | **17.5kg**, his load (12, 12, 12 on 12-24, top of band once); 12s ×3 again earn 21kg (the stack has no 20) |
 | 5 | Rotate — push compound | **Triceps Dip**, weighted · bodyweight | 3 × 8–12 | **+10kg** from 11-19 |
 | 6 | Rotate — chest isolation | **Cable Crossover** · Single Arm Cable Chest Fly · Decline Chest Press · Chest Fly · Incline Chest Press | 3 × 10–12 | **15kg** from 12-24 (13.75kg × 12 ×3 on 12-10 and 12-17 fired the rule) |
-| 7 | Rotate — biceps | **Bicep Curl (Cable)** · Bicep Curl (Barbell) · Preacher Curl · Hammer Curl · Incline Curl | 3 × 8–10 | **11.25kg** (10s ×3 on 12-03, top of band once; again earns 12.5kg) |
+| 7 | Rotate — biceps | **Bicep Curl (Cable)** · Bicep Curl (Barbell) · Preacher Curl · Hammer Curl · Incline Curl | 3 × 8–10 | **12.5kg** from 12-31 (11.25kg × 10 ×3 on 12-03 and 12-24) |
 
 **AMRAP−2 on pull-ups**, not AMRAP. This is the second pull-up session of the week —
 two full AMRAP sessions 72h apart is more joint stress than the frequency warrants. Two
@@ -287,6 +287,17 @@ second Thursday running: the rule fired, 15kg from 12-24.** Cable curl 11.25 × 
 in band, holds; he went back to the cable after 12-10's barbell, so the cable stays the
 call and that question is dropped. Sleep 7h42, HRV 97. Upper C 12-19 (the morning after
 the 9-a-side) unchanged; its brief carries Thursday.
+
+**2026-12-24.** No deadlift, as decided. 7h24, HRV 117. Pull-ups from slot 1, BW × 12, 11,
+10, the best Thursday at bodyweight (33 reps). Row 45 × 8, 8, 8 a second time, in band:
+holds; a third Thursday at 8s would make it flat and owe a call. **Straight-arm pulldown
+17.5 × 12, 12, 12**, top of band on every set for the first time; again earns 21kg. Dips
++10 × 10, 10, 10 after 12, 12, 10: "tired man couldn't do it" (debrief), so a tired day, not
+a decline; holds. Crossover 15 × 10, 10, 10, first run at the pin, in band: holds. **Cable
+curl 11.25 × 10, 10, 10: 12.5kg from 12-31.** The two top sessions (12-03, 12-24) weren't
+back to back, 12-17's 8, 10, 10 sits between, so the general two-in-a-row rule isn't strictly
+met; but the table and the page both said 10s "again" earn it, so that is honoured, with
+11.25kg the fallback if the first set is under 8.
 
 **Second run, 2026-10-01. Pain(R) 6/10, the highest reading in the log.** He saved it
 from Strong as "B - Pull". The import matched exercise names only, so it logged and
@@ -390,6 +401,10 @@ in band, holds, 13s asked; 12s again makes it flat and it gets a call. **Hammer 
 16kg × 12, 12, 12**, top of the band once; again earns 18kg. Toes to bar not logged, so
 its first run in the slot is still owed. The page's face-pull load read 17.5kg against the
 21kg in the text and this table; corrected to 21kg.
+
+**2026-12-24, before Upper C 12-26.** No Upper C logged on 12-19, so 12-12's asks all stand,
+and no load moves. Thursday's dips faded because he was tired, so the press carries its
+28kg fallback (first set under 8) as the thing to watch.
 
 ## Lower — Sunday (~45 min)
 

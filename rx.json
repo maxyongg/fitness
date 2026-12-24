@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-21",
-  "after": "2026-12-21 Upper A",
-  "note": "Monday: incline 72.5kg went 5, 5, 5, in band, and the chest fly and reverse fly made 12s on all three even supersetted, so both are one more such Monday from the next pin; Thursday is unchanged, crossover at 15kg. Still open for Sunday: with the RDL out, run a leg curl in that slot (seated if the gym has one, kneeling if not)?",
+  "asof": "2026-12-24",
+  "after": "2026-12-24 Upper B",
+  "note": "Thursday: pull-ups 12, 11, 10 were your best Thursday yet, and the cable curl's second set of 10s earns 12.5kg next week; dips stay at +10kg, since you said you were tired. Saturday's loads don't change. Still open for Sunday: with the RDL out, run a leg curl in that slot (seated if the gym has one, kneeling if not)?",
   "repo": "maxyongg/fitness",
   "workerUrl": "https://matchday-debrief.maxyongg.workers.dev",
   "schedule": {"1": "upper_a", "2": "football", "3": "rest", "4": "upper_b", "5": "football", "6": "upper_c", "0": "lower"},
@@ -96,7 +96,7 @@
       "day": "Thursday",
       "mins": "~50 min",
       "short": [1, 2, 4],
-      "brief": "Thursday 24 Dec, 24h before Friday's 9-a-side. Monday went well: incline 72.5kg × 5s, pull-ups +11kg × 8, 7, 5, and the fly and reverse fly made 12s on every set. Deadlift still out, your call: pull-ups lead at bodyweight, past 12, 10, 10 if they come. Row 45kg, 10s on all three earn 47.5kg. Straight-arm pulldown 17.5kg and dips +10kg both made 12, 12, 10: the third set is the gap. Crossover up to 15kg, 12s twice at 13.75kg. Cable curl 11.25kg for 10s. Eat first. Flat? Pull-ups, the row and dips are the session.",
+      "brief": "Thursday 31 Dec, 24h before Friday's 9-a-side. Deadlift still out, your call: pull-ups lead at bodyweight, past 12, 11, 10 if they come. Row 45kg, after 8s twice: a 9 on the first set is the step, 10s on all three earn 47.5kg. Straight-arm pulldown 17.5kg for 12s again, which earns 21kg. Dips +10kg, back towards 12s after a tired day. Crossover 15kg, building from 10s. Cable curl up to 12.5kg, 8s are in band. Eat first. Flat? Pull-ups, the row and dips are the session.",
       "exercises": [
         {
           "name": "Deadlift (Barbell)",
@@ -105,7 +105,7 @@
           "reps": "5",
           "load": 60,
           "unit": "kg",
-          "last": "12-17 · not run, out by your call · 12-03 · not run · 11-26 · 40kg × 8, then 85kg × 5, 3, then 40kg × 5 (form poor from the start, someone remarked on it; extremely tired, HRV 99) · 11-19 · 40kg × 8, then 80kg × 5, 5, 5 · 11-14 · not run, the day after the 9-a-side (your call) · 11-05 · 40kg × 10, then 80kg × 5, 5, 5 · 10-29 · 40kg × 8, 70kg × 8, then 80kg × 6, 6 · 10-22 · 70kg × 8, 8, 8",
+          "last": "12-24 · not run, out by your call · 12-17 · not run, out by your call · 12-03 · not run · 11-26 · 40kg × 8, then 85kg × 5, 3, then 40kg × 5 (form poor from the start, someone remarked on it; extremely tired, HRV 99) · 11-19 · 40kg × 8, then 80kg × 5, 5, 5 · 11-14 · not run, the day after the 9-a-side (your call) · 11-05 · 40kg × 10, then 80kg × 5, 5, 5 · 10-29 · 40kg × 8, 70kg × 8, then 80kg × 6, 6 · 10-22 · 70kg × 8, 8, 8",
           "do": "Out for the time being, your call (debrief, 12-07): skip it and start with pull-ups. When you bring it back, it restarts at 60kg × 5 × 3, filmed from the side, +5kg a session while the 5s look identical.",
           "why": "Dropped on 12-07 at your word, 'for the time being': the slot stays written because it is an anchor, but nothing is owed. 11-26 the form was off before the load went on (your answer, debrief), so 85kg × 5, 3 is not a strength reading and 82.5kg is not owed. 60kg was the slot's starting load and is light enough to watch the bar; the 80kg you lifted on 11-05 and 11-19 is still there to return to, quickly, once the pattern is clean. 10-29 you took 80kg on your own against a 70kg ask. Moved here from Sunday at your call (10-02); you'd opened both Thursdays of the block with it. It sits 24h before Friday football: if your legs are flat on Fridays, the lever is 2 sets, not moving it back. Skipped on 11-14, the swapped week, because it came the morning after a match: a dropped session, not a reading."
         },
@@ -116,8 +116,8 @@
           "reps": "AMRAP-2",
           "load": 0,
           "unit": "BW",
-          "last": "12-17 · BW × 12, 10, 10, from slot 1 · 12-10 · BW × 10, 10, 9, from slot 1 · 12-03 · BW × 9, 9, 8, from slot 1 (no deadlift) · 11-26 · BW × 8, 8, 8 · 11-19 · BW × 8, 8, 7 · 11-14 · BW × 8, 8, 8 · 11-05 · BW × 8, 8, 7 · 10-29 · +8kg × 7, 6, then BW × 6 · 10-01 · +8kg × 8, 8, 8",
-          "do": "Slot 1 while the deadlift is out, bodyweight, two short of failure. 10, 10, 9 on 12-10, then 12, 10, 10 on 12-17, 32 reps, the best Thursday at bodyweight. It stays bodyweight; Monday is the loaded day.",
+          "last": "12-24 · BW × 12, 11, 10, from slot 1 · 12-17 · BW × 12, 10, 10, from slot 1 · 12-10 · BW × 10, 10, 9, from slot 1 · 12-03 · BW × 9, 9, 8, from slot 1 (no deadlift) · 11-26 · BW × 8, 8, 8 · 11-19 · BW × 8, 8, 7 · 11-14 · BW × 8, 8, 8 · 11-05 · BW × 8, 8, 7 · 10-29 · +8kg × 7, 6, then BW × 6 · 10-01 · +8kg × 8, 8, 8",
+          "do": "Slot 1 while the deadlift is out, bodyweight, two short of failure. 12, 10, 10 on 12-17, then 12, 11, 10 on 12-24: 33 reps, the best Thursday at bodyweight. It stays bodyweight; Monday is the loaded day.",
           "why": "Second pull-up day, 72h after Monday's. First in the session is the best position the log knows (slot 2 gave 24–32, slot 5 13–23). Two in reserve keeps the volume without the grind."
         },
         {
@@ -127,8 +127,8 @@
           "reps": "8-10",
           "load": 45,
           "unit": "kg",
-          "last": "12-17 · 45kg × 8, 8, 8 · 12-10 · 42.5kg × 10, 10, 10 · 12-03 · 42.5kg × 9, 9, 9 · 11-26 · 42.5kg × 8, 8, 8 · 11-19 · machine taken, ran the Seated Row (Cable) 47kg × 8, 8, 8 instead (a different machine, not a reading) · 11-14 · 40kg × 10, 10, 10 · 11-05 · 40kg × 8, 8, 8 · 10-29 · 40kg × 8, 8, 8 · 10-22 · 40kg × 8, 8, 8, after your form change",
-          "do": "Slot 2 while the deadlift is out, straight after pull-ups. 45kg, both arms together, three sets of 8–10. 8, 8, 8 on 12-17, the first run at 45kg and in band: it holds, the same climb 42.5kg made (8s, 9s, 10s). 10s on all three earn 47.5kg. If the first set is under 8, 42.5kg. If the machine is taken, the seated cable row at 47kg is fine.",
+          "last": "12-24 · 45kg × 8, 8, 8 · 12-17 · 45kg × 8, 8, 8 · 12-10 · 42.5kg × 10, 10, 10 · 12-03 · 42.5kg × 9, 9, 9 · 11-26 · 42.5kg × 8, 8, 8 · 11-19 · machine taken, ran the Seated Row (Cable) 47kg × 8, 8, 8 instead (a different machine, not a reading) · 11-14 · 40kg × 10, 10, 10 · 11-05 · 40kg × 8, 8, 8 · 10-29 · 40kg × 8, 8, 8 · 10-22 · 40kg × 8, 8, 8, after your form change",
+          "do": "Slot 2 while the deadlift is out, straight after pull-ups. 45kg, both arms together, three sets of 8–10. 8, 8, 8 on 12-17 and again on 12-24: in band, it holds, and a 9 on the first set is the next step (42.5kg went 8s, 9s, 10s). 10s on all three earn 47.5kg. If the first set is under 8, 42.5kg. If the machine is taken, the seated cable row at 47kg is fine.",
           "why": "The week's heavy horizontal pull. 10-22 is the baseline (your call, 10-29): new form, so the single-arm numbers (55kg on 09-24, 80kg in mid-2025) are a different lift, not a target. It follows pull-ups every week, so the readings compare; 12-03 already ran it in this order."
         },
         {
@@ -140,8 +140,8 @@
           "unit": "kg",
           "slot": "Vertical pull",
           "alts": ["Lat Pulldown", "Single-Arm Lat Pulldown", "Underhand Pulldown"],
-          "last": "12-17 · 17.5kg × 12, 12, 10 · 12-10 · 17.5kg × 12, 12, 11 · 12-03 · 17.5kg × 10, 11, 11 · 11-26 · 17.5kg × 10, 10, 10 · 11-19 · 17.5kg × 10, 10, 10 · 11-14 · 21kg × 8, 8, then 17.5kg × 10 · 11-05 · 17.5kg × 12, 12, 9 · 10-29 · 17.5kg × 10, 10, 10 · 10-22 · 17.5kg × 10, 10, 10",
-          "do": "17.5kg, three sets of 8–12. 12, 12, 11 on 12-10, then 12, 12, 10 on 12-17: the first two sets are at the top, the third is the gap. It holds; 12s on all three twice earn 21kg (the stack has no 20).",
+          "last": "12-24 · 17.5kg × 12, 12, 12 · 12-17 · 17.5kg × 12, 12, 10 · 12-10 · 17.5kg × 12, 12, 11 · 12-03 · 17.5kg × 10, 11, 11 · 11-26 · 17.5kg × 10, 10, 10 · 11-19 · 17.5kg × 10, 10, 10 · 11-14 · 21kg × 8, 8, then 17.5kg × 10 · 11-05 · 17.5kg × 12, 12, 9 · 10-29 · 17.5kg × 10, 10, 10 · 10-22 · 17.5kg × 10, 10, 10",
+          "do": "17.5kg, three sets of 8–12. 12, 12, 12 on 12-24, the top of the band on every set for the first time: once. It holds; 12s on all three again earn 21kg (the stack has no 20), where 8s would be in band.",
           "why": "You've run it here both Thursdays of the block (09-24, 10-01), so it's the call, the same way Monday's rotate slots follow your picks. The stack has no 20 (your answer, 11-14), so 17.5 to 21kg is a 20% jump, about six reps' worth: a 10–12 band can't hold it, so the band is 8–12 from 11-14. You chose 17.5kg over the 21kg ask twice (11-19, 11-26), so 17.5kg is the load until 12s say 21kg is ready. The lat pulldown's 67kg × 8, 10, 7 (09-17) is a different movement and stays in the swaps."
         },
         {
@@ -153,8 +153,8 @@
           "unit": "BW",
           "slot": "Push compound",
           "alts": ["Weighted Dips"],
-          "last": "12-17 · +10kg × 12, 12, 10 · 12-10 · +10kg × 10, 10, 10 · 12-03 · +10kg × 10, 10, 10 · 11-26 · BW × 15, 15, 12 (tired day) · 11-19 · +10kg × 10, 10, 9 · 11-14 · BW × 10, then +10kg × 8, 10 · 11-05 · BW × 12, 12, 12 · 10-29 · +10kg × 8, 8, 8 · 10-01 · BW × 12, 12, 12",
-          "do": "+10kg, three sets of 8–12, after a bodyweight set to warm up if you like. 10, 10, 10 on 12-03 and 12-10, then 12, 12, 10 on 12-17, the best yet: it holds, and 12s on all three twice earn +12.5kg. Bodyweight is the flat-day option, not the slot.",
+          "last": "12-24 · +10kg × 10, 10, 10 (tired, your word) · 12-17 · +10kg × 12, 12, 10 · 12-10 · +10kg × 10, 10, 10 · 12-03 · +10kg × 10, 10, 10 · 11-26 · BW × 15, 15, 12 (tired day) · 11-19 · +10kg × 10, 10, 9 · 11-14 · BW × 10, then +10kg × 8, 10 · 11-05 · BW × 12, 12, 12 · 10-29 · +10kg × 8, 8, 8 · 10-01 · BW × 12, 12, 12",
+          "do": "+10kg, three sets of 8–12, after a bodyweight set to warm up if you like. 12, 12, 10 on 12-17, then 10, 10, 10 on 12-24, when you were tired: still in band, so it holds. 12s on all three twice earn +12.5kg. Bodyweight is the flat-day option, not the slot.",
           "why": "Here they land on a fresh chest and triceps, after the pulls. Named the way Strong logs it. Bodyweight gave 12, 12, 12 on 10-01 and 11-05, and you've taken +10kg yourself on 10-29 and 11-14, so the slot follows you to weighted dips, the next rung."
         },
         {
@@ -166,8 +166,8 @@
           "unit": "kg",
           "slot": "Chest isolation",
           "alts": ["Single Arm Cable Chest Fly", "Decline Chest Press", "Chest Fly", "Incline Chest Press"],
-          "last": "12-17 · 13.75kg × 12, 12, 12 · 12-10 · 13.75kg × 12, 12, 12 · 12-03 · 13.75kg × 10, 10, 10 · 11-26 · 12.5kg × 12, 12, 12 · 11-19 · 12.5kg × 12, 12, 12 · 11-14 · 11.25kg × 12, then 12.5kg × 10, 10 · 11-05 · 13.75kg × 8, 8, 8 · 10-29 · 11.25kg × 12, 12, 12",
-          "do": "15kg, three sets of 10–12. 13.75kg gave 12, 12, 12 on 12-10 and again on 12-17, the top of the band twice: the rule fired. 10s at 15kg are in band; 12s on all three twice earn the next pin. If the first set is under 10, 13.75kg.",
+          "last": "12-24 · 15kg × 10, 10, 10 · 12-17 · 13.75kg × 12, 12, 12 · 12-10 · 13.75kg × 12, 12, 12 · 12-03 · 13.75kg × 10, 10, 10 · 11-26 · 12.5kg × 12, 12, 12 · 11-19 · 12.5kg × 12, 12, 12 · 11-14 · 11.25kg × 12, then 12.5kg × 10, 10 · 11-05 · 13.75kg × 8, 8, 8 · 10-29 · 11.25kg × 12, 12, 12",
+          "do": "15kg, three sets of 10–12. 10, 10, 10 on 12-24, the first run at this pin and in band: it holds, build to 12s. 12s on all three twice earn the next pin. If the first set is under 10, 13.75kg.",
           "why": "Push work for a pull-heavy day, at a different angle from Monday's incline and Saturday's flat press. 09-24 ran the decline chest press here (70kg × 10, 8), 10-01 the single-arm cable chest fly (6.25kg × 10, 10). Both are swaps, not readings on this one."
         },
         {
@@ -175,12 +175,12 @@
           "type": "rotate",
           "sets": 3,
           "reps": "8-10",
-          "load": 11.25,
+          "load": 12.5,
           "unit": "kg",
           "slot": "Biceps",
           "alts": ["Bicep Curl (Barbell)", "Preacher Curl", "Hammer Curl", "Incline Curl"],
-          "last": "12-17 · 11.25kg × 8, 10, 10 · 12-10 · ran the Bicep Curl (Barbell) instead: 30kg × 8, 8, then 26kg × 12 · 12-03 · 11.25kg × 10, 10, 10 · 11-26 · 11.25kg × 10, 10, then 10kg × 10 · 11-19 · 10kg × 10, 10, 10 · 09-24 · 10kg × 10, 10, 10. The barbell's numbers are a different scale.",
-          "do": "11.25kg, three sets of 8–10. 10, 10, 10 on 12-03, then 8, 10, 10 on 12-17: in band, the first set was the short one. It holds; 10s on all three again earn 12.5kg. You went back to the cable after the barbell on 12-10, so the cable stays the call. If the first set is under 8, 10kg.",
+          "last": "12-24 · 11.25kg × 10, 10, 10 · 12-17 · 11.25kg × 8, 10, 10 · 12-10 · ran the Bicep Curl (Barbell) instead: 30kg × 8, 8, then 26kg × 12 · 12-03 · 11.25kg × 10, 10, 10 · 11-26 · 11.25kg × 10, 10, then 10kg × 10 · 11-19 · 10kg × 10, 10, 10 · 09-24 · 10kg × 10, 10, 10. The barbell's numbers are a different scale.",
+          "do": "12.5kg, three sets of 8–10. 11.25kg gave 10, 10, 10 on 12-03 and again on 12-24, the second set of 10s this slot asked for, so the pin moves. 8s are in band on the first run. If the first set is under 8, 11.25kg.",
           "why": "The biceps slot. The barbell curl has given 30kg × 8 on every Thursday since 09-13, with no new best since 10-01 (8, 8, 8), so it rotates out, as planned on 11-05. The cable's pin steps are smaller than a 2.5kg barbell jump, so the reps have room to climb. Hammer curls stay on Saturday."
         }
       ]
@@ -190,7 +190,7 @@
       "day": "Saturday",
       "mins": "~45 min",
       "short": [0, 1, 2],
-      "brief": "Saturday 19 Dec, the morning after Friday's 9-a-side. Thursday went well: pull-ups 12, 10, 10, the best Thursday yet, row 45kg × 8s, crossover up to 15kg. Press 30kg for 12s (12, 10, 8 last time), row 22kg for 10s on the first set (8, 8, 8 last time; under 10 again and it's back to 20kg), cable raises 5kg with the last set to failure, face pull 21kg for 13s and up, hammer curl 16kg for 12s again (twice earns 18kg). Toes to bar's first run in this slot is still owed: 6–10, no kip. Flat? Press, row and lateral raises are the session.",
+      "brief": "Saturday 26 Dec, the morning after Friday's 9-a-side if it's on. Thursday: pull-ups 12, 11, 10, a best, but you were tired by the dips, so the press is the one to watch, and nothing here goes up. Press 30kg, 10s or better on the third set (12, 10, 8 last time; 28kg if the first set is under 8). Row 22kg for 10s on the first set (8, 8, 8 last time; under 10 again and it's back to 20kg). Cable raises 5kg with the last set to failure, face pull 21kg for 13s and up, hammer curl 16kg for 12s again (that earns 18kg). Toes to bar's first run in this slot is still owed: 6–10, no kip. Flat? Press, row and lateral raises are the session.",
       "exercises": [
         {
           "name": "Bench Press (Dumbbell)",
@@ -201,7 +201,7 @@
           "unit": "kg",
           "slot": "Press",
           "last": "12-12 · 24kg × 10 warm-up, then 30kg × 12, 10, 8 · 12-05 · 24kg × 10 warm-up, then 30kg × 10, 10, 10 · 11-21 · 24kg × 10 warm-up, then 30kg × 10, 10, 8 · 11-07 · 30kg × 8, 8, 8 · 10-31 · 24kg × 8 warm-up, then 28kg × 8, 10, 10",
-          "do": "30kg, three sets of 10–12. 10, 10, 10 on 12-05, then 12, 10, 8 on 12-12: the first 12 at this load, and the third set fell off. It holds; 10s or better on the third next, and 12s on all three twice earn 32kg. If the first set is under 8, 28kg.",
+          "do": "30kg, three sets of 10–12. 10, 10, 10 on 12-05, then 12, 10, 8 on 12-12: the first 12 at this load, and the third set fell off. It holds; 10s or better on the third next, and 12s on all three twice earn 32kg. Thursday's dips faded because you were tired; if that's still there and the first set is under 8, 28kg.",
           "why": "The mid-chest pattern without flat barbell bench. 30kg is the load because you run it and said so (debrief, 11-21): you took it over a 28kg ask twice and it climbed both times. Named the way Strong logs it, so the history lines up."
         },
         {
@@ -224,7 +224,7 @@
           "reps": "15-20",
           "load": 5,
           "unit": "kg",
-          "last": "12-12 · cable 5kg × 12, 12, 12 · 12-05 · cable 5kg × 12, 12, 12 · 11-21 · cable 5kg × 12, 12, 12 · 11-07 · cable 5kg × 10, 10, 10 · 10-31 · cable 5kg × 8, 8, 8 · Monday dumbbell: 11-30 · 8kg × 15, 15, 15",
+          "last": "12-12 · cable 5kg × 12, 12, 12 · 12-05 · cable 5kg × 12, 12, 12 · 11-21 · cable 5kg × 12, 12, 12 · 11-07 · cable 5kg × 10, 10, 10 · 10-31 · cable 5kg × 8, 8, 8 · Monday dumbbell: 12-21 · 7kg × 17, 17, 15",
           "do": "Cable 5kg, three sets: the first two as far as clean reps go, the last one to failure, and log the number. 12, 12, 12 three Saturdays running (11-21, 12-05, 12-12): the failure set tells a ceiling from a habit, as Monday's did. Past 15 and the 12s were a habit; 12 again and 5kg is too heavy for 15–20 on this stack, and the band moves to 12–15. Dumbbells at 8kg are fine too, but they're Monday's scale.",
           "why": "The side-delt anchor, so the exercise stays. Cable and dumbbell are different scales; Saturday is the cable, Monday the dumbbell (your words, 10-31). Nothing in the log says why 10-31 read 8s; if the shoulder felt different, say so."
         },

@@ -181,7 +181,7 @@
         "type": "rotate",
         "sets": 3,
         "reps": "8-10",
-        "load": 11.25,
+        "load": 12.5,
         "unit": "kg",
         "alts": [
           "Bicep Curl (Barbell)",
@@ -326,8 +326,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-21",
-  "rx_after": "2026-12-21 Upper A",
+  "rx_asof": "2026-12-24",
+  "rx_after": "2026-12-24 Upper B",
   "flags": [
     "Pull-up: top set 12, total 33"
   ],
