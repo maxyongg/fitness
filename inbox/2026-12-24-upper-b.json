@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-24",
+  "session": "Upper B",
+  "session_id": "upper_b",
+  "exercises": [
+    {
+      "name": "Pull Up",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 0
+        },
+        {
+          "reps": 11,
+          "weight": 0
+        },
+        {
+          "reps": 10,
+          "weight": 0
+        }
+      ],
+      "weight": 0,
+      "bodyweight": true
+    },
+    {
+      "name": "Iso-Lateral Row (Machine)",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 45
+        },
+        {
+          "reps": 8,
+          "weight": 45
+        },
+        {
+          "reps": 8,
+          "weight": 45
+        }
+      ],
+      "weight": 45
+    },
+    {
+      "name": "Straight Arm Pulldown",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 17.5
+        },
+        {
+          "reps": 12,
+          "weight": 17.5
+        },
+        {
+          "reps": 12,
+          "weight": 17.5
+        }
+      ],
+      "weight": 17.5
+    },
+    {
+      "name": "Triceps Dip",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 10
+        },
+        {
+          "reps": 10,
+          "weight": 10
+        },
+        {
+          "reps": 10,
+          "weight": 10
+        }
+      ],
+      "weight": 0,
+      "bodyweight": true
+    },
+    {
+      "name": "Cable Crossover",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 15
+        },
+        {
+          "reps": 10,
+          "weight": 15
+        },
+        {
+          "reps": 10,
+          "weight": 15
+        }
+      ],
+      "weight": 15
+    },
+    {
+      "name": "Bicep Curl (Cable)",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 11.25
+        },
+        {
+          "reps": 10,
+          "weight": 11.25
+        },
+        {
+          "reps": 10,
+          "weight": 11.25
+        }
+      ],
+      "weight": 11.25
+    }
+  ],
+  "notes": "",
+  "extra": ""
+}
