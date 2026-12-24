@@ -1,0 +1,233 @@
+{
+  "key": "2026-12-24-upper-b",
+  "date": "2026-12-24",
+  "session": "Upper B",
+  "session_id": "upper_b",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-24T10:25:54.882Z",
+  "logged": {
+    "date": "2026-12-24",
+    "session": "Upper B",
+    "session_id": "upper_b",
+    "exercises": [
+      {
+        "name": "Pull Up",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 0
+          },
+          {
+            "reps": 11,
+            "weight": 0
+          },
+          {
+            "reps": 10,
+            "weight": 0
+          }
+        ],
+        "weight": 0,
+        "bodyweight": true
+      },
+      {
+        "name": "Iso-Lateral Row (Machine)",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 45
+          },
+          {
+            "reps": 8,
+            "weight": 45
+          },
+          {
+            "reps": 8,
+            "weight": 45
+          }
+        ],
+        "weight": 45
+      },
+      {
+        "name": "Straight Arm Pulldown",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 17.5
+          },
+          {
+            "reps": 12,
+            "weight": 17.5
+          },
+          {
+            "reps": 12,
+            "weight": 17.5
+          }
+        ],
+        "weight": 17.5
+      },
+      {
+        "name": "Triceps Dip",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          }
+        ],
+        "weight": 0,
+        "bodyweight": true
+      },
+      {
+        "name": "Cable Crossover",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          }
+        ],
+        "weight": 15
+      },
+      {
+        "name": "Bicep Curl (Cable)",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 11.25
+          },
+          {
+            "reps": 10,
+            "weight": 11.25
+          },
+          {
+            "reps": 10,
+            "weight": 11.25
+          }
+        ],
+        "weight": 11.25
+      }
+    ],
+    "notes": "",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-24",
+      "start": "17:27",
+      "end": "18:24",
+      "kind": "lifting",
+      "type": "Traditional Strength Training",
+      "source": "Apple Watch",
+      "min": 57,
+      "kcal": 252,
+      "hr": {
+        "avg": 105,
+        "min": 79,
+        "max": 157,
+        "n": 677,
+        "bins": {
+          "70": 0.1,
+          "80": 6.9,
+          "90": 16.5,
+          "100": 14.9,
+          "110": 10.2,
+          "120": 6.1,
+          "130": 2.2,
+          "140": 0.3,
+          "150": 0.2
+        }
+      },
+      "curve5": {
+        "t0": "17:27",
+        "every": 5,
+        "bpm": [
+          96,
+          103,
+          98,
+          103,
+          101,
+          102,
+          119,
+          113,
+          107,
+          104,
+          105,
+          113
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-12-17",
+        "kind": "lifting",
+        "min": 73,
+        "hr": {
+          "avg": 92,
+          "max": 137
+        },
+        "kcal": 286
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "lifting",
+        "min": 50,
+        "hr": {
+          "avg": 115,
+          "max": 150
+        },
+        "kcal": 275
+      },
+      {
+        "date": "2026-12-22",
+        "kind": "football",
+        "min": 67,
+        "hr": {
+          "avg": 153,
+          "max": 183
+        },
+        "kcal": 698
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-24",
+        "start": "02:23",
+        "end": "09:51",
+        "asleep": 444,
+        "awake": 4,
+        "hrv": 117,
+        "hr": 46
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 424,
+        "hrv": 128
+      },
+      "nights_known": 29,
+      "normal": {
+        "asleep": 421,
+        "hrv": 115,
+        "hr": 48
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Pull-ups led with 12, 11, 10 — 33 reps total, a new best Thursday at bodyweight, past 12-17's 32. Row held flat at 45kg × 8, 8, 8, identical to 12-17, still short of the 10s needed to move to 47.5kg. Straight-arm pulldown made 12, 12, 12 for the first time — halfway to the 21kg trigger, one more like it gets there. Crossover moved up to 15kg as the rule called for and landed 10, 10, 10, the bottom of the band but in it. Cable curl hit 10, 10, 10, matching 12-03 and meeting the rule for 12.5kg next time. Dips dropped to 10, 10, 10 after 12, 12, 10 last week at the same +10kg.\n\nHeart rate: 57 minutes of work, 105 avg, 79-157 range. It climbed steadily from 96 to 119 by the half-hour mark, eased back to 104-107, then rose again to 113 at the close. That's shorter than 12-17's 73 min at a lower 92 avg, but less sustained than 12-21's 50 min at 115 avg — this one sits between the two for both length and intensity.\n\nSleep: 7h24 the night before, HRV 117, both above his 7h01 / 115 normal; the week's average of 7h04 is close to normal too. Nothing here points to a flat night — if anything it lines up with the pull-up best.\n\nNext session: Upper C, Sat 26 Dec. Bench press 30kg — watch the third set, it fell to 8 last time after a 12 opener. Chest supported row 22kg needs the first set back to 10 or better, or it drops to 20kg. Toes to bar debuts in that slot: 6-10 reps, controlled, no kip.\n\nQuestion: Dips fell from 12, 12, 10 to 10, 10, 10 at the same +10kg — anything going on there, or just an off set?",
+      "at": "2026-12-24T10:25:54.882Z"
+    }
+  ]
+}
