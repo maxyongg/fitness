@@ -1,0 +1,212 @@
+{
+  "key": "2026-12-26-upper-c",
+  "date": "2026-12-26",
+  "session": "Upper C",
+  "session_id": "upper_c",
+  "model": "claude-sonnet-5",
+  "created": "2026-12-26T03:36:01.940Z",
+  "logged": {
+    "date": "2026-12-26",
+    "session": "Upper C",
+    "session_id": "upper_c",
+    "exercises": [
+      {
+        "name": "Bench Press (Dumbbell)",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 26
+          },
+          {
+            "reps": 8,
+            "weight": 32
+          },
+          {
+            "reps": 8,
+            "weight": 32
+          },
+          {
+            "reps": 8,
+            "weight": 32
+          }
+        ],
+        "weight": 32
+      },
+      {
+        "name": "Chest Supported Row",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 22
+          },
+          {
+            "reps": 10,
+            "weight": 22
+          },
+          {
+            "reps": 10,
+            "weight": 22
+          }
+        ],
+        "weight": 22
+      },
+      {
+        "name": "Lateral Raise",
+        "sets": [
+          {
+            "reps": 16,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 11,
+            "weight": 5
+          }
+        ],
+        "weight": 5
+      },
+      {
+        "name": "Face Pull",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 21
+          },
+          {
+            "reps": 15,
+            "weight": 21
+          },
+          {
+            "reps": 15,
+            "weight": 21
+          }
+        ],
+        "weight": 21
+      },
+      {
+        "name": "Hammer Curl",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 16
+          },
+          {
+            "reps": 12,
+            "weight": 16
+          },
+          {
+            "reps": 12,
+            "weight": 16
+          }
+        ],
+        "weight": 16
+      }
+    ],
+    "notes": "32kg on the dumbbell bench was due to 30kga and 28kgs being taken.\n\nwant to remove the chest supported row, don’t feel like it’s doing much",
+    "extra": "",
+    "watch": {
+      "date": "2026-12-26",
+      "start": "10:52",
+      "end": "11:34",
+      "kind": "lifting",
+      "type": "Traditional Strength Training",
+      "source": "Apple Watch",
+      "min": 43,
+      "kcal": 189,
+      "hr": {
+        "avg": 104,
+        "min": 79,
+        "max": 135,
+        "n": 503,
+        "bins": {
+          "70": 0.3,
+          "80": 6.1,
+          "90": 11.2,
+          "100": 8.2,
+          "110": 8.9,
+          "120": 6.5,
+          "130": 1.4
+        }
+      },
+      "curve5": {
+        "t0": "10:52",
+        "every": 5,
+        "bpm": [
+          98,
+          102,
+          100,
+          112,
+          112,
+          108,
+          101,
+          105,
+          108
+        ]
+      }
+    },
+    "watch_recent": [
+      {
+        "date": "2026-12-21",
+        "kind": "lifting",
+        "min": 50,
+        "hr": {
+          "avg": 115,
+          "max": 150
+        },
+        "kcal": 275
+      },
+      {
+        "date": "2026-12-22",
+        "kind": "football",
+        "min": 67,
+        "hr": {
+          "avg": 153,
+          "max": 183
+        },
+        "kcal": 698
+      },
+      {
+        "date": "2026-12-24",
+        "kind": "lifting",
+        "min": 57,
+        "hr": {
+          "avg": 105,
+          "max": 157
+        },
+        "kcal": 252
+      }
+    ],
+    "sleep": {
+      "night": {
+        "date": "2026-12-26",
+        "start": "02:40",
+        "end": "09:48",
+        "asleep": 412,
+        "awake": 16,
+        "hrv": 176,
+        "hr": 45
+      },
+      "week": {
+        "nights": 7,
+        "asleep": 431,
+        "hrv": 115
+      },
+      "nights_known": 29,
+      "normal": {
+        "asleep": 426,
+        "hrv": 117,
+        "hr": 48
+      }
+    }
+  },
+  "thread": [
+    {
+      "role": "coach",
+      "text": "Today: Bench Press ran 32kg x8,8,8 instead of the prescribed 30kg, since 30kg and 28kg dumbbells were taken — a forced substitution, not a decision, so the third-set target can't be judged against 30kg, but three clean 8s at a heavier load is still worth noting. Chest Supported Row actually hit the keep criteria, 10,10,10 on 22kg, the exact bar needed to hold the load, even though you want it gone. Lateral Raise opened with 16 then faded to 12,11. Face Pull jumped to 15,15,15 for the first time, one session off the next pin. Hammer Curl's first set dropped to 10 from last time's 12, so the 18kg test isn't confirmed.\n\nHeart rate: 43 minutes total (10:52–11:34), average 104bpm, with most of it sitting in the 90s–110s (28 of 43 minutes). That's a touch below Thursday's Upper B (105 avg, 57 min) and well under Monday's Upper A (115 avg) and Tuesday's football (153 avg) — consistent with a shorter accessory-leaning upper session.\n\nSleep: 6h52 the night before, close to his 7h06 normal, with HRV at 176ms well above both the 117ms normal and the week's 115ms average. Nothing here points to sleep holding this session back.\n\nTrend: Face Pull held 12,12,12 across three straight sessions (11-21, 12-05, 12-12) before today's 15,15,15 — a real step, one more 15x3 run earns the next pin. Lateral raise's failure set has sat at 12 for the same three sessions; today's 11 confirms the rule's call, so the band moves to 12-15 reps at 5kg from here. Hammer curl's first set breaking to 10 resets the 18kg test.\n\nNext session: Thursday Upper B, carry forward the pull-up momentum (12,11,10 on 12-24) with the same early-order slot. For the next Upper C, lateral raise should be run as 12-15 reps at 5kg, not 15-20.\n\nRounding: Toes To Bar hasn't reappeared since its single run on 09-26 — if it's going unlogged rather than undone, worth a quick note next time either way.\n\nQuestion: Did 32kg feel meaningfully harder than the usual 30kg, or about the same — that decides whether to chase 32kg properly next time or just go back to testing 30kg.",
+      "at": "2026-12-26T03:36:01.940Z"
+    }
+  ]
+}
