@@ -1111,6 +1111,16 @@ effort: 9/10 | 80 min | load: 720 | 7-a-side, Shelton College, Telok Blangah
      10 x3, first run, holds. Cable curl 11.25 x 10 x3, second time (12-03, not back to back):
      12.5kg from 12-31, as the page said. Upper C 12-26: loads unchanged, 12-19 not logged. -->
 
+## 2026-12-26 · Sat · Upper C
+note: 32kg on the dumbbell bench was due to 30kga and 28kgs being taken.
+
+want to remove the chest supported row, don’t feel like it’s doing much
+- Bench Press (Dumbbell) — 26kg × 10, 32kg × 8, 8, 8
+- Chest Supported Row — 22kg × 10, 10, 10
+- Lateral Raise — 5kg × 16, 12, 11
+- Face Pull — 21kg × 15, 15, 15
+- Hammer Curl — 16kg × 10, 12, 12
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
