@@ -195,21 +195,21 @@
         "unit": "kg"
       },
       {
-        "name": "Chest Supported Row",
+        "name": "Seated Row (Cable)",
         "type": "rotate",
         "sets": 3,
-        "reps": "10-12",
-        "load": 22,
+        "reps": "8-12",
+        "load": 47,
         "unit": "kg",
         "alts": [
-          "Seated Row (Cable)"
+          "Chest Supported Row"
         ]
       },
       {
         "name": "Lateral Raise",
         "type": "anchor",
         "sets": 3,
-        "reps": "15-20",
+        "reps": "12-15",
         "load": 5,
         "unit": "kg"
       },
@@ -270,7 +270,7 @@
         "type": "anchor",
         "sets": 3,
         "reps": "6-8",
-        "load": 80,
+        "load": 60,
         "unit": "kg"
       },
       {
@@ -320,8 +320,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-24",
-  "rx_after": "2026-12-24 Upper B",
+  "rx_asof": "2026-12-26",
+  "rx_after": "2026-12-26 Upper C",
   "flags": [],
   "last_done": {
     "upper_a": "2026-12-21",
@@ -349,7 +349,7 @@
     ],
     "upper_c": [
       {"slot":1,"name":"Bench Press (Dumbbell)","logged_as":"Bench Press (Dumbbell)","type":"rotate","status":"holding","since_best":1,"top_streak":0,"best":{"date":"2026-12-12","text":"30kg × 12, 10, 8"},"last":["12-26 32kg × 8, 8, 8","12-12 30kg × 12, 10, 8","12-05 30kg × 10, 10, 10","11-21 30kg × 10, 10, 8"],"readings":8,"line":"1 session since the best, 30kg × 12, 10, 8 (12-12)."},
-      {"slot":2,"name":"Chest Supported Row","logged_as":"Chest Supported Row","type":"rotate","status":"moving","since_best":0,"top_streak":0,"best":{"date":"2026-12-26","text":"22kg × 10, 10, 10"},"last":["12-26 22kg × 10, 10, 10","12-12 22kg × 8, 8, 8","12-05 20kg × 10, 10, 10","11-21 20kg × 10, 10, 10"],"readings":8,"alts":[{"name":"Seated Row (Cable)","logged_as":"Seated Row (Cable)","date":"2026-11-19","text":"47kg × 8, 8, 8"}],"line":"New best last time: 22kg × 10, 10, 10 (12-26)."},
+      {"slot":2,"name":"Seated Row (Cable)","logged_as":"Seated Row (Cable)","type":"rotate","status":"new","since_best":1,"top_streak":0,"best":{"date":"2026-10-01","text":"57kg × 10, 10, 10"},"last":["11-19 47kg × 8, 8, 8","10-01 57kg × 10, 10, 10"],"readings":2,"alts":[{"name":"Chest Supported Row","logged_as":"Chest Supported Row","date":"2026-12-26","text":"22kg × 10, 10, 10"}],"line":"2 readings so far, too few to call a trend."},
       {"slot":3,"name":"Lateral Raise","logged_as":"Lateral Raise","type":"anchor","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-12-26","text":"5kg × 16, 12, 11"},"last":["12-26 5kg × 16, 12, 11"],"readings":1,"line":"1 reading so far, too few to call a trend."},
       {"slot":4,"name":"Face Pull","logged_as":"Face Pull","type":"rotate","status":"new","since_best":0,"top_streak":1,"best":{"date":"2026-12-26","text":"21kg × 15, 15, 15"},"last":["12-26 21kg × 15, 15, 15"],"readings":1,"alts":[{"name":"Reverse Fly (Machine)","logged_as":"Reverse Fly (Machine)","date":"2026-12-21","text":"47.5kg × 12, 12, 12"},{"name":"Bent-Over Rear-Delt Raise","logged_as":"Bent Over Rear Delt Raise","date":"2026-09-03","text":"6kg × 10, 12, 12"}],"line":"1 reading so far, too few to call a trend. Top of the band on every set, 1 session running."},
       {"slot":5,"name":"Hammer Curl","logged_as":"Hammer Curl","type":"rotate","status":"new","since_best":0,"top_streak":0,"best":{"date":"2026-12-26","text":"16kg × 10, 12, 12"},"last":["12-26 16kg × 10, 12, 12"],"readings":1,"alts":[{"name":"Bicep Curl (Barbell)","logged_as":"Bicep Curl (Barbell)","date":"2026-12-10","text":"30kg × 8, 8"},{"name":"Preacher Curl","logged_as":"Preacher Curl (Barbell)","date":"2026-09-10","text":"30kg × 8, 7"}],"line":"1 reading so far, too few to call a trend."},

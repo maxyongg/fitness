@@ -1121,6 +1121,13 @@ want to remove the chest supported row, don’t feel like it’s doing much
 - Face Pull — 21kg × 15, 15, 15
 - Hammer Curl — 16kg × 10, 12, 12
 
+<!-- Re-prescribed 2026-12-26 after Upper C 12-26 (6h52, HRV 176). Chest supported row out at his
+     word, on its best (22 x 10 x3): seated cable row takes the slot, 47kg, 8-12. Press 32 x 8 x3
+     only because the 30s and 28s were taken: 30kg stays. Cable raise 5 x 16, 12, 11: band to
+     12-15. Face pull 21 x 15 x3, top once: again earns the next pin. Hammer curl 10, 12, 12:
+     18kg waits. Toes to bar not logged. Lower 12-27: squat 82.5, pendulum squat if the back
+     talks on the warm-up; RDL still out, leg curl in its slot asked again in RX.note. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0

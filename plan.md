@@ -85,7 +85,7 @@ The anchors:
 | Deadlift | Upper B, slot 1 | The heavy hinge. Moved from Lower at his call, 2026-10-02. **Out for the time being** (his call, 12-07); returns at 60kg. |
 | Romanian Deadlift | Lower, slot 2 | The hamstring hinge. Made Lower's anchor at his call, 2026-10-02. **Out until the form is fixed** (his call, 12-11); returns at 60kg, filmed. |
 | Iso-Lateral Row (Machine) | Upper B, slot 3 | The heavy horizontal pull, bilateral. 40kg from 10-22, the baseline set 10-29; 45kg from 12-17. |
-| Lateral Raise | Upper A slot 5, Upper C slot 3 | Side delts. Dumbbell 8kg since 09-11 (17s by 12-07; see Progression); Saturday's cable 5kg is its own scale. |
+| Lateral Raise | Upper A slot 5, Upper C slot 3 | Side delts. Dumbbell 8kg since 09-11 (17s by 12-07; see Progression); Saturday's cable 5kg is its own scale, at 12–15 from 12-26. |
 
 Everything else rotates. The bolded exercise in each rotate slot is the current call;
 the alternatives are there for a taken machine or a deliberate rotation. Exercises
@@ -325,11 +325,11 @@ The rounding day. Picks up everything the other two sessions don't hit twice a w
 | # | Slot | Exercise | Sets | Now |
 |---|---|---|---|---|
 | 1 | Rotate — press | **Bench Press (Dumbbell)** | 3 × 10–12 | **30kg** (his load, confirmed 11-21) |
-| 2 | Rotate — horizontal pull | **Chest Supported Row** (trial passed, four runs) | 3 × 10–12 | **22kg** from 12-12 (his pick; 20kg if the first set is under 10 again) |
-| 3 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 15–20 | **cable 5kg** (dumbbell 8kg, Monday's scale) |
-| 4 | Rotate — rear delt | **Face Pull** · Reverse Fly (Machine) · ★ Bent-Over Rear-Delt Raise | 3 × 12–15 | **21kg** (his load, confirmed 11-21) |
+| 2 | Rotate — horizontal pull | **Seated Row (Cable)** · Chest Supported Row | 3 × 8–12 | **47kg** from 2027-01-02 (8, 8, 8 on 11-19). Chest supported row out at his word, 12-26 |
+| 3 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 12–15 (cable, from 12-26) | **cable 5kg** (dumbbell 8kg, Monday's scale) |
+| 4 | Rotate — rear delt | **Face Pull** · Reverse Fly (Machine) · ★ Bent-Over Rear-Delt Raise | 3 × 12–15 | **21kg** (his load, confirmed 11-21; 15s ×3 on 12-26, once more earns the next pin) |
 | 5 | Rotate — arms | **Hammer Curl** · Bicep Curl (Barbell) · Preacher Curl | 3 × 10–12, asking 12s | **16kg** (failure set 18 on 12-05) |
-| 6 | Rotate — core | **Toes To Bar** · Hanging Leg Raise · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 6–10 | bodyweight (from 12-12; not logged that day, so still owed) |
+| 6 | Rotate — core | **Toes To Bar** · Hanging Leg Raise · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 6–10 | bodyweight (from 12-12; not logged 12-12 or 12-26) |
 
 **Flat DB press is the mid-chest movement** the old programme didn't have. Incline bench
 is the anchor on Monday; this covers the flat pressing pattern without reintroducing
@@ -405,6 +405,21 @@ its first run in the slot is still owed. The page's face-pull load read 17.5kg a
 **2026-12-24, before Upper C 12-26.** No Upper C logged on 12-19, so 12-12's asks all stand,
 and no load moves. Thursday's dips faded because he was tired, so the press carries its
 28kg fallback (first set under 8) as the thing to watch.
+
+**2026-12-26, after Upper C** (6h52 asleep, HRV 176). **The chest supported row is out, his
+call**: "want to remove the chest supported row, don't feel like it's doing much". Not a
+stall: it had just made 22kg × 10, 10, 10, its best. **The Seated Row (Cable) takes the slot**
+at 47kg, 3 × 8–12: it was the slot's listed swap and is already logged (47 × 8, 8, 8 on
+11-19; 57 × 10, 10, 10 on 10-01), so no trial. The slot stays because it is the third of the
+week's back days and keeps push:pull at 16:15; the trade-off is losing the pad that kept the
+torso out of it. If he meant the slot gone too, it goes, and back drops to 12 sets: the note
+tells him to leave it out. **DB press 32kg × 8, 8, 8**, only because the 30s and 28s were
+taken; it felt "about the same" (debrief). Under the 10–12 band and not a load he chose, so
+30kg stays; 32kg for 8s is the stand-in when the 30s are gone. **Cable raises 5kg × 16, 12,
+11**: the third set was under 12, so the 12-12 test is answered and the band moves to
+**12–15**; 15s ×3 twice earn the next pin. **Face pull 21kg × 15, 15, 15** after three
+Saturdays of 12s: top of band once, again earns the next pin. **Hammer curl 16kg × 10, 12,
+12**: the first set broke the run of 12s, so 18kg waits. Toes to bar not logged; holds.
 
 ## Lower — Sunday (~45 min)
 
@@ -564,6 +579,13 @@ the set. 8–10 would be defensible on the evidence too; 10–12 and 3–5 are n
 slot. The squat going heavy doesn't change it: the squat is the quad compound, the RDL
 the hamstring hinge, and they don't share a scale.
 
+**2026-12-26, before Lower 12-27.** No Lower logged since 12-11, so its asks stand: squat
+82.5kg, Nordic run 3 of 4, calves 40kg. One change to the squat's guard: if the lower back
+talks on the 40kg warm-up, he takes the Pendulum Squat (25kg × 8, 8 on 11-15) instead of
+80kg, since 2.5kg off the bar does nothing for a strained back. 80kg stays the fallback for
+the knees or a heavy first set. The page's RDL load now reads the 60kg it returns at, not
+80kg. The leg curl for the RDL's slot is still his to answer (`RX.note`).
+
 ## Yoga (15–20 min)
 
 No longer tied to a specific day. Do it after any session, or standalone. 90/90 hip
@@ -614,7 +636,7 @@ stretch · ankle dorsiflexion. Not tracked, not worth tracking.
 | Group | Sets/wk | Sources |
 |---|---|---|
 | Chest | 16 | Incline Bench 4 · Chest Fly 3 · DB Bench Press 3 · Triceps Dip 3 · Cable Crossover 3 |
-| Back | 15 | Pull Up 3+3 · Iso Lat Row 3 · Straight Arm Pulldown 3 · Chest Supported Row 3 |
+| Back | 15 | Pull Up 3+3 · Iso Lat Row 3 · Straight Arm Pulldown 3 · Seated Row (Cable) 3 |
 | Side delts | 6 | Lateral Raise 3+3 |
 | Rear delts | 6 | Reverse Fly 3 · Face Pull 3 |
 | Triceps | 6 | One Handed Triceps Pull 3 · Triceps Dip 3 (+ indirect from 13 pressing sets) |
@@ -722,7 +744,7 @@ added on top.
 
 | Exercise | Slot | What it is for |
 |---|---|---|
-| Chest-Supported Row | **Kept, Upper C slot 2**: the four-run trial ended 11-07 (18 × 12, 12, 12) | Removes torso English from the row. |
+| Chest-Supported Row | **Dropped 2026-12-26, his call** ("don't feel like it's doing much"); kept from 11-07 until then. In Upper C slot 2's swaps | Removes torso English from the row. |
 | Nordic Curl (eccentric) | Lower slot 4, displacing Leg Curl | Best-evidence hamstring protection for football. Start at 2×4. **Proposed 2026-11-22**; he ran it 11-27 at 3 × 8, his answer. **In trial, Lower slot 4, run 2 of 4 on 12-11.** |
 | Weighted Dips | **In, Upper B slot 5** at +10kg from 11-19 | Bodyweight gave 12, 12, 12 twice (10-01, 11-05) and he ran +10kg twice (11-14). |
 | Ab Wheel | Upper C slot 6 or Lower slot 6 | Harder core option once hanging leg raises are easy. |
