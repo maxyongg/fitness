@@ -282,7 +282,7 @@
         "type": "anchor",
         "sets": 3,
         "reps": "6-8",
-        "load": 60,
+        "load": 50,
         "unit": "kg"
       },
       {
@@ -332,8 +332,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-26",
-  "rx_after": "2026-12-26 Upper C",
+  "rx_asof": "2026-12-27",
+  "rx_after": "2026-12-27 Lower",
   "flags": [],
   "last_done": {
     "upper_a": "2026-12-21",

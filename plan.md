@@ -83,7 +83,7 @@ The anchors:
 | Incline Bench Press | Upper A, slot 1 | The primary press. All-time high at 65kg when the block began; 72.5kg from 12-21. |
 | Pull Up | Upper A slot 2, Upper B slot 2 | Position effect is proven (`docs/findings.md`). First or second, never later. |
 | Deadlift | Upper B, slot 1 | The heavy hinge. Moved from Lower at his call, 2026-10-02. **Out for the time being** (his call, 12-07); returns at 60kg. |
-| Romanian Deadlift | Lower, slot 2 | The hamstring hinge. Made Lower's anchor at his call, 2026-10-02. **Out until the form is fixed** (his call, 12-11); returns at 60kg, filmed. |
+| Romanian Deadlift | Lower, slot 2 | The hamstring hinge. Made Lower's anchor at his call, 2026-10-02. Out from 12-11 (his call); **back 12-27 at his own pick, 50kg**, rebuilding, filmed. |
 | Iso-Lateral Row (Machine) | Upper B, slot 3 | The heavy horizontal pull, bilateral. 40kg from 10-22, the baseline set 10-29; 45kg from 12-17. |
 | Lateral Raise | Upper A slot 5, Upper C slot 3 | Side delts. Dumbbell 8kg since 09-11 (17s by 12-07; see Progression); Saturday's cable 5kg is its own scale, at 12–15 from 12-26. |
 
@@ -429,10 +429,10 @@ fortnight; this doubles the frequency.
 
 | # | Slot | Exercise | Sets | Now |
 |---|---|---|---|---|
-| 1 | Rotate — quad compound | **Squat (Barbell)** · Pendulum Squat · ★ Bulgarian Split Squat | 3 × 3–5 | **82.5kg** (5, 5, 5 at 80kg twice, 11-22, 11-27) |
-| 2 | **Anchor** | Romanian Deadlift (Barbell) | 3 × 6–8 | **out** at his call, 12-11, until the form is fixed; back at 60kg filmed |
+| 1 | Rotate — quad compound | **Squat (Barbell)** · Pendulum Squat · ★ Bulgarian Split Squat | 3 × 3–5 | **82.5kg** (5, 5, 5 on 12-27, one of two for 85kg) |
+| 2 | **Anchor** | Romanian Deadlift (Barbell) | 3 × 6–8 | **50kg**, rebuilding from 12-27 (he restarted it), +5kg a session while the form holds |
 | 3 | Rotate — quad volume | **Leg Extension (Machine)** · Leg Press · Seated Leg Press (Machine) | 3 × 10–12 | **10kg** |
-| 4 | Rotate — hamstring | **Nordic Curl** (in trial, run 2 of 4 on 12-11) · Kneeling Leg Curl | 3 × 6–8 | bodyweight |
+| 4 | Rotate — hamstring | **Nordic Curl** (in trial, run 3 of 4 on 12-27) · Kneeling Leg Curl | 3 × 6–8 | bodyweight, ~5s lowering from the next run |
 | 5 | Rotate — calves | Seated Calf Raise (Plate Loaded) | 3 × 10–12 | **40kg** |
 | 6 | Rotate — core | **Hanging Leg Raise** · Toes To Bar · Hollow Body Hold · Plank · ★ Ab Wheel | 3 × 10–12 | bodyweight |
 
@@ -458,7 +458,7 @@ a high weight low rep exercise. stop prescribing 8-10 range for it"). Don't pres
 in 8–10 again. From 09-27 to 11-22 it read *moderate, not heavy* (3 × 8–10 at 70kg),
 because his knees hurt at 80kg × 5 on 09-12; he ran 80kg × 5, 5, 5 against that ask on
 every barbell Lower since (09-27, 10-02, 11-22), and on 11-22 said the knees were fine.
-So the knees are the guard, not the rep range: if they talk, the load comes down (75kg),
+So the knees are the guard, not the rep range: if they talk, the load comes down (80kg),
 the reps don't go up. The 3–5 band is the barbell's. A pendulum squat or split squat in
 the slot runs 6–10, since a machine or a single leg at 3 reps is a different exercise.
 The cost is quad volume — 15 hard reps instead of 24–30 — and the leg extension in slot 3
@@ -586,6 +586,24 @@ talks on the 40kg warm-up, he takes the Pendulum Squat (25kg × 8, 8 on 11-15) i
 the knees or a heavy first set. The page's RDL load now reads the 60kg it returns at, not
 80kg. The leg curl for the RDL's slot is still his to answer (`RX.note`).
 
+**Seventh run, Sunday 2026-12-27** (7h31 asleep, HRV 174). **Squat 82.5kg × 5, 5, 5**, the
+first full session at the load: one of two, so it holds and a second earns 85kg. **He
+brought the RDL back himself: 40kg × 8, 8, then 50kg × 8**, no note on the back. The slot is
+live again and the load follows his pick, **50kg × 6–8 × 3**, not the 60kg written on 12-11:
+the form is what's being tested, and it strained at 80kg two weeks ago. +5kg a session while
+the reps look identical. The leg curl proposed for the slot is dropped, since the slot is
+filled. How the back felt is the question in `RX.note`. **Leg Press 130 × 8, 8, 150 × 8** ran
+in quad volume, its second run (11-15 was the first). The 11-15 note left the slot open to
+change at a second run; the leg extension stays, because 8s are under the 10–12 band and the
+squat already does the heavy work. Picked again next Lower, the leg press becomes the call
+with a band to fit. **Nordic curl BW × 10, 10, 10**, run 3 of 4: top of the band on every
+set again, and no calf complaint logged, so the everything-else rule applies. There is no
+load to add, so the step is a **lowering of about five seconds at 6–8 reps**, no extra sets;
+the trade-off is possible soreness for Tuesday's football. Run 4 decides keep or drop, keep
+recommended. **Calves 40kg × 11, 11, 11** and **hanging leg raise 10, 11, 11**, supersetted:
+both up from 10s, both hold, 12s next. The leg raise's flat call is dropped. Upper A 12-28:
+no load changes.
+
 ## Yoga (15–20 min)
 
 No longer tied to a specific day. Do it after any session, or standalone. 90/90 hip
@@ -619,11 +637,13 @@ stretch · ankle dorsiflexion. Not tracked, not worth tracking.
   becomes the load. The right row's 55kg was handled the same way on 09-24.
   **Fired 2026-11-19** (80 × 5, 5, 5 on 11-05 and again on 11-19): **82.5kg** from 11-26.
 - **RDL** — +2.5kg once all three sets hit 8. 80kg from 2026-10-02, where he took it.
-  **Out from 2026-12-11** (his call, lower back strained): returns at 60kg, +5kg a session
-  while the form holds, and the rule resumes once it's back at 80kg.
+  **Out from 2026-12-11** (his call, lower back strained); **back 2026-12-27**, his pick
+  (40 × 8, 8, 50 × 8): 50kg next, +5kg a session while the form holds, and the rule resumes
+  once it's back at 80kg.
 - **Squat** — 3 × 3–5, heavy (his call, 2026-11-22). +2.5kg once 5, 5, 5 holds two
   sessions running with no knee complaint. 80kg × 5, 5, 5 on 11-22, knees ok: one of two.
-  If the knees talk, 75kg, never more reps. The old rule (hold 70kg, 10s on all three) is
+  Fired 11-27: 82.5kg. **82.5 × 5, 5, 5 on 12-27**: one of two for 85kg.
+  If the knees talk, 80kg, never more reps. The old rule (hold 70kg, 10s on all three) is
   retired.
 - **Iso-Lateral Row (Machine)** — +2.5kg once all three sets hit 10. 40kg from the
   10-22 baseline. **Fired 2026-11-14** (40 × 10, 10, 10): **42.5kg** from 11-19.
@@ -745,7 +765,7 @@ added on top.
 | Exercise | Slot | What it is for |
 |---|---|---|
 | Chest-Supported Row | **Dropped 2026-12-26, his call** ("don't feel like it's doing much"); kept from 11-07 until then. In Upper C slot 2's swaps | Removes torso English from the row. |
-| Nordic Curl (eccentric) | Lower slot 4, displacing Leg Curl | Best-evidence hamstring protection for football. Start at 2×4. **Proposed 2026-11-22**; he ran it 11-27 at 3 × 8, his answer. **In trial, Lower slot 4, run 2 of 4 on 12-11.** |
+| Nordic Curl (eccentric) | Lower slot 4, displacing Leg Curl | Best-evidence hamstring protection for football. Start at 2×4. **Proposed 2026-11-22**; he ran it 11-27 at 3 × 8, his answer. **In trial, Lower slot 4, run 3 of 4 on 12-27.** |
 | Weighted Dips | **In, Upper B slot 5** at +10kg from 11-19 | Bodyweight gave 12, 12, 12 twice (10-01, 11-05) and he ran +10kg twice (11-14). |
 | Ab Wheel | Upper C slot 6 or Lower slot 6 | Harder core option once hanging leg raises are easy. |
 

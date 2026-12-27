@@ -1,7 +1,7 @@
 {
-  "asof": "2026-12-26",
-  "after": "2026-12-26 Upper C",
-  "note": "The chest supported row is out, as you asked: the seated cable row takes its slot next Saturday at 47kg, so the day keeps a pull, and if you meant the slot gone altogether, just leave it out. Tomorrow is Lower with no RDL: run a leg curl in that slot (seated if the gym has one, kneeling if not)?",
+  "asof": "2026-12-27",
+  "after": "2026-12-27 Lower",
+  "note": "You brought the RDL back light today, so the slot is live again: 50kg for all three sets next Sunday, then +5kg a session while the form holds, and the leg curl idea is dropped. Squat made 5, 5, 5 at 82.5kg, once more earns 85kg; how did your lower back feel after the RDLs?",
   "repo": "maxyongg/fitness",
   "workerUrl": "https://matchday-debrief.maxyongg.workers.dev",
   "schedule": {"1": "upper_a", "2": "football", "3": "rest", "4": "upper_b", "5": "football", "6": "upper_c", "0": "lower"},
@@ -15,7 +15,7 @@
       "day": "Monday",
       "mins": "~50 min",
       "short": [0, 1, 4],
-      "brief": "Monday 28 Dec, the day after Lower. Incline 72.5kg, 5, 5, 5 last time: 6s are the next step. Pull-ups +11kg, past 8, 7, 5, the third set the one to build. Chest fly 67.5kg and reverse fly 47.5kg both made 12, 12, 12 in the superset: 12s again earn each the next pin. Lateral raise 8kg, last set to failure; triceps pull 12.5kg, all three sets at the pin. No shoulder press — rear delts take that slot. Flat? Incline, pull-ups and lateral raises alone are the session.",
+      "brief": "Monday 28 Dec, the day after Lower. Yesterday's squat was heavy and the RDL light, so no load here changes; brace the incline as usual. Incline 72.5kg, 5, 5, 5 last time: 6s are the next step. Pull-ups +11kg, past 8, 7, 5, the third set the one to build. Chest fly 67.5kg and reverse fly 47.5kg both made 12, 12, 12 in the superset: 12s again earn each the next pin. Lateral raise 8kg, last set to failure; triceps pull 12.5kg, all three sets at the pin. No shoulder press — rear delts take that slot. Flat? Incline, pull-ups and lateral raises alone are the session.",
       "exercises": [
         {
           "name": "Incline Bench Press (Barbell)",
@@ -276,7 +276,7 @@
       "day": "Sunday",
       "mins": "~45 min",
       "short": [0, 2],
-      "brief": "Sunday 27 Dec, the day after Upper C. The last Lower in the log is 12-11, when your lower back strained on the RDL, so the RDL stays out, your call. Squat 82.5kg for 3–5: use the 40kg warm-up to check the back, 80kg if it feels heavy, and if the back talks, leave the bar and take the pendulum squat. Leg extension 10kg for 12s. Nordic curl, run 3 of 4: pad on the ankles, stop when the calves take over. Calves 40kg and leg raises after. Flat? Squat and the leg extension are the session.",
+      "brief": "Sunday 3 Jan, the day after Upper C. Squat 82.5kg for 5, 5, 5 again: a second clean session earns 85kg. RDL is back, light: 50kg for three sets, filmed from the side, and stop if the lower back talks. Leg extension 10kg for 12s, or the leg press if you'd rather. Nordic curl, run 4 of 4: slower on the way down, 6–8 reps. Calves 40kg for 12s and leg raises for 12s, supersetted if you like. Flat? Squat and the leg extension are the session.",
       "exercises": [
         {
           "name": "Squat (Barbell)",
@@ -287,22 +287,21 @@
           "unit": "kg",
           "slot": "Quad compound",
           "alts": ["Pendulum Squat", "Bulgarian Split Squat"],
-          "last": "12-11 · 40kg × 8, then 85kg × 4, 3, then 80kg × 5 (an 82.5kg ask) · 11-27 · 40kg × 8, then 80kg × 5, 5, 5 (no knee complaint) · 11-22 · 40kg × 8, then 80kg × 5, 5, 5 (knees ok, your word) · 11-15 · ran the Pendulum Squat instead: 25kg × 8, 8 (a different machine) · 10-02 · 40kg × 8, then 80kg × 5, 5, 5 · 09-27 · the same",
-          "do": "82.5kg, three heavy sets of 3–5 after your 40kg warm-up. 12-11 you went to 85kg for 4, 3, then 80kg × 5: a new best, but the third set didn't hold the load, so 82.5kg is still the ask; 5s on all three, two sessions running, earn 85kg. It's 16 days since the last logged squat: if the first set is under 3, or the knees talk, 80kg, not more reps. If the lower back talks on the warm-up, don't squat the bar: Pendulum Squat, 25kg for 8s (11-15).",
-          "why": "Heavy and low-rep, your call (11-22): you ran 80kg × 5, 5, 5 on four Sundays against an 8–10 ask, and that ask is gone. It was 8–10 only because your knees talked at 80kg × 5 on 09-12; they were fine on 11-22, so the knees are the guard now, not the rep range. The quad volume comes from the leg extension after it.",
-          "call": "Hold at 82.5kg: it's the step the rule earned and you haven't run three sets there yet. The back strained on the RDL after the squat, not on the squat, so the squat stays; the warm-up is the check, and the pendulum squat is the way out if the back is still there."
+          "last": "12-27 · 40kg × 10, then 82.5kg × 5, 5, 5 · 12-11 · 40kg × 8, then 85kg × 4, 3, then 80kg × 5 (an 82.5kg ask) · 11-27 · 40kg × 8, then 80kg × 5, 5, 5 (no knee complaint) · 11-22 · 40kg × 8, then 80kg × 5, 5, 5 (knees ok, your word) · 11-15 · ran the Pendulum Squat instead: 25kg × 8, 8 (a different machine) · 10-02 · 40kg × 8, then 80kg × 5, 5, 5 · 09-27 · the same",
+          "do": "82.5kg, three heavy sets of 3–5 after your 40kg warm-up. 5, 5, 5 on 12-27, the first full session at 82.5kg: one of two. 5s on all three again, with no knee complaint, earn 85kg. If the first set is under 3, or the knees talk, 80kg, not more reps. If the lower back talks on the warm-up, leave the bar: Pendulum Squat, 25kg for 8s (11-15).",
+          "why": "Heavy and low-rep, your call (11-22): you ran 80kg × 5, 5, 5 on four Sundays against an 8–10 ask, and that ask is gone. It was 8–10 only because your knees talked at 80kg × 5 on 09-12; they were fine on 11-22, so the knees are the guard now, not the rep range. The quad volume comes from the leg extension after it."
         },
         {
           "name": "Romanian Deadlift (Barbell)",
           "type": "anchor",
           "sets": 3,
           "reps": "6-8",
-          "load": 60,
+          "load": 50,
           "unit": "kg",
-          "last": "12-11 · 40kg × 8 warm-up, then 80kg × 8, 8, then 40kg × 8; lower back strained after (your note) · 11-27 · 40kg × 8 warm-up, then 80kg × 8, 8, 7 (lower back hurt a bit) · 11-22 · 40kg × 8 warm-up, then 80kg × 7, 7, 7 · 11-15 · 50kg × 8 warm-up, then 80kg × 6, 6, 6 · 10-02 · 50kg × 8 warm-up, 80kg × 5, 7, 5, 24h after a 70kg deadlift",
-          "do": "Out for the time being, your call (12-11): skip it, no RDL until the form is fixed. When it comes back, 60kg × 6–8 × 3, filmed from the side, hips back and the bar on the thighs, stopping where the back would round; +5kg a session while the reps look identical, back to 80kg quickly once the pattern is clean.",
-          "why": "The hamstring hinge: the load in the stretch is the point, and Thursday's deadlift is the heavy pull. 6–8 checked against the research on 11-22, your ask: no study compares RDL rep ranges, but growth is similar from about 6 to 30 reps near failure, strength wants 8 or fewer, and past 8 grip and lower back end the set before the hamstrings do. Short of failure because Tuesday's football is 48h away. The lower back talked on 11-27 (8, 8, 7) and strained on 12-11 (80kg × 8, 8): twice in a row, so the 8s at 80kg aren't read as a strength reading, and 82.5kg isn't owed.",
-          "call": "Out, your call. The anchor stays written, but the hamstring hinge needs something while it's out: I'd put a leg curl in the slot, seated if the gym has one (hamstrings trained long grew more than prone, Maeo 2021, with no load on the back), the kneeling leg curl you know (10kg × 9, 9, 9 on 11-22) if not. A seated curl is new, so it would be a four-run trial. Trade-off: no hinge on Sunday, and Thursday's deadlift is out too, so the week has none until one comes back. Your say."
+          "last": "12-27 · 40kg × 8, 8, then 50kg × 8 (your return, light) · 12-11 · 40kg × 8 warm-up, then 80kg × 8, 8, then 40kg × 8; lower back strained after (your note) · 11-27 · 40kg × 8 warm-up, then 80kg × 8, 8, 7 (lower back hurt a bit) · 11-22 · 40kg × 8 warm-up, then 80kg × 7, 7, 7 · 11-15 · 50kg × 8 warm-up, then 80kg × 6, 6, 6 · 10-02 · 50kg × 8 warm-up, 80kg × 5, 7, 5, 24h after a 70kg deadlift",
+          "do": "50kg, three sets of 6–8, one or two in reserve, lowered slowly. You brought it back on 12-27 with 40kg × 8, 8, then 50kg × 8, so the rebuild starts where you finished. Film a set from the side: hips back, bar on the thighs, stop where the back would round. +5kg a session while the reps look identical. If the back talks at all, stop there and leave it for the day.",
+          "why": "The hamstring hinge: the load in the stretch is the point. Out from 12-11, your call, after the lower back talked on 11-27 and strained on 12-11 at 80kg; you restarted it yourself on 12-27, lighter than the 60kg the page had. 80kg is not a number to get back to in a hurry. 6–8 stays, checked against the research on 11-22: past 8, grip and lower back end the set before the hamstrings do. Short of failure because Tuesday's football is 48h away.",
+          "call": "Rebuild from 50kg, not the 60kg written before: it's the load you chose, and the form is what's being tested. The leg curl I proposed for this slot is dropped, since the RDL fills it again. Trade-off: a few weeks of light hamstring work, with the Nordic curl carrying the hard sets."
         },
         {
           "name": "Leg Extension (Machine)",
@@ -313,9 +312,10 @@
           "unit": "kg",
           "slot": "Quad volume",
           "alts": ["Leg Press", "Seated Leg Press (Machine)"],
-          "last": "12-11 · 10kg × 11, 11, 11 · 11-27 · 10kg × 10, 10, 10 · 11-22 · 10kg × 10, 12, 12 · 11-15 · ran the Leg Press instead: 130kg × 8, 8, 8 · 10-02 · 10kg × 10, 10, 10",
-          "do": "10kg, three sets of 10–12. 10, 12, 12 on 11-22, 10s on 11-27, 11, 11, 11 on 12-11: in band, holds. 12s on all three, twice, earn the next pin. With the RDL out, it is the slot after the squat.",
-          "why": "The quad volume, more so now the squat is low-rep. You ran it on three of four Lowers, so it's the call. 11-15's leg press is its own reading: the 80kg on 09-12 was the Seated Leg Press, a different machine."
+          "last": "12-27 · ran the Leg Press instead: 130kg × 8, 8, then 150kg × 8 · 12-11 · 10kg × 11, 11, 11 · 11-27 · 10kg × 10, 10, 10 · 11-22 · 10kg × 10, 12, 12 · 11-15 · ran the Leg Press instead: 130kg × 8, 8, 8 · 10-02 · 10kg × 10, 10, 10",
+          "do": "10kg, three sets of 10–12. 11, 11, 11 on 12-11, its last run: in band, holds. 12s on all three, twice, earn the next pin. If you take the leg press again, 130kg for 10–12 fits this slot better than 150kg for 8.",
+          "why": "The quad volume, more so now the squat is low-rep. You've run it on most Lowers in the block, so it's the call; the leg press ran on 11-15 and 12-27, on its own scale, and isn't a reading on this. The 80kg on 09-12 was the Seated Leg Press, a third machine.",
+          "call": "Stays the leg extension. The leg press has had two runs, 130kg × 8, 8, 8 on 11-15 and up to 150kg × 8 on 12-27, both under this slot's 10–12, and the squat already covers the heavy 5s. If you pick the leg press again next Lower, it becomes the call, with a band to fit it."
         },
         {
           "name": "Nordic Curl",
@@ -326,9 +326,10 @@
           "unit": "BW",
           "slot": "Hamstring",
           "alts": ["Kneeling Leg Curl"],
-          "last": "12-11 · BW × 10, 8, 8, stopped when it hit the calves · 11-27 · BW × 8, 8, 8 (first run) · Kneeling Leg Curl: 11-22 · 10kg × 9, 9, 9 · 11-15 · 10kg × 8, 8, 8",
-          "do": "Bodyweight, three sets of 6–8: lower as slowly as you can, catch yourself, push back up. Run 3 of 4. 8, 8, 8, then 10, 8, 8 on 12-11: the top of the band twice, but the calves ended the set, not the hamstrings, so nothing gets harder yet. Pad on the ankles, not the lower calves, and stop the set when the calves take over, as you did. Same assistance each run, so the runs compare.",
-          "why": "You ran it on 11-27, the answer to the 11-22 proposal, so it takes the slot for the four-run trial, then keep or drop. Best-evidenced hamstring protection for football, and bodyweight, the direction you want. The kneeling leg curl (10kg × 9, 9, 9 on 11-22, its fourth run) is in the swaps, a different movement and scale."
+          "last": "12-27 · BW × 10, 10, 10 · 12-11 · BW × 10, 8, 8, stopped when it hit the calves · 11-27 · BW × 8, 8, 8 (first run) · Kneeling Leg Curl: 11-22 · 10kg × 9, 9, 9 · 11-15 · 10kg × 8, 8, 8",
+          "do": "Bodyweight, three sets of 6–8, about five seconds on the way down, then catch yourself and push back up. Run 4 of 4. 10, 10, 10 on 12-27 is past the band on every set, and all three runs have topped it, so it gets harder by going slower, not by adding reps. Pad on the ankles, not the lower calves; stop the set if the calves take over.",
+          "why": "Best-evidenced hamstring protection for football, and bodyweight, the direction you want. The lowering is the part that does the work, so that is where the progression goes. You started it on 11-27 and it has gone 8, 8, 8, then 10, 8, 8, then 10, 10, 10. The kneeling leg curl (10kg × 9, 9, 9 on 11-22) is in the swaps, a different movement and scale.",
+          "call": "I'd keep it after run 4: it has moved every run, and it loads the hamstrings without loading the back. Trade-off: slower reps can leave the hamstrings sorer for Tuesday's football, so if that shows, go back to your usual speed."
         },
         {
           "name": "Seated Calf Raise",
@@ -338,8 +339,8 @@
           "load": 40,
           "unit": "kg",
           "slot": "Calves",
-          "last": "12-11 · not run · 11-27 · not run · 11-22 · 40kg × 10, 10, 10 · 11-15 · not run · 10-02 · 40kg × 10, 10, 10 · 09-12 · 40kg × 12, 12, 12",
-          "do": "40kg, three sets of 10–12; 12s on all three, twice, earn the next step.",
+          "last": "12-27 · 40kg × 11, 11, 11 (superset with the leg raise) · 12-11 · not run · 11-27 · not run · 11-22 · 40kg × 10, 10, 10 · 11-15 · not run · 10-02 · 40kg × 10, 10, 10 · 09-12 · 40kg × 12, 12, 12",
+          "do": "40kg, three sets of 10–12. 11, 11, 11 on 12-27, up from 10s on 11-22, in the superset with the leg raise. It holds: 12s next, and 12s on all three, twice, earn the next step.",
           "why": "You've taken 40kg for 10s twice against a 15–20 ask, so the band moves to the load you choose, as the leg curl's did. Calves grow across a wide rep range when the sets are hard, so nothing is lost. Once a week; football covers the rest."
         },
         {
@@ -351,10 +352,9 @@
           "unit": "BW",
           "slot": "Core",
           "alts": ["Toes To Bar", "Hollow Body Hold", "Plank", "Ab Wheel"],
-          "last": "12-11 · not run · 11-27 · not run · 11-22 · not run · 10-02 · 10, 10, 10 · Upper C 12-05 · 10, 10, 10",
-          "do": "Bodyweight, three sets of 10–12. 10, 10, 10 on Saturday 12-05: 11s and 12s here. Not in the log the last four Lowers: if you did core unlogged, put it in the extra row.",
-          "why": "Core is programmed, not ad hoc — six sets a week across Upper C and Lower.",
-          "call": "Flat at BW × 10, 10, 10, but every run since 10-02 was Saturday's: Sunday hasn't logged it in four Lowers. It holds here, chasing 11s and 12s, because Saturday's core slot is toes to bar now and this is the easier rung. If it reads 10s again, the Sunday slot becomes the hollow body hold (1:00, 1:00 on 11-30)."
+          "last": "12-27 · 10, 11, 11 (superset with the calf raise) · 12-11 · not run · 11-27 · not run · 11-22 · not run · 10-02 · 10, 10, 10 · Upper C 12-05 · 10, 10, 10",
+          "do": "Bodyweight, three sets of 10–12, no swing. 10, 11, 11 on 12-27, the first move off 10s, and in the superset with the calves. It holds; 12s next.",
+          "why": "Core is programmed, not ad hoc — six sets a week across Upper C and Lower. Saturday's slot is toes to bar, the harder rung; this is the one that builds the reps."
         }
       ]
     }

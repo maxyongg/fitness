@@ -1137,6 +1137,13 @@ superset: Seated Calf Raise + Hanging Leg Raise
 - Seated Calf Raise — 40kg × 11, 11, 11
 - Hanging Leg Raise — bodyweight × 10, 11, 11
 
+<!-- Re-prescribed 2026-12-27 after Lower 12-27 (7h31, HRV 174). Squat 82.5 x 5, 5, 5, first full
+     session there: one of two for 85kg. RDL back at his own pick, 40 x 8, 8, 50 x 8: 50kg next,
+     +5kg a session, leg curl proposal dropped, back asked in RX.note. Leg press swap (130 x 8,
+     8, 150 x 8): leg extension stays the call. Nordic 10 x3, run 3 of 4, top of band again:
+     slower lowering, same sets. Calves 11s and leg raise 10, 11, 11, both up, hold; the leg
+     raise's flat call dropped. Nothing stalled. Upper A 12-28: loads unchanged. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
