@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-27",
+  "session": "Lower",
+  "session_id": "lower",
+  "exercises": [
+    {
+      "name": "Squat (Barbell)",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 40
+        },
+        {
+          "reps": 5,
+          "weight": 82.5
+        },
+        {
+          "reps": 5,
+          "weight": 82.5
+        },
+        {
+          "reps": 5,
+          "weight": 82.5
+        }
+      ],
+      "weight": 82.5
+    },
+    {
+      "name": "Romanian Deadlift (Barbell)",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 40
+        },
+        {
+          "reps": 8,
+          "weight": 40
+        },
+        {
+          "reps": 8,
+          "weight": 50
+        }
+      ],
+      "weight": 50
+    },
+    {
+      "name": "Leg Press",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 130
+        },
+        {
+          "reps": 8,
+          "weight": 130
+        },
+        {
+          "reps": 8,
+          "weight": 150
+        }
+      ],
+      "weight": 150
+    },
+    {
+      "name": "Nordic Curl",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 0
+        },
+        {
+          "reps": 10,
+          "weight": 0
+        },
+        {
+          "reps": 10,
+          "weight": 0
+        }
+      ],
+      "weight": 0,
+      "bodyweight": true
+    },
+    {
+      "name": "Seated Calf Raise",
+      "sets": [
+        {
+          "reps": 11,
+          "weight": 40
+        },
+        {
+          "reps": 11,
+          "weight": 40
+        },
+        {
+          "reps": 11,
+          "weight": 40
+        }
+      ],
+      "weight": 40,
+      "supersetGroup": 1
+    },
+    {
+      "name": "Hanging Leg Raise",
+      "sets": [
+        {
+          "reps": 10,
+          "weight": 0
+        },
+        {
+          "reps": 11,
+          "weight": 0
+        },
+        {
+          "reps": 11,
+          "weight": 0
+        }
+      ],
+      "weight": 0,
+      "bodyweight": true,
+      "supersetGroup": 1
+    }
+  ],
+  "notes": "",
+  "extra": ""
+}
