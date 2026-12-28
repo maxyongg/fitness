@@ -99,8 +99,8 @@ The push-heavy upper day. Incline bench leads.
 |---|---|---|---|---|
 | 1 | **Anchor** | Incline Bench Press (Barbell) | 3 working × 5–8, then a back-off for reps | **72.5kg** from 12-21 (70 × 8, 8, 8 on 12-14 fired the rule; 70kg from 11-16, his pick) |
 | 2 | **Anchor** | Pull Up | 3 × AMRAP | **+11kg** from 12-14 (his pick; +10kg from 11-16, +5kg from 09-28) |
-| 3 | Rotate — chest isolation | **Chest Fly** · Cable Crossover · Incline Chest Press | 3 × 10–12 (superset with slot 4 fine: 12s ×3 on 12-21) | **67.5kg** from 11-23 (ran it unaware: 12, 10, 10); 12s ×3 once more earns the next pin |
-| 4 | Rotate — rear delt | **Reverse Fly (Machine)** · Face Pull · ★ Bent-Over Rear-Delt Raise | 3 × 8–12 | **47.5kg** from 11-16 (his pick) |
+| 3 | Rotate — chest isolation | **Chest Fly** · Cable Crossover · Incline Chest Press | 3 × 10–12 (superset with slot 4 fine: 12s ×3 on 12-21) | **70kg** from 2027-01-04 (67.5kg × 12 ×3 on 12-21 and 12-28 fired the rule) |
+| 4 | Rotate — rear delt | **Reverse Fly (Machine)** · Face Pull · ★ Bent-Over Rear-Delt Raise | 3 × 8–12 | **50kg** from 12-28 (his pick; 47.5kg × 12 ×3 on 12-21) |
 | 5 | **Anchor** | Lateral Raise — dumbbell or cable | 3 × 15–20, last set to failure (11-16) | **8kg** |
 | 6 | Rotate — triceps | **One Handed Triceps Pull** · Triceps Extension · ★ Skullcrusher | 3 × 10–12 | **12.5kg** from 11-30 (12s ×3 on 11-16 and 11-23) |
 
@@ -182,6 +182,19 @@ costs the third set, the fly's flat call is dropped, and one more such Monday ea
 next pin. Lateral raise ran 7kg × 17, 17, 15 (the log doesn't say why; the debrief
 asked): not a reading on 8kg, which stays the load. Triceps pull 12.5 × 12, 10, then 10 × 12:
 best yet, holds. Upper B 12-24 unchanged.
+
+**2026-12-28.** "I'm so tired today" (debrief), 6h26 asleep, HRV 120. **Incline 72.5 × 6, 5,
+5**, a new best all the same: holds, 6s on the later sets next. The back-off was 40 × 15.
+**The pull-up bars were taken, so he ran the Chin Up, +11 × 8, 8, 7**: a different lift, not a
+reading on the anchor, whose mark stays 8, 7, 5 (12-21). The anchor doesn't change; chin-ups
+at +11kg are the stand-in when the bars are gone. **Chest fly 67.5 × 12, 12, 12 for the second
+Monday running: the rule fired, 70kg from 2027-01-04**, back to 67.5kg if the first set is
+under 10. **Reverse fly 50 × 8, 8, 8**, his pick after one Monday of 12s at 47.5kg rather than
+the two the rule asks: in band, so it becomes the load; 47.5kg if the first set is under 8.
+Lateral raise 8 × 15, 15, 15, down from 17s on a tired day: holds, one reading isn't a
+decline. Triceps pull 12.5 × 12, 12, then 10 × 12: a best over two sets, holds until the
+third set stays at the pin. Upper B 12-31: no load changes. The tiredness adds one thing,
+the cable curl's first run at 12.5kg drops to 11.25kg if he's still flat.
 
 ## Upper B — Thursday (~60 min)
 

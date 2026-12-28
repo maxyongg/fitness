@@ -73,7 +73,7 @@
         "type": "rotate",
         "sets": 3,
         "reps": "10-12",
-        "load": 67.5,
+        "load": 70,
         "unit": "kg",
         "alts": [
           "Cable Crossover",
@@ -85,7 +85,7 @@
         "type": "rotate",
         "sets": 3,
         "reps": "8-12",
-        "load": 47.5,
+        "load": 50,
         "unit": "kg",
         "alts": [
           "Face Pull",
@@ -326,8 +326,8 @@
       }
     ]
   },
-  "rx_asof": "2026-12-27",
-  "rx_after": "2026-12-27 Lower",
+  "rx_asof": "2026-12-28",
+  "rx_after": "2026-12-28 Upper A",
   "flags": [],
   "last_done": {
     "upper_a": "2026-12-28",

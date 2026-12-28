@@ -1152,6 +1152,14 @@ superset: Seated Calf Raise + Hanging Leg Raise
 - Lateral Raise — 8kg × 15, 15, 15
 - One Handed Triceps Pull — 12.5kg × 12, 12, 10kg × 12
 
+<!-- Re-prescribed 2026-12-28 after Upper A 12-28 (6h26, HRV 120, "so tired today" in the
+     debrief). Incline 72.5 x 6, 5, 5, a best, holds. Chin Up because the pull-up bars were
+     taken (his answer): not a pull-up reading, +11kg stays. Chest fly 67.5 x 12 x3 twice
+     running: 70kg from 01-04. Reverse fly 50 x 8 x3, his pick, in band: 50kg is the load.
+     Lateral raise 8 x 15s after 17s, tired: holds. Triceps pull 12, 12 at 12.5, third set
+     at 10: holds. Nothing stalled. Upper B 12-31: loads unchanged; cable curl back to 11.25
+     if still flat. Back after Sunday's RDL asked again in RX.note. -->
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
