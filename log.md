@@ -1144,6 +1144,14 @@ superset: Seated Calf Raise + Hanging Leg Raise
      slower lowering, same sets. Calves 11s and leg raise 10, 11, 11, both up, hold; the leg
      raise's flat call dropped. Nothing stalled. Upper A 12-28: loads unchanged. -->
 
+## 2026-12-28 · Mon · Upper A
+- Incline Bench Press (Barbell) — 40kg × 8, 72.5kg × 6, 5, 5, 40kg × 15
+- Chin Up — +11kg × 8, 8, 7
+- Chest Fly — 67.5kg × 12, 12, 12
+- Reverse Fly (Machine) — 50kg × 8, 8, 8
+- Lateral Raise — 8kg × 15, 15, 15
+- One Handed Triceps Pull — 12.5kg × 12, 12, 10kg × 12
+
 <!-- Baseline at handover, from the Strong export of 8 May 2024 – 31 Aug 2026:
      382 sessions · 7,323 working sets · 3.16 sessions/week lifetime, 2.67 over the last 12 weeks.
      e1RM: bench 93.3 · incline bench 82.3 · OHP 50.7 (peak 61.7 in Feb) · squat 95.0
