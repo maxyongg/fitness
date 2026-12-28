@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-28",
+  "session": "Upper A",
+  "session_id": "upper_a",
+  "exercises": [
+    {
+      "name": "Incline Bench Press (Barbell)",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 40
+        },
+        {
+          "reps": 6,
+          "weight": 72.5
+        },
+        {
+          "reps": 5,
+          "weight": 72.5
+        },
+        {
+          "reps": 5,
+          "weight": 72.5
+        },
+        {
+          "reps": 15,
+          "weight": 40
+        }
+      ],
+      "weight": 72.5
+    },
+    {
+      "name": "Chin Up",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 11
+        },
+        {
+          "reps": 8,
+          "weight": 11
+        },
+        {
+          "reps": 7,
+          "weight": 11
+        }
+      ],
+      "weight": 0,
+      "bodyweight": true
+    },
+    {
+      "name": "Chest Fly",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 67.5
+        },
+        {
+          "reps": 12,
+          "weight": 67.5
+        },
+        {
+          "reps": 12,
+          "weight": 67.5
+        }
+      ],
+      "weight": 67.5
+    },
+    {
+      "name": "Reverse Fly (Machine)",
+      "sets": [
+        {
+          "reps": 8,
+          "weight": 50
+        },
+        {
+          "reps": 8,
+          "weight": 50
+        },
+        {
+          "reps": 8,
+          "weight": 50
+        }
+      ],
+      "weight": 50
+    },
+    {
+      "name": "Lateral Raise",
+      "sets": [
+        {
+          "reps": 15,
+          "weight": 8
+        },
+        {
+          "reps": 15,
+          "weight": 8
+        },
+        {
+          "reps": 15,
+          "weight": 8
+        }
+      ],
+      "weight": 8
+    },
+    {
+      "name": "One Handed Triceps Pull",
+      "sets": [
+        {
+          "reps": 12,
+          "weight": 12.5
+        },
+        {
+          "reps": 12,
+          "weight": 12.5
+        },
+        {
+          "reps": 12,
+          "weight": 10
+        }
+      ],
+      "weight": 12.5
+    }
+  ],
+  "notes": "",
+  "extra": ""
+}
